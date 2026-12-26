@@ -1,6 +1,6 @@
-// AttachModeSection.tsx — the contributor-facing More → Develop Yaver gate.
+// AttachModeSection.tsx — the contributor-facing More → Develop AwakePC gate.
 //
-// Yaver rendering Yaver: React Native defaults to its browser lane for the
+// AwakePC rendering AwakePC: React Native defaults to its browser lane for the
 // quickest edit-refresh loop. Hermes and WebRTC remain explicit choices.
 //
 // ── Why this is a GATE and not just a switch ────────────────────────────────
@@ -236,7 +236,7 @@ export default function AttachModeSection({
 
   // Never carry an absolute checkout path from one box to another. Resolve a
   // separate remembered path per device; when absent, the agent discovery
-  // effect below asks the selected box to find its own Yaver Git checkout.
+  // effect below asks the selected box to find its own AwakePC Git checkout.
   useEffect(() => {
     const deviceId = targetDevice?.id;
     if (!deviceId) {
@@ -524,7 +524,7 @@ export default function AttachModeSection({
       return {
         phase: "blocked", activeStep: "connection", progress: 0,
         code: "BROWSER_SHORTCUT_CHECKOUT_REQUIRED",
-        message: "Verify the Yaver checkout on this machine first.",
+        message: "Verify the AwakePC checkout on this machine first.",
         remedy: "Complete the Checkout row above; export will remain disabled until the agent proves it.",
       };
     }
@@ -548,8 +548,8 @@ export default function AttachModeSection({
       projectPath: checkoutDir.trim().replace(/\/+$/, "") + "/mobile",
       ...(customOrigin ? { publicOrigin: customOrigin } : {}),
       brand: {
-        displayName: "Yaver",
-        shortName: "Yaver",
+        displayName: "AwakePC",
+        shortName: "AwakePC",
         themeColor: "#6C5CE7",
         backgroundColor: "#F8F8FB",
       },
@@ -561,7 +561,7 @@ export default function AttachModeSection({
     if (!targetDevice?.id || sourceBusy) return;
     setSourceBusy(true);
     setFailure(null);
-    setSourceProgress("Looking for a Yaver checkout…");
+    setSourceProgress("Looking for an AwakePC checkout…");
     try {
       let status = await getDogfoodSourceStatus(targetDevice.id);
       setSourceStatus(status);
@@ -586,7 +586,7 @@ export default function AttachModeSection({
           });
           return;
         }
-        setSourceProgress("Looking for a Yaver checkout…");
+        setSourceProgress("Looking for an AwakePC checkout…");
         status = await getDogfoodSourceStatus(targetDevice.id);
         setSourceStatus(status);
         if (status.ready && status.path) {
@@ -597,7 +597,7 @@ export default function AttachModeSection({
         }
       }
 
-      setSourceProgress("Cloning Yaver source…");
+      setSourceProgress("Cloning AwakePC source…");
       const result = await installDogfoodSource(targetDevice.id, runner);
       if (!result.ok || !result.path) {
         setFailure({
@@ -614,7 +614,7 @@ export default function AttachModeSection({
         setFailure({
           code: installed.code,
           error: installed.message,
-          remedy: installed.remedy || "Choose another Yaver checkout or open Git configuration.",
+          remedy: installed.remedy || "Choose another AwakePC checkout or open Git configuration.",
         });
         return;
       }
@@ -863,7 +863,7 @@ export default function AttachModeSection({
           {!devices.length ? (
             <View style={{ alignItems: "flex-start", gap: 8 }}>
               <Text style={{ color: c.textMuted, fontSize: 12, lineHeight: 17 }}>
-                Pair the Mac, Linux, or Windows machine that will run Yaver and your coding agent.
+                Pair the Mac, Linux, or Windows machine that will run AwakePC and your coding agent.
               </Text>
               <Pressable
                 accessibilityRole="button"
@@ -941,7 +941,7 @@ export default function AttachModeSection({
       ) : null}
 
       {expandedStep === "checkout" ? (
-        <View accessibilityLabel="Yaver checkout choices" style={{ marginTop: 8, paddingLeft: 20 }}>
+        <View accessibilityLabel="AwakePC checkout choices" style={{ marginTop: 8, paddingLeft: 20 }}>
           {sourceBusy ? (
             <Text style={{ color: c.textMuted, fontSize: 11, marginBottom: 8 }}>{sourceProgress || "Working…"}</Text>
           ) : null}
@@ -949,7 +949,7 @@ export default function AttachModeSection({
             disabled={sourceBusy || !targetConnected}
             onPress={() => void runSourceFix()}
             accessibilityRole="button"
-            accessibilityLabel="Find Yaver checkout on this box"
+            accessibilityLabel="Find AwakePC checkout on this box"
             style={({ pressed }) => ({ alignSelf: "flex-start", marginBottom: 10, paddingHorizontal: 11, paddingVertical: 8, borderRadius: 8, borderWidth: 1, borderColor: c.accent, opacity: sourceBusy || !targetConnected ? 0.5 : pressed ? 0.75 : 1 })}
           >
             <Text style={{ color: c.accent, fontSize: 12, fontWeight: "700" }}>{sourceBusy ? "Finding checkout…" : "Find on this box"}</Text>
@@ -1006,7 +1006,7 @@ export default function AttachModeSection({
               setCheckoutDir(t);
               persistCheckout(targetDevice?.id, t);
             }}
-            accessibilityLabel="Yaver checkout path"
+            accessibilityLabel="AwakePC checkout path"
             placeholder="Path to yaver.io"
             placeholderTextColor={c.textMuted}
             autoCapitalize="none"
@@ -1110,7 +1110,7 @@ export default function AttachModeSection({
       ) : null}
 
       <View
-        accessibilityLabel="Export Yaver browser shortcut"
+        accessibilityLabel="Export AwakePC browser shortcut"
         style={{ marginTop: 14, gap: 10, borderWidth: 1, borderColor: c.border, borderRadius: 16, backgroundColor: c.bgCard, padding: 14 }}
       >
         <View style={{ flexDirection: "row", alignItems: "center", gap: 10 }}>
@@ -1120,7 +1120,7 @@ export default function AttachModeSection({
           <View style={{ flex: 1 }}>
             <Text style={{ color: c.textPrimary, fontSize: 15, fontWeight: "800" }}>Browser shortcut</Text>
             <Text style={{ color: c.textSecondary, fontSize: 11, lineHeight: 16, marginTop: 2 }}>
-              Compile Yaver on this box, then install it from your phone browser.
+              Compile AwakePC on this box, then install it from your phone browser.
             </Text>
           </View>
         </View>
@@ -1132,7 +1132,7 @@ export default function AttachModeSection({
             if (targetDevice?.id) void AsyncStorage.setItem(browserShortcutOriginKey(targetDevice.id), value.trim()).catch(() => {});
           }}
           accessibilityLabel="Custom browser shortcut HTTPS origin"
-          placeholder="Automatic isolated Yaver URL"
+          placeholder="Automatic isolated AwakePC URL"
           placeholderTextColor={c.textMuted}
           keyboardType="url"
           autoCapitalize="none"
@@ -1142,7 +1142,7 @@ export default function AttachModeSection({
           style={{ color: c.textPrimary, borderColor: c.border, backgroundColor: c.bg, borderWidth: 1, borderRadius: 9, paddingHorizontal: 10, paddingVertical: 10, fontSize: 12, opacity: shortcutBusy ? 0.65 : 1 }}
         />
         <Text style={{ color: c.textMuted, fontSize: 10, lineHeight: 15 }}>
-          Leave blank for a per-app Yaver HTTPS address. A machine IP, bearer token, or shared relay path is never embedded in the shortcut.
+          Leave blank for a per-app AwakePC HTTPS address. A machine IP, bearer token, or shared relay path is never embedded in the shortcut.
         </Text>
 
         <BrowserShortcutStatusRail
@@ -1157,14 +1157,14 @@ export default function AttachModeSection({
           <View style={{ gap: 8 }}>
             <Pressable
               accessibilityRole="button"
-              accessibilityLabel="Open exported Yaver shortcut"
+              accessibilityLabel="Open exported AwakePC shortcut"
               onPress={() => void Linking.openURL(shortcutSnapshot.release!.installUrl)}
               style={({ pressed }) => ({ borderRadius: 11, backgroundColor: c.accent, paddingVertical: 12, alignItems: "center", opacity: pressed ? 0.75 : 1 })}
             >
               <Text style={{ color: "#fff", fontWeight: "800", fontSize: 13 }}>Open and add to Home Screen</Text>
             </Pressable>
             <Text style={{ color: c.textMuted, fontSize: 10, lineHeight: 15 }}>
-              In Safari or Chrome, use Share/Menu → Add to Home Screen. The installed shell can open offline; coding still needs a reachable Yaver machine.
+              In Safari or Chrome, use Share/Menu → Add to Home Screen. The installed shell can open offline; coding still needs a reachable AwakePC machine.
             </Text>
           </View>
         ) : shortcutBusy ? (
@@ -1182,13 +1182,13 @@ export default function AttachModeSection({
         ) : (
           <Pressable
             accessibilityRole="button"
-            accessibilityLabel="Export Yaver browser shortcut"
+            accessibilityLabel="Export AwakePC browser shortcut"
             accessibilityState={{ disabled: !shortcutCheckoutReady }}
             disabled={!shortcutCheckoutReady}
             onPress={() => void exportYaverShortcut()}
             style={({ pressed }) => ({ borderRadius: 11, borderWidth: 1, borderColor: c.accent, paddingVertical: 11, alignItems: "center", opacity: !shortcutCheckoutReady ? 0.45 : pressed ? 0.7 : 1 })}
           >
-            <Text style={{ color: c.accent, fontWeight: "800", fontSize: 12 }}>Export installable Yaver</Text>
+            <Text style={{ color: c.accent, fontWeight: "800", fontSize: 12 }}>Export installable AwakePC</Text>
           </Pressable>
         )}
       </View>

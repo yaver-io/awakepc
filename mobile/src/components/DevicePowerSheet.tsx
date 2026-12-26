@@ -2,7 +2,7 @@
 //
 // Mirrors web/components/dashboard/DevicePowerModal.tsx. GCP and AWS can put a
 // Reset button on every instance card because the console owns the hypervisor;
-// Yaver does not own the machine, so this sheet never renders a power button
+// AwakePC does not own the machine, so this sheet never renders a power button
 // from a guess. It ASKS the box (`GET /infra/power`, a read-only dry run) and
 // renders the answer — including the cases where the honest answer is "not from
 // in here":
@@ -226,7 +226,7 @@ export function DevicePowerSheet({
               <View style={{ gap: 12 }}>
                 {/* Say what kind of host this is BEFORE the actions, so the
                     refusals below read as facts about the machine rather than
-                    as Yaver being broken. */}
+                    as AwakePC being broken. */}
                 <Text style={{ color: c.textMuted, fontSize: 11 }}>{hostLine}</Text>
                 {report.actions.map((a) => (
                   <PowerActionCard

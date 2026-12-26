@@ -17,7 +17,7 @@ import {
 import AsyncStorage from "@react-native-async-storage/async-storage";
 // WebViewCompat, not react-native-webview directly: the real WebView has no web
 // build and throws "React Native WebView does not support this platform.", which
-// made the preview the ONE screen that could not render when Yaver's own app ran
+// made the preview the ONE screen that could not render when AwakePC's own app ran
 // as RN-web. The web sibling implements the same surface with an <iframe>.
 // Native resolves to the real WebView, unchanged. See WebViewCompat.web.tsx.
 import { WebView, WEBVIEW_PROBE_UNSUPPORTED } from "../../src/components/WebViewCompat";
@@ -367,7 +367,7 @@ function splitProjectName(name?: string): [string, string] {
 }
 
 function agentFlowGuidance(_framework?: string, _feedbackSDKInstalled?: boolean): string | null {
-  // Yaver's native overlay (shake → reload / back) already handles the
+  // AwakePC's native overlay (shake → reload / back) already handles the
   // in-app feedback loop, so no extra banner text is needed.
   return null;
 }
@@ -504,7 +504,7 @@ function formatBuildTimestamp(value?: string): string {
   return date.toLocaleString();
 }
 
-// The exact command Yaver runs to serve the web target, per framework — shown
+// The exact command AwakePC runs to serve the web target, per framework — shown
 // in the preview's "starting" panel so the user sees what's happening.
 function devServerStepsFor(framework?: string): string {
   const fw = (framework || "").toLowerCase();
@@ -608,8 +608,8 @@ export default function AppsScreen() {
   const isDirectConnection = previewClient.connectionMode === "direct";
   const router = useRouter();
   // The outer Dogfood host injects the checkout path that the agent already
-  // verified as Yaver. Hide only that directory tree from the inner Projects
-  // inventory; other projects remain launchable while Yaver is dogfooding.
+  // verified as AwakePC. Hide only that directory tree from the inner Projects
+  // inventory; other projects remain launchable while AwakePC is dogfooding.
   const dogfoodCheckout = attachedDogfoodCheckout();
   const [remotelessPhoneProjects, setRemotelessPhoneProjects] = useState<PhoneProject[]>([]);
   const [remotelessProviderProjects, setRemotelessProviderProjects] = useState<ProviderProject[]>([]);
@@ -833,7 +833,7 @@ export default function AppsScreen() {
   const [webViewLoading, setWebViewLoading] = useState(false);
 
   const [search, setSearch] = useState("");
-  // Default to the mobile view: Yaver is overwhelmingly used for mobile app
+  // Default to the mobile view: AwakePC is overwhelmingly used for mobile app
   // development, and a repo tree usually holds far more non-mobile projects
   // than mobile ones — so an unfiltered list buries the thing the user came
   // for. "All" is one tap away.
@@ -1296,7 +1296,7 @@ export default function AppsScreen() {
       //
       // Three reload lanes, framework-gated:
       //   Browser Reload — first-class browser/WebView lane; no Hermes.
-      //   Hermes Reload  — RN/Expo only (loads the real bundle into the Yaver
+      //   Hermes Reload  — RN/Expo only (loads the real bundle into the AwakePC
       //                    container on THIS phone).
       //   WebRTC Reload  — universal: RN, Flutter, Swift/iOS, Kotlin/Android
       //                    (streams the app from the dev box).
@@ -1343,7 +1343,7 @@ export default function AppsScreen() {
         /* older agent — keep the locally composed lanes */
       }
       // Monorepo "pick a sub-app" step: a workspace with several apps
-      // (yaver.io → mobile · expo / web · next) offers each one as its own
+      // (awakepc.com → mobile · expo / web · next) offers each one as its own
       // browser lane, exactly like web's target discovery. Best-effort —
       // an older agent without /workspace/apps changes nothing.
       try {
@@ -1361,7 +1361,7 @@ export default function AppsScreen() {
       const msg = e instanceof Error ? e.message : String(e);
       Alert.alert(
         "Couldn't Load Project",
-        `Yaver ${describeConnectionStatus(connectionStatus)}.\n\n${msg}`,
+        `AwakePC ${describeConnectionStatus(connectionStatus)}.\n\n${msg}`,
       );
     } finally {
       setLoadingActions(false);
@@ -1386,7 +1386,7 @@ export default function AppsScreen() {
     if (!isConnected) {
       Alert.alert(
         "Dev Machine Offline",
-        `Yaver ${describeConnectionStatus(connectionStatus)}. Nothing can run until the dev machine is reachable again.`,
+        `AwakePC ${describeConnectionStatus(connectionStatus)}. Nothing can run until the dev machine is reachable again.`,
       );
       return;
     }
@@ -1446,7 +1446,7 @@ export default function AppsScreen() {
         } catch (e) {
           Alert.alert(
             "Couldn't Load Suggestions",
-            `Yaver couldn't load suggestions for this project. Check your connection and try again.\n\n${e instanceof Error ? e.message : String(e)}`,
+            `AwakePC couldn't load suggestions for this project. Check your connection and try again.\n\n${e instanceof Error ? e.message : String(e)}`,
           );
         }
       }, 400);
@@ -1671,7 +1671,7 @@ export default function AppsScreen() {
       setBuildStatus("failed");
       Alert.alert(
         "Couldn't Start Build",
-        `Yaver couldn't start the device build. Check your connection and try again.\n\n${e instanceof Error ? e.message : String(e)}`,
+        `AwakePC couldn't start the device build. Check your connection and try again.\n\n${e instanceof Error ? e.message : String(e)}`,
       );
       setTimeout(() => setBuildStatus(null), 3000);
     }
@@ -1692,7 +1692,7 @@ export default function AppsScreen() {
       const frameworkLabel = framework === "flutter" ? "Flutter" : framework === "swift" ? "native iOS (Swift)" : "native Android (Kotlin)";
       const reason = !isDirectConnection
         ? `Running ${frameworkLabel} directly on your phone needs both your machine and phone on the same Wi-Fi. Right now you're on relay / 4G, so the direct install is not possible.`
-        : `This ${frameworkLabel} build needs to run on a ${framework === "swift" ? "iPhone" : "Android phone"}, but you're controlling Yaver from ${Platform.OS === "ios" ? "iPhone" : "Android"}. A direct install from this phone is not possible.`;
+        : `This ${frameworkLabel} build needs to run on a ${framework === "swift" ? "iPhone" : "Android phone"}, but you're controlling AwakePC from ${Platform.OS === "ios" ? "iPhone" : "Android"}. A direct install from this phone is not possible.`;
       const blocker = deploy ? deployBlocker(deploy.target, activeDevice?.os) : null;
       const alternative = !deploy
         ? ""
@@ -1741,7 +1741,7 @@ export default function AppsScreen() {
             targetDeviceClass: selectedTarget?.deviceClass,
           });
           setQuickActionStatus("Flutter launch started on LAN");
-          Alert.alert("Flutter Flush Started", "Yaver asked the Go agent to start the Flutter app on your phone over LAN.");
+          Alert.alert("Flutter Flush Started", "AwakePC asked the Go agent to start the Flutter app on your phone over LAN.");
         }
       } catch (e) {
         const err = e instanceof Error ? e.message : String(e);
@@ -1802,7 +1802,7 @@ export default function AppsScreen() {
             setTimeout(() => { setBuildStatus(null); setQuickActionStatus(null); }, 5000);
             offerAgentFix(
               "iOS Install Failed",
-              `${b.installError || "Could not install on device."}\n\nMost common causes: provisioning profile doesn't include this iPhone UDID, device isn't trusted, or Xcode can't see the phone. Yaver can ask the AI agent to fix the signing / provisioning.`,
+              `${b.installError || "Could not install on device."}\n\nMost common causes: provisioning profile doesn't include this iPhone UDID, device isn't trusted, or Xcode can't see the phone. AwakePC can ask the AI agent to fix the signing / provisioning.`,
               { kind: "swift-install-failed", framework: "swift", workDir, platform: Platform.OS, error: b.installError || "install failed" },
             );
             return;
@@ -1890,7 +1890,7 @@ export default function AppsScreen() {
             try {
               const installer = NativeModules.ApkInstaller;
               if (!installer || typeof installer.install !== "function") {
-                throw new Error("ApkInstaller native module is not registered in this build of Yaver. Reinstall Yaver from the Play Store.");
+                throw new Error("ApkInstaller native module is not registered in this build of AwakePC. Reinstall AwakePC from the Play Store.");
               }
               await installer.install(localPath);
             } catch (instErr) {
@@ -1901,7 +1901,7 @@ export default function AppsScreen() {
               // so we keep this as a plain alert explaining the system setting.
               Alert.alert(
                 "APK Install Failed",
-                `${err}\n\nIf Android blocked the install, enable "Install unknown apps" for Yaver in system settings and retry. If a previous debug-signed copy is conflicting, uninstall it first.`,
+                `${err}\n\nIf Android blocked the install, enable "Install unknown apps" for AwakePC in system settings and retry. If a previous debug-signed copy is conflicting, uninstall it first.`,
               );
               return;
             }
@@ -1975,18 +1975,18 @@ export default function AppsScreen() {
     if (framework && !isHermesMobileFramework(framework)) {
       Alert.alert(
         "Wrong Action For This Project",
-        `"${framework}" projects can't be loaded inside Yaver — Hermes is React Native / Expo only. Use Flush to App for Flutter or Flush Build to Phone for Swift / Kotlin.`,
+        `"${framework}" projects can't be loaded inside AwakePC — Hermes is React Native / Expo only. Use Flush to App for Flutter or Flush Build to Phone for Swift / Kotlin.`,
       );
       return;
     }
-    // Loading a guest app inside the Yaver container needs the native
+    // Loading a guest app inside the AwakePC container needs the native
     // YaverBundleLoader module (iOS + Android). Guard on the capability so an
     // old build / web preview without the module stops here instead of
     // building a bundle it can't load (a confusing "native module" error).
     if (!isBundleLoaderAvailable()) {
       Alert.alert(
         "Bundle Loader Unavailable",
-        "This build of Yaver can't mount project bundles. Update Yaver to the latest version — or run the app directly on the dev machine.",
+        "This build of AwakePC can't mount project bundles. Update AwakePC to the latest version — or run the app directly on the dev machine.",
       );
       return;
     }
@@ -1994,7 +1994,7 @@ export default function AppsScreen() {
     if (!baseUrl) {
       Alert.alert(
         "Dev Machine Not Connected",
-        `Yaver ${describeConnectionStatus(connectionStatus)}. Reconnect on the Devices tab before building.`,
+        `AwakePC ${describeConnectionStatus(connectionStatus)}. Reconnect on the Devices tab before building.`,
       );
       return;
     }
@@ -2103,7 +2103,7 @@ export default function AppsScreen() {
       setNativeLoading(false);
       setBuildProgress(0);
       setLoadingStatus("");
-      const raw = err?.message || "Could not build Hermes bundle in Yaver";
+      const raw = err?.message || "Could not build Hermes bundle in AwakePC";
       const lower = raw.toLowerCase();
       const buildResult = err?.buildResult;
       // One classifier, in a file a test can import. See buildFailureHint for
@@ -2114,7 +2114,7 @@ export default function AppsScreen() {
       }
       const title = buildResult
         ? nativeBuildFailureTitle(buildResult)
-        : (loadAfterBuild ? "Open in Yaver Failed" : "Hermes Build Failed");
+        : (loadAfterBuild ? "Open in AwakePC Failed" : "Hermes Build Failed");
 
       // Compatibility blocks are the one failure a remote runner can actually
       // repair (guard an unguarded require, align a version down to the host).
@@ -2374,7 +2374,7 @@ export default function AppsScreen() {
         // No fixer on THIS machine — say so specifically. A gap with no route
         // must still name its constraint, never render an inert button.
         <Text style={[s.previewSubtle, { color: c.warn, textAlign: "left" }]} selectable>
-          {gapConstraint(activeGap) || "Yaver has no installer for this on this machine."}
+          {gapConstraint(activeGap) || "AwakePC has no installer for this on this machine."}
         </Text>
       )}
       {/* Space is the blocker, or nearly is: ship the route that frees it. The
@@ -2611,10 +2611,10 @@ export default function AppsScreen() {
             <View style={s.cardActions}>
               <Pressable
                 style={[s.actionBtn, s.openBtn, devServerBusy && { opacity: 0.5 }]}
-                onPress={() => { openRunningPreview().catch((e) => Alert.alert("Open in Yaver failed", e instanceof Error ? e.message : String(e))); }}
+                onPress={() => { openRunningPreview().catch((e) => Alert.alert("Open in AwakePC failed", e instanceof Error ? e.message : String(e))); }}
                 disabled={devServerBusy}
                 accessibilityRole="button"
-                accessibilityLabel={`Open ${(runningProject || "preview").split(" / ")[0]} in Yaver`}
+                accessibilityLabel={`Open ${(runningProject || "preview").split(" / ")[0]} in AwakePC`}
                 testID="projects-open-in-yaver"
               >
                 {devServerBusy ? (
@@ -2977,7 +2977,7 @@ export default function AppsScreen() {
                 body={
                   projectsDiscovering
                     ? `Looking through the home directory on ${activeDevice.name || "your machine"}.${scanDiagnosticLine ? ` ${scanDiagnosticLine}.` : ""}`
-                    : `Yaver found nothing to build on ${activeDevice.name || "this machine"}.${scanDiagnosticLine ? ` ${scanDiagnosticLine}.` : ""}`
+                    : `AwakePC found nothing to build on ${activeDevice.name || "this machine"}.${scanDiagnosticLine ? ` ${scanDiagnosticLine}.` : ""}`
                 }
                 action={
                   projectsDiscovering
@@ -3110,7 +3110,7 @@ export default function AppsScreen() {
             ) : null}
             {!!actionSheet?.compatibility?.missingModules?.length && (
               <Text style={[s.actionSheetSubtitle, { color: "#fca5a5", marginTop: -8 }]}>
-                Missing in Yaver: {actionSheet.compatibility.missingModules.slice(0, 4).join(", ")}
+                Missing in AwakePC: {actionSheet.compatibility.missingModules.slice(0, 4).join(", ")}
                 {actionSheet.compatibility.missingModules.length > 4 ? ` +${actionSheet.compatibility.missingModules.length - 4} more` : ""}
               </Text>
             )}
@@ -3131,7 +3131,7 @@ export default function AppsScreen() {
             )}
             {actionSheet?.compatibility?.projectReactNative && actionSheet?.compatibility?.sdkReactNative && (
               <Text style={[s.actionSheetSubtitle, { color: "#94a3b8", marginTop: -8 }]}>
-                RN {actionSheet.compatibility.projectReactNative} · Yaver RN {actionSheet.compatibility.sdkReactNative}
+                RN {actionSheet.compatibility.projectReactNative} · AwakePC RN {actionSheet.compatibility.sdkReactNative}
               </Text>
             )}
             {buildStateLabel(actionSheet?.compatibility) ? (
@@ -3486,7 +3486,7 @@ export default function AppsScreen() {
                     <Text style={[s.previewSubtle, { color: c.textMuted }]}>
                       {devStatusPollEnabled
                         ? "The box is reachable, but /dev/status has not reported an active server yet. It may have stopped — retry, or start the preview again from Projects."
-                        : `Yaver ${describeConnectionStatus(connectionStatus)} — status polling is paused until the box is reachable again.`}
+                        : `AwakePC ${describeConnectionStatus(connectionStatus)} — status polling is paused until the box is reachable again.`}
                     </Text>
                     <Pressable
                       onPress={() => {
@@ -3701,7 +3701,7 @@ export default function AppsScreen() {
                   <>
                     {/* A NAMED capability gap outranks every other diagnosis
                         here: it has a deterministic one-tap fix, so offering
-                        "Fix in Yaver" (an LLM run) first would be the most
+                        "Fix in AwakePC" (an LLM run) first would be the most
                         expensive possible answer to the cheapest possible
                         question. */}
                     {activeGap ? gapCard : null}
@@ -3723,7 +3723,7 @@ export default function AppsScreen() {
                         {compileCard.detail}
                       </Text>
                     ) : connectionDropped ? (
-                      <Text style={s.previewStepCmd}>{`Yaver ${describeConnectionStatus(connectionStatus)}. Reconnect, then reload the preview.`}</Text>
+                      <Text style={s.previewStepCmd}>{`AwakePC ${describeConnectionStatus(connectionStatus)}. Reconnect, then reload the preview.`}</Text>
                     ) : healthyLogs ? (
                       <Text style={s.previewStepCmd}>{probeUnavailable
                         ? `The dev server is ready, but this phone frame has not confirmed paint — ${probeUnavailable}`

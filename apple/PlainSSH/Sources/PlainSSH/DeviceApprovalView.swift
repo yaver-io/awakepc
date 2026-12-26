@@ -1,7 +1,7 @@
 import SwiftUI
 
 /// Account approval is independent of SSH. The approver's bearer only goes to
-/// its configured Yaver backend; the requesting device claims a fresh session.
+/// its configured AwakePC backend; the requesting device claims a fresh session.
 public struct DeviceApprovalView: View {
     let backend: URL
     let token: String
@@ -21,24 +21,24 @@ public struct DeviceApprovalView: View {
     }
     public var body: some View {
         VStack(alignment: .leading, spacing: 12) {
-            Text("Approve a Yaver device").font(.headline)
+            Text("Approve an AwakePC device").font(.headline)
             TextField("Code from the requesting device", text: $code)
                 .onChange(of: code) { _, _ in request = nil; message = "" }
             if let request {
                 Text("Sign in \(request.machineName ?? "Unnamed device") · \(request.platform ?? "unknown platform")?")
-                Text("Match \(request.userCode) on the requesting device. It will receive its own Yaver session.").font(.caption)
+                Text("Match \(request.userCode) on the requesting device. It will receive its own AwakePC session.").font(.caption)
             }
             Button(busy ? "Checking…" : request == nil ? "Review device" : "Approve sign-in") {
                 Task { await reviewOrApprove() }
             }.disabled(busy || token.isEmpty || code.isEmpty)
-            if token.isEmpty { Text("Sign in to Yaver on this device to approve another device. SSH remains available.").font(.caption) }
+            if token.isEmpty { Text("Sign in to AwakePC on this device to approve another device. SSH remains available.").font(.caption) }
             if !message.isEmpty { Text(message).font(.caption) }
         }
     }
     @MainActor private func reviewOrApprove() async {
         busy = true; message = ""; defer { busy = false }
         do {
-            guard backend.scheme == "https" else { throw SSHFailure("Use your configured HTTPS Yaver backend.") }
+            guard backend.scheme == "https" else { throw SSHFailure("Use your configured HTTPS AwakePC backend.") }
             let cleaned = code.uppercased().filter { $0.isASCII && ($0.isLetter || $0.isNumber) }
             guard cleaned.count == 8 else { throw SSHFailure("Enter the eight-character code shown on the requesting device.") }
             let formatted = String(cleaned.prefix(4)) + "-" + String(cleaned.suffix(4))
@@ -53,7 +53,7 @@ public struct DeviceApprovalView: View {
                 req.httpBody = try JSONSerialization.data(withJSONObject: ["userCode": formatted])
                 let (_, response) = try await URLSession.shared.data(for: req)
                 guard let http = response as? HTTPURLResponse, (200..<300).contains(http.statusCode) else {
-                    request = nil; throw SSHFailure("Approval failed. Check your Yaver session and review the device again.")
+                    request = nil; throw SSHFailure("Approval failed. Check your AwakePC session and review the device again.")
                 }
                 request = nil; message = "Approved. The requesting device can finish signing in."
             } else {

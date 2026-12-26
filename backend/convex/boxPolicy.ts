@@ -1,4 +1,4 @@
-// Rules for Yaver Boxes: who may open one, and how much video our relay carries.
+// Rules for AwakePC Boxes: who may open one, and how much video our relay carries.
 // Pure, so they are tested without a backend.
 
 export const GB = 1_000_000_000;
@@ -8,6 +8,12 @@ export const MAX_PEOPLE = 20;
 export const TICKET_MS = 12 * 60 * 60 * 1000;
 /** One report can never claim more than an hour at 20 Mbit/s. */
 export const MAX_REPORT_BYTES = 9 * GB;
+
+/** What a box may say about its PC (desktop/agent/box_status.go, signin/boxstatus.go). */
+export const BOX_PC_STATES = ["off", "no_picture", "bios", "loading", "running", "stuck", "updating", "unknown"] as const;
+export function isBoxPcState(raw: unknown): raw is (typeof BOX_PC_STATES)[number] {
+  return typeof raw === "string" && (BOX_PC_STATES as readonly string[]).includes(raw);
+}
 
 export function cleanEmail(raw: unknown): string | null {
   const email = String(raw ?? "").trim().toLowerCase();

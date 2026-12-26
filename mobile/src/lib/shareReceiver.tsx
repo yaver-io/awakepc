@@ -1,6 +1,6 @@
-// shareReceiver.tsx — bridges the OS share sheet into Yaver.
+// shareReceiver.tsx — bridges the OS share sheet into AwakePC.
 //
-// When the user screenshots a third-party app and taps Share → Yaver
+// When the user screenshots a third-party app and taps Share → AwakePC
 // (the iOS Share Extension / Android ACTION_SEND intent the
 // expo-share-intent config plugin wires up), this component decodes the
 // shared image(s) to base64 ImageAttachments and hands them to

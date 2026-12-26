@@ -24,7 +24,7 @@ export function reconcilePreviewDevStatus(
   return incoming && (incomingActive || incomingError) ? incoming : null;
 }
 
-/** A tap on Open in Yaver should use the last measured active route when the
+/** A tap on Open in AwakePC should use the last measured active route when the
  * immediate refresh alone fails. The next poll can refresh it; a one-packet
  * relay miss must not turn a green running card into a dead-end alert. */
 export function usablePreviewDevStatus(

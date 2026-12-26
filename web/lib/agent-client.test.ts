@@ -34,7 +34,7 @@ test("web createTask body defaults allowLocalFallback to false", () => {
 
 test("web session settings declare browser chat/render capabilities", () => {
   assert.deepEqual(browserSessionSettings("reload-and-chat"), {
-    appName: "Yaver web",
+    appName: "AwakePC web",
     appVersion: "",
     buildNumber: "",
     surface: "yaver-web-dashboard",
@@ -154,7 +154,7 @@ test("web bundle preview URL preserves agent-minted signature in relay mode", ()
  * Regression guard (2026-08-12 "Runtime target probe failed"): the
  * remote-runtime capabilities fetch built its URL with `new URL(relative)`
  * — and devBaseUrl is a RELATIVE same-origin path (`/d/<deviceId>`) when
- * the dashboard is served from yaver.io. new URL() without a base throws
+ * the dashboard is served from awakepc.com. new URL() without a base throws
  * "cannot be parsed as a URL" before any request is made, so the probe died
  * with a green connection check: inventory says OK, the operation never
  * happened. The fix passes the relative URL straight to fetch(), which
@@ -195,7 +195,7 @@ test("device probe reaches a box via the same-origin /d proxy with no relay list
   const prevWindow = g.window;
   const prevFetch = g.fetch;
   const calls: string[] = [];
-  g.window = { location: { hostname: "yaver.io", protocol: "https:", origin: "https://yaver.io" } };
+  g.window = { location: { hostname: "awakepc.com", protocol: "https:", origin: "https://awakepc.com" } };
   g.fetch = async (url: string) => {
     calls.push(String(url));
     const body = String(url).endsWith("/info") ? { version: "1.99.469" } : { ok: true };

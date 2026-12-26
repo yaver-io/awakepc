@@ -73,7 +73,7 @@ export async function startCredentialHandoffBleReceiver(
 ): Promise<() => void> {
   const native = NativeModules.YaverCredentialBle;
   if (Platform.OS !== "android" || !native) {
-    throw new Error("BLE receiving currently requires the Yaver Android app.");
+    throw new Error("BLE receiving currently requires the AwakePC Android app.");
   }
   if (Platform.Version >= 31) {
     const result = await PermissionsAndroid.requestMultiple([
@@ -107,7 +107,7 @@ export async function findCredentialHandoffBleReceiver(timeoutMs = 12_000): Prom
   const found = await new Promise<Device>((resolve, reject) => {
     const timeout = setTimeout(() => {
       bleManager().stopDeviceScan();
-      reject(new Error("No nearby Yaver secure-handoff receiver was found."));
+      reject(new Error("No nearby AwakePC secure-handoff receiver was found."));
     }, timeoutMs);
     bleManager().startDeviceScan([SERVICE], null, (error, device) => {
       if (error) {

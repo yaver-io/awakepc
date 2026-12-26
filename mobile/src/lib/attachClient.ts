@@ -33,14 +33,14 @@ const NOT_CONNECTED: AttachSessionResult = {
 };
 
 /**
- * Ask the agent to verify a directory really is Yaver's own checkout.
+ * Ask the agent to verify a directory really is AwakePC's own checkout.
  *
  * The AGENT decides, from the project's declared identity (package.json name,
  * bundle id, monorepo layout). The phone cannot see the box's disk, and a
  * client-side path guess is exactly the "is it inside a folder called
  * yaver.io" heuristic that misfires on third-party fixtures under demo/.
  *
- * Fails CLOSED: anything we could not confirm is treated as "not Yaver", so a
+ * Fails CLOSED: anything we could not confirm is treated as "not AwakePC", so a
  * network blip can never open Attach Mode on an unverified directory.
  */
 export async function verifyYaverCheckout(deviceId: string, workDir: string): Promise<boolean> {
@@ -70,7 +70,7 @@ export async function startAttachSession(deviceId: string, workDir: string, sign
   }
 }
 
-/** Start Yaver's own Expo target on the selected box's browser lane.
+/** Start AwakePC's own Expo target on the selected box's browser lane.
  * Uses the per-device client so capability minting and serving cannot land on
  * different boxes when the focused machine is not the primary. */
 export async function startYaverBrowserLane(deviceId: string, checkoutDir: string, signal?: AbortSignal) {
@@ -139,7 +139,7 @@ export async function reloadAttachedDogfoodBrowserLane(
       ok: false,
       code: "DOGFOOD_PROJECT_PATH_REQUIRED",
       message: "Dogfood needs the exact checkout path before it can reload.",
-      remedy: "Return to Dogfood Settings and select the Yaver checkout again.",
+      remedy: "Return to Dogfood Settings and select the AwakePC checkout again.",
       error: "Dogfood needs the exact checkout path before it can reload.",
     };
   }
@@ -187,7 +187,7 @@ export async function prepareDogfoodCheckoutOnly(
       remedy: "Reconnect the primary device, then enter Dogfood mode again.",
     };
   }
-  onProgress?.("Syncing Yaver with canonical main…");
+  onProgress?.("Syncing AwakePC with canonical main…");
   const git = await client.prepareDogfoodCheckout(checkoutDir, signal).catch((err) => ({
     ok: false, code: "DOGFOOD_GIT_PREPARE_FAILED",
     error: err instanceof Error ? err.message : String(err),
@@ -203,7 +203,7 @@ export async function prepareDogfoodCheckoutOnly(
     return {
       ok: false,
       code: git.code || "DOGFOOD_GIT_PREPARE_FAILED",
-      error: git.error || "The Yaver checkout could not be prepared from canonical main.",
+      error: git.error || "The AwakePC checkout could not be prepared from canonical main.",
       remedy: git.remedy || "Fix the named Git issue, then retry Dogfood mode.",
       requiresAgent: git.requiresAgent === true,
       fixPrompt: git.fixPrompt,
@@ -214,8 +214,8 @@ export async function prepareDogfoodCheckoutOnly(
     return {
       ok: false,
       code: "DOGFOOD_RESOLVED_PATH_MISSING",
-      error: "The selected box prepared Yaver but did not return its checkout path.",
-      remedy: "Find the Yaver checkout again in Dogfood Settings, then retry.",
+      error: "The selected box prepared AwakePC but did not return its checkout path.",
+      remedy: "Find the AwakePC checkout again in Dogfood Settings, then retry.",
     };
   }
   if (git.contributionBranch && git.branch) onProgress?.(`Contribution branch ${git.branch} ready…`);
@@ -226,7 +226,7 @@ export async function prepareDogfoodCheckoutOnly(
  * Prove Dogfood mode before navigating away from Production.
  *
  * A dev-server PID or URL is inventory. The browser-lane doctor launches the
- * browser and waits for Yaver to paint. Any failure revokes the partially
+ * browser and waits for AwakePC to paint. Any failure revokes the partially
  * minted attach capability so a rejected entry cannot leave hidden live state.
  */
 export async function prepareDogfoodMode(
@@ -275,13 +275,13 @@ export async function prepareDogfoodMode(
       (lines) => lines.forEach((line) => onLog?.(line)),
       (health) => { if (health?.kind === "lost") onLog?.(`[logs] ${health.message}`); },
     );
-    onProgress?.("Starting Yaver with Expo…");
+    onProgress?.("Starting AwakePC with Expo…");
     const status = await startYaverBrowserLane(deviceId, resolvedWorkDir, signal);
     const bundlePath = String((status as any)?.previewUrl || (status as any)?.bundleUrl || "").trim();
     if (!bundlePath) {
       return fail(
         "DOGFOOD_NO_RENDER_URL",
-        "Expo started, but the primary device did not report a browser URL for Yaver.",
+        "Expo started, but the primary device did not report a browser URL for AwakePC.",
         "Open Projects on the primary device and run Browser Reload; its doctor will name the failed stage.",
       );
     }
@@ -302,7 +302,7 @@ export async function prepareDogfoodMode(
     // credential into the URL.
     const url = resolveAgentPreviewUrl(client.baseUrl, bundlePath);
 
-    onProgress?.("Compiling Yaver’s Dogfood web route…");
+    onProgress?.("Compiling AwakePC’s Dogfood web route…");
     const routeProbe = await waitForAgentPreviewRoute(
       url,
       client.getAuthHeaders(),
@@ -333,7 +333,7 @@ export async function prepareDogfoodMode(
         `DOGFOOD_RENDER_ROUTE_${suffix}`,
         detail,
         routeProbe.status === 404
-          ? "Update Yaver so the relay keeps the selected device prefix, then retry Dogfood mode."
+          ? "Update AwakePC so the relay keeps the selected device prefix, then retry Dogfood mode."
           : routeProbe.status === 401 || routeProbe.status === 403
             ? "Refresh the Dogfood authorization and retry; the preview route rejected this session."
             : "Retry after fixing the named route failure. Dogfood remains off until the phone route answers successfully.",
@@ -361,15 +361,15 @@ export async function prepareDogfoodMode(
         : logicalProbe.error || "transport failed";
       return fail(
         `DOGFOOD_LOGICAL_ROUTE_${suffix}`,
-        `Yaver's entry page is ready, but its first phone refresh route returned ${response}.`,
+        `AwakePC's entry page is ready, but its first phone refresh route returned ${response}.`,
         logicalProbe.status === 404
-          ? "Update the Yaver agent on this machine, then retry. Dogfood stays off because the running agent cannot serve Expo's logical root route."
+          ? "Update the AwakePC agent on this machine, then retry. Dogfood stays off because the running agent cannot serve Expo's logical root route."
           : "Fix the named logical-route response, then retry. Dogfood stays off until both entry and refresh routes serve HTML.",
       );
     }
     onLog?.(`[route] logical refresh HTTP ${logicalProbe.status} (${logicalProbe.contentType})`);
 
-    onProgress?.("Proving Yaver renders in the browser…");
+    onProgress?.("Proving AwakePC renders in the browser…");
     // Cold Expo web bundles on the 8 GB build Mac regularly exceed one minute.
     // Keep the operation alive while its streamed Metro output is advancing;
     // the doctor remains bounded and returns as soon as the requested client
@@ -378,12 +378,12 @@ export async function prepareDogfoodMode(
     if (!probe) {
       return fail(
         "DOGFOOD_RENDER_PROBE_UNAVAILABLE",
-        "The primary device could not verify that Yaver rendered in its browser lane.",
-        "Update or restart the Yaver agent, then retry. Dogfood mode stays off until this probe answers.",
+        "The primary device could not verify that AwakePC rendered in its browser lane.",
+        "Update or restart the AwakePC agent, then retry. Dogfood mode stays off until this probe answers.",
       );
     }
     if (!probe.ok && probe.stage === "compiling") {
-      onProgress?.("Compiling Yaver’s first web build…");
+      onProgress?.("Compiling AwakePC’s first web build…");
       onLog?.(probe.detail || "Metro is compiling the first web bundle");
       // Older agents return `compiling` immediately even though their doctor
       // accepts a waitSeconds parameter. Keep the launch screen alive and
@@ -403,7 +403,7 @@ export async function prepareDogfoodMode(
     if (!probe.ok) {
       return fail(
         `DOGFOOD_RENDER_${String(probe.stage || "FAILED").toUpperCase().replace(/[^A-Z0-9]+/g, "_")}`,
-        probe.detail || `Yaver's browser lane stopped at ${probe.stage || "an unknown stage"}.`,
+        probe.detail || `AwakePC's browser lane stopped at ${probe.stage || "an unknown stage"}.`,
         probe.remedy || "Fix the named browser-lane stage, then enter Dogfood mode again.",
       );
     }
@@ -420,7 +420,7 @@ export async function prepareDogfoodMode(
   }
 }
 
-/** Build and deliver Yaver's own RN bundle into the installed Yaver host.
+/** Build and deliver AwakePC's own RN bundle into the installed AwakePC host.
  * The way out is native on both platforms (iOS AppDelegate/CoreMotion;
  * Android native guest unload), so the guest JS cannot capture it. */
 export async function startDogfoodHermesLane(
@@ -439,7 +439,7 @@ export async function startDogfoodHermesLane(
   const projectPath = checkoutDir.replace(/\/+$/, "") + "/mobile";
   const result = await client.reloadDevServerDetailed({
     mode: "bundle",
-    projectName: "Yaver",
+    projectName: "AwakePC",
     projectPath,
     signal,
   });
@@ -452,7 +452,7 @@ export async function startDogfoodHermesLane(
       remedy: aborted
         ? "Retry after checking the live compiler output, or stop and choose Browser lane for the quicker React Native web loop."
         : result.nativeChangesDetected
-        ? "Native files changed. Install a fresh Yaver build on the phone, then retry Hermes Dogfood."
+        ? "Native files changed. Install a fresh AwakePC build on the phone, then retry Hermes Dogfood."
         : "Read the live compiler output, fix the named Hermes build or delivery failure, then retry.",
     };
   }
@@ -474,7 +474,7 @@ export async function requestDogfoodFixWithAI(
   const client = clientFor(deviceId);
   if (!client) throw new Error("The primary device disconnected before the AI fix could start.");
   const task = await client.sendTask(
-    "Fix Yaver Dogfood mode",
+    "Fix AwakePC Dogfood mode",
     prompt,
     undefined,
     runner || undefined,

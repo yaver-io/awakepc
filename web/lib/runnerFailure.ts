@@ -175,7 +175,7 @@ export function diagnoseRunnerFailure(args: {
   // ── A MISSING PROVIDER KEY is its own fault ──────────────────────────────
   // OpenCode loads credentials from env vars, opencode.json options.apiKey, or
   // its auth store. AI_LoadAPIKeyError / "User not found" from a provider mean
-  // the KEY is missing or wrong — not that the Yaver runner is signed out, and
+  // the KEY is missing or wrong — not that the AwakePC runner is signed out, and
   // not something the runner OAuth flow touches at all.
   if (
     lower.includes("ai_loadapikeyerror") ||
@@ -187,7 +187,7 @@ export function diagnoseRunnerFailure(args: {
       kind: "provider-key",
       title: "The provider key is missing or rejected",
       reason: `${runnerLabel(runner)} started, but the provider credential for the selected model was not accepted.`,
-      remedy: "Set that provider's API key on this machine (env var, opencode.json `options.apiKey`, or `/connect`), then retry. This is separate from Yaver sign-in and from the runner's own OAuth.",
+      remedy: "Set that provider's API key on this machine (env var, opencode.json `options.apiKey`, or `/connect`), then retry. This is separate from AwakePC sign-in and from the runner's own OAuth.",
       runner,
       model,
       probe: args.probe || undefined,

@@ -12,7 +12,7 @@ const REFRESH_TTL_MS = 15 * 60 * 1000;
 
 let currentConvexSiteUrl = normalizeOrigin(DEFAULT_CONVEX_SITE_URL) || DEFAULT_CONVEX_SITE_URL;
 let currentWebBaseUrl = normalizeOrigin(DEFAULT_WEB_BASE_URL) || DEFAULT_WEB_BASE_URL;
-// Yaver Gateway (captive-OpenRouter inference proxy) origin. Empty until the
+// AwakePC Gateway (captive-OpenRouter inference proxy) origin. Empty until the
 // hosted config (/api/mobile-config) advertises it post-deploy, so an older
 // binary discovers the Worker without a rebuild — same story as convexSiteUrl.
 // Managed-mode coding stays disabled while empty (fail-safe). A device-local
@@ -73,7 +73,7 @@ export function getWebBaseUrlSync(): string {
   return currentWebBaseUrl;
 }
 
-/** Yaver Gateway origin, or "" when not advertised yet (managed mode off). */
+/** AwakePC Gateway origin, or "" when not advertised yet (managed mode off). */
 export function getGatewayUrlSync(): string {
   return currentGatewayUrl;
 }
@@ -129,7 +129,7 @@ export async function hydrateBackendConfigFromCache(): Promise<void> {
 
 export async function refreshHostedBackendConfig(force: boolean = false): Promise<void> {
   // A device-local private server is authoritative until the user clears it.
-  // Hosted discovery must never silently route that device back to Yaver.
+  // Hosted discovery must never silently route that device back to AwakePC.
   if (privateVpsUrl) return;
   const now = Date.now();
   if (!force && now - lastRefreshAt < REFRESH_TTL_MS) return;

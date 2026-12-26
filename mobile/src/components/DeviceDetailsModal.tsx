@@ -836,7 +836,7 @@ function OwnerClaimAuthRow({ device }: { device: Device }) {
         }}
       >
         <Text style={{ color: "#bbf7d0", fontSize: 12, fontWeight: "700" }}>
-          {busy ? "Recovering..." : "Recover Yaver Auth"}
+          {busy ? "Recovering..." : "Recover AwakePC Auth"}
         </Text>
       </Pressable>
       {msg ? (
@@ -856,7 +856,7 @@ function OwnerClaimAuthRow({ device }: { device: Device }) {
 // one-shot HTTP /info probe via the same transport stack the connect
 // flow uses (relay first, then direct), rendered as one short summary
 // line. Answers two questions in one tap: (1) is the box reachable
-// at all, (2) is its Yaver auth valid and owned by the same user.
+// at all, (2) is its AwakePC auth valid and owned by the same user.
 function PingRow({ device }: { device: Device }) {
   const c = useColors();
   const { token, user } = useDevice() as any;
@@ -2283,7 +2283,7 @@ export default function DeviceDetailsModal({ device, agentVersion, visible, onCl
               />
             ) : null}
             {device.tunnelUrl ? <Row label="Tunnel URL" value={device.tunnelUrl} mono /> : null}
-            {meshIp ? <Row label="Yaver Mesh IP" value={`${meshIp}:${device.port ?? 18080}`} mono /> : null}
+            {meshIp ? <Row label="AwakePC Mesh IP" value={`${meshIp}:${device.port ?? 18080}`} mono /> : null}
             {tailscaleIp ? <Row label="Private network IP" value={`${tailscaleIp}:${device.port ?? 18080}`} mono /> : null}
             {wslIp ? <Row label="WSL2 NAT IP" value={`${wslIp}:${device.port ?? 18080}`} mono /> : null}
             {privateLanIps.length ? <Row label="LAN IPs" value={privateLanIps.join(", ")} mono /> : null}
@@ -2316,7 +2316,7 @@ export default function DeviceDetailsModal({ device, agentVersion, visible, onCl
               RUNTIME
             </Text>
             <Row label="Status" value={device.online ? "Online" : "Offline"} />
-            {agentVersion ? <Row label="Yaver version" value={`v${agentVersion}`} mono /> : null}
+            {agentVersion ? <Row label="AwakePC version" value={`v${agentVersion}`} mono /> : null}
             {device.needsAuth ? <Row label="Auth" value="Needs auth" /> : null}
             <Row label="Last agent signal" value={timeAgo(device.lastSeen)} />
             {device.lastTunnelEvent?.at ? (
@@ -2355,7 +2355,7 @@ export default function DeviceDetailsModal({ device, agentVersion, visible, onCl
                 Ping
               </Text>
               <Text style={{ color: c.textMuted, fontSize: 12, marginBottom: 10 }}>
-                One-shot reachability + auth check (mirrors `yaver ping {device.alias || device.name}` and `yaver primary ping`). Confirms the box responds to /info and that its Yaver auth is valid for your account.
+                One-shot reachability + auth check (mirrors `yaver ping {device.alias || device.name}` and `yaver primary ping`). Confirms the box responds to /info and that its AwakePC auth is valid for your account.
               </Text>
               <PingRow device={device} />
               <View style={{ height: 14 }} />
@@ -2363,12 +2363,12 @@ export default function DeviceDetailsModal({ device, agentVersion, visible, onCl
               {(device.needsAuth || !device.online) ? (
                 <>
                   <Text style={{ color: c.textMuted, fontSize: 11, fontWeight: "600", marginBottom: 4 }}>
-                    Re-auth Yaver (headless)
+                    Re-auth AwakePC (headless)
                   </Text>
                   <Text style={{ color: c.textMuted, fontSize: 12, marginBottom: 10 }}>
                     {device.needsAuth
-                      ? "The agent on this box is reachable but its Yaver session expired (or never claimed). Claim it back to your account over relay — agent identity, projects, and vault stay intact."
-                      : "Convex hasn't seen a heartbeat from this box recently. If the agent is still up, this opens a one-time browser sign-in that re-authorizes it over the relay. If the box is fully down, this first asks an online device you're signed into to SSH in and restart Yaver, waits for it to come back, then re-auths over the relay — no laptop needed (it needs another online device to do the SSH for you)."}
+                      ? "The agent on this box is reachable but its AwakePC session expired (or never claimed). Claim it back to your account over relay — agent identity, projects, and vault stay intact."
+                      : "Convex hasn't seen a heartbeat from this box recently. If the agent is still up, this opens a one-time browser sign-in that re-authorizes it over the relay. If the box is fully down, this first asks an online device you're signed into to SSH in and restart AwakePC, waits for it to come back, then re-auths over the relay — no laptop needed (it needs another online device to do the SSH for you)."}
                   </Text>
                   <OwnerClaimAuthRow device={device} />
                   <View style={{ height: 14 }} />
@@ -2384,10 +2384,10 @@ export default function DeviceDetailsModal({ device, agentVersion, visible, onCl
                 </>
               ) : null}
               <Text style={{ color: c.textMuted, fontSize: 11, fontWeight: "600", marginBottom: 4 }}>
-                Factory-reset Yaver auth
+                Factory-reset AwakePC auth
               </Text>
               <Text style={{ color: c.textMuted, fontSize: 12, marginBottom: 10 }}>
-                Wipe the agent's local auth + device id and put it back into bootstrap mode. Use this only when normal Yaver recovery fails or the machine belongs to a different account. Projects, vault, and workspace files are preserved.
+                Wipe the agent's local auth + device id and put it back into bootstrap mode. Use this only when normal AwakePC recovery fails or the machine belongs to a different account. Projects, vault, and workspace files are preserved.
               </Text>
               <FactoryResetAuthRow device={device} />
               {/* Recycle/replace a cloud box is intentionally NOT on

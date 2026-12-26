@@ -4,7 +4,7 @@
 //
 // In a headset the user has no keyboard. visionOS's only input until now was a
 // SwiftUI TextField, which means the floating virtual keyboard — the worst
-// input method the platform offers, for the longest strings Yaver asks anyone
+// input method the platform offers, for the longest strings AwakePC asks anyone
 // to type. Meanwhile tvOS and watchOS, which need voice LESS (a remote, a
 // wrist), both already ship a Speech.swift. visionOS had none.
 //

@@ -37,7 +37,7 @@ final class YaverInfo: NSObject {
     // login flow. AppDelegate persists these into UserDefaults at the
     // moment the guest bundle is loaded (YaverBundleLoader writes
     // yaverAgentBaseURL + yaverAgentAuth on every loadBundle call).
-    // The user's Convex bearer is also stored when Yaver authenticates.
+    // The user's Convex bearer is also stored when AwakePC authenticates.
     let inheritedToken = UserDefaults.standard.string(forKey: "yaverInheritedAuthToken") ?? ""
     let inheritedAgentURL = UserDefaults.standard.string(forKey: "yaverAgentBaseURL") ?? ""
     let inheritedDeviceId = UserDefaults.standard.string(forKey: "yaverInheritedDeviceId") ?? ""
@@ -45,8 +45,8 @@ final class YaverInfo: NSObject {
     // panes have always read these straight from UserDefaults; the guest's
     // own bundled feedback SDK could not, because they were never exported.
     // It needs them: inside this container every ambient identity lookup
-    // (expo-constants, SettingsManager) answers "Yaver" / io.yaver.mobile,
-    // so a guest report would be filed against Yaver's repo and the fix
+    // (expo-constants, SettingsManager) answers "AwakePC" / io.yaver.mobile,
+    // so a guest report would be filed against AwakePC's repo and the fix
     // task would edit the SDK instead of the app under test.
     let inheritedGuestProjectName =
       UserDefaults.standard.string(forKey: "yaverInheritedGuestProjectName") ?? ""
@@ -63,7 +63,7 @@ final class YaverInfo: NSObject {
       "currentRuntimeFamilyId": UserDefaults.standard.string(forKey: "yaverSelectedRuntimeFamilyID")
         ?? SDKManifest.shared.defaultRuntimeFamilyID,
       "defaultRuntimeFamilyId": SDKManifest.shared.defaultRuntimeFamilyID,
-      // Guest bundles run inside Yaver's own super-host, not their original app
+      // Guest bundles run inside AwakePC's own super-host, not their original app
       // container. Startup code that assumes project-specific entitlements or
       // push-token wiring should opt out when these flags are true.
       "guestSafeMode": true,
@@ -119,7 +119,7 @@ final class YaverInfo: NSObject {
     resolve(pending)
   }
 
-  // Called by Yaver mobile (host) JS on sign-in / heartbeat so the
+  // Called by AwakePC mobile (host) JS on sign-in / heartbeat so the
   // guest's bundled feedback SDK can read the user's Convex bearer +
   // selected agent URL + deviceId via constantsToExport (above) and
   // skip its own login screen. Stored in NSUserDefaults so it survives
@@ -241,7 +241,7 @@ final class YaverInfo: NSObject {
         UIApplication.shared.endBackgroundTask(existing)
       }
       var identifier: UIBackgroundTaskIdentifier = .invalid
-      identifier = UIApplication.shared.beginBackgroundTask(withName: "Yaver remoteless \(taskId)") { [weak self] in
+      identifier = UIApplication.shared.beginBackgroundTask(withName: "AwakePC remoteless \(taskId)") { [weak self] in
         UserDefaults.standard.set(Date().timeIntervalSince1970, forKey: "yaverRemotelessExpiredAt.\(taskId)")
         if identifier != .invalid { UIApplication.shared.endBackgroundTask(identifier) }
         self?.remotelessBackgroundTasks.removeValue(forKey: taskId)
@@ -291,7 +291,7 @@ func yaverResolveAgentURL(_ path: String) -> URL? {
   guard let parsed = URL(string: agentBase) else { return nil }
   let host = (parsed.host ?? "").lowercased()
   let needsRelayPrefix =
-    (host.hasSuffix(".yaver.io") || host == "yaver.io") &&
+    (host.hasSuffix(".yaver.io") || host == "yaver.io" || host == "awakepc.com") &&
     !parsed.path.hasPrefix("/d/")
   var resolved = agentBase
   if needsRelayPrefix {

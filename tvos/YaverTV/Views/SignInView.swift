@@ -3,7 +3,7 @@
 // Exactly two account-login paths:
 //
 //   1. Email + password directly on the TV.
-//   2. Device-code QR approved by an already-authenticated Yaver phone. The
+//   2. Device-code QR approved by an already-authenticated AwakePC phone. The
 //      phone may itself have signed in with Apple, Google, Microsoft, GitHub,
 //      GitLab, passkey, or email; the TV never implements those providers.
 //
@@ -58,10 +58,10 @@ struct SignInView: View {
                     .resizable()
                     .aspectRatio(contentMode: .fit)
                     .frame(width: 260, height: 104, alignment: .leading)
-                    .accessibilityLabel("Yaver")
+                    .accessibilityLabel("AwakePC")
                     .accessibilityIdentifier("signin.yaver-logo")
 
-                Text("Sign in to Yaver")
+                Text("Sign in to AwakePC")
                     .font(.system(size: 44, weight: .heavy))
                     .padding(.bottom, 12)
 
@@ -97,7 +97,7 @@ struct SignInView: View {
                 .frame(width: 310, height: 72, alignment: .leading)
 
                 if emailBusy {
-                    Label("Contacting Yaver…", systemImage: "lock.shield")
+                    Label("Contacting AwakePC…", systemImage: "lock.shield")
                         .font(.system(size: 16, weight: .medium))
                         .foregroundStyle(.secondary)
                         .accessibilityIdentifier("signin.email-progress")
@@ -110,7 +110,7 @@ struct SignInView: View {
 
                 Divider().padding(.vertical, 10)
 
-                Text("2 · Scan with the Yaver app")
+                Text("2 · Scan with the AwakePC app")
                     .font(.system(size: 18, weight: .semibold))
                     .foregroundStyle(.secondary)
 
@@ -120,11 +120,11 @@ struct SignInView: View {
 
                 if DeviceCodeAuth.lastOwnerUserId != nil {
                     // Proactive approve event ("mobil onay"): this TV remembers
-                    // its owner, so their signed-in Yaver app is being offered a
+                    // its owner, so their signed-in AwakePC app is being offered a
                     // one-tap approve — say so, and say how to verify (number
                     // match), instead of leaving the shortcut undiscoverable.
                     Label {
-                        Text("We've also asked the Yaver app on your phone — approve there and check the code matches this screen.")
+                        Text("We've also asked the AwakePC app on your phone — approve there and check the code matches this screen.")
                             .font(.system(size: 17))
                             .foregroundStyle(.secondary)
                     } icon: {
@@ -203,7 +203,7 @@ struct SignInView: View {
                     //
                     // It used to be JUST a spinner and "Waiting for approval…", with
                     // no elapsed time, no expiry, and no distinction between "you
-                    // haven't approved yet" and "this TV can't reach Yaver". A user
+                    // haven't approved yet" and "this TV can't reach AwakePC". A user
                     // whose approval silently went nowhere had nothing on screen to
                     // tell them so — for the full 15 minutes until the code rotated.
                     VStack(alignment: .leading, spacing: 6) {
@@ -211,7 +211,7 @@ struct SignInView: View {
                             ProgressView()
                             Text(unreachable == nil
                                  ? "Waiting for approval…"
-                                 : "Can't reach Yaver — retrying every 5s")
+                                 : "Can't reach AwakePC — retrying every 5s")
                                 .foregroundStyle(unreachable == nil ? Color.secondary : Color.orange)
                         }
                         Text(waitDetail(s))

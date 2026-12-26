@@ -35,7 +35,7 @@ const native: RNScreenRecorder | undefined =
  * recordPhoneScreen — start the native recorder, wait, stop, return
  * the MP4 bytes. Used by vibePreview.ts:recordAndUploadPhoneClip.
  *
- * Permission UX: on iOS the system shows a "Yaver wants to record this
+ * Permission UX: on iOS the system shows an "AwakePC wants to record this
  * app" dialog the first time per session — startRecording() resolves
  * after the user accepts. On Android, MediaProjection's permission
  * intent surfaces a system bottom sheet on every call (the framework

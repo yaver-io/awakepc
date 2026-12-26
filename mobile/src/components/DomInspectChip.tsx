@@ -1,4 +1,4 @@
-// DomInspectChip — the visible, switchable half of Yaver's DOM MODE (element
+// DomInspectChip — the visible, switchable half of AwakePC's DOM MODE (element
 // inspect) on the phone: a Browse|Inspect radio plus the attached-element chip.
 //
 // ── The rule this exists to satisfy ───────────────────────────────────────
@@ -239,7 +239,7 @@ export function DomInspectChip({
             <View style={{ borderTopWidth: 1, borderTopColor: c.brandPrimarySoft, paddingTop: 4, gap: 2 }}>
               {unattachable ? (
                 <Text style={{ color: c.textSecondary, fontSize: 10 }}>
-                  Selected in the preview, but Yaver doesn&apos;t know which project it belongs to yet, so nothing was
+                  Selected in the preview, but AwakePC doesn&apos;t know which project it belongs to yet, so nothing was
                   attached. Start the dev server from a project so the preview reports a working directory.
                 </Text>
               ) : (

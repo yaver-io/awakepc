@@ -19,7 +19,7 @@
 //
 // Every sentence below is copied from its TypeScript twin on purpose. A user
 // who reads one wording on their phone and a different wording on the TV
-// learns that Yaver's diagnosis depends on which screen they picked up, which
+// learns that AwakePC's diagnosis depends on which screen they picked up, which
 // is the opposite of what a named cause is for. When you change a sentence
 // there, change it here.
 //
@@ -234,7 +234,7 @@ enum FailureSignals {
     /// have precisely identified. Copied verbatim from
     /// web/lib/relayAuth.ts::RELAY_TUNNEL_DOWN_REMEDY and its mobile twin — a
     /// user who reads one diagnosis on their phone and a different one on the
-    /// TV learns that Yaver's answer depends on which screen they picked up.
+    /// TV learns that AwakePC's answer depends on which screen they picked up.
     ///
     /// It deliberately does NOT offer re-auth from another surface: that flow
     /// travels through the very tunnel that is missing. The only lever is on
@@ -352,7 +352,7 @@ enum FailureSignals {
                     "Pick a model the runner lists. OpenCode ids look like <providerId>/<modelId>.")
         case .providerKey:
             return ("The provider API key for that model is missing or was rejected.",
-                    "Set the key on that machine. This is separate from Yaver sign-in and from the runner's OAuth.")
+                    "Set the key on that machine. This is separate from AwakePC sign-in and from the runner's OAuth.")
         case .unknown:
             return nil
         }
@@ -638,7 +638,7 @@ enum FailureSignals {
     static func explainRelayDeny(_ cause: String?) -> String? {
         let lower = (cause ?? "").lowercased()
         if lower.contains("reason=device_mismatch") || lower.contains("does not own this deviceid") {
-            return "The relay refused this device: it is signed in as a different Yaver account " +
+            return "The relay refused this device: it is signed in as a different AwakePC account " +
                    "than this one (reason=device_mismatch). Retrying can't help — run `yaver auth` " +
                    "on the box to sign it into this account, or switch here to the account the box uses."
         }
@@ -777,7 +777,7 @@ enum FailureSignals {
     // 2026-08-03: the TV rendered "Box asleep — start it from your computer or
     // phone" about a machine that answered GET /info with 200 throughout the
     // run. App Transport Security had refused cleartext to 100.64/10 (CGNAT —
-    // where both Tailscale and Yaver Mesh live) because Info.plist carried only
+    // where both Tailscale and AwakePC Mesh live) because Info.plist carried only
     // NSAllowsLocalNetworking. The transport bug is fixed; this exists so the
     // DIAGNOSIS is right the next time a client policy refuses something, since
     // BoxLifecycle's `catch { continue }` had thrown the reason away and left
@@ -798,7 +798,7 @@ enum FailureSignals {
         switch code {
         case -1022: // NSURLErrorAppTransportSecurityRequiresSecureConnection
             return "This device's App Transport Security policy refused the connection before it left the "
-                + "device — the box was never contacted. Overlay addresses (Tailscale 100.64/10, Yaver Mesh "
+                + "device — the box was never contacted. Overlay addresses (Tailscale 100.64/10, AwakePC Mesh "
                 + "100.96/12) need NSAllowsArbitraryLoads; NSAllowsLocalNetworking does not cover them."
         case -1200, -1202, -1201, -1203: // secure connection failed / cert untrusted / bad date / not yet valid
             return "This device rejected the box's TLS certificate, so the request never completed. "

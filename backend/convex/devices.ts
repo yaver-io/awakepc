@@ -9,9 +9,8 @@ import {
   type SecondaryAgentRef,
 } from "./deviceIdentityMerge";
 import { relayEntitlementForUser } from "./userSettings";
-import { recommendPlacement } from "./edgePlacement";
-import { isMachineWakeable } from "./cloudMachines";
 import { deleteBoxSharesForDevice } from "./boxes";
+import { isBoxPcState } from "./boxPolicy";
 import {
   smartDeviceLabel,
   smartAliasSlug,
@@ -26,12 +25,6 @@ import {
   HEARTBEAT_STALE_MS,
   type ControlPlaneStatus,
 } from "./devicePresence";
-
-// Hard bound on the device black box (deviceFlightEvents). Mirrors
-// flightRecorderMaxEvents in desktop/agent/flightrecorder.go — the agent caps
-// its local buffer and the server caps the table, independently, so neither
-// side can be trusted into unbounded growth. Keep the two in sync.
-const FLIGHT_EVENT_CAP = 50;
 
 const recoveryPostureValidator = v.object({
   status: v.string(),
@@ -191,7 +184,7 @@ type ListedDevice = {
   deviceId: string;
   name: string;
   /**
-   * Optional per-user alias for this Yaver device. Set via
+   * Optional per-user alias for this AwakePC device. Set via
    * `yaver alias set ...` or the dashboard/device UI; stored on the
    * device row in Convex so CLI, web, and mobile all resolve the same
    * short name.
@@ -225,7 +218,10 @@ type ListedDevice = {
   canReboot?: boolean;
   pendingAuthCode?: string;
   tunnelUrl?: string;
-  deviceClass?: "desktop" | "edge-mobile" | "server";
+  deviceClass?: "desktop" | "edge-mobile" | "server" | "box";
+  /** What the PC next to a box is doing (box heartbeat). */
+  pcState?: string;
+  pcStateSince?: number;
   /** Coarse egress region (eu|us|ap|...) for the multi-vantage device picker. */
   geoRegion?: string;
   publishCapabilities?: string[];
@@ -242,10 +238,10 @@ type ListedDevice = {
    * Hosting provenance for the UI badge (three tiers). "yaver-hosted" = a
    * Yaver-managed box: a cloudMachines row that is Yaver-side (paid via
    * LemonSqueezy or owner-adopted; origin !== "self-hosted"). "byo" = a box
-   * Yaver provisioned on the user's OWN cloud account (a byoMachines row, not
-   * deleted, linked by deviceId) — Yaver holds its snapshot/recreate path and
+   * AwakePC provisioned on the user's OWN cloud account (a byoMachines row, not
+   * deleted, linked by deviceId) — AwakePC holds its snapshot/recreate path and
    * auto scale-to-zeros it, but the user pays the provider. "self-hosted" = the
-   * user's own box with no provisioning row (Yaver never touches its power).
+   * user's own box with no provisioning row (AwakePC never touches its power).
    * Informational only — entitlement gates stay server-side.
    */
   hosting?: "yaver-hosted" | "byo" | "self-hosted";
@@ -593,7 +589,8 @@ export const registerDevice = mutation({
       v.union(
         v.literal("desktop"),
         v.literal("edge-mobile"),
-        v.literal("server")
+        v.literal("server"),
+        v.literal("box")
       )
     ),
     edgeProfile: v.optional(v.object({
@@ -748,12 +745,6 @@ export const registerDevice = mutation({
     // names ("Hetzner box", "MacBook", "Linux box") and a memorable alias
     // ("hetzner", "mac", "linux") make device pickers readable and let the
     // on-device voice helper resolve "my hetzner box" deterministically.
-    // If this box is a managed cloud machine, pull provider/region for the
-    // best label. Cloud row is linked by deviceId once the agent registers.
-    const cloudRow = await ctx.db
-      .query("cloudMachines")
-      .withIndex("by_deviceId", (q) => q.eq("deviceId", args.deviceId))
-      .first();
     // Read optional hardware fields through a loose view: the validator
     // shape varies across agent versions, so we don't want a hard compile
     // dependency on every field being present.
@@ -761,8 +752,6 @@ export const registerDevice = mutation({
     const labelSignals: LabelSignals = {
       platform: args.platform,
       hostname: args.name,
-      cloudProvider: cloudRow?.provider,
-      cloudRegion: cloudRow?.region,
       // hardwareProfileValidator currently has cpu/gpu (no isWsl); read
       // defensively so newer agents that add isWsl/model still work.
       isWsl: typeof hw.isWsl === "boolean" ? hw.isWsl : undefined,
@@ -1077,9 +1066,12 @@ export const heartbeat = mutation({
       v.union(
         v.literal("desktop"),
         v.literal("edge-mobile"),
-        v.literal("server")
+        v.literal("server"),
+        v.literal("box")
       )
     ),
+    pcState: v.optional(v.string()),
+    pcStateSince: v.optional(v.number()),
     edgeProfile: v.optional(v.object({
       supportsLocalInference: v.boolean(),
       maxModelClass: v.union(
@@ -1228,7 +1220,7 @@ export const heartbeat = mutation({
     if (!device) throw new Error("DEVICE_ID_STALE: device row not found and no unambiguous owned hardware match exists");
     if (device.userId !== session.user._id) throw new Error("Unauthorized");
     if (device.removed) {
-      throw new Error("DEVICE_REMOVED: this device was removed from the account; pair it again after resetting Yaver to create a fresh device identity");
+      throw new Error("DEVICE_REMOVED: this device was removed from the account; pair it again after resetting AwakePC to create a fresh device identity");
     }
 
     const patch: Record<string, unknown> = {
@@ -1299,6 +1291,14 @@ export const heartbeat = mutation({
     }
     if (args.deviceClass) {
       patch.deviceClass = args.deviceClass;
+    }
+    // A box reports its PC's state with every heartbeat; anything else
+    // never stores one. Unknown words are dropped, not stored.
+    if ((args.deviceClass ?? device.deviceClass) === "box" && args.pcState !== undefined) {
+      if (isBoxPcState(args.pcState)) {
+        patch.pcState = args.pcState;
+        patch.pcStateSince = typeof args.pcStateSince === "number" && Number.isFinite(args.pcStateSince) ? args.pcStateSince : undefined;
+      }
     }
     if (args.geoRegion !== undefined && args.geoRegion !== device.geoRegion) {
       patch.geoRegion = args.geoRegion;
@@ -1416,109 +1416,6 @@ export const heartbeat = mutation({
       }
     }
 
-    // Best-effort: seed the managed cloudMachines row's REAL specs + available
-    // runners from the box's own heartbeat. The provisioning-time specs were a
-    // guess (e.g. 16/32/360 recorded for an actual 8/16/160 cx43), which broke
-    // resume server-type selection. Hardware/OS/runner capability is NOT
-    // P2P-sensitive, so it's allowed in Convex; it powers capacity planning,
-    // the resume server-type choice, and machine policies. Never blocks a
-    // heartbeat (wrapped best-effort).
-    try {
-      const managed = await ctx.db
-        .query("cloudMachines")
-        .withIndex("by_deviceId", (q) => q.eq("deviceId", device.deviceId))
-        .first();
-      if (managed) {
-        const cp: Record<string, unknown> = {};
-        const hw = args.hardwareProfile;
-        // Only sync onto an EXISTING specs object so the schema-required
-        // diskGb is preserved (heartbeat carries no total-disk figure).
-        if (hw && managed.specs) {
-          const specs: Record<string, unknown> = { ...(managed.specs as Record<string, unknown>) };
-          if (typeof hw.numCores === "number" && hw.numCores > 0) specs.vcpu = hw.numCores;
-          if (typeof hw.ramMb === "number" && hw.ramMb > 0) specs.ramGb = Math.max(1, Math.round(hw.ramMb / 1024));
-          if (hw.arch) specs.arch = hw.arch;
-          if (hw.os) specs.os = hw.os;
-          if (hw.osVersion) specs.distro = hw.osVersion;
-          cp.specs = specs;
-        }
-        if (args.installedRunnerIds && args.installedRunnerIds.length) {
-          const statusById = new Map<string, string>();
-          for (const r of args.runners ?? []) if (r?.runnerId) statusById.set(r.runnerId, String(r.status ?? ""));
-          cp.runnersAvailable = Array.from(new Set(args.installedRunnerIds)).map((id) => {
-            const runner = (args.runners ?? []).find((r) => r?.runnerId === id);
-            const st = statusById.get(id);
-            return {
-              id,
-              installed: runner?.installed ?? true,
-              ...(typeof runner?.authVerified === "boolean"
-                ? { authed: runner.authVerified }
-                : typeof runner?.authConfigured === "boolean"
-                  ? { authed: runner.authConfigured }
-                : st === "ready"
-                  ? { authed: true }
-                  : st === "needs-auth"
-                    ? { authed: false }
-                    : {}),
-              ...(typeof runner?.authVerified === "boolean" ? { verified: runner.authVerified } : {}),
-              ...(runner?.authSource ? { authSource: runner.authSource } : {}),
-            };
-          });
-        }
-        if (Object.keys(cp).length > 0) {
-          (cp as { updatedAt: number }).updatedAt = Date.now();
-          await ctx.db.patch(managed._id, cp);
-        }
-      }
-    } catch {
-      /* best-effort: seeding must never fail a heartbeat */
-    }
-
-    // Black box piggyback: persist the lifecycle events the box buffered while
-    // it was down (flightrecorder.go), then prune to the cap. This block only
-    // runs on a beat that actually carries events — normally just the first one
-    // after a boot — so a steady-state box pays nothing for it.
-    if (args.flightEvents && args.flightEvents.length > 0) {
-      // Bound the batch BEFORE the insert loop: flight events are rare by
-      // construction (a boot/shutdown/degraded transition), so a request
-      // carrying more than a handful is malformed or hostile. Cap at 60.
-      const incomingFlight = args.flightEvents.slice(-60);
-      const existing = await ctx.db
-        .query("deviceFlightEvents")
-        .withIndex("by_device", (q) => q.eq("deviceId", device.deviceId))
-        .collect();
-      // Dedup on the event's own identity rather than on arrival order: an
-      // agent that retries a heartbeat, or re-sends its buffer after a failed
-      // sync, must not double-record the same history.
-      const seen = new Set(existing.map((e) => `${e.session}|${e.kind}|${e.at}`));
-      for (const ev of incomingFlight) {
-        const key = `${ev.session}|${ev.kind}|${ev.atMs}`;
-        if (seen.has(key)) continue;
-        seen.add(key);
-        await ctx.db.insert("deviceFlightEvents", {
-          userId: device.userId,
-          deviceId: device.deviceId,
-          session: ev.session,
-          kind: ev.kind,
-          detail: ev.detail,
-          at: ev.atMs,
-          createdAt: Date.now(),
-        });
-      }
-      // The cap is enforced HERE and never trusted to the agent: a buggy or
-      // hostile client must not be able to turn this table into a log stream.
-      // by_device_at yields ascending `at`, so the oldest rows are the prefix.
-      const all = await ctx.db
-        .query("deviceFlightEvents")
-        .withIndex("by_device_at", (q) => q.eq("deviceId", device.deviceId))
-        .collect();
-      if (all.length > FLIGHT_EVENT_CAP) {
-        for (const row of all.slice(0, all.length - FLIGHT_EVENT_CAP)) {
-          await ctx.db.delete(row._id);
-        }
-      }
-    }
-
     // Metrics piggyback: record each buffered sample at its own capture time
     // (mirrors deviceMetrics.report) so the mobile CPU/RAM sparkline keeps
     // working without a separate call. Prune once per beat, not per sample.
@@ -1554,19 +1451,13 @@ export const heartbeat = mutation({
         q.eq("deviceId", device.deviceId).eq("status", "pending")
       )
       .first();
-    const pendingPublishRow = await ctx.db
-      .query("publishJobs")
-      .withIndex("by_device_status", (q) =>
-        q.eq("deviceId", device.deviceId).eq("status", "queued")
-      )
-      .first();
 
     return {
       connectionPreferences: (patch.connectionPreferences as Doc<"devices">["connectionPreferences"] | undefined)
         ?? device.connectionPreferences
         ?? [],
       pendingRescue: pendingRescueRow !== null,
-      pendingPublish: pendingPublishRow !== null,
+      pendingPublish: false,
       // Same gate-then-claim shape as pendingRescue: the agent only
       // calls claimAgentUpdateRequest when this is non-null. Carries the
       // version rather than a boolean because it's a single field read
@@ -1665,7 +1556,7 @@ export const backfillConnectionPreferences = internalMutation({
 });
 
 /**
- * Relay-driven presence update — called only by Yaver's relay server
+ * Relay-driven presence update — called only by AwakePC's relay server
  * via the /devices/presence HTTP action, which validates a shared
  * secret before running this mutation. The mutation itself doesn't
  * need user auth because the HTTP layer has already gated access.
@@ -1726,7 +1617,6 @@ export const purgePrivateNetworkCoordinates = internalMutation({
   handler: async (ctx) => {
     const devices = await ctx.db.query("devices").collect();
     const pending = await ctx.db.query("pendingDeviceClaims").collect();
-    const meshNodes = await ctx.db.query("meshNodes").collect();
     let cleared = 0;
     for (const device of devices) {
       if (device.quicHost !== undefined || device.localIps !== undefined || device.publicEndpoints !== undefined || device.lastTunnelEvent?.peerAddr !== undefined) {
@@ -1745,60 +1635,7 @@ export const purgePrivateNetworkCoordinates = internalMutation({
         cleared++;
       }
     }
-    for (const node of meshNodes) {
-      if (node.endpoints.length > 0) {
-        await ctx.db.patch(node._id, { endpoints: [] });
-        cleared++;
-      }
-    }
     return { ok: true, cleared };
-  },
-});
-
-// Read back a device's black box (deviceFlightEvents, written by the heartbeat
-// piggyback above from desktop/agent/flightrecorder.go).
-//
-// This is the whole point of the recorder: when a box goes silent, its last
-// records say whether it stopped gracefully or died hard. Without this query the
-// data is write-only and you would have to open the Convex dashboard by hand.
-//
-// Ownership is enforced explicitly — a device's lifecycle history is its owner's
-// alone. A missing owner check here would be the same cross-tenant read class
-// already closed in mesh.ts / userSettings.ts, so it fails closed on any
-// mismatch rather than falling back to "no rows".
-export const flightEvents = query({
-  args: {
-    tokenHash: v.string(),
-    deviceId: v.string(),
-    // Newest-first cap. Bounded by FLIGHT_EVENT_CAP regardless of what a caller
-    // asks for, since the table itself never holds more than that per device.
-    limit: v.optional(v.number()),
-  },
-  handler: async (ctx, args) => {
-    const session = await validateSessionInternal(ctx, args.tokenHash);
-    if (!session) throw new Error("Unauthorized");
-
-    const device = await ctx.db
-      .query("devices")
-      .withIndex("by_deviceId", (q) => q.eq("deviceId", args.deviceId))
-      .unique();
-    if (!device || !ownedRow(device, session.user._id)) throw new Error(DEVICE_NOT_FOUND);
-
-    const rows = await ctx.db
-      .query("deviceFlightEvents")
-      .withIndex("by_device_at", (q) => q.eq("deviceId", args.deviceId))
-      .collect();
-
-    // by_device_at is ascending; the useful view is newest-first.
-    const ordered = rows.slice().reverse();
-    const limit = Math.min(args.limit ?? FLIGHT_EVENT_CAP, FLIGHT_EVENT_CAP);
-    return ordered.slice(0, limit).map((r) => ({
-      session: r.session,
-      kind: r.kind,
-      detail: r.detail,
-      at: r.at,
-      createdAt: r.createdAt,
-    }));
   },
 });
 
@@ -1815,68 +1652,6 @@ export const listMyDevices = query({
       .query("devices")
       .withIndex("by_userId", (q) => q.eq("userId", session.user._id))
       .collect());
-
-    // Hosting provenance. A device is "yaver-hosted" (managed) when it has a
-    // cloudMachines row that is Yaver-side (origin !== "self-hosted" — managed or
-    // legacy-absent per schema). Paid-via-LemonSqueezy and owner-adopted boxes both
-    // land here; plain BYO boxes have no such row ⇒ "self-hosted". Purely
-    // informational; entitlement gates stay server-side.
-    const userCloudMachines = await ctx.db
-      .query("cloudMachines")
-      .withIndex("by_user", (q) => q.eq("userId", session.user._id))
-      .collect();
-    const managedByDeviceId = new Map<
-      string,
-      { machineId: string; status: string; wakeable: boolean }
-    >();
-    for (const m of userCloudMachines) {
-      // A decommissioned row must never shadow a live one. Two rows can share a
-      // deviceId — a box that boots from a snapshot carrying a previous machine's
-      // identity registers under the OLD deviceId — and this map is last-write-
-      // wins, so a dead row could silently win on collect() order alone and
-      // report its own (unwakeable) status for a box that is very much alive.
-      // That is not hypothetical: it hid the Wake action on a parked box whose
-      // snapshot was sitting right there. Dead rows carry no lifecycle worth
-      // showing, so drop them and let a live row own the deviceId.
-      const rowStatus = typeof (m as any).status === "string" ? (m as any).status : "";
-      if (rowStatus === "removed" || rowStatus === "deleted") continue;
-      if (typeof m.deviceId === "string" && m.deviceId.trim() !== "" && m.origin !== "self-hosted") {
-        const status = typeof (m as any).status === "string" ? (m as any).status : "active";
-        managedByDeviceId.set(m.deviceId, {
-          machineId: m._id,
-          status,
-          // Computed HERE, not in each client, because "can this box be woken"
-          // has exactly one correct answer and it belongs next to the rule that
-          // enforces it (wakeMachine below). The web previously re-derived it
-          // from status alone and drifted: it offered Resume on a box with no
-          // snapshot (which wakeMachine then refused), and offered PAUSE on a
-          // box that was already removed — an action that makes no sense on a
-          // box that is gone. Keep this in lockstep with wakeMachine's gate.
-          wakeable: isMachineWakeable(m),
-        });
-      }
-    }
-
-    // Third tier: BYO. A box Yaver provisioned on the USER's own cloud account
-    // lives in byoMachines (not cloudMachines), so it isn't "yaver-hosted" — but
-    // it isn't a plain self-hosted box either: Yaver holds its snapshot/recreate
-    // path and auto scale-to-zeros it to cut the user's provider bill. Surface it
-    // as its own tier so the UI flags it separately and the agent's auto-lifecycle
-    // (hosting_tier.go) can act on it. Linked to a device only once the box
-    // self-registers its deviceId; not-deleted rows only.
-    const userByoMachines = await ctx.db
-      .query("byoMachines")
-      .withIndex("by_user", (q) => q.eq("userId", session.user._id))
-      .collect();
-    const byoDeviceIds = new Set<string>();
-    for (const b of userByoMachines) {
-      if (typeof b.deviceId === "string" && b.deviceId.trim() !== "" && b.state !== "deleted") {
-        byoDeviceIds.add(b.deviceId);
-      }
-    }
-    // managed wins over byo wins over self-hosted.
-    const hostingFor = (deviceId: string): "yaver-hosted" | "byo" | "self-hosted" =>
-      managedByDeviceId.has(deviceId) ? "yaver-hosted" : byoDeviceIds.has(deviceId) ? "byo" : "self-hosted";
 
     const now = Date.now();
     const result: ListedDevice[] = ownDevices.map((d) => ({
@@ -1920,17 +1695,15 @@ export const listMyDevices = query({
       agentVersionReportedAt: d.agentVersionReportedAt,
       tunnelUrl: undefined as string | undefined,
       deviceClass: d.deviceClass,
+      pcState: d.deviceClass === "box" ? d.pcState : undefined,
+      pcStateSince: d.deviceClass === "box" ? d.pcStateSince : undefined,
       geoRegion: d.geoRegion,
       edgeProfile: d.edgeProfile,
       recoveryPosture: d.recoveryPosture,
-      managed: managedByDeviceId.has(d.deviceId),
-      hosting: hostingFor(d.deviceId),
-      machineId: managedByDeviceId.get(d.deviceId)?.machineId,
-      machineStatus: managedByDeviceId.get(d.deviceId)?.status,
-      // Whether this box can actually be woken from a snapshot, decided by the
-      // backend (isMachineWakeable) rather than re-derived per client. Clients
-      // must read this instead of inspecting machineStatus themselves.
-      machineWakeable: managedByDeviceId.get(d.deviceId)?.wakeable ?? false,
+      // Cloud machines are gone: every box is the owner's own.
+      managed: false,
+      hosting: "self-hosted" as const,
+      machineWakeable: false,
     }));
 
     return collapseListedDevices(result).map((device) => ({
@@ -1955,72 +1728,6 @@ export const listMyRealDevices = query({
       .query("realDevices")
       .withIndex("by_user", (q) => q.eq("userId", session.user._id))
       .collect();
-  },
-});
-
-export const recommendTaskPlacement = query({
-  args: {
-    tokenHash: v.string(),
-    taskKind: v.union(
-      v.literal("speech-transcription"),
-      v.literal("ocr"),
-      v.literal("vision-labeling"),
-      v.literal("embedding"),
-      v.literal("rerank"),
-      v.literal("small-local-agent"),
-      v.literal("batch-preprocessing"),
-      v.literal("big-llm-chat"),
-      v.literal("long-context-reasoning"),
-    ),
-  },
-  handler: async (ctx, args) => {
-    const session = await validateSessionInternal(ctx, args.tokenHash);
-    if (!session) throw new Error("Unauthorized");
-
-    const ownDevices = activeDeviceRows(await ctx.db
-      .query("devices")
-      .withIndex("by_userId", (q) => q.eq("userId", session.user._id))
-      .collect());
-
-    return recommendPlacement(
-      collapseListedDevices(
-        ownDevices.map((device) => ({
-          deviceId: device.deviceId,
-          name: device.name,
-          platform: device.platform,
-          publicKey: device.publicKey,
-          hardwareId: device.hardwareId,
-          hardwareProfile: device.hardwareProfile,
-          quicHost: "",
-          localIps: [],
-          publicEndpoints: [],
-          quicPort: device.quicPort,
-          isOnline: deriveIsOnline(device),
-          needsAuth: device.needsAuth ?? false,
-          runnerDown: device.runnerDown ?? false,
-          runners: device.runners ?? [],
-          lastHeartbeat: device.lastHeartbeat,
-          lastTunnelEvent: device.lastTunnelEvent,
-          relayConnected: device.relayConnected ?? false,
-          deviceClass: device.deviceClass,
-          edgeProfile: device.edgeProfile,
-        })),
-      ).map((device) => ({
-        deviceId: device.deviceId,
-        name: device.name,
-        platform: device.platform,
-        // Same staleness gate as listMyDevices — placement decisions
-        // never route work to a device whose last heartbeat is older
-        // than HEARTBEAT_STALE_MS, even if its isOnline flag was
-        // never explicitly cleared.
-        isOnline: deriveIsOnline(device),
-        needsAuth: device.needsAuth,
-        runnerDown: device.runnerDown,
-        deviceClass: device.deviceClass,
-        edgeProfile: device.edgeProfile,
-      })),
-      args.taskKind,
-    );
   },
 });
 
@@ -2163,19 +1870,6 @@ export const removeDevice = mutation({
 
     if (!device || !ownedRow(device, session.user._id)) throw new Error(DEVICE_NOT_FOUND);
 
-    // Account-forget is deliberately not cloud decommission. Refuse to leave
-    // a Yaver-hosted billing resource alive behind an invisible tombstone;
-    // that tier must go through purgeMachineResources, which deletes provider
-    // resources first and tombstones the device only after success.
-    const hosted = await ctx.db
-      .query("cloudMachines")
-      .withIndex("by_deviceId", (q) => q.eq("deviceId", args.deviceId))
-      .filter((q) => q.neq(q.field("origin"), "self-hosted"))
-      .first();
-    if (hosted && hosted.status !== "removed" && hosted.status !== "deleted") {
-      throw new Error("YAVER_HOSTED_DECOMMISSION_REQUIRED: this Yaver-hosted box must be decommissioned so its cloud resources and billing are removed too");
-    }
-
     const deviceSessions = await ctx.db
       .query("sessions")
       .withIndex("by_deviceId", (q) => q.eq("deviceId", args.deviceId))
@@ -2211,45 +1905,9 @@ export const removeDevice = mutation({
 
     await deleteBoxSharesForDevice(ctx, args.deviceId);
 
-    const sdkTokensForDevice = await ctx.db
-      .query("sdkTokens")
-      .withIndex("by_userId", (q) => q.eq("userId", session.user._id))
-      .collect();
-    for (const tok of sdkTokensForDevice) {
-      if (tok.targetDeviceId === args.deviceId) {
-        await ctx.db.delete(tok._id);
-      }
-    }
 
-    const projectsForDevice = await ctx.db
-      .query("userProjects")
-      .withIndex("by_device", (q) => q.eq("deviceId", args.deviceId))
-      .collect();
-    for (const p of projectsForDevice) {
-      if (p.userId === session.user._id) {
-        await ctx.db.delete(p._id);
-      }
-    }
 
-    const servicesForDevice = await ctx.db
-      .query("userServices")
-      .withIndex("by_device", (q) => q.eq("deviceId", args.deviceId))
-      .collect();
-    for (const svc of servicesForDevice) {
-      if (svc.userId === session.user._id) {
-        await ctx.db.delete(svc._id);
-      }
-    }
 
-    const deploymentsForUser = await ctx.db
-      .query("userDeployments")
-      .withIndex("by_user", (q) => q.eq("userId", session.user._id))
-      .collect();
-    for (const deployment of deploymentsForUser) {
-      if (deployment.deviceId === args.deviceId) {
-        await ctx.db.delete(deployment._id);
-      }
-    }
 
     // Clear every user-facing pointer to the removed device. Patch (not
     // delete) the settings row so unrelated preferences survive.
@@ -2324,34 +1982,6 @@ export const deleteDeviceRow = internalMutation({
       for (const session of deviceSessions) {
         if (session.userId === device.userId) await ctx.db.delete(session._id);
       }
-      const sdkTokens = await ctx.db
-        .query("sdkTokens")
-        .withIndex("by_userId", (q) => q.eq("userId", device.userId))
-        .collect();
-      for (const token of sdkTokens) {
-        if (token.targetDeviceId === deviceId) await ctx.db.delete(token._id);
-      }
-      const projects = await ctx.db
-        .query("userProjects")
-        .withIndex("by_device", (q) => q.eq("deviceId", deviceId))
-        .collect();
-      for (const project of projects) {
-        if (project.userId === device.userId) await ctx.db.delete(project._id);
-      }
-      const services = await ctx.db
-        .query("userServices")
-        .withIndex("by_device", (q) => q.eq("deviceId", deviceId))
-        .collect();
-      for (const service of services) {
-        if (service.userId === device.userId) await ctx.db.delete(service._id);
-      }
-      const deployments = await ctx.db
-        .query("userDeployments")
-        .withIndex("by_user", (q) => q.eq("userId", device.userId))
-        .collect();
-      for (const deployment of deployments) {
-        if (deployment.deviceId === deviceId) await ctx.db.delete(deployment._id);
-      }
       const settings = await ctx.db
         .query("userSettings")
         .withIndex("by_userId", (q) => q.eq("userId", device.userId))
@@ -2400,7 +2030,7 @@ export const deleteDeviceRow = internalMutation({
 const ALIAS_PATTERN = /^[a-z0-9._-]{1,48}$/;
 
 /**
- * Set or clear the per-user alias for one of the caller's Yaver devices.
+ * Set or clear the per-user alias for one of the caller's AwakePC devices.
  *
  * Pass alias: "" (or omit) to clear. This writes the normalized alias
  * onto the device's Convex row so every surface that lists devices

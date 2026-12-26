@@ -1,11 +1,11 @@
-// attachMode.ts — the "Yaver renders Yaver" mode, as pure policy.
+// attachMode.ts — the "AwakePC renders AwakePC" mode, as pure policy.
 //
 // PURE + RN-free so the logic that SHIPS is the logic that's TESTED
 // (`npx tsx src/lib/attachMode.test.mts`), mirroring boxInit.ts / connectGuard.ts.
 //
 // ── What the mode is ────────────────────────────────────────────────────────
 //
-// Attach Mode points the phone at Yaver's OWN mobile app. React Native defaults
+// Attach Mode points the phone at AwakePC's OWN mobile app. React Native defaults
 // to a validated Hermes bundle delivered into the installed app; browser and
 // WebRTC remain explicit lanes. You vibe from Tasks against the same checkout
 // and the running surface refreshes when the turn lands.
@@ -59,7 +59,7 @@ export interface AttachGateInput {
   runner?: string | null;
   /** Absolute path to the yaver.io checkout on that box. */
   checkoutDir?: string | null;
-  /** The AGENT's verdict that checkoutDir really is Yaver's own checkout.
+  /** The AGENT's verdict that checkoutDir really is AwakePC's own checkout.
    *  Identity, never a client-side path guess — the agent reads package.json /
    *  app.json / the monorepo layout (IsYaverSelfDevelopmentDir). Undefined
    *  means "not asked yet". */
@@ -210,7 +210,7 @@ function checkoutStep(input: AttachGateInput): AttachStep {
       label: "Checkout",
       status: "blocked",
       detail:
-        `${label} is not the Yaver checkout — Attach Mode needs the yaver.io ` +
+        `${label} is not the AwakePC checkout — Attach Mode needs the yaver.io ` +
         `directory whose mobile/package.json is named "yaver-mobile"`,
       action: "set_checkout",
     };
@@ -240,7 +240,7 @@ export function attachGateSummary(gate: AttachGate): string {
 // ── Nesting ────────────────────────────────────────────────────────────────
 
 /**
- * The attached Yaver can reach its own Settings, and could turn Attach Mode on
+ * The attached AwakePC can reach its own Settings, and could turn Attach Mode on
  * again — an infinite mirror, each layer heavier than the last.
  *
  * The guard is the sentinel the host seeds into the attached surface. It is
@@ -262,7 +262,7 @@ export function computeNestingVerdict(sentinel: string | null | undefined): Nest
     return {
       mayOffer: false,
       reason:
-        "You're already inside an attached Yaver. Attaching again would nest a third copy " +
+        "You're already inside an attached AwakePC. Attaching again would nest a third copy " +
         "with no way back — switch to the host app to change Attach Mode.",
     };
   }

@@ -246,9 +246,9 @@ else
   fi
 fi
 
-APP_PATH="$(find "$ELECTRON_DIR/dist-mas" -type d -name 'Yaver.app' -print -quit)"
+APP_PATH="$(find "$ELECTRON_DIR/dist-mas" -type d -name 'AwakePC.app' -print -quit)"
 if [ -z "$APP_PATH" ]; then
-  echo "ERROR: electron-builder reported success but no Yaver.app exists under electron/dist-mas." >&2
+  echo "ERROR: electron-builder reported success but no AwakePC.app exists under electron/dist-mas." >&2
   exit 1
 fi
 codesign --verify --deep --strict --verbose=2 "$APP_PATH"
@@ -275,7 +275,7 @@ if [ -z "$PKG_PATH" ]; then
   APP_BUNDLE_ID="$(plutil -extract CFBundleIdentifier raw -o - "$APP_PATH/Contents/Info.plist" 2>/dev/null || true)"
   APP_VERSION="$(plutil -extract CFBundleShortVersionString raw -o - "$APP_PATH/Contents/Info.plist" 2>/dev/null || true)"
   APP_BUILD="$(plutil -extract CFBundleVersion raw -o - "$APP_PATH/Contents/Info.plist" 2>/dev/null || true)"
-  APP_ARCHES="$(lipo -archs "$APP_PATH/Contents/MacOS/Yaver" 2>/dev/null || true)"
+  APP_ARCHES="$(lipo -archs "$APP_PATH/Contents/MacOS/AwakePC" 2>/dev/null || true)"
   APP_TEAM="$(codesign -dv --verbose=4 "$APP_PATH" 2>&1 | sed -n 's/^TeamIdentifier=//p' | head -1)"
   APP_SIGNING_IDENTITY="$(codesign -dv --verbose=4 "$APP_PATH" 2>&1 | sed -n 's/^Authority=//p' | head -1)"
   if [ "$APP_BUNDLE_ID" != "$MAS_BUNDLE_ID" ] || [ -z "$APP_VERSION" ] || [ -z "$APP_BUILD" ]; then
@@ -296,14 +296,14 @@ if [ -z "$PKG_PATH" ]; then
   EXPORT_PATH="$XCODE_PACKAGE_DIR/export"
   EXPORT_OPTIONS="$XCODE_PACKAGE_DIR/ExportOptions.plist"
   mkdir -p "$ARCHIVE_PATH/Products/Applications"
-  ditto "$APP_PATH" "$ARCHIVE_PATH/Products/Applications/Yaver.app"
+  ditto "$APP_PATH" "$ARCHIVE_PATH/Products/Applications/AwakePC.app"
 
   plutil -create xml1 "$ARCHIVE_PATH/Info.plist"
   plutil -insert ArchiveVersion -integer 2 "$ARCHIVE_PATH/Info.plist"
   plutil -insert Name -string Yaver "$ARCHIVE_PATH/Info.plist"
   plutil -insert SchemeName -string Yaver "$ARCHIVE_PATH/Info.plist"
   plutil -insert ApplicationProperties -dictionary "$ARCHIVE_PATH/Info.plist"
-  plutil -insert ApplicationProperties.ApplicationPath -string Applications/Yaver.app "$ARCHIVE_PATH/Info.plist"
+  plutil -insert ApplicationProperties.ApplicationPath -string Applications/AwakePC.app "$ARCHIVE_PATH/Info.plist"
   plutil -insert ApplicationProperties.Architectures -json '["arm64","x86_64"]' "$ARCHIVE_PATH/Info.plist"
   plutil -insert ApplicationProperties.CFBundleIdentifier -string "$APP_BUNDLE_ID" "$ARCHIVE_PATH/Info.plist"
   # Xcode's upload path reads version/build from xcarchive metadata, not only
@@ -355,7 +355,7 @@ if [ -z "$XCODE_PACKAGE_DIR" ]; then
   VERIFY_DIR="$XCODE_PACKAGE_DIR/verify"
 fi
 pkgutil --expand-full "$PKG_PATH" "$VERIFY_DIR"
-PACKAGED_APP="$(find "$VERIFY_DIR" -type d -path '*/Payload/Yaver.app' -print -quit)"
+PACKAGED_APP="$(find "$VERIFY_DIR" -type d -path '*/Payload/AwakePC.app' -print -quit)"
 PACKAGED_BUNDLE_ID="$(plutil -extract CFBundleIdentifier raw -o - "$PACKAGED_APP/Contents/Info.plist" 2>/dev/null || true)"
 PACKAGED_BUILD="$(plutil -extract CFBundleVersion raw -o - "$PACKAGED_APP/Contents/Info.plist" 2>/dev/null || true)"
 if [ "$PACKAGED_BUNDLE_ID" != "$MAS_BUNDLE_ID" ] || [ "$PACKAGED_BUILD" != "$YAVER_MAC_BUILD_NUMBER" ]; then

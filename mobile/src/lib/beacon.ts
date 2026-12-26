@@ -1,5 +1,5 @@
 /**
- * LAN Beacon Listener — Yaver proprietary discovery protocol.
+ * LAN Beacon Listener — AwakePC proprietary discovery protocol.
  *
  * Listens for UDP broadcast beacons from the CLI agent on port 19837.
  * Beacons are auth-aware: they include a token fingerprint (SHA256 of userId)
@@ -145,7 +145,7 @@ class BeaconListener {
         "error",
         denied
           ? `[beacon] LAN discovery unavailable — iOS Local Network permission is denied. ` +
-              `Settings → Yaver → Local Network. Relay still works; direct LAN will not. (${err})`
+              `Settings → AwakePC → Local Network. Relay still works; direct LAN will not. (${err})`
           : `[beacon] Failed to start: ${err}`,
       );
       this.running = false;

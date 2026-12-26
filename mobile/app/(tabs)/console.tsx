@@ -403,7 +403,7 @@ function WiFiTabScreen({ c }: { c: any }) {
   }, [deviceId, selectedDevice?.id]);
 
   function target(): Device {
-    if (!selectedDevice) throw new Error("Pick an online Yaver machine first");
+    if (!selectedDevice) throw new Error("Pick an online AwakePC machine first");
     return selectedDevice;
   }
 
@@ -518,7 +518,7 @@ function WiFiTabScreen({ c }: { c: any }) {
               </Pressable>
             );
           })}
-          {devices.length === 0 && <Text style={{ color: c.textMuted, fontSize: 12 }}>No Yaver machines found.</Text>}
+          {devices.length === 0 && <Text style={{ color: c.textMuted, fontSize: 12 }}>No AwakePC machines found.</Text>}
         </View>
       </View>
 

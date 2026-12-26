@@ -8,8 +8,8 @@
 // back → the mic reopens. Hands-free, no submit button.
 //
 // And mid-flow you can say "load me the app with Hermes" / "load sfmg" / "just
-// load it" — the Yaver container loads that guest app (with the feedback
-// overlay), you poke at the running thing, tap "Back to Yaver", and keep
+// load it" — the AwakePC container loads that guest app (with the feedback
+// overlay), you poke at the running thing, tap "Back to AwakePC", and keep
 // vibing. That "load-app-by-voice" step is handled locally (loadAppInterceptor)
 // and never reaches the runner as a prompt.
 //

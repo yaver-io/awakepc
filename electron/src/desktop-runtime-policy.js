@@ -8,7 +8,7 @@ const os = require("node:os");
  * A GUI node is useful as a remote box only while the process remains alive,
  * but availability settings are opt-in. Microsoft Store policy requires user
  * consent before an app changes Windows startup/preferences; silently adding
- * Yaver at login on first launch would fail that boundary even though the
+ * AwakePC at login on first launch would fail that boundary even though the
  * control was later reversible from the tray. We never mutate the OS power
  * plan and never require administrator privileges.
  */
@@ -46,8 +46,8 @@ function linuxAutostartEntry(executable) {
   return [
     "[Desktop Entry]",
     "Type=Application",
-    "Name=Yaver",
-    "Comment=Keep this computer available as a Yaver development node",
+    "Name=AwakePC",
+    "Comment=Keep this computer available as an AwakePC development node",
     `Exec=\"${escaped}\" --hidden`,
     "Terminal=false",
     "X-GNOME-Autostart-enabled=true",

@@ -31,6 +31,6 @@ export async function verifyCredentialHandoffReceiver(token: string, request: Cr
   const body = await responseJson(response) as { devices?: DirectoryDevice[] };
   const match = directoryContainsReceiver(body.devices || [], request);
   if (!match) {
-    throw new Error("This receiver key is not registered to your signed-in Yaver account. Refresh its handoff screen and try again.");
+    throw new Error("This receiver key is not registered to your signed-in AwakePC account. Refresh its handoff screen and try again.");
   }
 }

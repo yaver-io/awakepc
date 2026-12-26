@@ -1,10 +1,10 @@
-# Yaver for Xbox
+# AwakePC for Xbox
 
 This is a dedicated x64 UWP controller client for the `Windows.Xbox` device
 family. It is not the Electron desktop host and it never runs repositories,
 runners, shells, or arbitrary downloaded code on the console.
 
-The first executable slice uses Yaver's production device-code flow, stores the
+The first executable slice uses AwakePC's production device-code flow, stores the
 resulting session in `PasswordVault`, and reads the signed-in owner's machine
 registry. The next release gates are task composition/streaming, approvals,
 private-relay selection, preview playback, named recovery actions, and physical
@@ -15,7 +15,7 @@ Xbox suspend/resume testing.
 1. Use an MSIX/PWA Partner Center product. The current `Yaver.io` product may
    carry both its `Windows.Desktop` package and this separate `Windows.Xbox`
    package; Microsoft routes each family to its applicable package. Do not use
-   the legacy `Yaver` EXE/MSI product.
+   the legacy `AwakePC` EXE/MSI product.
 2. Bind the project to that product's exact identity and reserved display name;
    never submit the development
    identity in `Package.appxmanifest`.

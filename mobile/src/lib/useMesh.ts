@@ -1,4 +1,4 @@
-// useMesh.ts — single data hook behind every Yaver Mesh screen (home, node
+// useMesh.ts — single data hook behind every AwakePC Mesh screen (home, node
 // detail, exit-node picker, and access rules). It centralizes the
 // /mesh/* fetches and optimistic mutations that previously lived
 // inline in app/(tabs)/network.tsx, so the new multi-screen IA shares one

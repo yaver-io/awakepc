@@ -45,7 +45,7 @@ const code = (want: string) => (e: unknown) => e instanceof BoxError && e.code =
 test("a new box: Wi-Fi, wrong password, owner", async (t) => {
   const box = await BoxSetup.open(realBox(t, { "box-setup.json": { code: "SECRET", publicKey: "cHVi", port: 1 } }));
   assert.equal(box.hello.state, "new");
-  assert.match(box.hello.name, /^Yaver Box [0-9A-F]{4}$/);
+  assert.match(box.hello.name, /^AwakePC Box [0-9A-F]{4}$/);
   assert.deepEqual((await box.wifiList()).map((n) => [n.ssid, n.locked]), [["Home", true], ["Caf:e", false]]);
   await assert.rejects(box.wifiJoin("Home", "wrongwrong"), code("WRONG_PASSWORD"));
   assert.equal((await box.wifiJoin("Home", "right password", "TR")).online, true);

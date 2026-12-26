@@ -45,9 +45,9 @@ enum AppleNativeAuthError: Error, LocalizedError {
     case requiresTwoFactor
     case noIdentityToken
 
-    /// This email already signs into Yaver, but NOT with Apple.
+    /// This email already signs into AwakePC, but NOT with Apple.
     ///
-    /// Yaver resolves an OAuth login strictly by linked provider identity and
+    /// AwakePC resolves an OAuth login strictly by linked provider identity and
     /// deliberately NOT by email (auth.ts::findUserForOAuth — the email argument
     /// is `_email`, unused). So signing in with Apple on an account that was
     /// created with Google does not find that account: it silently creates a
@@ -69,7 +69,7 @@ enum AppleNativeAuthError: Error, LocalizedError {
             return "Apple didn't return an identity token. Try Safari or approve from your phone."
         case .accountUsesDifferentProvider(let providers):
             let names = providers.map(Self.displayName).joined(separator: " or ")
-            return "This email already signs in to Yaver with \(names), not Apple. Signing in with Apple would start a separate, empty account. Use “Sign in with Safari” and choose \(names)."
+            return "This email already signs in to AwakePC with \(names), not Apple. Signing in with Apple would start a separate, empty account. Use “Sign in with Safari” and choose \(names)."
         case .failed(let message):
             return message
         }
@@ -98,7 +98,7 @@ private struct ExistingProviders: Decodable {
 }
 
 enum AppleNativeAuth {
-    /// Exchange Apple's identity token for a Yaver session token.
+    /// Exchange Apple's identity token for an AwakePC session token.
     static func exchange(identityToken: String, fullName: String?) async throws -> String {
         var req = URLRequest(url: Backend.convexSiteURL.appendingPathComponent("auth/apple-native"))
         req.httpMethod = "POST"
@@ -112,7 +112,7 @@ enum AppleNativeAuth {
         let obj = (try? JSONSerialization.jsonObject(with: data)) as? [String: Any]
 
         guard let http = resp as? HTTPURLResponse else {
-            throw AppleNativeAuthError.failed("No response from Yaver.")
+            throw AppleNativeAuthError.failed("No response from AwakePC.")
         }
         guard (200..<300).contains(http.statusCode) else {
             throw AppleNativeAuthError.failed(
@@ -123,7 +123,7 @@ enum AppleNativeAuth {
             throw AppleNativeAuthError.requiresTwoFactor
         }
         guard let token = obj?["token"] as? String, !token.isEmpty else {
-            throw AppleNativeAuthError.failed("Yaver didn't return a session token.")
+            throw AppleNativeAuthError.failed("AwakePC didn't return a session token.")
         }
         return token
     }

@@ -3,7 +3,7 @@
  *
  * `react-native-webview` has no web implementation; rendering it in a browser
  * throws "React Native WebView does not support this platform." That is exactly
- * what blocked the preview screen when Yaver's own app ran as RN-web — every
+ * what blocked the preview screen when AwakePC's own app ran as RN-web — every
  * other screen drew, and the one screen the browser lane exists to show was the
  * one that could not.
  *

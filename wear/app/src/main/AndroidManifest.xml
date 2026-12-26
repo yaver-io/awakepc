@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-  Yaver Wear OS app manifest.
+  AwakePC Wear OS app manifest.
 
   This is a STANDALONE Wear OS app (Jetpack Compose), the watch counterpart of
   the thin voice terminal. It owns nothing and shows nothing complex: voice in,
@@ -27,7 +27,7 @@
         android:name=".YaverWearApp"
         android:allowBackup="false"
         android:icon="@mipmap/ic_launcher"
-        android:label="Yaver"
+        android:label="AwakePC"
         android:supportsRtl="true"
         android:theme="@android:style/Theme.DeviceDefault">
 
@@ -55,7 +55,7 @@
         <activity
             android:name=".ui.MainActivity"
             android:exported="true"
-            android:label="Yaver"
+            android:label="AwakePC"
             android:taskAffinity=""
             android:theme="@android:style/Theme.DeviceDefault">
             <intent-filter>

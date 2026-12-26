@@ -1276,46 +1276,31 @@ func runAuth(args []string) {
 	fmt.Println("Opening browser to sign in...")
 	fmt.Println()
 
-	authPageURL := "https://yaver.io/auth?client=desktop"
+	// The website hands the sign-in back in one POST body together with a
+	// one-time code we make up here (auth_desktop_listener.go).
+	dstate, err := newDesktopAuthState()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error: %v\n", err)
+		os.Exit(1)
+	}
+	authPageURL := desktopAuthPageURL(desktopAuthSite, dstate)
 	fmt.Printf("If your browser doesn't open, visit:\n  %s\n\n", authPageURL)
 
-	// Start local callback server — try multiple addresses for compatibility
 	callbackToken := make(chan string, 1)
-
-	callbackHandler := http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-		fmt.Printf("  Auth callback received: %s\n", r.Method)
-		t := r.URL.Query().Get("token")
-		if t != "" {
-			w.Header().Set("Content-Type", "text/html")
-			fmt.Fprint(w, `<html><body style="background:#0f1117;color:#fff;font-family:system-ui;display:flex;align-items:center;justify-content:center;height:100vh;flex-direction:column">
-				<h2 style="margin-bottom:8px">Signed in!</h2>
-				<p style="color:#9ca3af">You can close this tab and return to your terminal.</p>
-			</body></html>`)
-			callbackToken <- t
-		} else {
-			http.Error(w, "Missing token", 400)
-		}
-	})
-
-	// Listen on both 127.0.0.1 and localhost for maximum compatibility
-	srv1 := &http.Server{Addr: "127.0.0.1:19836", Handler: callbackHandler}
-	srv2 := &http.Server{Addr: "localhost:19836", Handler: callbackHandler}
+	srv1 := &http.Server{Addr: desktopAuthListenAddr, Handler: desktopAuthHandler(dstate, desktopAuthSite, callbackToken)}
 
 	listenErr := make(chan error, 1)
 	go func() { listenErr <- srv1.ListenAndServe() }()
 
-	// Give first server a moment to start.
+	// Give the server a moment to start.
 	time.Sleep(100 * time.Millisecond)
 	select {
 	case err := <-listenErr:
-		fmt.Fprintf(os.Stderr, "Error: could not start callback server on 127.0.0.1:19836: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error: could not start callback server on %s: %v\n", desktopAuthListenAddr, err)
 		fmt.Fprintln(os.Stderr, "Is another 'yaver auth' running?")
 		os.Exit(1)
 	default:
 	}
-
-	// Also try localhost (ignore errors — 127.0.0.1 may already cover it)
-	go func() { srv2.ListenAndServe() }()
 
 	openBrowser(authPageURL)
 
@@ -1326,7 +1311,6 @@ func runAuth(args []string) {
 		// Give the browser time to receive the HTML response before shutting down servers.
 		time.Sleep(500 * time.Millisecond)
 		srv1.Close()
-		srv2.Close()
 		fmt.Printf("  Token received (%d chars)\n", len(t))
 		cfg.ConvexSiteURL = *convexURL
 		// Retry validation against Convex with the candidate token
@@ -1369,7 +1353,6 @@ func runAuth(args []string) {
 
 	case <-time.After(5 * time.Minute):
 		srv1.Close()
-		srv2.Close()
 		fmt.Fprintln(os.Stderr, "Authentication timed out.")
 		os.Exit(1)
 	}
@@ -2464,7 +2447,10 @@ func runServe(args []string) {
 
 	// Rehydrate models this box's runner logins have refused, so a fresh serve
 	// does not re-dispatch a model we already watched fail (model_support_ledger.go).
-	globalModelSupport.Load()
+	// Old product: never started on a box (box_serve_guard_test.go).
+	if !isYaverBox() {
+		globalModelSupport.Load()
+	}
 
 	// FIRST LINE OF SERVE. Unconditional, before flags, config, auth or any
 	// path that can fail.
@@ -2551,12 +2537,18 @@ func runServe(args []string) {
 	// `yaver install` -> `yaver serve` makes screenlog work out of the box.
 	// Async + non-fatal: installs where passwordless sudo/root allows,
 	// otherwise just logs the one-liner. macOS/Windows/WSL need nothing.
-	go ensureScreenlogDepsBestEffort()
+	// Old product: never started on a box (box_serve_guard_test.go).
+	if !isYaverBox() {
+		go ensureScreenlogDepsBestEffort()
+	}
 
 	// Reboot-durable screen logging: resume recording if the owner opted in
 	// (yaver screenlog start --persist) — local, no auth/internet needed.
-	go resumeScreenlogIfEnabled()
-	go pruneRecapsBestEffort()
+	// Old product: never started on a box (box_serve_guard_test.go).
+	if !isYaverBox() {
+		go resumeScreenlogIfEnabled()
+		go pruneRecapsBestEffort()
+	}
 
 	// Builder role advertisement is process-local — set once here,
 	// read on every /info request. SetBuilderPlatforms lives in
@@ -2616,7 +2608,10 @@ func runServe(args []string) {
 	// service's premature reaper killed it at 15:08:57, and the phone saw 503.
 	// It remains before any dev port allocation, so genuine previous-generation
 	// orphans are still gone before this owner starts serving.
-	ReapOrphanedDevChildren()
+	// Old product: never started on a box (box_serve_guard_test.go).
+	if !isYaverBox() {
+		ReapOrphanedDevChildren()
+	}
 	// Start housekeeping only after this process has passed the same ownership
 	// gate. A duplicate process must not start a second dev-child warden either.
 	StartAgentCustodian(nil)
@@ -2866,8 +2861,11 @@ func runServe(args []string) {
 			fmt.Printf("  %s\n", msg)
 		}
 
-		// Auto-configure MCP for detected editors
-		autoSetupMCP()
+		// Old product: never started on a box (box_serve_guard_test.go).
+		if !isYaverBox() {
+			// Auto-configure MCP for detected editors
+			autoSetupMCP()
+		}
 
 		fmt.Println("  yaver logs      View agent logs")
 		fmt.Println("  yaver stop      Stop the agent")
@@ -2898,18 +2896,21 @@ func runServe(args []string) {
 	// preflight. Cached for 10 minutes; install_cmd refreshes after
 	// successful install. Logged here so the boot banner shows the
 	// posture every time, matching how `yaver doctor` reports it.
-	for name, cli := range DetectGitProviderCLIs() {
-		switch {
-		case !cli.Available:
-			log.Printf("  %s CLI: not on PATH — install with `yaver install %s`", name, name)
-		case !cli.Authed:
-			log.Printf("  %s CLI: %s (%s) — NOT authenticated; run `%s auth login`", name, cli.Path, cli.Version, name)
-		default:
-			who := cli.AuthUser
-			if who == "" {
-				who = "(user unknown)"
+	// Old product: never started on a box (box_serve_guard_test.go).
+	if !isYaverBox() {
+		for name, cli := range DetectGitProviderCLIs() {
+			switch {
+			case !cli.Available:
+				log.Printf("  %s CLI: not on PATH — install with `yaver install %s`", name, name)
+			case !cli.Authed:
+				log.Printf("  %s CLI: %s (%s) — NOT authenticated; run `%s auth login`", name, cli.Path, cli.Version, name)
+			default:
+				who := cli.AuthUser
+				if who == "" {
+					who = "(user unknown)"
+				}
+				log.Printf("  %s CLI: %s (%s) — authed as %s on %s", name, cli.Path, cli.Version, who, cli.AuthHost)
 			}
-			log.Printf("  %s CLI: %s (%s) — authed as %s on %s", name, cli.Path, cli.Version, who, cli.AuthHost)
 		}
 	}
 
@@ -3190,121 +3191,124 @@ func runServe(args []string) {
 	runner := resolveRunner(cfg.ConvexSiteURL, cfg.AuthToken, cfg.DeviceID)
 
 	// If no runner was explicitly set by user, auto-detect available agents
-	if runner.AutoDetected {
-		// Scan all known agents to find what's installed
-		agentSearch := []struct{ id, cmd, name string }{
-			{"claude", "claude", "Claude Code"},
-			{"codex", "codex", "OpenAI Codex"},
-			{"aider", "aider", "Aider"},
-			{"ollama", "ollama", "Ollama"},
-			{"opencode", "opencode", "OpenCode"},
-			{"goose", "goose", "Goose"},
-			{"amp", "amp", "Amp"},
-			{"continue", "continue", "Continue"},
-		}
-
-		type detectedAgent struct {
-			id, cmd, name, path string
-			status              RunnerRuntimeStatus
-		}
-		var available []detectedAgent
-		var unavailable []detectedAgent
-		for _, a := range agentSearch {
-			var agentPath string
-			if p, err := osexec.LookPath(a.cmd); err == nil {
-				agentPath = p
-			} else if p := findInExpandedPath(a.cmd); p != "" {
-				agentPath = p
+	// Old product: never started on a box (box_serve_guard_test.go).
+	if !isYaverBox() {
+		if runner.AutoDetected {
+			// Scan all known agents to find what's installed
+			agentSearch := []struct{ id, cmd, name string }{
+				{"claude", "claude", "Claude Code"},
+				{"codex", "codex", "OpenAI Codex"},
+				{"aider", "aider", "Aider"},
+				{"ollama", "ollama", "Ollama"},
+				{"opencode", "opencode", "OpenCode"},
+				{"goose", "goose", "Goose"},
+				{"amp", "amp", "Amp"},
+				{"continue", "continue", "Continue"},
 			}
-			if agentPath != "" {
-				status := DetectRunnerRuntimeStatus(GetRunnerConfig(a.id), *workDir)
-				detected := detectedAgent{id: a.id, cmd: a.cmd, name: a.name, path: agentPath, status: status}
-				if status.Ready {
-					available = append(available, detected)
-				} else {
-					unavailable = append(unavailable, detected)
+
+			type detectedAgent struct {
+				id, cmd, name, path string
+				status              RunnerRuntimeStatus
+			}
+			var available []detectedAgent
+			var unavailable []detectedAgent
+			for _, a := range agentSearch {
+				var agentPath string
+				if p, err := osexec.LookPath(a.cmd); err == nil {
+					agentPath = p
+				} else if p := findInExpandedPath(a.cmd); p != "" {
+					agentPath = p
+				}
+				if agentPath != "" {
+					status := DetectRunnerRuntimeStatus(GetRunnerConfig(a.id), *workDir)
+					detected := detectedAgent{id: a.id, cmd: a.cmd, name: a.name, path: agentPath, status: status}
+					if status.Ready {
+						available = append(available, detected)
+					} else {
+						unavailable = append(unavailable, detected)
+					}
 				}
 			}
-		}
 
-		if len(available) == 0 && len(unavailable) == 0 {
-			log.Printf("WARNING: No AI agent found. Install one to run tasks.")
-			log.Printf("  Claude Code: https://docs.anthropic.com/en/docs/claude-code")
-			log.Printf("  OpenAI Codex: https://github.com/openai/codex")
-			log.Printf("  Aider: https://aider.chat")
-			log.Printf("  Ollama: https://ollama.com")
-			log.Printf("  Or set a custom command: yaver set-runner custom \"your-command {prompt}\"")
-			log.Printf("Agent will start but tasks will fail until an AI agent is available.")
-		} else if len(available) == 0 {
-			log.Printf("WARNING: AI agents are installed, but none are ready to run tasks yet.")
-			for _, a := range unavailable {
-				msg := strings.TrimSpace(a.status.Error)
-				if msg == "" {
-					msg = "installed, but not ready"
-				}
-				log.Printf("  %s (%s): %s", a.name, a.path, msg)
-			}
-			log.Printf("Available agents were detected, but none appears to be logged in or configured yet.")
-			log.Printf("Agent will start but tasks will fail until one runner is authenticated/configured.")
-		} else if len(available) == 1 {
-			// Only one agent found — use it automatically
-			a := available[0]
-			log.Printf("Runner: auto-detected %s at %s", a.name, a.path)
-			if r, err := fetchRunner(&http.Client{Timeout: 5 * time.Second}, cfg.ConvexSiteURL, a.id); err == nil {
-				runner = r
-			}
-		} else {
-			// Multiple agents found — ask user to pick (interactive, like Vercel)
-			fmt.Println()
-			fmt.Println("Multiple AI agents detected on your machine:")
-			fmt.Println()
-			for i, a := range available {
-				fmt.Printf("  %d. %s  (%s)\n", i+1, a.name, a.path)
-			}
-			if len(unavailable) > 0 {
-				fmt.Println()
-				fmt.Println("Installed but not ready:")
-				fmt.Println()
+			if len(available) == 0 && len(unavailable) == 0 {
+				log.Printf("WARNING: No AI agent found. Install one to run tasks.")
+				log.Printf("  Claude Code: https://docs.anthropic.com/en/docs/claude-code")
+				log.Printf("  OpenAI Codex: https://github.com/openai/codex")
+				log.Printf("  Aider: https://aider.chat")
+				log.Printf("  Ollama: https://ollama.com")
+				log.Printf("  Or set a custom command: yaver set-runner custom \"your-command {prompt}\"")
+				log.Printf("Agent will start but tasks will fail until an AI agent is available.")
+			} else if len(available) == 0 {
+				log.Printf("WARNING: AI agents are installed, but none are ready to run tasks yet.")
 				for _, a := range unavailable {
 					msg := strings.TrimSpace(a.status.Error)
 					if msg == "" {
 						msg = "installed, but not ready"
 					}
-					fmt.Printf("  - %s  (%s) — %s\n", a.name, a.path, msg)
+					log.Printf("  %s (%s): %s", a.name, a.path, msg)
 				}
-			}
-			fmt.Println()
-			fmt.Printf("Select your default agent [1-%d]: ", len(available))
-
-			reader := bufio.NewReader(os.Stdin)
-			input, _ := reader.ReadString('\n')
-			input = strings.TrimSpace(input)
-			choice := 0
-			if n, err := fmt.Sscanf(input, "%d", &choice); n == 1 && err == nil && choice >= 1 && choice <= len(available) {
-				a := available[choice-1]
-				log.Printf("Runner: selected %s at %s", a.name, a.path)
-				if r, err := fetchRunner(&http.Client{Timeout: 5 * time.Second}, cfg.ConvexSiteURL, a.id); err == nil {
-					runner = r
-				}
-				// Save choice to Convex so it persists
-				go func() {
-					payload := map[string]string{"runnerId": a.id}
-					body, _ := json.Marshal(payload)
-					req, _ := http.NewRequest("POST", cfg.ConvexSiteURL+"/settings", bytes.NewReader(body))
-					req.Header.Set("Authorization", "Bearer "+cfg.AuthToken)
-					req.Header.Set("Content-Type", "application/json")
-					resp, err := (&http.Client{Timeout: 5 * time.Second}).Do(req)
-					if err == nil {
-						resp.Body.Close()
-						log.Printf("Runner preference saved to account: %s", a.id)
-					}
-				}()
-			} else {
-				// Invalid input — use first detected
+				log.Printf("Available agents were detected, but none appears to be logged in or configured yet.")
+				log.Printf("Agent will start but tasks will fail until one runner is authenticated/configured.")
+			} else if len(available) == 1 {
+				// Only one agent found — use it automatically
 				a := available[0]
-				log.Printf("Runner: defaulting to %s at %s", a.name, a.path)
+				log.Printf("Runner: auto-detected %s at %s", a.name, a.path)
 				if r, err := fetchRunner(&http.Client{Timeout: 5 * time.Second}, cfg.ConvexSiteURL, a.id); err == nil {
 					runner = r
+				}
+			} else {
+				// Multiple agents found — ask user to pick (interactive, like Vercel)
+				fmt.Println()
+				fmt.Println("Multiple AI agents detected on your machine:")
+				fmt.Println()
+				for i, a := range available {
+					fmt.Printf("  %d. %s  (%s)\n", i+1, a.name, a.path)
+				}
+				if len(unavailable) > 0 {
+					fmt.Println()
+					fmt.Println("Installed but not ready:")
+					fmt.Println()
+					for _, a := range unavailable {
+						msg := strings.TrimSpace(a.status.Error)
+						if msg == "" {
+							msg = "installed, but not ready"
+						}
+						fmt.Printf("  - %s  (%s) — %s\n", a.name, a.path, msg)
+					}
+				}
+				fmt.Println()
+				fmt.Printf("Select your default agent [1-%d]: ", len(available))
+
+				reader := bufio.NewReader(os.Stdin)
+				input, _ := reader.ReadString('\n')
+				input = strings.TrimSpace(input)
+				choice := 0
+				if n, err := fmt.Sscanf(input, "%d", &choice); n == 1 && err == nil && choice >= 1 && choice <= len(available) {
+					a := available[choice-1]
+					log.Printf("Runner: selected %s at %s", a.name, a.path)
+					if r, err := fetchRunner(&http.Client{Timeout: 5 * time.Second}, cfg.ConvexSiteURL, a.id); err == nil {
+						runner = r
+					}
+					// Save choice to Convex so it persists
+					go func() {
+						payload := map[string]string{"runnerId": a.id}
+						body, _ := json.Marshal(payload)
+						req, _ := http.NewRequest("POST", cfg.ConvexSiteURL+"/settings", bytes.NewReader(body))
+						req.Header.Set("Authorization", "Bearer "+cfg.AuthToken)
+						req.Header.Set("Content-Type", "application/json")
+						resp, err := (&http.Client{Timeout: 5 * time.Second}).Do(req)
+						if err == nil {
+							resp.Body.Close()
+							log.Printf("Runner preference saved to account: %s", a.id)
+						}
+					}()
+				} else {
+					// Invalid input — use first detected
+					a := available[0]
+					log.Printf("Runner: defaulting to %s at %s", a.name, a.path)
+					if r, err := fetchRunner(&http.Client{Timeout: 5 * time.Second}, cfg.ConvexSiteURL, a.id); err == nil {
+						runner = r
+					}
 				}
 			}
 		}
@@ -3315,14 +3319,17 @@ func runServe(args []string) {
 	// agent sees repos across home/workspace roots regardless of which repo
 	// the user launched `yaver serve` from.
 	log.Printf("Refreshing local projects cache (stored in ~/.yaver/PROJECTS.md, never uploaded)...")
-	go discoverProjects()
+	// Old product: never started on a box (box_serve_guard_test.go).
+	if !isYaverBox() {
+		go discoverProjects()
 
-	// Scan mobile projects + pre-build dev clients for Expo/RN (background)
-	go PrewarmMobileProjects()
-	StartMobileProjectPeriodicRefresh()
+		// Scan mobile projects + pre-build dev clients for Expo/RN (background)
+		go PrewarmMobileProjects()
+		StartMobileProjectPeriodicRefresh()
 
-	// Clean old session files (>7 days)
-	go cleanOldSessions()
+		// Clean old session files (>7 days)
+		go cleanOldSessions()
+	}
 
 	// Task store and manager
 	taskStore, err := NewTaskStore()
@@ -3343,7 +3350,10 @@ func runServe(args []string) {
 	// Enforce dataPolicy.retentionDays from a local (air-gap) company policy by
 	// periodically pruning finished tasks past the retention window. No-op when
 	// no local policy / retention is configured. Idempotent.
-	StartLocalRetentionLoop(taskMgr)
+	// Old product: never started on a box (box_serve_guard_test.go).
+	if !isYaverBox() {
+		StartLocalRetentionLoop(taskMgr)
+	}
 
 	// Configure sandbox — defaults to enabled with secure settings
 	if cfg.Sandbox != nil {
@@ -3365,54 +3375,57 @@ func runServe(args []string) {
 	// that lacks it gets it installed here rather than a hint it may never
 	// read: without tmux this agent will accept an autorun and silently never
 	// run it. Best-effort and never interactive — see EnsureTmuxInstalled.
-	EnsureTmuxInstalled(context.Background(), log.Printf)
-	if cloudWorkspaceComfortEnabled() {
-		if err := ensureCloudWorkspaceComfortDefaults(log.Printf); err != nil {
-			log.Printf("Cloud Workspace: developer defaults unavailable (non-fatal): %v", err)
-		} else {
-			go ensureCloudWorkspaceComfortAssets(ctx, log.Printf)
-		}
-	}
-
-	// Same argument for a browser: chrome-webrtc is the fallback preview path
-	// for EVERY browser-renderable stack (RN, Expo, Flutter, SwiftWasm, Next)
-	// whenever the viewer cannot reach the dev server or cannot render a URL,
-	// and it is the light alternative to Redroid's ~6.5 GB `build` class. A
-	// workspace with no browser loses that path silently. Runs in the
-	// background because adding an apt repo and pulling Chrome takes far
-	// longer than tmux, and serve must not block on it.
-	go EnsureChromeInstalled(context.Background(), log.Printf)
-
-	taskMgr.TmuxMgr = NewTmuxManager(taskMgr)
-	if taskMgr.TmuxMgr != nil {
-		log.Println("Tmux: available — session adoption enabled")
-		taskMgr.TmuxMgr.ReAdoptOnStartup()
-		// A runner started outside Yaver is still a live token-spending seat. Keep
-		// the Tasks ledger complete without creating or prompting any runner.
-		// Reconciliation is background-only so process inspection cannot delay
-		// task listing or creation.
-		go func() {
-			ticker := time.NewTicker(10 * time.Second)
-			defer ticker.Stop()
-			for {
-				probeCtx, cancelProbe := context.WithTimeout(ctx, 8*time.Second)
-				taskMgr.TmuxMgr.ReconcileUntrackedRunnerPanes(probeCtx)
-				cancelProbe()
-				select {
-				case <-ctx.Done():
-					return
-				case <-ticker.C:
-				}
+	// Old product: never started on a box (box_serve_guard_test.go).
+	if !isYaverBox() {
+		EnsureTmuxInstalled(context.Background(), log.Printf)
+		if cloudWorkspaceComfortEnabled() {
+			if err := ensureCloudWorkspaceComfortDefaults(log.Printf); err != nil {
+				log.Printf("Cloud Workspace: developer defaults unavailable (non-fatal): %v", err)
+			} else {
+				go ensureCloudWorkspaceComfortAssets(ctx, log.Printf)
 			}
-		}()
-	} else {
-		// Say what actually breaks. The old wording named only /spatial and the
-		// Terminal tab, so an operator whose autorun never started had no way to
-		// connect the two.
-		log.Printf("Tmux: NOT INSTALLED — runner seats cannot start. autorun, the runner keeper,")
-		log.Printf("       `yaver code`, /spatial and the Terminal tab are all unavailable until it is.")
-		log.Printf("       One-liner for your platform: %s", TmuxInstallHint())
-		log.Printf("       OR: yaver install tmux  (uses the same recipe)")
+		}
+
+		// Same argument for a browser: chrome-webrtc is the fallback preview path
+		// for EVERY browser-renderable stack (RN, Expo, Flutter, SwiftWasm, Next)
+		// whenever the viewer cannot reach the dev server or cannot render a URL,
+		// and it is the light alternative to Redroid's ~6.5 GB `build` class. A
+		// workspace with no browser loses that path silently. Runs in the
+		// background because adding an apt repo and pulling Chrome takes far
+		// longer than tmux, and serve must not block on it.
+		go EnsureChromeInstalled(context.Background(), log.Printf)
+
+		taskMgr.TmuxMgr = NewTmuxManager(taskMgr)
+		if taskMgr.TmuxMgr != nil {
+			log.Println("Tmux: available — session adoption enabled")
+			taskMgr.TmuxMgr.ReAdoptOnStartup()
+			// A runner started outside Yaver is still a live token-spending seat. Keep
+			// the Tasks ledger complete without creating or prompting any runner.
+			// Reconciliation is background-only so process inspection cannot delay
+			// task listing or creation.
+			go func() {
+				ticker := time.NewTicker(10 * time.Second)
+				defer ticker.Stop()
+				for {
+					probeCtx, cancelProbe := context.WithTimeout(ctx, 8*time.Second)
+					taskMgr.TmuxMgr.ReconcileUntrackedRunnerPanes(probeCtx)
+					cancelProbe()
+					select {
+					case <-ctx.Done():
+						return
+					case <-ticker.C:
+					}
+				}
+			}()
+		} else {
+			// Say what actually breaks. The old wording named only /spatial and the
+			// Terminal tab, so an operator whose autorun never started had no way to
+			// connect the two.
+			log.Printf("Tmux: NOT INSTALLED — runner seats cannot start. autorun, the runner keeper,")
+			log.Printf("       `yaver code`, /spatial and the Terminal tab are all unavailable until it is.")
+			log.Printf("       One-liner for your platform: %s", TmuxInstallHint())
+			log.Printf("       OR: yaver install tmux  (uses the same recipe)")
+		}
 	}
 
 	// heartbeatLoop is started after httpServer is created (needs authExpired
@@ -3420,7 +3433,10 @@ func runServe(args []string) {
 	// separate 60s /devices/metrics loop; this goroutine only samples locally
 	// (no Convex call) and caches the latest value for the heartbeat to send.
 	go metricsSamplerLoop(ctx)
-	go refreshYaverModelDefaultsLoop(ctx, cfg.ConvexSiteURL)
+	// Old product: never started on a box (box_serve_guard_test.go).
+	if !isYaverBox() {
+		go refreshYaverModelDefaultsLoop(ctx, cfg.ConvexSiteURL)
+	}
 
 	// Periodic auto-update check. Each pass re-rolls its own delay in
 	// [6h, 12h) rather than running on a fixed tick — see
@@ -3543,26 +3559,29 @@ func runServe(args []string) {
 	// the owner's gh/glab creds from their primary device (P2P over the relay)
 	// so private clone/push works immediately — the payoff of the registered
 	// Device-Flow OAuth apps. Best-effort, managed-boxes-only, idempotent.
-	go autoHydrateGitCredentialsOnManagedBox(cfg)
+	// Old product: never started on a box (box_serve_guard_test.go).
+	if !isYaverBox() {
+		go autoHydrateGitCredentialsOnManagedBox(cfg)
 
-	// Resume any self-hosted CI runners (managed-cloud CI absorption) so a
-	// registered runner survives an agent restart. No-ops when no CI runner
-	// is registered. See docs/yaver-managed-cloud-ci-absorption.md.
-	go resumeCIRunnersOnBoot(ctx, httpServer.ensureRunnerStore())
+		// Resume any self-hosted CI runners (managed-cloud CI absorption) so a
+		// registered runner survives an agent restart. No-ops when no CI runner
+		// is registered. See docs/yaver-managed-cloud-ci-absorption.md.
+		go resumeCIRunnersOnBoot(ctx, httpServer.ensureRunnerStore())
 
-	// Zero-touch post-claim: if this box self-credentialed via a provision
-	// seed, bring up its baked workload (yaver.provision.yaml `setup`) once.
-	// No-ops on a normal (non-provisioned) install. See provision_postclaim.go.
-	go maybeRunProvisionPostClaim(*workDir)
+		// Zero-touch post-claim: if this box self-credentialed via a provision
+		// seed, bring up its baked workload (yaver.provision.yaml `setup`) once.
+		// No-ops on a normal (non-provisioned) install. See provision_postclaim.go.
+		go maybeRunProvisionPostClaim(*workDir)
 
-	// Warm the public package registry cache so /install/list is rich
-	// from the first request. The cache refreshes itself every 6h via
-	// PackageRegistry(), so we only need to kick it once here.
-	go func() {
-		warmupCtx, cancel := context.WithTimeout(ctx, 15*time.Second)
-		defer cancel()
-		_ = RefreshPackageRegistry(warmupCtx, cfg.ConvexSiteURL)
-	}()
+		// Warm the public package registry cache so /install/list is rich
+		// from the first request. The cache refreshes itself every 6h via
+		// PackageRegistry(), so we only need to kick it once here.
+		go func() {
+			warmupCtx, cancel := context.WithTimeout(ctx, 15*time.Second)
+			defer cancel()
+			_ = RefreshPackageRegistry(warmupCtx, cfg.ConvexSiteURL)
+		}()
+	}
 
 	// iOS install method (from flag or config, default "auto")
 	iosMethod := *iosInstall
@@ -3630,7 +3649,10 @@ func runServe(args []string) {
 	// yaver-smoke-relay-password.timer — now a single-service design.
 	// Disabled by default; the Hetzner bootstrap sets
 	// YAVER_ENABLE_RELAY_SMOKE=1 so only the test box runs it.
-	StartRelayPasswordSmoke()
+	// Old product: never started on a box (box_serve_guard_test.go).
+	if !isYaverBox() {
+		StartRelayPasswordSmoke()
+	}
 
 	// P2P bus — distributed pub/sub for peer presence + live state.
 	// Scope transports to the validated owner user. The relay forwards
@@ -3644,46 +3666,49 @@ func runServe(args []string) {
 	// dedupes cross-relay deliveries, so multiple subscriptions are
 	// safe and let peer presence survive a single-relay flap.
 	// Non-fatal if individual relays are unreachable.
-	for _, relay := range runtimeRelayConfigs(cfg) {
-		if relay.HttpURL == "" {
-			continue
+	// Old product: never started on a box (box_serve_guard_test.go).
+	if !isYaverBox() {
+		for _, relay := range runtimeRelayConfigs(cfg) {
+			if relay.HttpURL == "" {
+				continue
+			}
+			password := relay.Password
+			if password == "" {
+				password = runtimeRelayPassword(cfg)
+			}
+			rt := NewRelayBusTransport(relay.HttpURL, password, cfg.AuthToken, b)
+			rt.Start(ctx)
+			b.RegisterTransport(rt)
 		}
-		password := relay.Password
-		if password == "" {
-			password = runtimeRelayPassword(cfg)
-		}
-		rt := NewRelayBusTransport(relay.HttpURL, password, cfg.AuthToken, b)
-		rt.Start(ctx)
-		b.RegisterTransport(rt)
-	}
 
-	// Tier-1 LAN transport — UDP broadcast on :19838. Non-fatal on
-	// startup error (network permission denied, port in use, etc).
-	// YAVER_DISABLE_LAN_BUS=1 skips the listen entirely for hosts
-	// that don't want stray UDP chatter.
-	if os.Getenv("YAVER_DISABLE_LAN_BUS") != "1" {
-		lt := NewLANBusTransport(b, cfg.DeviceID, ownerUserID)
-		if err := lt.Start(ctx); err != nil {
-			log.Printf("[bus-lan] skip: %v", err)
-		} else {
-			b.RegisterTransport(lt)
+		// Tier-1 LAN transport — UDP broadcast on :19838. Non-fatal on
+		// startup error (network permission denied, port in use, etc).
+		// YAVER_DISABLE_LAN_BUS=1 skips the listen entirely for hosts
+		// that don't want stray UDP chatter.
+		if os.Getenv("YAVER_DISABLE_LAN_BUS") != "1" {
+			lt := NewLANBusTransport(b, cfg.DeviceID, ownerUserID)
+			if err := lt.Start(ctx); err != nil {
+				log.Printf("[bus-lan] skip: %v", err)
+			} else {
+				b.RegisterTransport(lt)
+			}
 		}
-	}
 
-	// The hosted Access Channel is a hibernating WebSocket control plane. It is
-	// pure Go and needs no local browser or physical interaction on macOS,
-	// Linux/Raspberry Pi, or Windows. MQTT remains an optional BYO adapter.
-	if strings.TrimSpace(cfg.DeviceID) != "" && os.Getenv("YAVER_DISABLE_ACCESS_CHANNEL") != "1" {
-		wt := NewWebSocketAccessTransport(cfg, b)
-		wt.Start(ctx)
-		b.RegisterTransport(wt)
-		if strings.TrimSpace(cfg.AuthToken) != "" && os.Getenv("YAVER_DISABLE_MQTT_ACCESS") != "1" {
-			mt := NewMQTTAccessTransport(cfg, b)
-			mt.Start(ctx)
-			b.RegisterTransport(mt)
+		// The hosted Access Channel is a hibernating WebSocket control plane. It is
+		// pure Go and needs no local browser or physical interaction on macOS,
+		// Linux/Raspberry Pi, or Windows. MQTT remains an optional BYO adapter.
+		if strings.TrimSpace(cfg.DeviceID) != "" && os.Getenv("YAVER_DISABLE_ACCESS_CHANNEL") != "1" {
+			wt := NewWebSocketAccessTransport(cfg, b)
+			wt.Start(ctx)
+			b.RegisterTransport(wt)
+			if strings.TrimSpace(cfg.AuthToken) != "" && os.Getenv("YAVER_DISABLE_MQTT_ACCESS") != "1" {
+				mt := NewMQTTAccessTransport(cfg, b)
+				mt.Start(ctx)
+				b.RegisterTransport(mt)
+			}
 		}
+		startAccessRequestConsumer(ctx, b, cfg, httpServer)
 	}
-	startAccessRequestConsumer(ctx, b, cfg, httpServer)
 
 	// Periodic + event-driven heartbeat. StartPeerHeartbeat emits
 	// one `online` event on boot, then `ping` every minute. The
@@ -3695,16 +3720,22 @@ func runServe(args []string) {
 		Platform: runtime.GOOS,
 		Version:  version,
 	}
-	StartPeerHeartbeat(ctx, b, presence, 60*time.Second)
+	// Old product: never started on a box (box_serve_guard_test.go).
+	if !isYaverBox() {
+		StartPeerHeartbeat(ctx, b, presence, 60*time.Second)
 
-	httpServer.scheduler.Start(ctx)
+		httpServer.scheduler.Start(ctx)
+	}
 	httpServer.aclMgr = aclMgr
 	httpServer.emailMgr = emailMgr
 	httpServer.analytics = NewAnalytics()
 	httpServer.notifyMgr = NewNotificationManager(cfg.Notifications)
 	SetGlobalNotifier(httpServer.notifyMgr)
 	StartMetricsSampler(context.Background())
-	StartConvexStateSync(context.Background(), taskMgr)
+	// Old product: never started on a box (box_serve_guard_test.go).
+	if !isYaverBox() {
+		StartConvexStateSync(context.Background(), taskMgr)
+	}
 	httpServer.buildMgr = NewBuildManager(httpServer.execMgr, taskMgr.workDir)
 	httpServer.publishMgr = NewPublishManager(httpServer.execMgr, httpServer.buildMgr, taskMgr.workDir)
 	httpServer.tunnelMgr = NewTunnelManager()
@@ -3719,17 +3750,20 @@ func runServe(args []string) {
 		httpServer.healthMon = hmMgr
 		log.Printf("Health monitor ready")
 	}
-	if fbMgr, err := NewFeedbackManager(); err != nil {
-		log.Printf("Warning: feedback unavailable: %v", err)
-	} else {
-		httpServer.feedbackMgr = fbMgr
-		log.Printf("Feedback manager ready (%d existing reports)", len(fbMgr.ListFeedback()))
-	}
-	if drMgr, err := NewDesignReferenceManager(); err != nil {
-		log.Printf("Warning: design references unavailable: %v", err)
-	} else {
-		httpServer.designRefMgr = drMgr
-		log.Printf("Design reference manager ready (%d existing references)", len(drMgr.List()))
+	// Old product: never started on a box (box_serve_guard_test.go).
+	if !isYaverBox() {
+		if fbMgr, err := NewFeedbackManager(); err != nil {
+			log.Printf("Warning: feedback unavailable: %v", err)
+		} else {
+			httpServer.feedbackMgr = fbMgr
+			log.Printf("Feedback manager ready (%d existing reports)", len(fbMgr.ListFeedback()))
+		}
+		if drMgr, err := NewDesignReferenceManager(); err != nil {
+			log.Printf("Warning: design references unavailable: %v", err)
+		} else {
+			httpServer.designRefMgr = drMgr
+			log.Printf("Design reference manager ready (%d existing references)", len(drMgr.List()))
+		}
 	}
 	// GUI ghost (UI-automation slave) — opt-in via --ghost or config. The
 	// engine itself is created lazily on first ghost verb (ops_ghost.go).
@@ -3774,7 +3808,7 @@ func runServe(args []string) {
 	tenantContainers := *containerizeTenants || *operator
 	useContainerTenants := tenantContainers
 	useContainerHost := tenantContainers || *containerizeHost || cfg.ContainerizeHost
-	if tenantContainers {
+	if tenantContainers && !isYaverBox() { // old product (box_serve_guard_test.go)
 		if cr := NewContainerRunner(); !cr.IsAvailable() {
 			log.Fatalf("[OPERATOR] --operator/--containerize-tenants requires Docker, but Docker is not available. Refusing to serve tenants on the host (fail-closed). Install Docker and retry.")
 		}
@@ -3785,28 +3819,31 @@ func runServe(args []string) {
 		cNetwork = cfg.ContainerNetwork
 	}
 	cReadOnly := *containerReadOnly || cfg.ContainerReadOnly
-	if useContainerTenants || useContainerHost {
-		cr := NewContainerRunner()
-		if cr.IsAvailable() {
-			httpServer.containerRunner = cr
-			httpServer.containerizeHost = useContainerHost
-			// Wire into task manager so tasks can use containers
-			taskMgr.ContainerRunner = cr
-			taskMgr.ContainerizeHost = useContainerHost
-			taskMgr.ContainerCPU = cfg.ContainerCPU
-			taskMgr.ContainerMemory = cfg.ContainerMemory
-			taskMgr.ContainerImage = cfg.ContainerImage
-			taskMgr.ContainerNetwork = cNetwork
-			taskMgr.ContainerReadOnly = cReadOnly
-			taskMgr.ContainerMounts = cfg.ContainerMounts
-			if cr.IsImageReady() {
-				log.Printf("Container sandbox ready (tenants=%v, host=%v, network=%s, readOnly=%v)",
-					useContainerTenants, useContainerHost, cNetwork, cReadOnly)
+	// Old product: never started on a box (box_serve_guard_test.go).
+	if !isYaverBox() {
+		if useContainerTenants || useContainerHost {
+			cr := NewContainerRunner()
+			if cr.IsAvailable() {
+				httpServer.containerRunner = cr
+				httpServer.containerizeHost = useContainerHost
+				// Wire into task manager so tasks can use containers
+				taskMgr.ContainerRunner = cr
+				taskMgr.ContainerizeHost = useContainerHost
+				taskMgr.ContainerCPU = cfg.ContainerCPU
+				taskMgr.ContainerMemory = cfg.ContainerMemory
+				taskMgr.ContainerImage = cfg.ContainerImage
+				taskMgr.ContainerNetwork = cNetwork
+				taskMgr.ContainerReadOnly = cReadOnly
+				taskMgr.ContainerMounts = cfg.ContainerMounts
+				if cr.IsImageReady() {
+					log.Printf("Container sandbox ready (tenants=%v, host=%v, network=%s, readOnly=%v)",
+						useContainerTenants, useContainerHost, cNetwork, cReadOnly)
+				} else {
+					log.Printf("Container sandbox enabled but image not built — will auto-build on first task")
+				}
 			} else {
-				log.Printf("Container sandbox enabled but image not built — will auto-build on first task")
+				log.Printf("Warning: containerization requested but Docker not available — falling back to direct execution")
 			}
-		} else {
-			log.Printf("Warning: containerization requested but Docker not available — falling back to direct execution")
 		}
 	}
 	if bbMgr, err := NewBlackBoxManager(); err != nil {
@@ -3848,22 +3885,25 @@ func runServe(args []string) {
 		httpServer.devServerMgr.AgentURL = agentHTTPBase(getLocalIP(), *httpPort)
 		log.Printf("Dev server proxy URL: %s (direct — same WiFi only)", httpServer.devServerMgr.AgentURL)
 	}
-	if tlMgr, err := NewTodoListManager(); err != nil {
-		log.Printf("Warning: todolist unavailable: %v", err)
-	} else {
-		httpServer.todolistMgr = tlMgr
-		// Wire auto-consume: items are implemented immediately as they arrive
-		tlMgr.SetAutoConsume(true, func(item *TodoItem) {
-			httpServer.autoConsumeItem(item)
-		})
-		log.Printf("Todo list manager ready (%d existing items, auto-consume=on)", len(tlMgr.ListItems()))
-		// Autopilot manager — agent-agnostic orchestrator, persists to ~/.yaver/autopilot.json
-		// Enabled by default; disable with --no-autopilot
-		httpServer.autopilot = NewAutopilotManager(taskMgr, tlMgr)
-		if *noAutopilot {
-			httpServer.autopilot.Disable()
+	// Old product: never started on a box (box_serve_guard_test.go).
+	if !isYaverBox() {
+		if tlMgr, err := NewTodoListManager(); err != nil {
+			log.Printf("Warning: todolist unavailable: %v", err)
+		} else {
+			httpServer.todolistMgr = tlMgr
+			// Wire auto-consume: items are implemented immediately as they arrive
+			tlMgr.SetAutoConsume(true, func(item *TodoItem) {
+				httpServer.autoConsumeItem(item)
+			})
+			log.Printf("Todo list manager ready (%d existing items, auto-consume=on)", len(tlMgr.ListItems()))
+			// Autopilot manager — agent-agnostic orchestrator, persists to ~/.yaver/autopilot.json
+			// Enabled by default; disable with --no-autopilot
+			httpServer.autopilot = NewAutopilotManager(taskMgr, tlMgr)
+			if *noAutopilot {
+				httpServer.autopilot.Disable()
+			}
+			log.Printf("Autopilot manager ready (enabled=%v)", httpServer.autopilot.IsEnabled())
 		}
-		log.Printf("Autopilot manager ready (enabled=%v)", httpServer.autopilot.IsEnabled())
 	}
 	// Vibing pre-warm disabled — was running 5 LLM calls × 3 projects on every startup.
 	// Deep Shuffle is now on-demand only (user taps the dice button).
@@ -3916,69 +3956,75 @@ func runServe(args []string) {
 			deviceID: cfg.DeviceID,
 		}
 	}
-	go func() {
-		defer func() { _ = recover() }()
-		httpServer.companion.Reconcile()
-	}()
+	// Old product: never started on a box (box_serve_guard_test.go).
+	if !isYaverBox() {
+		go func() {
+			defer func() { _ = recover() }()
+			httpServer.companion.Reconcile()
+		}()
+	}
 
 	// Clear any host-level mesh artifacts a previously-crashed agent may have
 	// left behind (e.g. a stale /etc/resolver/mesh pointing at a dead overlay
 	// responder). If mesh restores below it re-establishes its own; if not, this
 	// ensures a crash doesn't blackhole *.mesh lookups (M3).
-	cleanStaleMeshArtifacts()
+	// Old product: never started on a box (box_serve_guard_test.go).
+	if !isYaverBox() {
+		cleanStaleMeshArtifacts()
 
-	// Yaver Mesh — DEFAULT-ON. The WireGuard overlay comes up automatically on
-	// serve unless explicitly opted out (`yaver mesh down` sets cfg.Mesh.Disabled,
-	// or the YAVER_MESH_DISABLE env forces it off — the escape hatch for
-	// unprivileged / no-TUN / UDP-blocked environments). It ALWAYS degrades: if
-	// the vault is locked, the control plane is unreachable, or the TUN needs a
-	// privilege we don't have, the reason is logged and the box keeps serving
-	// over relay/direct — never fatal. Mobile is out of scope here (it never
-	// takes the phone's system-VPN slot; it reaches the overlay app-scoped).
-	meshOptedOut := os.Getenv("YAVER_MESH_DISABLE") == "1" ||
-		(cfg.Mesh != nil && cfg.Mesh.Disabled)
-	if !meshOptedOut {
-		go func() {
-			defer func() { _ = recover() }()
-			// Self-healing: a boot-time failure (vault locked, Convex blip, or
-			// not-yet-signed-in) must not strand the overlay "disabled" until
-			// the next restart. Retry with backoff until it comes up, the user
-			// opts out, or the failure is a permanent local condition.
-			waits := []time.Duration{0, 30 * time.Second, 60 * time.Second, 2 * time.Minute, 5 * time.Minute}
-			for i, wait := range waits {
-				if wait > 0 {
-					time.Sleep(wait)
-				}
-				// Re-check opt-out each pass — a `yaver mesh down` mid-loop wins.
-				if os.Getenv("YAVER_MESH_DISABLE") == "1" || (cfg.Mesh != nil && cfg.Mesh.Disabled) {
-					return
-				}
-				warn := httpServer.autoEnableMesh(cfg)
-				if warn == "" {
-					httpServer.meshMu.Lock()
-					mgr := httpServer.meshMgr
-					httpServer.meshMu.Unlock()
-					iface := ""
-					if mgr != nil {
-						iface = mgr.Status().IfaceName
+		// Yaver Mesh — DEFAULT-ON. The WireGuard overlay comes up automatically on
+		// serve unless explicitly opted out (`yaver mesh down` sets cfg.Mesh.Disabled,
+		// or the YAVER_MESH_DISABLE env forces it off — the escape hatch for
+		// unprivileged / no-TUN / UDP-blocked environments). It ALWAYS degrades: if
+		// the vault is locked, the control plane is unreachable, or the TUN needs a
+		// privilege we don't have, the reason is logged and the box keeps serving
+		// over relay/direct — never fatal. Mobile is out of scope here (it never
+		// takes the phone's system-VPN slot; it reaches the overlay app-scoped).
+		meshOptedOut := os.Getenv("YAVER_MESH_DISABLE") == "1" ||
+			(cfg.Mesh != nil && cfg.Mesh.Disabled)
+		if !meshOptedOut {
+			go func() {
+				defer func() { _ = recover() }()
+				// Self-healing: a boot-time failure (vault locked, Convex blip, or
+				// not-yet-signed-in) must not strand the overlay "disabled" until
+				// the next restart. Retry with backoff until it comes up, the user
+				// opts out, or the failure is a permanent local condition.
+				waits := []time.Duration{0, 30 * time.Second, 60 * time.Second, 2 * time.Minute, 5 * time.Minute}
+				for i, wait := range waits {
+					if wait > 0 {
+						time.Sleep(wait)
 					}
-					log.Printf("[mesh] overlay up (default-on): %s on %s", cfg.Mesh.MeshIPv4, iface)
-					return
+					// Re-check opt-out each pass — a `yaver mesh down` mid-loop wins.
+					if os.Getenv("YAVER_MESH_DISABLE") == "1" || (cfg.Mesh != nil && cfg.Mesh.Disabled) {
+						return
+					}
+					warn := httpServer.autoEnableMesh(cfg)
+					if warn == "" {
+						httpServer.meshMu.Lock()
+						mgr := httpServer.meshMgr
+						httpServer.meshMu.Unlock()
+						iface := ""
+						if mgr != nil {
+							iface = mgr.Status().IfaceName
+						}
+						log.Printf("[mesh] overlay up (default-on): %s on %s", cfg.Mesh.MeshIPv4, iface)
+						return
+					}
+					// Elevated-privilege is permanent on an unprivileged desktop —
+					// retrying won't help. Log once and stop (control-plane stays
+					// registered; relay/direct/LAN are unaffected).
+					if strings.Contains(strings.ToLower(warn), "privilege") {
+						log.Printf("[mesh] default-on: overlay not active (%s) — serving over relay/direct; `yaver mesh status` for detail", warn)
+						return
+					}
+					if i == len(waits)-1 {
+						log.Printf("[mesh] default-on: overlay still not active after retries (%s) — serving over relay/direct; `yaver mesh status` for detail", warn)
+						return
+					}
+					log.Printf("[mesh] default-on: not active yet (%s) — retrying", warn)
 				}
-				// Elevated-privilege is permanent on an unprivileged desktop —
-				// retrying won't help. Log once and stop (control-plane stays
-				// registered; relay/direct/LAN are unaffected).
-				if strings.Contains(strings.ToLower(warn), "privilege") {
-					log.Printf("[mesh] default-on: overlay not active (%s) — serving over relay/direct; `yaver mesh status` for detail", warn)
-					return
-				}
-				if i == len(waits)-1 {
-					log.Printf("[mesh] default-on: overlay still not active after retries (%s) — serving over relay/direct; `yaver mesh status` for detail", warn)
-					return
-				}
-				log.Printf("[mesh] default-on: not active yet (%s) — retrying", warn)
-			}
-		}()
+			}()
+		}
 	}
 
 	// Wire notification callbacks
@@ -4047,28 +4093,31 @@ func runServe(args []string) {
 	}
 
 	// Morning summary: send a daily digest at 9am local time
-	go func() {
-		for {
-			now := time.Now()
-			next := time.Date(now.Year(), now.Month(), now.Day(), 9, 0, 0, 0, now.Location())
-			if now.After(next) {
-				next = next.Add(24 * time.Hour)
-			}
-			timer := time.NewTimer(time.Until(next))
-			select {
-			case <-ctx.Done():
-				timer.Stop()
-				return
-			case <-timer.C:
-				since := time.Now().Add(-24 * time.Hour)
-				text := taskMgr.GenerateSummaryText(since)
-				if text != "" && text != "No tasks in the last 24 hours." {
-					httpServer.notifyMgr.NotifyMorningSummary(text)
-					log.Printf("[summary] Morning summary sent: %d chars", len(text))
+	// Old product: never started on a box (box_serve_guard_test.go).
+	if !isYaverBox() {
+		go func() {
+			for {
+				now := time.Now()
+				next := time.Date(now.Year(), now.Month(), now.Day(), 9, 0, 0, 0, now.Location())
+				if now.After(next) {
+					next = next.Add(24 * time.Hour)
+				}
+				timer := time.NewTimer(time.Until(next))
+				select {
+				case <-ctx.Done():
+					timer.Stop()
+					return
+				case <-timer.C:
+					since := time.Now().Add(-24 * time.Hour)
+					text := taskMgr.GenerateSummaryText(since)
+					if text != "" && text != "No tasks in the last 24 hours." {
+						httpServer.notifyMgr.NotifyMorningSummary(text)
+						log.Printf("[summary] Morning summary sent: %d chars", len(text))
+					}
 				}
 			}
-		}
-	}()
+		}()
+	}
 
 	chatBot := NewChatBot(taskMgr, httpServer.execMgr, httpServer.notifyMgr, cfg.Notifications, ChatBotPlacementConfig{
 		ConvexURL:     httpServer.convexURL,
@@ -4076,7 +4125,10 @@ func runServe(args []string) {
 		LocalDeviceID: httpServer.deviceID,
 		WorkDir:       *workDir,
 	})
-	chatBot.Start(ctx)
+	// Old product: never started on a box (box_serve_guard_test.go).
+	if !isYaverBox() {
+		chatBot.Start(ctx)
+	}
 	httpServer.onShutdown = func() {
 		log.Println("Shutdown requested via API — stopping agent")
 		cancel() // cancel the main context, triggers graceful shutdown
@@ -4151,7 +4203,10 @@ func runServe(args []string) {
 	// The redundant, always-available control/task/self-heal channel — see
 	// docs/architecture/ROBUST_TRANSPORT_SSH_QUIC.md. Gated OFF by default so
 	// existing installs are unaffected until the full feature is deployed.
-	startSSHControlServerIfEnabled()
+	// Old product: never started on a box (box_serve_guard_test.go).
+	if !isYaverBox() {
+		startSSHControlServerIfEnabled()
+	}
 
 	// Disk health + SMART monitor — solo-dev headless hardware
 	// guard. Every 10 minutes the scanner refreshes the
@@ -4168,26 +4223,32 @@ func runServe(args []string) {
 	// Peer heartbeat watcher — alerts when a registered peer
 	// hasn't checked in for > 5 minutes. Opt-out via
 	// `disable_heartbeat_watcher: true` in config.json.
-	if cfg.DisableHeartbeatWatcher {
-		log.Printf("[heartbeat] disabled via config — skipping")
-	} else {
-		StartHeartbeatWatcher(ctx)
+	// Old product: never started on a box (box_serve_guard_test.go).
+	if !isYaverBox() {
+		if cfg.DisableHeartbeatWatcher {
+			log.Printf("[heartbeat] disabled via config — skipping")
+		} else {
+			StartHeartbeatWatcher(ctx)
+		}
 	}
 
 	// Job queue worker — drains ~/.yaver/jobs/queue/ every 2s
 	// and runs registered handlers with retry/backoff/DLQ.
-	registerBuiltinJobHandlers()
-	StartJobQueue()
+	// Old product: never started on a box (box_serve_guard_test.go).
+	if !isYaverBox() {
+		registerBuiltinJobHandlers()
+		StartJobQueue()
 
-	// Relay source worker — opt-in branch-prep worker for Yaver Git relay
-	// tasks. It only claims prompt-free metadata and prepares scoped yaver/*
-	// branches; client-held prompt/files still go through work-once directly.
-	StartRelaySourceWorker(ctx, httpServer, cfg)
+		// Relay source worker — opt-in branch-prep worker for Yaver Git relay
+		// tasks. It only claims prompt-free metadata and prepares scoped yaver/*
+		// branches; client-held prompt/files still go through work-once directly.
+		StartRelaySourceWorker(ctx, httpServer, cfg)
 
-	// Feedback work worker — opt-in owner-side bridge from Feedback SDK queue
-	// items into prompt-free relay-source branch work. It never runs a coding
-	// assistant or stores guest feedback in relay intent metadata.
-	StartFeedbackWorkWorker(ctx, httpServer, cfg)
+		// Feedback work worker — opt-in owner-side bridge from Feedback SDK queue
+		// items into prompt-free relay-source branch work. It never runs a coding
+		// assistant or stores guest feedback in relay intent metadata.
+		StartFeedbackWorkWorker(ctx, httpServer, cfg)
+	}
 
 	// Start relay tunnels with hot-reload support
 	// Initial relay tunnels are started, and config is polled for changes every 30s
@@ -4203,16 +4264,20 @@ func runServe(args []string) {
 	// Share the relay expose manager with the HTTP server so /expose/relay/* endpoints work.
 	httpServer.relayExposeMgr = relayMgr.relayExposeMgr
 	httpServer.restoreBrowserShortcutExposeRoutes()
-	relayMgr.applyRelayServers(relayServers, relayPasswords)
-	if !*noRelay {
-		go relayMgr.watchConfig(ctx)
-		go relayMgr.healthCheckLoop(ctx)
+	// Old product: never started on a box (box_serve_guard_test.go).
+	if !isYaverBox() {
+		relayMgr.applyRelayServers(relayServers, relayPasswords)
+		if !*noRelay {
+			go relayMgr.watchConfig(ctx)
+			go relayMgr.healthCheckLoop(ctx)
+		}
 	}
 
 	if isYaverBox() {
 		go watchBox(ctx)
 		go boxScreen.follow(ctx)
 		go boxKeep.watch(ctx)
+		go runBoxStatus(ctx, func() string { return httpServer.deviceID })
 	}
 
 	// Black box (flightrecorder.go). Deliberately recorded HERE rather than at

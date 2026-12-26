@@ -162,7 +162,7 @@ export function summarizeForReadback(task: CarVoiceTaskRef): string {
     return clampSentence(`Browser verified, ${task.verification.passed ?? 0} of ${task.verification.total ?? 0} checks passed. The recording is ready on your phone.`);
   }
   if (task.verification?.status === "failed") {
-    return "Browser verification failed. Open Yaver on your phone when parked for the named check and recording.";
+    return "Browser verification failed. Open AwakePC on your phone when parked for the named check and recording.";
   }
 
   let lead: string;

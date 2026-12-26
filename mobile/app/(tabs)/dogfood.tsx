@@ -2,7 +2,7 @@
  * Contributor Dogfood mode.
  *
  * The installed native app remains the control plane. Any signed-in user can
- * render a verified Yaver source checkout from their own primary device. The
+ * render a verified AwakePC source checkout from their own primary device. The
  * attached page receives a narrow, short-lived capability; normal bearer auth
  * still protects the box; the canonical main branch is protected by the agent.
  */
@@ -183,7 +183,7 @@ function DeveloperManagementScreen() {
             <Pressable accessibilityRole="button" accessibilityLabel="Scan a device or TV QR" style={button} onPress={() => router.push({ pathname: "/approve-device", params: { scan: "1" } })}>
               <Text style={{ color: "white", fontWeight: "700" }}>Scan approval QR</Text>
             </Pressable>
-            <Pressable accessibilityRole="button" accessibilityLabel="Claim a Yaver device by QR" style={[button, { backgroundColor: c.bgCard, borderColor: c.border, borderWidth: 1 }]} onPress={() => router.push("/provision-add")}>
+            <Pressable accessibilityRole="button" accessibilityLabel="Claim an AwakePC device by QR" style={[button, { backgroundColor: c.bgCard, borderColor: c.border, borderWidth: 1 }]} onPress={() => router.push("/provision-add")}>
               <Text style={{ color: c.textPrimary, fontWeight: "700" }}>Register device</Text>
             </Pressable>
             <Pressable accessibilityRole="button" accessibilityLabel="Open secure handoff" style={[button, { backgroundColor: c.bgCard, borderColor: c.border, borderWidth: 1 }]} onPress={() => router.push("/secure-handoff")}>
@@ -195,7 +195,7 @@ function DeveloperManagementScreen() {
 
         <ExpandableCard
           title="This phone"
-          subtitle="Register this installation as the approval device. The private key stays on-device; only the public key reaches Yaver."
+          subtitle="Register this installation as the approval device. The private key stays on-device; only the public key reaches AwakePC."
           countLabel={deviceStatus ? "Ready" : "Setup"}
           defaultOpen
           c={c}
@@ -207,7 +207,7 @@ function DeveloperManagementScreen() {
 
         {catalog.length ? <ExpandableCard
           title="Set up apps on this phone"
-          subtitle="Open a supported app, complete Yaver sign-in there, and register that installation for owner approval. No token is placed in the link."
+          subtitle="Open a supported app, complete AwakePC sign-in there, and register that installation for owner approval. No token is placed in the link."
           countLabel={`${catalog.length} ready`}
           c={c}
         >
@@ -227,7 +227,7 @@ function DeveloperManagementScreen() {
 
         <ExpandableCard
           title="Third-party apps"
-		  subtitle="Register an app that embeds DogfoodSettings and DogfoodUsage. Reload Only and Reload + Chat both use Yaver OAuth plus an approved installation; Feedback and BlackBox stay the default scopes."
+		  subtitle="Register an app that embeds DogfoodSettings and DogfoodUsage. Reload Only and Reload + Chat both use AwakePC OAuth plus an approved installation; Feedback and BlackBox stay the default scopes."
           countLabel={`${apps.length} apps`}
           c={c}
         >
@@ -245,7 +245,7 @@ function DeveloperManagementScreen() {
 
         {apps.length ? <ExpandableCard
           title="Trusted accounts"
-          subtitle="Allow a Yaver account by email for one app. Revoking access also cancels or revokes that account's installations."
+          subtitle="Allow an AwakePC account by email for one app. Revoking access also cancels or revokes that account's installations."
           countLabel={`${activeTesters.length} active`}
           c={c}
         >
@@ -264,7 +264,7 @@ function DeveloperManagementScreen() {
           </Pressable>
           {testers.filter((row) => row.appId === testerAppId).map((row) => <View key={row._id} style={{ borderTopColor: c.border, borderTopWidth: 1, marginTop: 12, paddingTop: 12 }}>
             <Text style={{ color: c.textPrimary, fontWeight: "600" }}>{row.tester?.name || row.testerEmail}</Text>
-            <Text style={{ color: c.textSecondary, marginTop: 3 }}>{row.testerEmail} · {row.status}{row.testerUserId ? " · Yaver account linked" : " · activates after sign-in"}</Text>
+            <Text style={{ color: c.textSecondary, marginTop: 3 }}>{row.testerEmail} · {row.status}{row.testerUserId ? " · AwakePC account linked" : " · activates after sign-in"}</Text>
             <Pressable accessibilityRole="button" accessibilityLabel={`${row.status === "active" ? "Revoke" : "Restore"} ${row.testerEmail}`} onPress={() => void updateTester(row.testerEmail, row.status !== "active", row.appId)} style={{ paddingVertical: 10 }}>
               <Text style={{ color: row.status === "active" ? c.error : c.accent }}>{row.status === "active" ? "Revoke access" : "Restore access"}</Text>
             </Pressable>

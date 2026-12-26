@@ -43,7 +43,7 @@ export default function AccessChannelScreen() {
     try {
       await registerAccessBroker(token, { name, endpoint });
       setEndpoint("");
-      setMessage("Broker registered to your Yaver account.");
+      setMessage("Broker registered to your AwakePC account.");
       await refresh();
     } catch (err) {
       setMessage(err instanceof Error ? err.message : "Could not register broker.");
@@ -58,10 +58,10 @@ export default function AccessChannelScreen() {
     setMessage("");
     try {
       await enableHostedAccessChannel(token);
-      setMessage("Yaver Access is ready. No server setup or physical access is required.");
+      setMessage("AwakePC Access is ready. No server setup or physical access is required.");
       await refresh();
     } catch (err) {
-      setMessage(err instanceof Error ? err.message : "Could not enable Yaver Access.");
+      setMessage(err instanceof Error ? err.message : "Could not enable AwakePC Access.");
     } finally {
       setBusy(null);
     }
@@ -93,9 +93,9 @@ export default function AccessChannelScreen() {
     setMessage("");
     try {
       await requestYaverSignIn(token, broker.brokerId, deviceId);
-      setMessage("The device accepted the recovery request. Approve its pending Yaver sign-in from your device list.");
+      setMessage("The device accepted the recovery request. Approve its pending AwakePC sign-in from your device list.");
     } catch (err) {
-      setMessage(err instanceof Error ? err.message : "Could not request Yaver sign-in.");
+      setMessage(err instanceof Error ? err.message : "Could not request AwakePC sign-in.");
     } finally {
       setBusy(null);
     }
@@ -111,14 +111,14 @@ export default function AccessChannelScreen() {
         </Text>
 
         <View style={[styles.card, { backgroundColor: c.bgCard, borderColor: c.border }]}>
-          <Text style={[styles.title, { color: c.textPrimary }]}>Yaver Access</Text>
+          <Text style={[styles.title, { color: c.textPrimary }]}>AwakePC Access</Text>
           <Text style={[styles.meta, { color: c.textMuted }]}>Cloudflare hibernating connection · no server to maintain</Text>
           {hosted ? (
             <Text style={{ color: c.accent, fontWeight: "700" }}>Ready</Text>
           ) : (
             <Pressable
               accessibilityRole="button"
-              accessibilityLabel="Enable hosted Yaver Access"
+              accessibilityLabel="Enable hosted AwakePC Access"
               disabled={busy === "hosted"}
               onPress={() => void enableHosted()}
               style={[styles.primary, { backgroundColor: c.accent }, busy === "hosted" && styles.disabled]}
@@ -179,7 +179,7 @@ export default function AccessChannelScreen() {
                 >
                   <View style={styles.deviceText}>
                     <Text style={{ color: c.textPrimary, fontWeight: "600" }}>{device.name}</Text>
-                    <Text style={{ color: c.textMuted, fontSize: 11 }}>{device.os || "Yaver device"}</Text>
+                    <Text style={{ color: c.textMuted, fontSize: 11 }}>{device.os || "AwakePC device"}</Text>
                   </View>
                   {busy === key || busy === authKey
                     ? <ActivityIndicator color={c.accent} />

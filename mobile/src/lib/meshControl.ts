@@ -1,4 +1,4 @@
-// meshControl.ts — drive a *remote* box's Yaver Mesh state from the phone.
+// meshControl.ts — drive a *remote* box's AwakePC Mesh state from the phone.
 //
 // The mesh home (app/(tabs)/mesh.tsx) lists every machine in the account and
 // lets the user flip mesh on/off per box (and "enable on all").

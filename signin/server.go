@@ -51,6 +51,7 @@ type server struct {
 	pairLimit  *limiter
 	startedAt  time.Time
 	nonces     *nonceCache
+	status     statusBook
 	locks      keyedLock
 	webOrigins []string // see cors.go
 }
@@ -73,6 +74,7 @@ func (s *server) routes() http.Handler {
 	mux.HandleFunc("GET /box/self/tunnel-token", s.handleBoxToken)
 	mux.HandleFunc("POST /box/self/tunnel-token/confirm", s.handleBoxTokenConfirm)
 	mux.HandleFunc("POST /box/self/share-active", s.handleBoxShareActive)
+	mux.HandleFunc("POST /box/self/status", s.handleBoxStatus)
 	return s.crossOrigin(mux)
 }
 
@@ -224,6 +226,13 @@ func (s *server) handleGrant(w http.ResponseWriter, r *http.Request) {
 	s.store.View(func(tx *store.Tx) { acc, may = tx.BoxForCaller(user, in.BoxID, now.Unix()) })
 	if !may {
 		notFound(w)
+		return
+	}
+	// The caller holds this box; only now may the answer say more than 404.
+	var use store.Use
+	s.store.View(func(tx *store.Tx) { use, _ = tx.UseOf(acc.Box.BoxID) })
+	if allowanceOf(use, acc.Box.CreatedAt, now).LeftBytes <= 0 {
+		writeJSON(w, http.StatusForbidden, map[string]any{"error": "allowance_used", "allowance": allowanceOf(use, acc.Box.CreatedAt, now)})
 		return
 	}
 	g := Grant{
@@ -387,6 +396,7 @@ func (s *server) handlePair(w http.ResponseWriter, r *http.Request) {
 		if err := tx.InsertBox(box); err != nil {
 			return err
 		}
+		tx.StartUse(box.BoxID, now.Unix())
 		// Also queued, so a box that never saw this answer can still fetch it.
 		tx.QueueToken(box.BoxID, store.QueuedToken{RotationID: rotationID, Sealed: sealed, CreatedAt: now.Unix(), Initial: true})
 		return nil
@@ -413,6 +423,9 @@ type shareView struct {
 	BoxID       string `json:"boxId"`
 	GuestUserID string `json:"guestUserId,omitempty"`
 	ExpiresAt   int64  `json:"expiresAt"`
+	// Status: only on a guest's own list (GET /shares), never on the owner's
+	// list of shares.
+	Status *statusView `json:"status,omitempty"`
 }
 
 func (s *server) handleListBoxes(w http.ResponseWriter, r *http.Request) {
@@ -423,12 +436,15 @@ func (s *server) handleListBoxes(w http.ResponseWriter, r *http.Request) {
 	type boxView struct {
 		BoxID     string      `json:"boxId"`
 		CreatedAt int64       `json:"createdAt"`
+		Status    *statusView `json:"status"`
+		Allowance allowance   `json:"allowance"`
 		Shares    []shareView `json:"shares"`
 	}
 	out := []boxView{}
 	s.store.View(func(tx *store.Tx) {
 		for _, b := range tx.BoxesOwnedBy(user) {
-			v := boxView{BoxID: b.BoxID, CreatedAt: b.CreatedAt, Shares: []shareView{}}
+			use, _ := tx.UseOf(b.BoxID)
+			v := boxView{BoxID: b.BoxID, CreatedAt: b.CreatedAt, Status: s.statusForList(b), Allowance: allowanceOf(use, b.CreatedAt, s.now()), Shares: []shareView{}}
 			shares, _ := tx.SharesForOwner(user, b.BoxID)
 			for _, sh := range shares {
 				v.Shares = append(v.Shares, shareView{ShareID: sh.ShareID, BoxID: sh.BoxID, GuestUserID: sh.GuestUserID, ExpiresAt: sh.ExpiresAt})
@@ -448,7 +464,8 @@ func (s *server) handleListShares(w http.ResponseWriter, r *http.Request) {
 	out := []shareView{}
 	s.store.View(func(tx *store.Tx) {
 		for _, sh := range tx.SharesForGuest(user, s.now().Unix()) {
-			out = append(out, shareView{ShareID: sh.ShareID, BoxID: sh.BoxID, ExpiresAt: sh.ExpiresAt})
+			v := s.statusFor(sh.BoxID)
+			out = append(out, shareView{ShareID: sh.ShareID, BoxID: sh.BoxID, ExpiresAt: sh.ExpiresAt, Status: &v})
 		}
 	})
 	writeJSON(w, http.StatusOK, map[string]any{"shares": out})
@@ -563,6 +580,7 @@ func (s *server) handleRemoveBox(w http.ResponseWriter, r *http.Request) {
 		s.storeFailed(w, err)
 		return
 	}
+	s.status.drop(box.BoxID)
 	synced, deleted := s.cleanupBox(r.Context(), box)
 	status := http.StatusOK
 	if !synced || !deleted {

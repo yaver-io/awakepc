@@ -50,7 +50,7 @@ export type CaptureStatus = {
   width?: number;
   height?: number;
   hasFrame?: boolean;
-  blackHint?: string; // advisory only — Yaver still streams the (black) frames
+  blackHint?: string; // advisory only — AwakePC still streams the (black) frames
   warning?: string; // standing agnostic warning
   error?: string;
   ffmpeg?: boolean;

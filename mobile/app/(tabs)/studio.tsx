@@ -120,7 +120,7 @@ export default function StudioScreen() {
       }
       Alert.alert(
         "Couldn't Start Recording",
-        "Yaver couldn't start the recording on the agent. This usually means ffmpeg isn't installed there (run `yaver doctor` on the dev machine) — but it can also be a connection issue, so check your connection and try again.",
+        "AwakePC couldn't start the recording on the agent. This usually means ffmpeg isn't installed there (run `yaver doctor` on the dev machine) — but it can also be a connection issue, so check your connection and try again.",
       );
     }
   }, [clipTitle, recordTarget]);

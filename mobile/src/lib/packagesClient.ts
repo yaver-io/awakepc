@@ -1,5 +1,5 @@
 import { urlHost } from "./urlHost";
-// packagesClient.ts — mobile client for Yaver Task Packages
+// packagesClient.ts — mobile client for AwakePC Task Packages
 // (docs/yaver-task-packages.md). Mirrors armClient: LAN-first ops calls to the
 // agent's package_* verbs, relay fallback. Used by app/packages.tsx and the
 // background collector.

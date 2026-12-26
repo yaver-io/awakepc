@@ -20,7 +20,7 @@ import androidx.core.app.NotificationCompat
 import java.io.File
 
 /**
- * SandboxService — launches and supervises the on-device Yaver agent
+ * SandboxService — launches and supervises the on-device AwakePC agent
  * (`libyaver.so serve`) so the phone hosts its own coding agent on loopback
  * (127.0.0.1:18080). The agent runs NATIVE (static Go binary from jniLibs); it
  * opens /dev/ptmx and, when the env below is set, wraps runner/PTY subprocesses
@@ -86,7 +86,7 @@ class SandboxService : Service() {
       val nm = ctx.getSystemService(NotificationManager::class.java)
       if (nm.getNotificationChannel(CHANNEL_ID) == null) {
         nm.createNotificationChannel(
-          NotificationChannel(CHANNEL_ID, "Yaver sandbox", NotificationManager.IMPORTANCE_LOW).apply {
+          NotificationChannel(CHANNEL_ID, "AwakePC sandbox", NotificationManager.IMPORTANCE_LOW).apply {
             description = "The on-device coding agent is running"
             setShowBadge(false)
           },
@@ -94,7 +94,7 @@ class SandboxService : Service() {
       }
       if (nm.getNotificationChannel(CHANNEL_TASKS) == null) {
         nm.createNotificationChannel(
-          NotificationChannel(CHANNEL_TASKS, "Yaver tasks", NotificationManager.IMPORTANCE_DEFAULT).apply {
+          NotificationChannel(CHANNEL_TASKS, "AwakePC tasks", NotificationManager.IMPORTANCE_DEFAULT).apply {
             description = "On-device coding-agent task updates"
           },
         )
@@ -109,12 +109,12 @@ class SandboxService : Service() {
       createChannels(ctx)
       ctx.getSystemService(NotificationManager::class.java).notify(
         NOTIF_ID,
-        buildOngoingNotification(ctx, if (text.isNotEmpty()) text else "Yaver sandbox running"),
+        buildOngoingNotification(ctx, if (text.isNotEmpty()) text else "AwakePC sandbox running"),
       )
     }
 
     /** The foreground notification is both truthful and actionable: tapping its
-     * body returns to Yaver, while Stop ends the user-started hosting session. */
+     * body returns to AwakePC, while Stop ends the user-started hosting session. */
     private fun buildOngoingNotification(ctx: Context, text: String): Notification {
       val stop = PendingIntent.getService(
         ctx,
@@ -123,7 +123,7 @@ class SandboxService : Service() {
         PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
       )
       return NotificationCompat.Builder(ctx, CHANNEL_ID)
-        .setContentTitle("Yaver")
+        .setContentTitle("AwakePC")
         .setContentText(text)
         .setSmallIcon(ctx.applicationInfo.icon)
         .setOngoing(true)
@@ -233,7 +233,7 @@ class SandboxService : Service() {
     createChannel()
     startForeground(
       NOTIF_ID,
-      buildNotification(if (homeHost) "Hosting your assistant via relay" else "Yaver sandbox running"),
+      buildNotification(if (homeHost) "Hosting your assistant via relay" else "AwakePC sandbox running"),
     )
     acquireWakeLock()
 
@@ -399,7 +399,7 @@ class RemotelessTaskService : Service() {
   private var taskId = ""
   private var title = "Coding on this device"
   private var phase = "starting"
-  private val deadline = Runnable { finish("failed", "Background time limit reached before the task reported completion — open Yaver to continue or retry") }
+  private val deadline = Runnable { finish("failed", "Background time limit reached before the task reported completion — open AwakePC to continue or retry") }
 
   override fun onBind(intent: Intent?): IBinder? = null
 

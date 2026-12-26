@@ -47,7 +47,7 @@ export function parseRenderLink(raw: string, source: RenderIntentSource = "deepl
   const firstPathPart = path.split("/").filter(Boolean)[0] || "";
 
   const isYaverScheme = scheme === "yaver";
-  const isYaverWeb = scheme === "https" && host === "yaver.io";
+  const isYaverWeb = scheme === "https" && host === "awakepc.com";
 
   if (!isYaverScheme && !isYaverWeb) return null;
 

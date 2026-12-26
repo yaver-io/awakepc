@@ -98,7 +98,7 @@ class Launcher {
 
   async open(id) {
     const program = PROGRAMS.find((item) => item.id === id);
-    if (!program) return { ok: false, error: "Yaver does not know this program." };
+    if (!program) return { ok: false, error: "AwakePC does not know this program." };
     const way = this.find(id);
     if (!way) return { ok: false, error: `${program.name} is not installed on this PC.` };
     try {

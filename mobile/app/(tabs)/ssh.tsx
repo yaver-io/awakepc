@@ -60,11 +60,11 @@ export default function SSHHomeScreen() {
           style={[styles.launch, {backgroundColor:c.bgCard,borderColor:c.border}]}>
           <Ionicons name="terminal-outline" size={22} color={c.accent} />
           <View style={{flex:1}}><Text style={[styles.launchTitle,{color:c.textPrimary}]}>Connect with SSH</Text>
-            <Text style={[styles.launchDetail,{color:c.textMuted}]}>Your tmux panes · no Yaver sign-in required</Text></View>
+            <Text style={[styles.launchDetail,{color:c.textMuted}]}>Your tmux panes · no AwakePC sign-in required</Text></View>
           <Ionicons name="chevron-forward" size={20} color={c.textMuted} />
         </Pressable>
         <Pressable accessibilityRole="button" accessibilityState={{expanded:showAgent}} onPress={()=>setShowAgent(!showAgent)} style={styles.section}>
-          <Text style={{color:c.textMuted}}>Yaver agent terminals {showAgent ? "⌃" : "⌄"}</Text>
+          <Text style={{color:c.textMuted}}>AwakePC agent terminals {showAgent ? "⌃" : "⌄"}</Text>
         </Pressable>
         {showAgent && <>
         <RemoteBoxBanner disableTap />

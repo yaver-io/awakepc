@@ -25,8 +25,8 @@ export function describeBoxlessCredential(status: BoxlessCredentialStatus): stri
       switch (status.source.kind) {
         case "local-secure-store": return `Saved on this ${status.source.device}`;
         case "mobile-handoff": return "Provided by your phone (temporary)";
-        case "remote-vault": return "Provided by the selected Yaver machine";
-        case "managed-gateway": return "Yaver managed gateway";
+        case "remote-vault": return "Provided by the selected AwakePC machine";
+        case "managed-gateway": return "AwakePC managed gateway";
       }
     case "missing": return "DeepSeek access is not configured";
     case "expired": return "The phone handoff expired; approve a new one";

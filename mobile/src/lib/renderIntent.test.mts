@@ -20,7 +20,7 @@ test("parses yaver render link", () => {
 });
 
 test("parses universal render link", () => {
-  assert.deepEqual(parseRenderLink("https://yaver.io/render/sfmg?mode=hermes"), {
+  assert.deepEqual(parseRenderLink("https://awakepc.com/render/sfmg?mode=hermes"), {
     kind: "render",
     intent: {
       project: "sfmg",

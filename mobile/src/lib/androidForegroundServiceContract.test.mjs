@@ -23,7 +23,7 @@ assert.doesNotMatch(releaseManifest, /SandboxService[^\n]*tools:node="remove"/,
   "the Play-review build must contain the user-facing phone-host service it declares");
 
 assert.match(service, /\.setContentIntent\(openTaskIntent\(ctx, null\)\)/,
-  "the ongoing sandbox notification must return the user to Yaver");
+  "the ongoing sandbox notification must return the user to AwakePC");
 assert.match(service, /NotificationCompat\.Action\([^\n]+"Stop"/,
   "the ongoing sandbox notification must let the user stop the service directly");
 assert.match(service, /private fun onAgentExited\(/,

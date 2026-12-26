@@ -402,7 +402,7 @@ export interface Device {
    * Concrete IPs/URLs remain in lanIps/publicEndpoints/relay config.
    */
   connectionPreferences?: DeviceConnectionPreference[];
-  /** broad role of the node in Yaver scheduling */
+  /** broad role of the node in AwakePC scheduling */
   deviceClass?: "desktop" | "edge-mobile" | "server";
   /** edge/mobile capability hints for placement */
   edgeProfile?: {
@@ -1902,7 +1902,7 @@ export function DeviceProvider({ children }: { children: React.ReactNode }) {
       if (!token) throw new Error("Not signed in");
       // A runner change clears a stale cross-runner model. Do not persist a
       // binary-baked guess here: the live Convex-backed agent catalogue owns
-      // the Yaver default. Callers still pass a model when the user explicitly
+      // the AwakePC default. Callers still pass a model when the user explicitly
       // picked one.
       const previousRunner = primaryRunnerByDevice;
       const previousModel = primaryModelByDevice;
@@ -1915,7 +1915,7 @@ export function DeviceProvider({ children }: { children: React.ReactNode }) {
       let resolvedModel: string | null | undefined = model;
       if (resolvedModel === undefined && runnerChanged && runnerId) {
         resolvedModel = null;
-        appLog("info", `[settings] runner changed → ${runnerId}; using live Yaver model default`);
+        appLog("info", `[settings] runner changed → ${runnerId}; using live AwakePC model default`);
       }
       let resolvedReasoningEffort = reasoningEffort;
       if (!runnerId || String(runnerId).toLowerCase() !== "codex") {
@@ -3510,7 +3510,7 @@ export function DeviceProvider({ children }: { children: React.ReactNode }) {
         quicClient.agentAuthExpired = false;
         setAgentAuthExpired(false);
         clearDeviceUnreachable(device.id);
-        appLog("info", `Recovered bootstrap-mode Yaver auth for ${device.name} via cached /info`);
+        appLog("info", `Recovered bootstrap-mode AwakePC auth for ${device.name} via cached /info`);
         setTimeout(() => refreshDevices(), 1200);
         return { ok: true, targetUrl: ("host" in out && out.host) || primaryUrl };
       }
@@ -3536,7 +3536,7 @@ export function DeviceProvider({ children }: { children: React.ReactNode }) {
           quicClient.agentAuthExpired = false;
           setAgentAuthExpired(false);
           clearDeviceUnreachable(device.id);
-          appLog("info", `Recovered bootstrap-mode Yaver auth for ${device.name} via ${targetUrl}`);
+          appLog("info", `Recovered bootstrap-mode AwakePC auth for ${device.name} via ${targetUrl}`);
           setTimeout(() => refreshDevices(), 1200);
           return { ok: true, targetUrl: ("host" in out && out.host) || targetUrl };
         }
@@ -3582,7 +3582,7 @@ export function DeviceProvider({ children }: { children: React.ReactNode }) {
     // every transport candidate just times out. Before giving up,
     // delegate a regular SSH recovery to an online peer: ask the
     // currently-connected agent to `yaver ssh <target>` into the box and
-    // restart Yaver (the watchdog peer-recovery path). That ssh now
+    // restart AwakePC (the watchdog peer-recovery path). That ssh now
     // resolves the box's reachable LAN/tunnel route, so a phone — which
     // can't ssh itself — gets the "regular ssh" recovery for free. Once
     // the box heartbeats again we fall straight through to the normal
@@ -3644,7 +3644,7 @@ export function DeviceProvider({ children }: { children: React.ReactNode }) {
         quicClient.agentAuthExpired = false;
         setAgentAuthExpired(false);
         clearDeviceUnreachable(device.id);
-        appLog("info", `Recovered bootstrap-mode Yaver auth for ${device.name} via owner claim`);
+        appLog("info", `Recovered bootstrap-mode AwakePC auth for ${device.name} via owner claim`);
         setTimeout(() => refreshDevices(), 800);
         return { ok: true, targetUrl: claimed.host };
       }
@@ -3842,7 +3842,7 @@ export function DeviceProvider({ children }: { children: React.ReactNode }) {
   // recovery.
   const autoRecoveryFailRef = useRef<Map<string, number>>(new Map());
   const AUTO_RECOVERY_MAX_FAILS = 2;
-  // Set of device IDs we've already nagged about Yaver auth this
+  // Set of device IDs we've already nagged about AwakePC auth this
   // session. Cleared on logout / app restart. Prevents the auto-
   // guide Alert from re-firing on every 30s heartbeat poll.
   const guideShownRef = useRef<Set<string>>(new Set());
@@ -3903,7 +3903,7 @@ export function DeviceProvider({ children }: { children: React.ReactNode }) {
         setLastError(`Auth recovery failed for ${activeDevice.name}: ${msg}. Sign in again from Settings or pick another device.`);
         // Auto-guide the user to the per-device Recovery UI in Device
         // Details. The auto-recovery loop above tried silently; if it
-        // failed, the user needs the in-Modal "Recover Yaver Auth"
+        // failed, the user needs the in-Modal "Recover AwakePC Auth"
         // button (which uses the smart dispatcher and surfaces the
         // detailed error). Only prompt once per device per session
         // — guideShownRef prevents Alert spam if the polling loop
@@ -3914,7 +3914,7 @@ export function DeviceProvider({ children }: { children: React.ReactNode }) {
           setTimeout(() => {
             if (cancelled) return;
             Alert.alert(
-              `${dev.name} needs Yaver auth`,
+              `${dev.name} needs AwakePC auth`,
               `The agent's session expired and the auto-recovery couldn't refresh it. Open the device details to run a manual recover, or dismiss to handle later.\n\n${appTag()}`,
               [
                 { text: "Later", style: "cancel" },

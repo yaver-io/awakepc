@@ -2,7 +2,7 @@ import Foundation
 
 /// Minimal Server-Sent Events reader for native panes that want to
 /// surface streaming build progress (Hermes bundle compile, expo
-/// bundling, etc.) inside Yaver's bottom-sheet UIs without spinning
+/// bundling, etc.) inside AwakePC's bottom-sheet UIs without spinning
 /// up a full React-Native subview.
 ///
 /// The agent's /dev/events endpoint emits JSON-encoded frames in

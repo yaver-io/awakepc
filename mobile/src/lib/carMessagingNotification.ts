@@ -33,7 +33,7 @@ export interface CarConversationMessage {
 export interface CarConversation {
   /** Stable id so replies land back in the same thread / box. */
   conversationId: string;
-  /** Display name of the contact — the agent / the box. e.g. "Yaver · magara". */
+  /** Display name of the contact — the agent / the box. e.g. "AwakePC · magara". */
   contactName: string;
   messages: CarConversationMessage[];
 }

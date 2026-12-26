@@ -44,7 +44,7 @@ object MachineRegistry {
             if (resp.code == 401 || resp.code == 403) throw AgentError("Your TV session expired — sign in again.")
             if (!resp.isSuccessful) throw AgentError("Couldn't load your machines (${resp.code}).")
             val obj = runCatching { JSONObject(text) }.getOrNull()
-                ?: throw AgentError("Yaver returned no device list.")
+                ?: throw AgentError("AwakePC returned no device list.")
             val devices = obj.optJSONArray("devices") ?: JSONArray()
             (0 until devices.length()).mapNotNull { i ->
                 val d = devices.optJSONObject(i) ?: return@mapNotNull null

@@ -249,7 +249,7 @@ export function NetCaptureSection({ device }: { device: Device }) {
 
           {/* connector-box one-tap connect */}
           <View style={{ borderTopWidth: 1, borderTopColor: c.divider, paddingTop: 8, gap: 6 }}>
-            <Text style={{ color: c.textMuted, fontSize: 10 }}>MACHINE CONNECT (Yaver box)</Text>
+            <Text style={{ color: c.textMuted, fontSize: 10 }}>MACHINE CONNECT (AwakePC box)</Text>
             <View style={{ flexDirection: "row", gap: 6 }}>
               <TextInput value={boxControl} onChangeText={setBoxControl} editable={!boxBusy} placeholder="box 192.168.4.1:8347" placeholderTextColor={c.textMuted} style={[inputStyle, { flex: 1 }]} autoCapitalize="none" />
               <TextInput value={boxUnit} onChangeText={setBoxUnit} editable={!boxBusy} placeholder="unit" placeholderTextColor={c.textMuted} style={[inputStyle, { width: 56 }]} keyboardType="number-pad" />

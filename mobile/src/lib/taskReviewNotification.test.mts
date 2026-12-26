@@ -29,7 +29,7 @@ test("notification copy leads with the semantic reply and removes markdown noise
     taskTitle: "Fix task replies",
     assistantText: "## Update\n\nI fixed the **message lane** and verified it.\n\n```sh\nnpm test\n```",
   }), {
-    title: "Yaver replied",
+    title: "AwakePC replied",
     body: "Update I fixed the message lane and verified it.",
   });
   assert.equal(taskReplyNotificationCopy({

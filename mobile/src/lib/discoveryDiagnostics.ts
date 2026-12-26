@@ -12,7 +12,7 @@
 // the failure into the concrete layers a user can act on:
 //
 //   1. reachable     — can we even talk to the agent?            (/health, no auth)
-//   2. agentSignedIn — is the agent itself signed in to Yaver?   (/auth/status, no auth)
+//   2. agentSignedIn — is the agent itself signed in to AwakePC?   (/auth/status, no auth)
 //   3. authorized    — is THIS phone's session accepted?         (/info, auth)
 //   4. runnerOAuth   — is an AI agent (Claude/Codex) authorized? (/runner-auth/status, auth)
 //   5. filesystem    — does the project scan actually settle?    (/projects/mobile, auth)
@@ -98,7 +98,7 @@ async function timedFetch(
 function initialChecks(): DiagnosticCheck[] {
   return [
     { id: "reachable", label: "Device reachable", status: "pending" },
-    { id: "agentSignedIn", label: "Agent signed in to Yaver", status: "pending" },
+    { id: "agentSignedIn", label: "Agent signed in to AwakePC", status: "pending" },
     { id: "authorized", label: "This phone authorized", status: "pending" },
     { id: "runnerOAuth", label: "AI agent sign-in (OAuth)", status: "pending" },
     { id: "filesystem", label: "Project scan & file access", status: "pending" },
@@ -171,7 +171,7 @@ export async function runDiscoveryDiagnostics(
       remediation: [
         "Make sure your phone and the dev machine are on the same Wi-Fi — or that a relay is configured for remote/cellular access.",
         `On the dev machine, confirm the agent is running: \`yaver serve\` (verify with \`yaver status\`).`,
-        "On cellular, Yaver uses the relay — check the relay server is up and the password matches.",
+        "On cellular, AwakePC uses the relay — check the relay server is up and the password matches.",
         "Tap Open Devices to re-pick or re-pair this device.",
       ],
       action: { kind: "openDevices", label: "Open Devices" },
@@ -184,7 +184,7 @@ export async function runDiscoveryDiagnostics(
   }
 
   // ── 2. agentSignedIn ───────────────────────────────────────────────
-  // Public endpoint: does the agent itself hold a valid Yaver token? This
+  // Public endpoint: does the agent itself hold a valid AwakePC token? This
   // is the most fundamental auth cause — if the agent isn't signed in, the
   // phone's /info call will 401 too, but the fix is on the dev box.
   set("agentSignedIn", { status: "running" });
@@ -193,7 +193,7 @@ export async function runDiscoveryDiagnostics(
     if (r.ok) {
       const data = await r.json().catch(() => ({} as any));
       if (data?.authenticated === true) {
-        set("agentSignedIn", { status: "pass", detail: "The agent is signed in to your Yaver account." });
+        set("agentSignedIn", { status: "pass", detail: "The agent is signed in to your AwakePC account." });
       } else {
         const reason =
           data?.reason === "revoked"
@@ -207,7 +207,7 @@ export async function runDiscoveryDiagnostics(
           remediation: [
             `Open a terminal on ${host} (or \`yaver ssh ${shortHost(host)}\`).`,
             "Run `yaver auth` and finish the browser sign-in — or `yaver auth --headless` over SSH.",
-            "Sign in with the SAME Yaver account you use on this phone.",
+            "Sign in with the SAME AwakePC account you use on this phone.",
             "Come back and tap Run again.",
           ],
           action: { kind: "reauth", label: "Account settings" },
@@ -235,7 +235,7 @@ export async function runDiscoveryDiagnostics(
         status: "fail",
         detail: `You're connected, but the agent rejected this phone's session (HTTP ${r.status}). Not authorized on ${host}.`,
         remediation: [
-          "Make sure this phone is signed in to the same Yaver account as the dev machine.",
+          "Make sure this phone is signed in to the same AwakePC account as the dev machine.",
           "If you recently rotated your token, sign out and back in here (Settings → Account) so a fresh token is issued.",
           `Confirm this phone is paired: on ${host} run \`yaver devices\` and check it's listed.`,
           "Then tap Run again.",
@@ -332,9 +332,9 @@ export async function runDiscoveryDiagnostics(
       const someFound = lastProjects > 0;
       set("filesystem", {
         status: someFound ? "warn" : "fail",
-        detail: `The agent couldn't read ${permDenied} folder${permDenied === 1 ? "" : "s"} on ${host}${someFound ? ` (found ${lastProjects} project${lastProjects === 1 ? "" : "s"} anyway)` : ""}. On macOS this means the Yaver agent lacks Full Disk Access.`,
+        detail: `The agent couldn't read ${permDenied} folder${permDenied === 1 ? "" : "s"} on ${host}${someFound ? ` (found ${lastProjects} project${lastProjects === 1 ? "" : "s"} anyway)` : ""}. On macOS this means the AwakePC agent lacks Full Disk Access.`,
         remediation: [
-          "macOS: System Settings → Privacy & Security → Full Disk Access → enable the Yaver agent (add it if it's not listed).",
+          "macOS: System Settings → Privacy & Security → Full Disk Access → enable the AwakePC agent (add it if it's not listed).",
           `Then restart the agent on ${host}: stop it, and \`yaver serve\`.`,
           "Tap Rescan — the protected folders (including your projects) will now be readable.",
         ],
@@ -365,7 +365,7 @@ export async function runDiscoveryDiagnostics(
         status: "warn",
         detail: `The scan finished but found no mobile projects on ${host}.`,
         remediation: [
-          "Yaver scans your home dir plus ~/Workspace, ~/Projects, ~/Code, ~/src, ~/work, ~/dev (up to 7 levels deep).",
+          "AwakePC scans your home dir plus ~/Workspace, ~/Projects, ~/Code, ~/src, ~/work, ~/dev (up to 7 levels deep).",
           "Make sure your app lives under one of those and has a package.json (Expo/React Native), pubspec.yaml (Flutter), or Package.swift (native).",
           "A project must be a git repo OR sit directly under a known workspace root to be detected.",
           "Then tap Rescan.",
@@ -377,7 +377,7 @@ export async function runDiscoveryDiagnostics(
         status: "fail",
         detail: `The project scan on ${host} didn't settle in ${Math.round(scanBudgetMs / 1000)}s — it's stuck or the agent can't read your files.`,
         remediation: [
-          "macOS: grant the Yaver agent Full Disk Access (System Settings → Privacy & Security → Full Disk Access), then restart it. Without it, the home-directory walk silently stalls on protected folders.",
+          "macOS: grant the AwakePC agent Full Disk Access (System Settings → Privacy & Security → Full Disk Access), then restart it. Without it, the home-directory walk silently stalls on protected folders.",
           `Restart the agent on ${host}: stop it, then \`yaver serve\`.`,
           "If your home directory is huge, keep projects under ~/Workspace so the scan stays fast.",
           "Then tap Rescan.",

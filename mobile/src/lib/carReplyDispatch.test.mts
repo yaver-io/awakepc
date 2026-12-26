@@ -225,7 +225,7 @@ test("runtime turn path sends safe replies to the shared remote queue", async ()
         ok: true,
         turnId: "rq_1",
         state: "ready_to_test",
-        spoken: "Done. You can test it in Yaver mobile.",
+        spoken: "Done. You can test it in AwakePC mobile.",
       };
     },
     sessionChoiceGate: new SessionChoiceGate(),
@@ -235,7 +235,7 @@ test("runtime turn path sends safe replies to the shared remote queue", async ()
   });
 
   assert.equal(d.outcome, "runtime-turn");
-  assert.equal(d.reply, "Done. You can test it in Yaver mobile.");
+  assert.equal(d.reply, "Done. You can test it in AwakePC mobile.");
   assert.deepEqual(dispatched, []);
   assert.equal(calls.length, 1);
   assert.equal(calls[0].surface.class, "car-audio");

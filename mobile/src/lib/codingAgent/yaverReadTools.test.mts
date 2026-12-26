@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 
 import { makeYaverReadOnlyCodingTools } from "./yaverReadTools.ts";
 
-test("makeYaverReadOnlyCodingTools exposes Yaver tools as read-only coding tools", async () => {
+test("makeYaverReadOnlyCodingTools exposes AwakePC tools as read-only coding tools", async () => {
   const tools = makeYaverReadOnlyCodingTools({
     devices: () => [{ id: "dev-1", name: "Snowball", online: true, needsAuth: false } as any],
     primaryDeviceId: () => "dev-1",

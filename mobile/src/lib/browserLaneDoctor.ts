@@ -45,10 +45,10 @@ function safeProbeFailureDetail(status: number, body: unknown): string {
 }
 
 function probeTransportRemedy(status?: number): string {
-  if (status === 401 || status === 403) return "Reconnect this machine so Yaver refreshes the agent token and relay credential, then retry.";
+  if (status === 401 || status === 403) return "Reconnect this machine so AwakePC refreshes the agent token and relay credential, then retry.";
   if (status === 429) return "The relay refused the probe because its request or bandwidth budget is exhausted; wait for the named limit to reset or use a direct connection.";
   if (status === 502 || status === 503 || status === 504) return "The relay could not complete the request to the agent. Reconnect the machine, then retry the same preview.";
-  return "Reconnect the machine and retry. Keep Logs open so Yaver can report the exact failed stage.";
+  return "Reconnect the machine and retry. Keep Logs open so AwakePC can report the exact failed stage.";
 }
 
 export interface BrowserClientProbe {
@@ -85,7 +85,7 @@ export function reconcileBrowserLaneProbe(
     ok: false,
     stage: "client-render",
     detail: `The box rendered locally, but this device reports ${reason} (${clientDetail}).`,
-    remedy: "The phone did not receive or execute the complete browser bundle. Retry the preview; if a script keeps failing, open Logs and use Fix in Yaver.",
+    remedy: "The phone did not receive or execute the complete browser bundle. Retry the preview; if a script keeps failing, open Logs and use Fix in AwakePC.",
   };
 }
 
@@ -206,7 +206,7 @@ export async function doctorBrowserLane(
         httpStatus: res.status,
         elapsedMs: Date.now() - startedAt,
         detail: "The browser-lane doctor returned a response without a structured stage.",
-        remedy: "Update the Yaver agent, then retry the preview.",
+        remedy: "Update the AwakePC agent, then retry the preview.",
       };
     }
     return body as BrowserLaneProbeResult;

@@ -2,7 +2,7 @@
  * dogfoodCapture — JS side of the YaverDogfood native screenshot auto-catch.
  *
  * The special part of the dogfood loop: when dogfood mode is on, every time the
- * user takes a screenshot anywhere in Yaver, the native module re-renders the
+ * user takes a screenshot anywhere in AwakePC, the native module re-renders the
  * key window to a JPEG and emits `onDogfoodScreenshot`. The Dogfood thread
  * subscribes here to stage that shot for annotation + prompt + dispatch.
  *

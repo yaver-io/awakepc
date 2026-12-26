@@ -1,7 +1,7 @@
 "use strict";
 
 // Native, local diagnostics for the desktop shell. This deliberately does not
-// depend on the web dashboard or the Yaver agent being reachable: an agent
+// depend on the web dashboard or the AwakePC agent being reachable: an agent
 // outage is precisely when the desktop GUI must still explain what is wrong.
 
 const fs = require("node:fs");
@@ -9,6 +9,7 @@ const os = require("node:os");
 const path = require("node:path");
 const { execFile } = require("node:child_process");
 
+// Existing Windows rules carry this group name; it is compared, so it keeps the old name.
 const FIREWALL_GROUP = "Yaver Private Access";
 
 function runFile(file, args, { timeout = 5000, env = process.env } = {}) {
@@ -126,11 +127,11 @@ function windowsFirewallRepairScript(agentPath) {
   return [
     "$ErrorActionPreference='Stop'",
     `$agent=${executable}`,
-    "if (-not (Test-Path -LiteralPath $agent -PathType Leaf)) { throw 'Yaver agent executable not found' }",
+    "if (-not (Test-Path -LiteralPath $agent -PathType Leaf)) { throw 'AwakePC agent executable not found' }",
     `$old=@(Get-NetFirewallRule -Group '${FIREWALL_GROUP}' -ErrorAction SilentlyContinue)`,
     "$old | Remove-NetFirewallRule -ErrorAction Stop",
-    `New-NetFirewallRule -Name 'Yaver-Agent-TCP' -DisplayName 'Yaver agent (private TCP)' -Group '${FIREWALL_GROUP}' -Direction Inbound -Action Allow -Enabled True -Profile Private,Domain -RemoteAddress LocalSubnet,100.64.0.0/10 -Protocol TCP -LocalPort 18080,18443 -Program $agent | Out-Null`,
-    `New-NetFirewallRule -Name 'Yaver-Agent-UDP' -DisplayName 'Yaver agent (private UDP)' -Group '${FIREWALL_GROUP}' -Direction Inbound -Action Allow -Enabled True -Profile Private,Domain -RemoteAddress LocalSubnet,100.64.0.0/10 -Protocol UDP -LocalPort 4433 -Program $agent | Out-Null`,
+    `New-NetFirewallRule -Name 'Yaver-Agent-TCP' -DisplayName 'AwakePC agent (private TCP)' -Group '${FIREWALL_GROUP}' -Direction Inbound -Action Allow -Enabled True -Profile Private,Domain -RemoteAddress LocalSubnet,100.64.0.0/10 -Protocol TCP -LocalPort 18080,18443 -Program $agent | Out-Null`,
+    `New-NetFirewallRule -Name 'Yaver-Agent-UDP' -DisplayName 'AwakePC agent (private UDP)' -Group '${FIREWALL_GROUP}' -Direction Inbound -Action Allow -Enabled True -Profile Private,Domain -RemoteAddress LocalSubnet,100.64.0.0/10 -Protocol UDP -LocalPort 4433 -Program $agent | Out-Null`,
   ].join(";");
 }
 
@@ -152,7 +153,7 @@ async function unixFirewallCheck(platform, run = runFile) {
     if (!result.ok) return { status: "info", detail: "macOS Application Firewall state could not be read. A probe from another device is still the decisive inbound test." };
     const enabled = /enabled|state\s*=\s*1/i.test(result.stdout);
     return enabled
-      ? { status: "info", detail: "macOS Application Firewall is enabled. Signed-app policy is only inventory; another device must operation-probe the Yaver port.", fix: { id: "macos-firewall-settings", label: "Open firewall" } }
+      ? { status: "info", detail: "macOS Application Firewall is enabled. Signed-app policy is only inventory; another device must operation-probe the AwakePC port.", fix: { id: "macos-firewall-settings", label: "Open firewall" } }
       : { status: "pass", detail: "macOS Application Firewall reports disabled. Agent authentication still applies; remote reachability remains operation-probed." };
   }
   if (platform !== "linux") return null;
@@ -162,7 +163,7 @@ async function unixFirewallCheck(platform, run = runFile) {
   }
   const firewalld = await run("firewall-cmd", ["--state"], { timeout: 5000 });
   if (firewalld.ok && /running/i.test(firewalld.stdout)) {
-    return { status: "warn", detail: "firewalld is running. Zone assignment and a peer-side operation probe must confirm whether Yaver is reachable." };
+    return { status: "warn", detail: "firewalld is running. Zone assignment and a peer-side operation probe must confirm whether AwakePC is reachable." };
   }
   return { status: "info", detail: "No active ufw/firewalld frontend was detected. nftables or provider policy may still filter inbound traffic, so a peer-side operation probe remains required." };
 }
@@ -183,7 +184,7 @@ async function runDesktopConnectivityDiagnostics({
   const health = typeof probeAgent === "function" ? await probeAgent() : { ok: false };
   checks.push({
     id: "desktop-agent",
-    name: "Local Yaver agent",
+    name: "Local AwakePC agent",
     status: clientOnly ? "info" : health?.ok ? "pass" : "fail",
     detail: clientOnly
       ? "This Store build is a client surface and cannot host the local agent. Install the signed direct desktop build to make this computer remotely discoverable."
@@ -243,11 +244,11 @@ async function runDesktopConnectivityDiagnostics({
     const posture = await windowsPosture(agentPath, run);
     checks.push({
       id: "windows-firewall",
-      name: "Windows Firewall — Yaver private access",
+      name: "Windows Firewall — AwakePC private access",
       status: posture.firewall?.ok ? "pass" : "warn",
       detail: posture.firewall?.ok
         ? "Program-scoped inbound rules are enabled for Private/Domain networks only; Public profile is excluded."
-        : "The exact Yaver private-access rules were not verified. The repair requests UAC and allows only the Yaver agent on Private/Domain networks from LocalSubnet and 100.64.0.0/10.",
+        : "The exact AwakePC private-access rules were not verified. The repair requests UAC and allows only the AwakePC agent on Private/Domain networks from LocalSubnet and 100.64.0.0/10.",
       fix: posture.firewall?.ok ? undefined : { id: "windows-firewall", label: "Try firewall fix" },
       aiEligible: !posture.firewall?.ok,
     });
@@ -257,7 +258,7 @@ async function runDesktopConnectivityDiagnostics({
       status: posture.rdp?.enabled && posture.rdp?.listening ? "pass" : "warn",
       detail: posture.rdp?.enabled && posture.rdp?.listening
         ? "Windows Remote Desktop is enabled and TCP 3389 is listening. Reachability over Tailscale still must be probed from the controller."
-        : "Windows Remote Desktop is not proven enabled and listening. Yaver will not enable RDP or create a broad 3389 rule without the local owner's explicit Windows consent.",
+        : "Windows Remote Desktop is not proven enabled and listening. AwakePC will not enable RDP or create a broad 3389 rule without the local owner's explicit Windows consent.",
       fix: posture.rdp?.enabled && posture.rdp?.listening ? undefined : { id: "windows-rdp-settings", label: "Open RDP settings" },
       aiEligible: !(posture.rdp?.enabled && posture.rdp?.listening),
     });
@@ -280,7 +281,7 @@ async function runDesktopConnectivityDiagnostics({
 
 async function repairWindowsFirewall(agentPath, run = runFile) {
   if (!agentPath || !path.win32.isAbsolute(agentPath)) {
-    return { ok: false, error: "The exact Yaver agent executable could not be resolved; no firewall rule was changed." };
+    return { ok: false, error: "The exact AwakePC agent executable could not be resolved; no firewall rule was changed." };
   }
   const encoded = Buffer.from(windowsFirewallRepairScript(agentPath), "utf16le").toString("base64");
   const launcher = [

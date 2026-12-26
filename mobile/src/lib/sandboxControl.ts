@@ -124,7 +124,7 @@ export async function startSandbox(token: string): Promise<LocalBoxProbe> {
     await delay(500);
   }
   // Do NOT throw if the loopback HTTP hasn't bound yet. Native.start() succeeded,
-  // the foreground service is up, and the "Yaver sandbox running" notification is
+  // the foreground service is up, and the "AwakePC sandbox running" notification is
   // posted — so Start has succeeded from the user's POV. The agent can still be
   // warming up (proot rootfs init) past this window; the status refresh in the UI
   // and the device picker reflect reachability when it lands. Failing here just

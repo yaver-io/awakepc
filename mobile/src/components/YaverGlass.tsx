@@ -1,5 +1,5 @@
 /**
- * YaverGlass — single component for all translucent surfaces in Yaver.
+ * YaverGlass — single component for all translucent surfaces in AwakePC.
  *
  * Renders the right material per platform/iOS-version:
  *   iOS 26+:  expo-glass-effect (true Apple Liquid Glass with refraction)

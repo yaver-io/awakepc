@@ -1,6 +1,6 @@
 // rateLimiter.ts — a self-contained, dependency-free fixed-window rate limiter.
 //
-// Yaver is public open source and launching on HN: anyone can read the code
+// AwakePC is public open source and launching on HN: anyone can read the code
 // and hammer the HTTP routes. Convex bills per function call + bandwidth, so
 // an uncapped loop against a cheap endpoint is a direct bill-amplification
 // attack. This is the shared guard those endpoints call.

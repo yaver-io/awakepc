@@ -1,4 +1,4 @@
-// YaverWorkspace — i3-style tile container for the Yaver mobile app.
+// YaverWorkspace — i3-style tile container for the AwakePC mobile app.
 // Hosts N panes (1–6) in a fixed grid layout chosen at mount time.
 //
 // V1 design (intentionally minimal so it ships fast and doesn't break

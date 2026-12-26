@@ -46,7 +46,7 @@ test("device_mismatch stops the ladder immediately with the named remedy", () =>
     repairAttemptedThisStreak: false,
   });
   assert.equal(plan.action, "stop-terminal");
-  assert.match((plan as any).message, /different Yaver account/);
+  assert.match((plan as any).message, /different AwakePC account/);
   assert.match((plan as any).message, /yaver auth/);
 });
 

@@ -115,47 +115,13 @@ export const createOrUpdate = internalMutation({
   },
 });
 
-// listForUser is the dashboard read. We look up the caller's
-// managedRelay password, hash it, and return any pending claims that
-// match. Empty list when the user has no managedRelay or no claims.
+// Claims were matched by the password of a hosted relay. That product is gone, so nobody can own
+// one: the list is empty. Kept because installed phone apps still ask for it.
 export const listForUser = query({
   args: { tokenHash: v.string() },
   handler: async (ctx, args) => {
-    const session = await validateSessionInternal(ctx, args.tokenHash);
-    if (!session) return { items: [] };
-
-    const relay = await ctx.db
-      .query("managedRelays")
-      .withIndex("by_user", (q) => q.eq("userId", session.user._id))
-      .first();
-    if (!relay || !relay.password) return { items: [] };
-
-    const passwordHash = await sha256Hex(relay.password);
-    const items = await ctx.db
-      .query("pendingDeviceClaims")
-      .withIndex("by_relayPasswordHash", (q) => q.eq("relayPasswordHash", passwordHash))
-      .collect();
-
-    // Drop anything past the stale window — the cron sweep is best-effort,
-    // and we don't want the UI to ever surface a 36h-old "pending" row.
-    const cutoff = Date.now() - STALE_PENDING_MS;
-    return {
-      items: items
-        .filter((row) => row.lastSeenAt >= cutoff)
-        .map((row) => ({
-          id: row._id,
-          deviceId: row.deviceId,
-          hardwareId: row.hardwareId,
-          name: row.name,
-          platform: row.platform,
-          quicHost: undefined,
-          quicPort: row.quicPort,
-          firstSeenAt: row.firstSeenAt,
-          lastSeenAt: row.lastSeenAt,
-          relayLabel: row.relayLabel,
-        }))
-        .sort((a, b) => b.lastSeenAt - a.lastSeenAt),
-    };
+    await validateSessionInternal(ctx, args.tokenHash);
+    return { items: [] };
   },
 });
 
@@ -164,88 +130,11 @@ export const listForUser = query({
 // devices row owned by the user. Then deletes the pending row so the
 // dashboard list cleans up immediately.
 export const claim = mutation({
-  args: {
-    tokenHash: v.string(),
-    deviceId: v.string(),
-    // Optional override for the device name — UI lets the user rename
-    // before claiming so a fleet of identical fresh installs gets sane
-    // labels right away. Falls back to the agent-supplied hostname.
-    name: v.optional(v.string()),
-  },
-  handler: async (ctx, args) => {
+  args: { tokenHash: v.string(), deviceId: v.string(), name: v.optional(v.string()) },
+  handler: async (ctx, args): Promise<{ ok: true; deviceId: string; alreadyOwned: boolean }> => {
     const session = await validateSessionInternal(ctx, args.tokenHash);
     if (!session) throw new Error("Unauthorized");
-
-    const pending = await ctx.db
-      .query("pendingDeviceClaims")
-      .withIndex("by_deviceId", (q) => q.eq("deviceId", args.deviceId))
-      .unique();
-    if (!pending) {
-      throw new Error("no pending claim for this deviceId");
-    }
-
-    const relay = await ctx.db
-      .query("managedRelays")
-      .withIndex("by_user", (q) => q.eq("userId", session.user._id))
-      .first();
-    if (!relay || !relay.password) {
-      throw new Error("no managed relay for this user — cannot validate ownership");
-    }
-    const passwordHash = await sha256Hex(relay.password);
-    if (passwordHash !== pending.relayPasswordHash) {
-      // Different relay password → caller is not the host whose box
-      // joined the relay. Treat as a 403, not a 404, so the UI can
-      // distinguish "wrong user" from "no such pending claim".
-      throw new Error("relay-password mismatch — this pending claim came in via a different relay");
-    }
-
-    // Devices row may have been created in parallel by /devices/bootstrap
-    // landing for the same triple. Idempotent: if already owned by this
-    // user, just clear the pending row and return.
-    const existing = await ctx.db
-      .query("devices")
-      .withIndex("by_deviceId", (q) => q.eq("deviceId", pending.deviceId))
-      .unique();
-    if (existing) {
-      if (existing.userId !== session.user._id) {
-        throw new Error("device already claimed by another user");
-      }
-      await ctx.db.delete(pending._id);
-      return { ok: true, deviceId: pending.deviceId, alreadyOwned: true };
-    }
-
-    const platform = ((): "macos" | "windows" | "linux" | "android" | "ios" => {
-      const p = (pending.platform || "").toLowerCase();
-      if (p === "macos" || p === "darwin") return "macos";
-      if (p === "windows") return "windows";
-      if (p === "android") return "android";
-      if (p === "ios") return "ios";
-      return "linux";
-    })();
-
-    const now = Date.now();
-    await ctx.db.insert("devices", {
-      userId: session.user._id,
-      deviceId: pending.deviceId,
-      name: args.name?.trim() || pending.name?.trim() || pending.deviceId.slice(0, 8),
-      platform,
-      publicKey: pending.publicKey,
-      quicHost: undefined,
-      quicPort: pending.quicPort || 18080,
-      isOnline: true,
-      // Critical: the box is in bootstrap mode the moment we claim it.
-      // The user's next action is to run owner-claim from the dashboard
-      // (which hits /auth/pair/owner-claim on the agent), so the row
-      // should land with needsAuth=true so the lifecycle derivation
-      // and existing reauth UI both kick in immediately.
-      needsAuth: true,
-      lastHeartbeat: now,
-      createdAt: now,
-      hardwareId: pending.hardwareId,
-    });
-
-    await ctx.db.delete(pending._id);
-    return { ok: true, deviceId: pending.deviceId, claimed: true };
+    throw new Error("no managed relay for this user — cannot validate ownership");
   },
 });
 

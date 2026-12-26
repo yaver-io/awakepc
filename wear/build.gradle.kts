@@ -1,4 +1,4 @@
-// Top-level build file for the standalone Yaver Wear OS app.
+// Top-level build file for the standalone AwakePC Wear OS app.
 //
 // Plugin versions are declared here with `apply false` and applied per-module
 // (see app/build.gradle.kts). They are pinned to a plausible, recent Wear-OS-

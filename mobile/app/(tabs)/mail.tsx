@@ -386,7 +386,7 @@ export default function MailScreen() {
           </View>
           <ScrollView contentContainerStyle={{ padding: 16 }}>
             <Text style={{ color: c.textPrimary, fontSize: 15, lineHeight: 22, marginBottom: 14 }}>
-              One-time setup. Yaver stores these credentials only on your Mac — never in the cloud.
+              One-time setup. AwakePC stores these credentials only on your Mac — never in the cloud.
             </Text>
 
             <Text style={[s.section, { color: c.textPrimary, marginTop: 4 }]}>Step 1 — Create OAuth credentials</Text>
@@ -402,7 +402,7 @@ export default function MailScreen() {
             </Pressable>
             <Text style={{ color: c.textMuted, fontSize: 12, marginTop: 8, lineHeight: 18 }}>
               {setupProvider === "gmail"
-                ? "→ Create Credentials → OAuth 2.0 Client ID\n→ Application type: Web application\n→ Name: Yaver\n→ Enable Gmail API (APIs & Services → Library)"
+                ? "→ Create Credentials → OAuth 2.0 Client ID\n→ Application type: Web application\n→ Name: AwakePC\n→ Enable Gmail API (APIs & Services → Library)"
                 : "→ App registrations → New registration\n→ Supported account types: Personal + Work\n→ Redirect URI type: Web"}
             </Text>
 

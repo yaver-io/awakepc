@@ -210,7 +210,7 @@ test("Dogfood can switch same-account devices and its Y stays outside the WebVie
   assert.match(attached, /injectedJavaScript=\{PREVIEW_READY_SCRIPT\}/,
     "attached Dogfood must use the shared first-paint probe instead of waiting for Expo HMR to finish loading");
   assert.match(attached, /readiness\?\.t === "yaver-rendered"/,
-    "the host loading state must end when the inner Yaver actually paints");
+    "the host loading state must end when the inner AwakePC actually paints");
   assert.match(attached, /DOGFOOD_WEBVIEW_RENDER_TIMEOUT/,
     "a WebView that never paints must become a named failure instead of an eternal loading overlay");
   assert.match(attached, /ATTACHED_RENDER_TIMEOUT_MS = 45_000/,
@@ -320,7 +320,7 @@ test("Dogfood Settings owns start, render, and durable session behavior", () => 
     "vibe-first preparation still opens a renderer without explicit intent");
 });
 
-test("Yaver Chat Only, Reload Only, and combined modes survive every handoff", () => {
+test("AwakePC Chat Only, Reload Only, and combined modes survive every handoff", () => {
   assert.match(gate, /getDogfoodUsageMode/);
   assert.match(gate, /setDogfoodUsageMode/);
   assert.match(gate, /"chat-only", "reload-only", "reload-and-chat"/);
@@ -346,7 +346,7 @@ test("Yaver Chat Only, Reload Only, and combined modes survive every handoff", (
     "Exit is an explicit menu action wired to the root runtime owner");
 });
 
-test("attached Dogfood does not offer its own Yaver dev server as a guest card", () => {
+test("attached Dogfood does not offer its own AwakePC dev server as a guest card", () => {
   assert.match(tasks, /isAttachedDogfoodWebRuntime\(\)/);
   assert.match(tasks, /useDogfoodOverlay\(\)/,
     "native Tasks must read the root Dogfood lifecycle instead of relying on a WebView-local sentinel");
@@ -371,15 +371,15 @@ test("every browser guest owns one shared Y entry surface", () => {
     "the Y must be dismissible from inside itself");
 });
 
-test("attached Dogfood hides only its Yaver checkout and leaves other projects launchable", () => {
+test("attached Dogfood hides only its AwakePC checkout and leaves other projects launchable", () => {
   assert.match(attached, /DOGFOOD_CHECKOUT_KEY/,
-    "the outer host does not tell the inner app which verified checkout is Yaver");
+    "the outer host does not tell the inner app which verified checkout is AwakePC");
   assert.match(projects, /attachedDogfoodCheckout\(\)/);
   assert.match(projects, /isPathInsideAttachedDogfoodCheckout/);
   assert.match(projects, /merged\.filter/,
-    "the attached Yaver checkout is removed from the launchable Projects inventory");
+    "the attached AwakePC checkout is removed from the launchable Projects inventory");
   assert.match(projects, /!devServerBelongsToAttachedDogfoodCheckout/,
-    "the running Yaver server must not crowd the Projects screen in Dogfood mode");
+    "the running AwakePC server must not crowd the Projects screen in Dogfood mode");
   assert.doesNotMatch(projects, /project\.name.*[Yy]aver/,
     "Dogfood filtering must use the verified path boundary, not a project-name guess");
 });
@@ -432,7 +432,7 @@ test("Dogfood exposes framework-aware Browser, Hermes, and WebRTC lanes after ch
   assert.ok(gate.indexOf('key={step.key}') < gate.indexOf('accessibilityLabel="Runtime lane choices"'),
     "runtime lane must follow machine, runner, and checkout readiness rows");
   assert.match(gate, /<DogfoodLanePicker/,
-    "lane labels now belong to the shared SDK picker rather than the Yaver host");
+    "lane labels now belong to the shared SDK picker rather than the AwakePC host");
   assert.match(gate, /fallbackLane=\{lanePolicy\.fallback\}/);
   assert.match(launch, /fallbackLane/);
   assert.match(overlay, /context\.project\.lane === "hermes"/);
@@ -460,7 +460,7 @@ test("Dogfood exposes framework-aware Browser, Hermes, and WebRTC lanes after ch
   assert.match(nativeMenu, /usageMode !== 'reload-only'/,
     "Reload Only must not expose the chat\/Tasks route");
   assert.match(dogfood, /usageMode=\{runtime\.request\?\.usageMode\}/,
-    "Yaver must pass the selected usage contract into its shared native menu");
+    "AwakePC must pass the selected usage contract into its shared native menu");
   assert.match(nativeMenu, /testID="dogfood-native-exit"/,
     "Exit Dogfood belongs on the stateful native menu");
   assert.match(nativeMenu, /Fix in Tasks/,

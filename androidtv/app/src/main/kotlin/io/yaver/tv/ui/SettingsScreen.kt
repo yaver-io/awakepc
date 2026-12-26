@@ -152,7 +152,7 @@ fun SettingsScreen(store: TvStore, nav: NavHostController) {
                             }
                         })
                         if (io.yaver.tv.Backend.privateVpsUrl() != null) {
-                            TvTextButton(label = "Use Yaver hosted server", onClick = {
+                            TvTextButton(label = "Use AwakePC hosted server", onClick = {
                                 store.signOutForServerSwitch()
                                 io.yaver.tv.Backend.savePrivateVpsUrl(null)
                                 privateVpsDraft = ""
@@ -166,7 +166,7 @@ fun SettingsScreen(store: TvStore, nav: NavHostController) {
 
         SettingsRow(
             title = "Appearance",
-            detail = "Saved for Android TV; other Yaver surfaces keep their own choice",
+            detail = "Saved for Android TV; other AwakePC surfaces keep their own choice",
         ) {
             items(listOf("dark", "light")) { theme ->
                 TvChip(

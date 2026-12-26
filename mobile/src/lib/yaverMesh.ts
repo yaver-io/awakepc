@@ -1,4 +1,4 @@
-// yaverMesh.ts — RN shim over the on-device Yaver Mesh tunnel (Phase 7).
+// yaverMesh.ts — RN shim over the on-device AwakePC Mesh tunnel (Phase 7).
 //
 // This is the SAFE-TO-SHIP half of the on-device tunnel. It reads the optional
 // `NativeModules.YaverMesh` native module (the NEPacketTunnelProvider bridge on

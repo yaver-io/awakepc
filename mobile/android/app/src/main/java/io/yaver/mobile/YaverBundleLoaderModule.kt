@@ -111,7 +111,7 @@ class YaverBundleLoaderModule(private val ctx: ReactApplicationContext) :
       prefs.remove(YaverNativePrefs.GUEST_BUNDLE_LOADED)
       prefs.apply()
       emit(EVENT_UNLOADED, Arguments.createMap().apply { putBoolean("unloaded", true) })
-      // Recreate the activity so it boots back into Yaver's own embedded bundle.
+      // Recreate the activity so it boots back into AwakePC's own embedded bundle.
       broadcastReload(moduleName = null)
       val result = Arguments.createMap().apply { putBoolean("unloaded", true) }
       promise.resolve(result)

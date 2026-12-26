@@ -20,7 +20,7 @@ import {
 
 const ANTHROPIC_BASE = "https://api.anthropic.com/v1";
 /** Anthropic requires this header to authorise the browser-style
- *  origin Yaver mobile app uses. Same header the existing agent
+ *  origin AwakePC mobile app uses. Same header the existing agent
  *  side sends. */
 const ANTHROPIC_VERSION = "2023-06-01";
 
@@ -67,7 +67,7 @@ export const APPLY_EDITS_TOOL = {
 
 export interface AnthropicProviderOptions {
   apiKey: string;
-  /** Override the model. Default: claude-opus-4-8 (Yaver global default). */
+  /** Override the model. Default: claude-opus-4-8 (AwakePC global default). */
   model?: string;
   /** For testing. Default: globalThis.fetch. */
   fetchImpl?: typeof fetch;

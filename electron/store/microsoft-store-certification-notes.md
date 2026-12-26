@@ -1,6 +1,6 @@
-# Microsoft Store certification notes — Yaver for Windows
+# Microsoft Store certification notes — AwakePC for Windows
 
-Yaver's Microsoft Store package is a full-trust Electron desktop application
+AwakePC's Microsoft Store package is a full-trust Electron desktop application
 with a native x64 Go agent. It supports three truthful modes: client for an
 authorized remote node, local agent on this PC, and client plus local agent.
 The selected node runs coding tools against user-selected repositories and can
@@ -25,7 +25,7 @@ Consent and Windows behavior:
 - Keep-awake, firewall repair, screen view, and remote input remain explicit
   user actions. Firewall repair is UAC-gated and program-scoped to Private and
   Domain networks; screen view and input control require local consent.
-- Yaver does not install an NT service, enable Remote Desktop, silently enable
+- AwakePC does not install an NT service, enable Remote Desktop, silently enable
   WSL, or change the global Windows power plan.
 
 Authentication/testability:
@@ -41,12 +41,12 @@ Authentication/testability:
 
 Live generative AI:
 
-- The listing and Partner Center declaration identify live generative AI. Yaver
+- The listing and Partner Center declaration identify live generative AI. AwakePC
   displays output from the coding runner selected by the user; it does not
   present that output as publisher-authored fact.
 - Users can report inappropriate output to the publisher through
   the **Report inappropriate AI output** action in Settings, or through
-  `https://yaver.io/terms#contact`. The synthetic certification account must
+  `https://awakepc.com/terms#contact`. The synthetic certification account must
   be able to reach that action and support route.
 
 Runtime/rendering boundary:

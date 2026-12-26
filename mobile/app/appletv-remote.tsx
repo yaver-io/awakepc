@@ -1,4 +1,4 @@
-// Apple TV Remote — control an Apple TV running behind a Yaver agent (e.g. a
+// Apple TV Remote — control an Apple TV running behind an AwakePC agent (e.g. a
 // home Raspberry Pi), watch its now-playing card, and view the home capture
 // card's video, from the phone / a car head unit / a glass HUD. All actions go
 // over the SAME mesh transport as everything else (LAN-direct first, relay

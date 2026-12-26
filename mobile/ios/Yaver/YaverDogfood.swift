@@ -2,9 +2,9 @@ import Foundation
 import React
 import UIKit
 
-/// YaverDogfood — host-side screenshot auto-catch for the "improve Yaver with
-/// Yaver" dogfood loop. When dogfood mode is on, JS calls `start()`; from then
-/// on every time the user takes a screenshot anywhere in the Yaver app we
+/// YaverDogfood — host-side screenshot auto-catch for the "improve AwakePC with
+/// AwakePC" dogfood loop. When dogfood mode is on, JS calls `start()`; from then
+/// on every time the user takes a screenshot anywhere in the AwakePC app we
 /// re-render the key window to a JPEG and emit `onDogfoodScreenshot` so the
 /// Dogfood thread can stage it for annotation + prompt + dispatch.
 ///

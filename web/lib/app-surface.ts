@@ -14,23 +14,14 @@
 export const APP_SURFACE_PREFIXES = [
   "/auth", // login / signup / device-code / totp / callbacks
   "/api", // route handlers (never rendered as a page, but harmless)
-  "/ssh", // account-independent direct SSH
   "/pcs", // My PCs and the live view of one PC
-  "/dashboard", // the app itself
   "/d/", // agent proxy (relay-backed device pages)
-  "/survey", // post-signup onboarding
   "/pair",
   "/device",
   "/account",
   "/delete-account",
   "/add-device",
   "/admin",
-  "/workspace",
-  "/studio",
-  "/render",
-  "/dev",
-  "/shortcut",
-  "/spatial",
   "/j",
 ];
 

@@ -4,7 +4,7 @@
 
 /**
  * Canonical client-side constants shared between:
- *   - Yaver mobile (`mobile/`)
+ *   - AwakePC mobile (`mobile/`)
  *   - yaver-feedback-react-native (`sdk/feedback/react-native/`)
  *   - yaver-feedback-web           (`sdk/feedback/web/`)
  *   - web dashboard                (`web/`)
@@ -25,8 +25,8 @@
 
 // ── Yaver.io production Convex deployment ────────────────────────────
 //
-// This is the Convex site every yaver.io client signs in against and
-// every Go agent validates tokens against. If yaver.io migrates the
+// This is the Convex site every awakepc.com client signs in against and
+// every Go agent validates tokens against. If awakepc.com migrates the
 // deployment (as it did from shocking-echidna-394 → perceptive-minnow-
 // 557 in early 2026), bump this constant and every client — mobile,
 // both Feedback SDKs, web dashboard — picks it up on the next rebuild.
@@ -37,7 +37,7 @@ export const CONVEX_SITE_URL =
 // Public web origin. Used for OAuth redirect URL building, the account
 // merge approval page, and SDK deep-links. Separate from CONVEX_SITE_URL
 // because the web app and Convex live on different origins.
-export const WEB_BASE_URL = 'https://yaver.io';
+export const WEB_BASE_URL = 'https://awakepc.com';
 
 // ── Transport ─────────────────────────────────────────────────────────
 
@@ -95,7 +95,7 @@ export const RELAY_PROBE_TIMEOUT_MS = 6_000;
 // ── Auth ──────────────────────────────────────────────────────────────
 
 /**
- * OAuth callback URL used by mobile + SDK deep-link flows. The yaver.io
+ * OAuth callback URL used by mobile + SDK deep-link flows. The awakepc.com
  * web OAuth endpoints redirect here once the provider returns. Android
  * consumers must register the matching `<intent-filter>` in their
  * manifest; iOS consumers inside an `ASWebAuthenticationSession` don't

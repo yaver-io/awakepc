@@ -5,7 +5,7 @@ import { NextResponse } from "next/server";
  *
  * The TV's sign-in QR encodes the query form (/auth/device?code=ABCD-1234),
  * but a human looking at the 8-char code on the screen will type
- * `yaver.io/auth/ABCD-1234` — a path that had NO route, so the page 404'd
+ * `awakepc.com/auth/ABCD-1234` — a path that had NO route, so the page 404'd
  * and the TV kept waiting for an approval that never happened (the code was
  * never authorized). This catch-all makes the path form work: any
  * single-segment path under /auth that isn't a real route is treated as a

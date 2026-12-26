@@ -17,7 +17,7 @@
 import { normalizePrivateVpsUrl } from "./privateVps.ts";
 
 export const SHARED_NEED_HOSTED =
-  "PCs that other people share with you are not shown here. This browser uses your own server, and shared PCs need the hosted Yaver account.";
+  "PCs that other people share with you are not shown here. This browser uses your own server, and shared PCs need the hosted AwakePC account.";
 
 /** True once a private server's /box route answers a browser's cross-site check. */
 const PRIVATE_SERVER_ANSWERS_BROWSERS = false;

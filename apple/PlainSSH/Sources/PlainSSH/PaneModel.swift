@@ -74,7 +74,7 @@ public enum PaneCommands {
  }
  public func enroll(install:Bool=false)async{
   guard connected else{return};busy=true;enrollment="";error="";let attempt=generation
-  let command=install ? "command -v npm >/dev/null || { echo 'Install Node.js/npm on this host first.'; exit 127; }; npm install -g yaver-cli" : "command -v yaver >/dev/null || { echo 'Yaver is not installed. Use Install Yaver.'; exit 127; }; YAVER_NO_QR=1 yaver auth --headless"
+  let command=install ? "command -v npm >/dev/null || { echo 'Install Node.js/npm on this host first.'; exit 127; }; npm install -g yaver-cli" : "command -v yaver >/dev/null || { echo 'AwakePC is not installed. Use Install AwakePC.'; exit 127; }; YAVER_NO_QR=1 yaver auth --headless"
   do{_=try await wire.execute(PaneCommands.path+command,seconds:900){[weak self] chunk in Task{@MainActor in guard let self, self.generation==attempt else{return};self.enrollment=String((self.enrollment+chunk).suffix(16000))}}}
   catch{self.error=error.localizedDescription};busy=false
  }

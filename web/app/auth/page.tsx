@@ -56,14 +56,14 @@ function PrivateVpsBeforeAuth() {
       <button type="button" className="flex w-full items-center justify-between gap-3" onClick={() => setOpen((value) => !value)}>
         <span>
           <span className="block text-xs font-semibold uppercase tracking-wider text-brand-soft-fg">Server</span>
-          <span className="mt-1 block max-w-[280px] truncate text-xs text-surface-400">{active || "Yaver hosted"}</span>
+          <span className="mt-1 block max-w-[280px] truncate text-xs text-surface-400">{active || "AwakePC hosted"}</span>
         </span>
         <span className="text-sm text-surface-500" aria-hidden>{open ? "−" : "+"}</span>
       </button>
       {open && (
         <div className="mt-3 border-t border-brand/40 pt-3">
           <p className="text-xs leading-5 text-surface-400">
-            Choose the control plane before passkey, SSO, OAuth, or email sign-in. The URL stays in this browser; account passwords are never stored with it or sent through Yaver&apos;s Cloudflare worker.
+            Choose the control plane before passkey, SSO, OAuth, or email sign-in. The URL stays in this browser; account passwords are never stored with it or sent through AwakePC&apos;s Cloudflare worker.
           </p>
           <div className="mt-3 flex gap-2">
             <label className="cursor-pointer rounded-lg bg-brand px-3 py-2 text-xs font-semibold text-white hover:bg-brand/90">
@@ -137,7 +137,7 @@ function AuthContent() {
   const error = params.get("error");
   const client = params.get("client") || "web";
   const isSdkPopup = client === "sdk";
-  // Yaver on this computer puts its own one-time code on this address; the
+  // AwakePC on this computer puts its own one-time code on this address; the
   // sign-in is handed back in a POST body with it (lib/desktopHandoff.ts).
   const dstate = desktopState(params.get(DESKTOP_STATE_PARAM));
   const desktopBlocked = client === "desktop" && !dstate;
@@ -154,7 +154,6 @@ function AuthContent() {
   const [rePassword, setRePassword] = useState("");
   // Optional means opt-in: new accounts are not diverted into enrollment
   // unless the user explicitly checks the box.
-  const [setup2faAfterSignup, setSetup2faAfterSignup] = useState(false);
   const [formError, setFormError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
   const [passkeyLoading, setPasskeyLoading] = useState(false);
@@ -565,11 +564,6 @@ function AuthContent() {
       localStorage.setItem("yaver_auth_token", token);
       document.cookie = `yaver_auth_token=${token}; path=/; max-age=${60 * 60 * 24 * 30}; secure; samesite=lax`;
 
-      if (mode === "signup" && setup2faAfterSignup && !returnUrl && client === "web") {
-        window.location.href = "/dashboard?tab=security&setup2fa=1";
-        return;
-      }
-
       await redirectAfterAuth(token);
     } catch {
       setFormError("Network error. Please try again.");
@@ -591,7 +585,7 @@ function AuthContent() {
         <div className={`${isSdkPopup ? "mb-6" : "mb-8"} text-center`}>
           <img
             src="/icon-512.png"
-            alt="Yaver Y"
+            alt="AwakePC Y"
             className={`mx-auto rounded-[22%] ${isSdkPopup ? "h-14 w-14" : "h-20 w-20"}`}
           />
           {isDeviceAuth && (
@@ -600,7 +594,7 @@ function AuthContent() {
                 Remote Device Authorization
               </div>
               <p className="mt-2 text-sm text-surface-200">
-                You are signing in to authorize a waiting Yaver machine. After login, Yaver returns to the device page and completes the remote sign-in automatically.
+                You are signing in to authorize a waiting AwakePC machine. After login, AwakePC returns to the device page and completes the remote sign-in automatically.
               </p>
               {pendingDeviceCode && (
                 <div className="mt-4 rounded-xl border border-surface-700 bg-surface-950/70 px-4 py-3 text-center">
@@ -615,8 +609,8 @@ function AuthContent() {
           <p className={`mt-3 ${isSdkPopup ? "text-[13px]" : "text-sm"} text-surface-500`}>
             {isSdkPopup
               ? mode === "signin"
-                ? "Sign in to connect this browser app to your Yaver machine."
-                : "Create a Yaver account for the SDK popup flow."
+                ? "Sign in to connect this browser app to your AwakePC machine."
+                : "Create an AwakePC account for the SDK popup flow."
               : mode === "signin"
                 ? isDeviceAuth
                   ? "Sign in to continue authorizing the remote machine"
@@ -625,7 +619,6 @@ function AuthContent() {
           </p>
         </div>
 
-        {!isSdkPopup && <a href="/ssh" className="mb-4 block text-center text-sm text-brand-soft-fg">Use SSH without a Yaver account</a>}
         {displayError && (
           <div className="mb-6 rounded-lg border border-red-500/20 bg-red-500/10 px-4 py-3 text-sm text-red-400">
             {displayError}
@@ -787,22 +780,6 @@ function AuthContent() {
                   required
                   className={`w-full border border-surface-700 bg-surface-900 px-4 py-3 text-sm text-surface-200 placeholder-surface-500 outline-none transition-colors focus:border-surface-500 ${isSdkPopup ? "rounded-xl" : "rounded-lg"}`}
                 />
-              )}
-              {mode === "signup" && (
-                <label className={`flex items-start gap-3 border border-surface-800 bg-surface-900/70 text-left ${isSdkPopup ? "rounded-xl px-4 py-3" : "rounded-lg px-4 py-3"}`}>
-                  <input
-                    type="checkbox"
-                    checked={setup2faAfterSignup}
-                    onChange={(e) => setSetup2faAfterSignup(e.target.checked)}
-                    className="mt-0.5 h-4 w-4 rounded border-surface-700 bg-surface-950"
-                  />
-                  <span>
-                    <span className="block text-sm font-medium text-surface-200">Set up authenticator 2FA after signup</span>
-                    <span className="mt-1 block text-xs leading-5 text-surface-500">
-                      Optional. Works with Microsoft Authenticator, Google Authenticator, 1Password, and other TOTP apps.
-                    </span>
-                  </span>
-                </label>
               )}
               <button
                 type="submit"

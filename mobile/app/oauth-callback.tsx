@@ -127,7 +127,7 @@ export default function OAuthCallbackScreen() {
     <View style={{ flex: 1, alignItems: "center", justifyContent: "center", backgroundColor: c.bg }}>
       <YaverAppIcon size={72} style={{ marginBottom: 20 }} />
       <ActivityIndicator size="small" color={BLUE} />
-      <Text style={{ color: c.textMuted, marginTop: 12, fontSize: 16 }}>Returning to Yaver…</Text>
+      <Text style={{ color: c.textMuted, marginTop: 12, fontSize: 16 }}>Returning to AwakePC…</Text>
     </View>
   );
 }

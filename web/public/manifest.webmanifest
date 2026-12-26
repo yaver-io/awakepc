@@ -1,6 +1,6 @@
 {
-  "name": "Yaver",
-  "short_name": "Yaver",
+  "name": "AwakePC",
+  "short_name": "AwakePC",
   "description": "See and control your PC from your phone, even when it will not start.",
   "start_url": "/",
   "display": "standalone",

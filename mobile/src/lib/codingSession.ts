@@ -42,7 +42,7 @@ import {
   type CodingBackendPref,
 } from "./codingBackend";
 
-/** The coding-agent CLIs Yaver ships first-class support for. Mirrors the
+/** The coding-agent CLIs AwakePC ships first-class support for. Mirrors the
  *  agent's `supportedRunnerIDs` (tasks.go) — keep in sync. */
 export type RunnerId = "claude" | "codex" | "opencode";
 

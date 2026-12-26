@@ -1,7 +1,7 @@
 // app/git-accounts.tsx — settings for git provider credentials. Personal access
 // tokens for GitHub / GitLab / Bitbucket (+ a self-hosted host), stored only in
 // this device's keychain (SecureStore) and used to push/pull phone-local sandbox
-// repos DIRECTLY FROM THE PHONE — no dev box, no Yaver server ever sees them.
+// repos DIRECTLY FROM THE PHONE — no dev box, no AwakePC server ever sees them.
 
 import React, { useCallback, useState } from "react";
 import {
@@ -185,7 +185,7 @@ export default function GitAccountsScreen() {
 
           <Text style={{ color: c.textMuted, fontSize: 11, marginTop: 14, lineHeight: 16 }}>
             Tokens are stored only in this device's keychain and used directly from the phone to talk to your git
-            host over HTTPS. They're never sent to Yaver's servers, and no dev box is involved.
+            host over HTTPS. They're never sent to AwakePC's servers, and no dev box is involved.
           </Text>
         </ScrollView>
       )}

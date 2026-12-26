@@ -139,7 +139,7 @@ export function keepEvents(keep: Pick<KeepUp, "events"> | null, count = 5): { at
 
 // ── PCs shared with me ──────────────────────────────────────────────────────
 
-export type SharedBox = { shareId: string; deviceId: string; name: string; owner: string; online: boolean };
+export type SharedBox = { shareId: string; deviceId: string; name: string; owner: string; online: boolean; pcState?: string; lastHeard: number };
 export type Invitation = { id: string; name: string; owner: string };
 
 const FRESH_MS = 3 * 60_000;
@@ -158,7 +158,11 @@ export function sharedFromReply(reply: unknown, now: number): { boxes: SharedBox
   const boxes: SharedBox[] = [];
   for (const b of Array.isArray(r.boxes) ? r.boxes : []) {
     if (!b || typeof b !== "object" || typeof b.deviceId !== "string" || !b.deviceId || typeof b.shareId !== "string") continue;
-    boxes.push({ shareId: b.shareId, deviceId: b.deviceId, name: text(b.name, "PC"), owner: text(b.owner, "the owner"), online: boxOnline(b, now) });
+    boxes.push({
+      shareId: b.shareId, deviceId: b.deviceId, name: text(b.name, "PC"), owner: text(b.owner, "the owner"), online: boxOnline(b, now),
+      pcState: typeof b.pcState === "string" ? b.pcState : undefined,
+      lastHeard: typeof b.lastHeartbeat === "number" && Number.isFinite(b.lastHeartbeat) ? b.lastHeartbeat : 0,
+    });
   }
   const invitations: Invitation[] = [];
   for (const i of Array.isArray(r.invitations) ? r.invitations : []) {

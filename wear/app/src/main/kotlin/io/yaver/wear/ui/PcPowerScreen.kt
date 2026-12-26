@@ -41,7 +41,7 @@ import okhttp3.RequestBody.Companion.toRequestBody
 import org.json.JSONObject
 import java.util.concurrent.TimeUnit
 
-// The PC behind the Yaver box, on the wrist (box product, 25.12.2026): is the
+// The PC behind the AwakePC box, on the wrist (box product, 25.12.2026): is the
 // PC on, turn it on, restart it. No picture. Same box route as the phone
 // (mobile/app/pc-rescue.tsx) and the Apple Watch (watch/YaverWatch/PcPower.swift):
 //
@@ -231,7 +231,7 @@ fun BoxSignInScreen(backend: Backend, onDone: (token: String, boxUrl: String) ->
         } catch (e: CancellationException) {
             throw e
         } catch (e: Throwable) {
-            error = "Couldn't reach Yaver. Check the watch's internet."
+            error = "Couldn't reach AwakePC. Check the watch's internet."
         }
     }
 

@@ -1,5 +1,5 @@
 /**
- * liveActivity.ts — Yaver on the CarPlay Dashboard.
+ * liveActivity.ts — AwakePC on the CarPlay Dashboard.
  *
  * A Live Activity is the ONE way a non-entitled app draws UI on a CarPlay
  * screen. Apple's CarPlay Developer Guide (June 2026) is explicit: "Your app
@@ -81,7 +81,7 @@ export async function liveActivityAvailable(): Promise<boolean> {
 
 /**
  * Put a task on the CarPlay Dashboard. Replaces any activity already showing —
- * one Yaver card at a time, because three competing cards on a dashboard is
+ * one AwakePC card at a time, because three competing cards on a dashboard is
  * worse than none.
  */
 export async function startLiveActivity(

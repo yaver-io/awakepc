@@ -6,7 +6,7 @@ const wizard = readFileSync(new URL("../../app/phone-projects.tsx", import.meta.
 
 test("Mobile Workspace target widget is remote-only", () => {
   const start = wizard.indexOf("Where should this workspace run?");
-  const targetPane = wizard.slice(start, wizard.indexOf("Yaver Serverless", start));
+  const targetPane = wizard.slice(start, wizard.indexOf("AwakePC Serverless", start));
   assert.ok(targetPane.includes("Primary device · Recommended"));
   assert.ok(targetPane.includes("vibing and rendering"));
   assert.equal(targetPane.includes("Remoteless"), false);

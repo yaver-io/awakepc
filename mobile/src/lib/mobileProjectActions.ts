@@ -53,7 +53,7 @@ const KNOWN_LANE_DEFAULTS: Record<string, { label: string; icon?: string }> = {
 };
 
 export const UNKNOWN_PREVIEW_OPTION_REASON =
-  "This machine offers a preview option this app version doesn't know yet — update the Yaver app to use it.";
+  "This machine offers a preview option this app version doesn't know yet — update the AwakePC app to use it.";
 
 /**
  * COMPOSE the action sheet from what the agent detected.
@@ -184,7 +184,7 @@ export type WorkspaceAppRow = {
  *
  * A single-app workspace IS the project — no sub-app step. Apps the
  * manifest lists but that don't exist on disk are excluded (offering a
- * lane into a missing directory teaches the user Yaver lies).
+ * lane into a missing directory teaches the user AwakePC lies).
  */
 export function workspaceAppLanes(apps: WorkspaceAppRow[]): MobileProjectAction[] {
   const real = (apps || []).filter((a) => a && a.exists !== false && a.path && a.name);
@@ -217,7 +217,7 @@ export function guardYaverSelfDevelopmentActions(
 ): MobileProjectAction[] {
   // Self-development used to disable Hermes because its JS runtime could not
   // own a trustworthy escape. The escape now lives below JS (AppDelegate on
-  // iOS, YaverShakeDetector on Android), so Yaver follows the same three-lane
+  // iOS, YaverShakeDetector on Android), so AwakePC follows the same three-lane
   // contract as every other React Native project. Keep this compatibility
   // function for mixed-version callers, but never rewrite the agent's lanes.
   void project;

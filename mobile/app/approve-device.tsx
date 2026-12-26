@@ -3,7 +3,7 @@
 //
 // How the user gets here: a remote/off-LAN dev box (SSH, cloud, a
 // laptop on another network) runs `yaver auth` and prints a QR + URL
-// like https://yaver.io/auth/device?code=ABCD-1234. The user scans it
+// like https://awakepc.com/auth/device?code=ABCD-1234. The user scans it
 // with their phone camera; because the app claims applinks:yaver.io and
 // pairLinkHandler routes /auth/device, the link opens HERE instead of a
 // browser. The phone is already signed in, so approving is one tap — no
@@ -273,7 +273,7 @@ export default function ApproveDeviceScreen() {
           <View style={[styles.card, { backgroundColor: c.bgCard, borderColor: c.warn }]}>
             <Text style={[styles.cardName, { color: c.warn }]}>That code is no longer valid</Text>
             <Text style={[styles.cardMeta, { color: c.textSecondary }]}>
-              Sign-in codes last 15 minutes. Your TV has already replaced it — open Yaver on the TV
+              Sign-in codes last 15 minutes. Your TV has already replaced it — open AwakePC on the TV
               and scan the new code (or type it below).
             </Text>
           </View>

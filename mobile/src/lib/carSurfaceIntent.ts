@@ -2,7 +2,7 @@
  * carSurfaceIntent.ts — driving-safe personal assistant routing for car voice.
  *
  * This sits BEFORE the coding-agent dispatch. If the driver asks for meetings
- * or mail, call the provider-neutral Yaver ops verbs directly. If it is not a
+ * or mail, call the provider-neutral AwakePC ops verbs directly. If it is not a
  * car-surface intent, return handled:false and let carVoiceCoding dispatch it as
  * a coding task.
  */
@@ -176,7 +176,7 @@ export function classifyCarSurfaceIntent(
   }
 
   // ── EV charging ─────────────────────────────────────────────────────
-  // The one CarPlay category Yaver can honestly claim, and useful on voice
+  // The one CarPlay category AwakePC can honestly claim, and useful on voice
   // today with no entitlement at all. Filters default to the driver's car
   // (Togg T10X → CCS2) rather than making them recite connector types.
   const chargeish =

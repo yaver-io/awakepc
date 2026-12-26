@@ -1,6 +1,6 @@
 import { urlHost } from "./urlHost";
 // deviceAgentFetch.ts — build a request context (base URL + auth headers) for
-// talking to a *remote* device's Yaver agent HTTP server from the phone.
+// talking to a *remote* device's AwakePC agent HTTP server from the phone.
 //
 // The same relay-proxy / direct-host fallback this encodes already lived
 // privately inside app/(tabs)/devices.tsx (buildDeviceRequestContext, used for

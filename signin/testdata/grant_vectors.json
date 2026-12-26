@@ -1,5 +1,5 @@
 {
-  "comment": "Shared test vectors for the Yaver Box grant. Public keys and signed examples only; the signing keys were discarded. Made by signin/grant_vectors_test.go.",
+  "comment": "Shared test vectors for the AwakePC Box grant. Public keys and signed examples only; the signing keys were discarded. Made by signin/grant_vectors_test.go.",
   "encoding": "token = \"v1.\" + b64url(payloadJSON) + \".\" + b64url(Ed25519(sign over ASCII \"yaver-box-grant-v1.\" + b64url(payloadJSON))); b64url has no padding; times are unix seconds; valid when issuedAt - skewSeconds \u003c= now \u003c expiresAt and expiresAt - issuedAt \u003c= maxLifetimeSeconds",
   "header": "X-Yaver-Box-Grant",
   "skewSeconds": 30,

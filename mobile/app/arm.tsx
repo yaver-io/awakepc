@@ -1,4 +1,4 @@
-// Robotic Arm — Yaver as the single management layer for any multi-DOF arm
+// Robotic Arm — AwakePC as the single management layer for any multi-DOF arm
 // (Fairino / Elephant myCobot / PAROL6 / generic) over the mesh. DOF + joints
 // come from arm_describe, so this ONE screen renders N joint sliders for any
 // robot — nothing hardcoded. Jog / MoveJ / home / e-stop, hand-guide learning

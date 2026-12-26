@@ -1,6 +1,6 @@
 // Package plainssh implements the account-independent phone SSH transport.
 // The same implementation is bound into iOS and Android with gomobile.
-// No Yaver bearer, relay, device registry or runner credentials enter this lane.
+// No AwakePC bearer, relay, device registry or runner credentials enter this lane.
 package plainssh
 
 import (

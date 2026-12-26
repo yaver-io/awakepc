@@ -1,4 +1,4 @@
-# Yaver visionOS — native spatial runtime dashboard
+# AwakePC visionOS — native spatial runtime dashboard
 
 > Status: **native app scaffolded** (2026-07-14). Mirrors the tvOS decision
 > (`docs/yaver-tvos-fork-adr.md`): native SwiftUI, **no `react-native-visionos`
@@ -11,11 +11,11 @@ React Native + Expo cannot target visionOS; the `react-native-visionos` fork
 would tax every future `expo prebuild` and every native overlay in
 `mobile/ios/` — for a surface that is 90% touch-first UI you cannot drive with
 eyes and pinch. So Vision Pro is a **small standalone SwiftUI app** that talks
-to a Yaver agent over the **same** surfaces everything else uses.
+to an AwakePC agent over the **same** surfaces everything else uses.
 
 There is a second, cheaper path Apple gives you for free: **Vision Pro runs
 compatible iPad apps unmodified**, and apps are opted in by default. That gets
-"Yaver on Vision Pro" with zero code — but it is an iPad window floating in
+"AwakePC on Vision Pro" with zero code — but it is an iPad window floating in
 space, not a spatial app. `scripts/deploy-visionos.sh` supports both: it falls
 back to analyzing/shipping the compatible iOS artifact when no native project
 exists, and builds this one when it does.

@@ -34,7 +34,7 @@ test("only an attached WebView runtime may use the bridge", () => {
   assert.equal(isAttachedDogfoodWebRuntime({ localStorage: { getItem: () => "1" } }), false);
 });
 
-test("the attached checkout marker hides only Yaver's active checkout tree", () => {
+test("the attached checkout marker hides only AwakePC's active checkout tree", () => {
   const values: Record<string, string> = {
     "yaver.attach.mode": "1",
     "yaver.attach.checkout": "/work/yaver.io/",
@@ -63,7 +63,7 @@ test("dogfood path helpers normalize slashes and recover the repo root", () => {
   assert.equal(dogfoodProjectRootPath("/work/other/mobile", "/work/yaver.io"), "/work/other/mobile");
 });
 
-test("the Yaver container names SFMG and Talos as guests, not as root", () => {
+test("the AwakePC container names SFMG and Talos as guests, not as root", () => {
   assert.equal(dogfoodGuestProjectName("/workspaces/sfmg", "root (sfmg) / mobile"), "sfmg");
   assert.equal(dogfoodGuestProjectName("/workspaces/talos", "root (talos)"), "talos");
   assert.equal(dogfoodGuestProjectName("C:\\Workspace\\talos", ""), "talos");

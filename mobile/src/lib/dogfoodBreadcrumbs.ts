@@ -2,7 +2,7 @@
  * dogfoodBreadcrumbs — lightweight rolling context buffer for dogfood mode.
  *
  * NOT video. While dogfood mode is on, this keeps the last ~90s / 50 events of
- * what you did inside Yaver (route changes, coarse taps, recent errors) in
+ * what you did inside AwakePC (route changes, coarse taps, recent errors) in
  * memory, so a caught screenshot arrives with "what led up to it." Only the
  * snapshot attached to a *sent* dogfood item is persisted/transmitted (P2P,
  * never Convex) — the live buffer is in-memory only.

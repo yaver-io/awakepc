@@ -1,4 +1,4 @@
-// Yaver Boxes: giving other people access, the one-box tickets they use, and
+// AwakePC Boxes: giving other people access, the one-box tickets they use, and
 // how much video our relay carried. The owner's own access is unchanged.
 //
 // A guest never sends their sign-in to somebody else's box: a dishonest owner
@@ -102,6 +102,7 @@ export const forMe = internalQuery({
       boxes: list(await Promise.all(joined.filter((r) => r.status === "active").map(show))).map(({ id, name, owner, box }) => ({
         shareId: id, owner, deviceId: box.deviceId, name, platform: box.platform, quicPort: box.quicPort,
         isOnline: box.isOnline, lastHeartbeat: box.lastHeartbeat, lastTunnelEvent: box.lastTunnelEvent, relayConnected: box.relayConnected ?? false,
+        pcState: box.deviceClass === "box" ? box.pcState : undefined,
       })),
     };
   },

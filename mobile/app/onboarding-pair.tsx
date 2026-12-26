@@ -129,7 +129,7 @@ export default function OnboardingPairScreen() {
   const handleAdopt = useCallback(
     async (dev: DiscoveredDevice) => {
       if (!token) {
-        Alert.alert("Not signed in", "Sign into the Yaver app first, then try again.");
+        Alert.alert("Not signed in", "Sign into the AwakePC app first, then try again.");
         return;
       }
       setAdoptingId(dev.deviceId);
@@ -240,7 +240,7 @@ export default function OnboardingPairScreen() {
       <ScrollView contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
         <Text style={[styles.title, { color: c.textPrimary }]}>Connect your computer</Text>
         <Text style={[styles.subtitle, { color: c.textSecondary }]}>
-          Yaver runs your AI coding agent on your own machine and drives it from this phone.
+          AwakePC runs your AI coding agent on your own machine and drives it from this phone.
           One command links them.
         </Text>
 
@@ -271,7 +271,7 @@ export default function OnboardingPairScreen() {
         >
           <Text style={styles.scanQrBtnText}>Scan the QR from your computer</Text>
         </Pressable>
-        <Text style={[styles.scanQrHelper, { color: c.textMuted }]}>Or wait here and Yaver will find it automatically on the same Wi-Fi.</Text>
+        <Text style={[styles.scanQrHelper, { color: c.textMuted }]}>Or wait here and AwakePC will find it automatically on the same Wi-Fi.</Text>
 
         {/* On a Mac? AirDrop a double-click setup file instead of typing.
             Falls back to copy when AirDrop isn't available. Once it runs,

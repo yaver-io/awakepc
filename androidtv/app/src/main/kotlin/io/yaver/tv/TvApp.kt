@@ -6,7 +6,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 
 /**
- * TvApp — the Yaver Android TV application. Holds the app-wide [CoroutineScope]
+ * TvApp — the AwakePC Android TV application. Holds the app-wide [CoroutineScope]
  * and a lazily-created [TvStore] so the whole app shares one token/box/relay
  * state, mirroring how YaverStore is a single @StateObject in tvOS.
  */

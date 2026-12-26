@@ -1,5 +1,5 @@
 import { urlHost } from "./urlHost";
-// testkitClient — drives project web tests over the Yaver mesh, mirroring
+// testkitClient — drives project web tests over the AwakePC mesh, mirroring
 // qaClient's LAN-first/relay-fallback transport. Picking a target device =
 // picking the remote PC the suite runs on. Supports chromedp, YAML Playwright,
 // native Playwright projects, dependency checks, profiles, and
@@ -223,7 +223,7 @@ export const testkitClient = {
   playwrightRepair: (t: TKTarget, include?: string[]) =>
     tkOps<TKJob>(t, "playwright_repair", { include }, 30000),
 
-  /** Run Yaver YAML specs through Playwright instead of chromedp. */
+  /** Run AwakePC YAML specs through Playwright instead of chromedp. */
   playwrightRun: (t: TKTarget, args: TKRunArgs) =>
     tkOps<TKJob>(t, "playwright_run", args as any, 30000),
 

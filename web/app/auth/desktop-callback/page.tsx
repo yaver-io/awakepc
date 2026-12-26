@@ -5,7 +5,7 @@ import { useSearchParams } from "next/navigation";
 import { Suspense } from "react";
 import { DESKTOP_STATE_PARAM, sendDesktopHandoff, tokenFromCookie } from "@/lib/desktopHandoff";
 
-// Bridge page after signing in for Yaver on this computer. The sign-in is in
+// Bridge page after signing in for AwakePC on this computer. The sign-in is in
 // this site's cookie (set by the sign-in answer), and goes on in the body of
 // one POST to the listener on this computer. Nothing of it is in an address.
 function DesktopCallbackHandler() {
@@ -45,11 +45,11 @@ function DesktopCallbackHandler() {
     <div className="flex min-h-[80vh] items-center justify-center px-6">
       <div className="text-center">
         <p className="text-sm text-surface-400">
-          {sent ? "Passing the sign-in to Yaver on this computer." : "Loading."}
+          {sent ? "Passing the sign-in to AwakePC on this computer." : "Loading."}
         </p>
         {waited && (
           <p className="mt-4 text-xs text-surface-500">
-            Yaver on this computer did not answer. Start the sign-in again from Yaver, then come back here.
+            AwakePC on this computer did not answer. Start the sign-in again from AwakePC, then come back here.
           </p>
         )}
       </div>

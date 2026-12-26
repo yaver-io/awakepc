@@ -5,11 +5,11 @@
 //
 // ── The problem this solves ─────────────────────────────────────────────────
 //
-// Yaver renders apps that look EXACTLY like the real thing:
+// AwakePC renders apps that look EXACTLY like the real thing:
 //
-//   • Attach Mode renders Yaver's own dev build — pixel-identical to the Yaver
+//   • Attach Mode renders AwakePC's own dev build — pixel-identical to the AwakePC
 //     you installed from TestFlight, but it is someone's half-finished branch.
-//   • A Hermes guest bundle renders a third-party app inside the Yaver
+//   • A Hermes guest bundle renders a third-party app inside the AwakePC
 //     container — identical to that app's own TestFlight build.
 //   • A browser-lane preview renders the same app in a WebView.
 //
@@ -31,9 +31,9 @@
 export type RuntimeMode =
   /** The real installed build. No badge, nothing to revert to. */
   | "installed"
-  /** Yaver's own dev build, rendered over the browser lane (Attach Mode). */
+  /** AwakePC's own dev build, rendered over the browser lane (Attach Mode). */
   | "attached-yaver"
-  /** A third-party app loaded as a Hermes bundle inside the Yaver container. */
+  /** A third-party app loaded as a Hermes bundle inside the AwakePC container. */
   | "guest-hermes"
   /** A third-party app rendered in the browser-lane WebView preview. */
   | "guest-browser";
@@ -48,13 +48,13 @@ export type RuntimeMode =
 export type EscapeOwner =
   /** Native chrome outside the rendered surface. Structurally safe. */
   | "native-chrome"
-  /** The Yaver container's shake + overlay. Safe while the guest honours the
+  /** The AwakePC container's shake + overlay. Safe while the guest honours the
    *  suppression contract (YaverInfo.isYaver → the guest SDK no-ops). */
   | "container-overlay";
 
 export interface RuntimeModeBadge {
   /**
-   * The mark. Always Yaver's "Y" — this is Yaver saying "you are inside me",
+   * The mark. Always AwakePC's "Y" — this is AwakePC saying "you are inside me",
    * so it is one glyph the user already recognises rather than a word they
    * have to read. Politeness is the whole brief: a small Y, low contrast, no
    * text until asked. A chip that spells out its state in every header is the
@@ -92,9 +92,9 @@ export interface RuntimeModeInput {
 /**
  * Resolve the mode. Order matters and is deliberate:
  *
- * The attach sentinel wins over everything, because inside the attached Yaver
+ * The attach sentinel wins over everything, because inside the attached AwakePC
  * the OTHER signals are the inner app's own state and describe ITS previews,
- * not ours. Getting this backwards would label the attached Yaver by whatever
+ * not ours. Getting this backwards would label the attached AwakePC by whatever
  * it happens to be previewing.
  */
 export function resolveRuntimeMode(input: RuntimeModeInput): RuntimeMode {
@@ -132,7 +132,7 @@ export function runtimeModeBadge(
           mark: "Y",
           label: "Dev copy",
           detail:
-            "You're looking at Yaver's own development build, served from your box — not the " +
+            "You're looking at AwakePC's own development build, served from your box — not the " +
             "version you installed. Use Detach in the bar above to return to the installed app.",
           tone: "dev",
           escapeOwner: "native-chrome",
@@ -144,7 +144,7 @@ export function runtimeModeBadge(
         mark: "Y",
         label: "Attached",
         detail:
-          "Attach Mode is live: this device is rendering Yaver's own development build from your " +
+          "Attach Mode is live: this device is rendering AwakePC's own development build from your " +
           "box. Revert returns to the installed app and ends the session.",
         tone: "dev",
         escapeOwner: "native-chrome",
@@ -155,15 +155,15 @@ export function runtimeModeBadge(
     case "guest-hermes":
       return {
         mark: "Y",
-        label: "In Yaver",
+        label: "In AwakePC",
         detail:
-          "This app is running inside Yaver from a development bundle, not its installed build. " +
-          "Shake the device, or use Back to Yaver, to leave it.",
+          "This app is running inside AwakePC from a development bundle, not its installed build. " +
+          "Shake the device, or use Back to AwakePC, to leave it.",
         tone: "info",
         // The container owns shake + the overlay while the guest honours the
         // suppression contract (YaverInfo.isYaver).
         escapeOwner: "container-overlay",
-        revertLabel: "Back to Yaver",
+        revertLabel: "Back to AwakePC",
         canRevertHere: true,
       };
 
@@ -173,7 +173,7 @@ export function runtimeModeBadge(
         label: "Preview",
         detail:
           "This is a browser preview of your app served from your box. Close the preview to " +
-          "return to Yaver.",
+          "return to AwakePC.",
         tone: "info",
         escapeOwner: "native-chrome",
         revertLabel: "Close preview",
@@ -213,7 +213,7 @@ export function planRevert(mode: RuntimeMode): RevertPlan | null {
         clearAttachSentinel: true,
         unloadGuestBundle: false,
         closeBrowserPreview: false,
-        message: "Returning to the installed Yaver and ending the attach session…",
+        message: "Returning to the installed AwakePC and ending the attach session…",
       };
     case "guest-hermes":
       return {
@@ -221,7 +221,7 @@ export function planRevert(mode: RuntimeMode): RevertPlan | null {
         clearAttachSentinel: false,
         unloadGuestBundle: true,
         closeBrowserPreview: false,
-        message: "Unloading the development bundle and returning to Yaver…",
+        message: "Unloading the development bundle and returning to AwakePC…",
       };
     case "guest-browser":
       return {

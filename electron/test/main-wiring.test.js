@@ -9,11 +9,11 @@ const main = readFileSync(join(__dirname, "..", "src", "main.js"), "utf8");
 const preload = readFileSync(join(__dirname, "..", "src", "preload.js"), "utf8");
 const pkg = JSON.parse(readFileSync(join(__dirname, "..", "package.json"), "utf8"));
 
-test("desktop identity is Yaver even when launched from the development runtime", () => {
-  assert.equal(pkg.productName, "Yaver");
-  assert.match(main, /app\.setName\("Yaver"\)/);
+test("desktop identity is AwakePC even when launched from the development runtime", () => {
+  assert.equal(pkg.productName, "AwakePC");
+  assert.match(main, /app\.setName\("AwakePC"\)/);
   assert.ok(
-    main.indexOf('app.setName("Yaver")') < main.indexOf("app.whenReady()"),
+    main.indexOf('app.setName("AwakePC")') < main.indexOf("app.whenReady()"),
     "the visible application name must be set before Electron becomes ready",
   );
 });
@@ -135,7 +135,7 @@ test("renderer failures become visible and recoverable instead of a black window
   assert.match(main, /renderer_load_failed/);
   assert.match(main, /renderer_process_gone/);
   assert.match(main, /showRendererFailure\(lastRendererFailure\)/);
-  assert.match(main, /Yaver could not open this page/);
+  assert.match(main, /AwakePC could not open this page/);
   // "Try again" opens the page that failed. Reloading the recovery page itself
   // (a data: document) only showed the same message again.
   assert.doesNotMatch(main, /location\.reload\(\)/);
@@ -240,8 +240,8 @@ test("desktop uninstall is plan-derived, user-confirmed, and honest for Store bu
   assert.match(main, /uninstallPlan\(\{/);
   assert.match(main, /executeUninstallPlan\(plan/);
   assert.match(main, /shell\.trashItem/);
-  assert.match(main, /buttons: \["Cancel", "Uninstall Yaver"\]/);
-  assert.match(main, /Uninstall Yaver…/);
+  assert.match(main, /buttons: \["Cancel", "Uninstall AwakePC"\]/);
+  assert.match(main, /Uninstall AwakePC…/);
   // The renderer can request it but never supplies a path.
   assert.match(preload, /uninstallApp\(\)/);
   assert.match(preload, /yaver:uninstall-app/);

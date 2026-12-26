@@ -3,7 +3,7 @@ package io.yaver.mobile
 // Android counterpart of mobile/ios/Yaver/YaverBundleValidator.swift's
 // `SDKManifest` final class. Reads assets/sdk-manifest.json once on
 // first use and exposes the Hermes bytecode version the agent's HBC
-// bundle MUST match for this Yaver build. The manifest is the source
+// bundle MUST match for this AwakePC build. The manifest is the source
 // of truth (mobile/sdk-manifest.json) — Gradle bundles a copy into
 // app/src/main/assets/. CLAUDE.md's "5-place version contract" keeps
 // these in sync; the CI drift check covers the JSON copies.
@@ -17,7 +17,7 @@ object YaverSDKManifest {
   private var raw: JSONObject = JSONObject()
   private var loaded = false
 
-  /** Hermes bytecode version baked into this Yaver binary. The agent's
+  /** Hermes bytecode version baked into this AwakePC binary. The agent's
    *  X-Yaver-Bundle-Metadata `hermesBCVersion` field must match this
    *  exactly — otherwise the JS engine would crash on an unknown
    *  opcode at load time. 0 means "manifest absent / unparseable";

@@ -11,6 +11,7 @@ import {
   sessionExpiresAtMs,
 } from "@/lib/session";
 import { DESKTOP_STATE_PARAM, desktopState } from "@/lib/desktopHandoff";
+import { OLD_SITE, passSignInOn } from "@/lib/oldName";
 
 const VALID_PROVIDERS = new Set<OAuthProvider>([
   "google",
@@ -23,7 +24,7 @@ const VALID_PROVIDERS = new Set<OAuthProvider>([
 function extractDeviceCode(returnTo?: string): string | null {
   if (!returnTo) return null;
   try {
-    const url = new URL(returnTo, "https://yaver.io");
+    const url = new URL(returnTo, "https://awakepc.com");
     if (url.pathname !== "/auth/device") return null;
     const code = (url.searchParams.get("code") || "").trim().toUpperCase();
     return code || null;
@@ -84,6 +85,18 @@ function errorRedirect(message: string): NextResponse {
   return NextResponse.redirect(url, 303);
 }
 
+/** The providers answer on yaver.io; pass the answer on unless it must finish there. */
+function passOn(request: Request, stateParam: string | null): NextResponse | null {
+  let finishOnOldSite = false;
+  try {
+    finishOnOldSite = !!stateParam && decodeOAuthState(stateParam).oldSite === true;
+  } catch {
+    // An unreadable state is refused by the site that finishes the sign-in.
+  }
+  const next = passSignInOn(request.url, request.headers.get("host"), finishOnOldSite);
+  return next ? NextResponse.redirect(next, 307) : null;
+}
+
 async function handleCallback(
   provider: OAuthProvider,
   code: string,
@@ -125,7 +138,7 @@ async function handleCallback(
     throw new Error("CONVEX_SITE_URL is not set");
   }
 
-  const baseUrl = getBaseUrl();
+  const baseUrl = state.oldSite ? OLD_SITE : getBaseUrl();
   if (state.intent === "link" && state.linkToken) {
     const linkRes = await fetch(`${convexSiteUrl}/auth/oauth-link/complete`, {
       method: "POST",
@@ -153,7 +166,7 @@ async function handleCallback(
       return NextResponse.redirect(mobileUrl.toString(), 303);
     }
 
-    const linkUrl = new URL(state.returnTo || "/dashboard", baseUrl);
+    const linkUrl = new URL(state.returnTo || "/pcs", baseUrl);
     linkUrl.searchParams.set("linkedProvider", provider);
     linkUrl.searchParams.set("linked", "1");
     return NextResponse.redirect(linkUrl.toString(), 303);
@@ -274,7 +287,7 @@ async function handleCallback(
     return NextResponse.redirect(mobileUrl.toString(), 303);
   }
 
-  // Yaver on this computer: the bridge page posts the sign-in to the listener
+  // AwakePC on this computer: the bridge page posts the sign-in to the listener
   // in a form body. The page's own address carries only the waiting program's
   // one-time code; the sign-in reaches the page in this site's cookie, set
   // below, never in an address.
@@ -377,6 +390,8 @@ export async function GET(
   const code = url.searchParams.get("code");
   const stateParam = url.searchParams.get("state");
   const oauthError = url.searchParams.get("error");
+  const passed = passOn(request, stateParam);
+  if (passed) return passed;
 
   if (oauthError) {
     await logToConvex(provider, "callback_error", "error", `OAuth error param: ${oauthError}`);
@@ -414,6 +429,8 @@ export async function POST(
   const code = formData.get("code") as string | null;
   const stateParam = formData.get("state") as string | null;
   const oauthError = formData.get("error") as string | null;
+  const passed = passOn(request, stateParam);
+  if (passed) return passed;
 
   if (oauthError) {
     await logToConvex(provider, "callback_error", "error", `OAuth error param (POST): ${oauthError}`);

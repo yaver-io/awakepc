@@ -186,7 +186,7 @@ function CarVoiceCodingScreen() {
   const carRunning = carLifecycle.direction !== null || carLifecycle.phase === "error";
   const pickedAsleep = isDeviceAsleep(pickedDevice as any);
   const carConversationId = deviceId ? `car:${deviceId}` : "car:yaver";
-  const carContactName = `Yaver · ${pickedDevice?.name || pickedDevice?.alias || deviceId || "runtime"}`;
+  const carContactName = `AwakePC · ${pickedDevice?.name || pickedDevice?.alias || deviceId || "runtime"}`;
 
   // ── deps factory: dispatch + getTask go through THE picked box ────
   const buildDeps = useCallback(async () => {
@@ -1481,10 +1481,10 @@ function spokenForRuntimeTurn(resp: RuntimeTurnResponse): string {
   const state = String(resp.state || "").toLowerCase();
   if (resp.spoken) return resp.spoken;
   if (resp.awaitingChoice || state === "needs_input") {
-    return "It needs your answer. Open Yaver on your phone.";
+    return "It needs your answer. Open AwakePC on your phone.";
   }
   if (state === "ready_to_test") {
-    return "Done. You can test it in Yaver mobile.";
+    return "Done. You can test it in AwakePC mobile.";
   }
   if (state === "ready_to_deploy") {
     return "Done. I can prepare a deploy when you confirm from your phone.";

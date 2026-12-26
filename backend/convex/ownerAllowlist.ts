@@ -1,8 +1,8 @@
 // ownerAllowlist.ts — single source of truth for "is this email a
-// Yaver owner / private-preview account?".
+// AwakePC owner / private-preview account?".
 //
 // The allowlist is a Convex ENV VAR (comma-separated emails), never a
-// hardcoded literal in source: the repo is public and Yaver ships to
+// hardcoded literal in source: the repo is public and AwakePC ships to
 // every user, so owner identity must be runtime config, not code
 // (see memory feedback_yaver_is_for_everyone). Unset env → returns
 // false for everyone → the managed-cloud LemonSqueezy gate stays

@@ -1,10 +1,10 @@
-// AddBoxView.swift — reach a Yaver box by its address on this network.
+// AddBoxView.swift — reach an AwakePC box by its address on this network.
 //
 // Lives in the SHARED client layer, not in tvos/YaverTV/Views/, because it is
 // the only thing in the entire repo that calls store.addBox(). While it sat
 // inside DashboardView.swift — a tvOS-only view file that visionOS does not
 // compile — the Vision Pro app had a "No machine selected" screen with no way
-// to add a machine. Its empty state told the user to "pick a box in the Yaver
+// to add a machine. Its empty state told the user to "pick a box in the AwakePC
 // phone app — it syncs here", which was false: boxes live in
 // @AppStorage("yaver.tv.boxes"), a per-app-container UserDefaults on a
 // different physical device. Nothing syncs. A fresh install could never reach

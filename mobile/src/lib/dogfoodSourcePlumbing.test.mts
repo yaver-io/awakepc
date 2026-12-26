@@ -61,7 +61,7 @@ test("mobile routes missing source and Git failures to deterministic fixes", () 
 
   assert.match(section, /installDogfoodGit/);
   assert.match(section, /installDogfoodSource/);
-  assert.match(section, /Looking for a Yaver checkout/);
+  assert.match(section, /Looking for an AwakePC checkout/);
   assert.match(section, /checkoutCandidates\.map/);
   assert.match(section, /Configure Git on this box/);
   assert.match(section, /gitWizard: "1", deviceId: targetDevice\.id/);
@@ -88,8 +88,8 @@ test("Dogfood keeps machine, runner, and checkout compact while runtime choices 
   assert.match(section, /step\.status === "ok" \? "Change" : "Set up"/);
   assert.match(section, /accessibilityLabel="Box choices"/);
   assert.match(section, /accessibilityLabel="Runner choices"/);
-  assert.match(section, /accessibilityLabel="Yaver checkout choices"/);
-  assert.match(section, /accessibilityLabel="Find Yaver checkout on this box"/,
+  assert.match(section, /accessibilityLabel="AwakePC checkout choices"/);
+  assert.match(section, /accessibilityLabel="Find AwakePC checkout on this box"/,
     "checkout repair must be an explicit action, never an unexpected tap side effect");
   assert.doesNotMatch(section, /step\.key === "checkout" && step\.status !== "ok"/,
     "opening Checkout must expose its choices instead of immediately cloning or mutating a box");

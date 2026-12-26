@@ -33,8 +33,8 @@ test("tenant Hetzner surface is direct, recovery-capable, and limited to up/down
   assert.match(adapter, /clearLocalHetznerManagedServer/);
   assert.match(ui, /Create encrypted backup/);
   assert.match(ui, /Validate and restore/);
-  assert.match(ui, /Manage this Yaver VPS/);
-  assert.match(ui, /Not a Yaver device/);
+  assert.match(ui, /Manage this AwakePC VPS/);
+  assert.match(ui, /Not an AwakePC device/);
   assert.match(ui, /Save name/);
   assert.match(ui, /Hetzner activity/);
   assert.doesNotMatch(ui, />Delete</);
@@ -46,7 +46,7 @@ test("Devices renders provider-authoritative status without enabling web credent
   assert.match(screen, /HetznerManagedDeviceCard/);
   assert.match(card, /Provider status:/);
   assert.match(card, /Platform\.OS === "web"/);
-  assert.match(card, /separate from Yaver agent connectivity/);
+  assert.match(card, /separate from AwakePC agent connectivity/);
   assert.match(card, /Power control blocked/);
   assert.match(card, /isBoundHetznerDevice/);
   assert.doesNotMatch(card, /Convex|Cloudflare|relayPacket/);
@@ -101,7 +101,7 @@ test("remote box picker wakes only the locally bound Hetzner VPS before connecti
   const picker = await read("../components/RemoteBoxPickerModal.tsx");
   assert.match(picker, /isBoundHetznerDevice\(target, managed\)/);
   assert.match(picker, /setPower\(managed\.id, "power_on"\)/);
-  assert.match(picker, /waiting for the Yaver agent/);
+  assert.match(picker, /waiting for the AwakePC agent/);
   assert.match(picker, /const probeAttempts = waitForHetznerBoot \? 24 : 1/);
 });
 

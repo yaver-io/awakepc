@@ -83,7 +83,7 @@ test("only an initializer-owned kickoff can request a hidden first turn", () => 
   assert.equal(kickoff.hideInitialPrompt, true);
 });
 
-test("task creation records its Yaver entry point and exact client surface", () => {
+test("task creation records its AwakePC entry point and exact client surface", () => {
   const body = buildSendTaskRequestBody({
     title: "Continue from my wrist",
     description: "Keep going",
@@ -96,7 +96,7 @@ test("task creation records its Yaver entry point and exact client surface", () 
 
 test("task creation carries the exact mobile build and runtime mode", () => {
   const sessionSettings = {
-    appName: "Yaver mobile",
+    appName: "AwakePC mobile",
     appVersion: "1.18.175",
     buildNumber: "202608181364",
     runtimeMode: "dogfood" as const,

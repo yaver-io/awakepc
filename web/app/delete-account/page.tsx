@@ -78,7 +78,7 @@ export default function DeleteAccountPage() {
 
       <h1 className="mb-2 text-2xl font-bold text-surface-50">Delete Your Account</h1>
       <p className="mb-8 text-sm text-surface-400">
-        This will permanently delete your Yaver account and all associated data including
+        This will permanently delete your AwakePC account and all associated data including
         your device registrations, settings, and session tokens. This action cannot be undone.
       </p>
 
@@ -138,7 +138,7 @@ export default function DeleteAccountPage() {
       <div className="mt-12 rounded-lg border border-surface-800 bg-surface-900/50 p-4">
         <h2 className="text-sm font-semibold text-surface-200 mb-2">You can also delete from the app</h2>
         <p className="text-xs text-surface-500 leading-relaxed">
-          Open the Yaver app &rarr; Settings &rarr; scroll to &ldquo;Danger Zone&rdquo; &rarr;
+          Open the AwakePC app &rarr; Settings &rarr; scroll to &ldquo;Danger Zone&rdquo; &rarr;
           type &ldquo;delete my account&rdquo; &rarr; tap &ldquo;Delete My Account&rdquo;.
         </p>
       </div>

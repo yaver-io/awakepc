@@ -1,6 +1,6 @@
 "use client";
 
-// Live PC: see and control a PC through its Yaver Box from a browser, even
+// Live PC: see and control a PC through its AwakePC Box from a browser, even
 // when the PC's own software is not running (BIOS, boot menu, frozen desktop).
 //
 // Picture: live video straight from the box (/kvm/live). Until it runs, and

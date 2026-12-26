@@ -203,7 +203,7 @@ export default function LocalBoxScreen() {
         <Text style={[styles.p, { color: c.textMuted }]}>
           Turn this phone into its own Linux coding box: a proot Alpine userland
           (node · git · ripgrep · hermesc + claude/codex/opencode) hosting the
-          Yaver agent on 127.0.0.1. The terminal, runner toggles and Hermes
+          AwakePC agent on 127.0.0.1. The terminal, runner toggles and Hermes
           reload then drive it exactly like a remote machine — no box needed.
         </Text>
 

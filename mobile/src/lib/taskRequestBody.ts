@@ -17,7 +17,7 @@ export type SendTaskRequestBodyArgs = {
   video?: { enabled?: boolean; source?: "browser" | "sim-ios" | "sim-android" | "phone" };
   codeMode?: boolean;
   allowLocalFallback?: boolean;
-  /** Yaver goal-mode objective (opencode goal plugin). When set, the task
+  /** AwakePC goal-mode objective (opencode goal plugin). When set, the task
    *  runs as a persistent goal the opencode runner keeps working toward
    *  across turns (create_goal + idle auto-continue) until complete with
    *  evidence, blocked, or a safety limit. Empty = one-shot task. Only the
@@ -31,7 +31,7 @@ export type SendTaskRequestBodyArgs = {
    *  mobile gap so a phone-triggered ask is indistinguishable from a
    *  dashboard one. */
   askMode?: boolean;
-  /** Whether the runner sees Yaver's own `yaver mcp` doorway. New tasks
+  /** Whether the runner sees AwakePC's own `yaver mcp` doorway. New tasks
    *  default false; send true only after an explicit user opt-in. */
   includeYaverMcp?: boolean;
   /** Product-owned kickoff text can drive the runner without appearing as a

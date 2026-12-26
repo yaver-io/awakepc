@@ -156,7 +156,7 @@ actor SessionClient {
     /// the guess drove THAT: a prompt typed into a personal Claude Code session,
     /// its private scrollback rendered back onto a television. Name the session.
     // MCP authority is opt-in: a session starts with No MCP unless the user
-    // explicitly enables Yaver MCP or selects a server in the picker.
+    // explicitly enables AwakePC MCP or selects a server in the picker.
     func sendText(_ text: String, session: String?, waitMs: Int = 6000, surfaceId: String = yaverSessionSurfaceID, workDir: String? = nil, mcpServers: [String] = [], includeYaverMcp: Bool = false) async throws -> SessionTurnResult {
         try await turn(text: text, choice: nil, session: session, waitMs: waitMs, surfaceId: surfaceId, workDir: workDir, mcpServers: mcpServers, includeYaverMcp: includeYaverMcp)
     }

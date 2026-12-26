@@ -38,7 +38,7 @@ struct CaptureStatus: Decodable {
     var width: Int?
     var height: Int?
     var hasFrame: Bool?
-    var blackHint: String?   // advisory only — Yaver still streams the (black) frames
+    var blackHint: String?   // advisory only — AwakePC still streams the (black) frames
     var warning: String?
     var error: String?
     var ffmpeg: Bool?
@@ -888,7 +888,7 @@ struct BoxTarget: Codable, Identifiable, Equatable {
 
     /// Ordered ops endpoints to try: direct first, relay second.
     ///
-    /// Direct-first / relay-fallback is Yaver's documented connection strategy
+    /// Direct-first / relay-fallback is AwakePC's documented connection strategy
     /// (CLAUDE.md "Connection strategy"), and it matters for cost as well as
     /// latency — a LAN hop costs nothing, while every relay byte is metered
     /// against the device's daily allowance.

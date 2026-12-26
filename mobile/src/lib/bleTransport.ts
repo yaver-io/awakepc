@@ -1,10 +1,10 @@
-// Yaver BLE transport — the no-Wi-Fi link to a Pi edge widget.
+// AwakePC BLE transport — the no-Wi-Fi link to a Pi edge widget.
 //
 // When mesh/LAN are unreachable (locked-down production floor), the phone reaches
-// the Pi's Yaver agent over Bluetooth LE: the Pi runs the GATT bridge
+// the Pi's AwakePC agent over Bluetooth LE: the Pi runs the GATT bridge
 // (hardware/yaver-edge-pi/ble-bridge/peripheral.py) which tunnels the agent's
 // HTTP/ops API. This module is the phone side of GATT_PROTOCOL.md: scan → connect
-// → chunked request/response → JSON. It forwards the phone's own Yaver bearer, so
+// → chunked request/response → JSON. It forwards the phone's own AwakePC bearer, so
 // agent auth is identical to the IP path.
 //
 // linkCallOps() is the drop-in the UI uses: try IP first, fall back to BLE.

@@ -1,4 +1,4 @@
-# Yaver tvOS — native remote-runtime dashboard
+# AwakePC tvOS — native remote-runtime dashboard
 
 > Status: **Apple TV App Store staged** (2026-07-05). Decision:
 > `docs/yaver-tvos-fork-adr.md` (Option B — native SwiftUI, **no `react-native-tvos` fork**).
@@ -9,12 +9,12 @@
 Stock React Native + Expo cannot target tvOS, and the `react-native-tvos` fork would tax every
 future `expo prebuild` / native overlay in `mobile/ios/` for a surface that is 90% touch-first
 UI a Siri Remote can't drive. So Apple TV is a **small standalone SwiftUI app** that talks to a
-Yaver agent over the **same** surfaces everything else uses:
+AwakePC agent over the **same** surfaces everything else uses:
 
 - **Auth:** exactly two choices: email/password on the TV, or the RFC 8628
   device-code flow against Convex (`POST /auth/device-code`,
   `GET /auth/device-code/poll`). The TV shows a QR + short code; an
-  already-signed-in Yaver phone approves it. The phone's original login method
+  already-signed-in AwakePC phone approves it. The phone's original login method
   (Apple, Google, Microsoft, GitHub, GitLab, passkey, or email) is irrelevant.
 - **Control:** direct LAN first, relay fallback when account settings provide relay
   metadata for the selected machine. Ops calls use `POST /ops` with
@@ -56,11 +56,11 @@ what the remote runtime is doing.
 
 ## QR auth handoff
 
-Apple TV exposes exactly two Yaver account sign-in options:
+Apple TV exposes exactly two AwakePC account sign-in options:
 
 - Email and password entered directly on the TV.
 - QR login shows a short code. The QR targets
-  `https://yaver.io/auth/device?code=...`; the signed-in Yaver phone app opens
+  `https://yaver.io/auth/device?code=...`; the signed-in AwakePC phone app opens
   the approver via Universal Links/App Links. Mobile Settings puts **Scan TV
   QR** first and opens its in-app camera immediately. Approval uses the phone's
   current bearer, so every supported phone login provider authorizes the same
@@ -116,7 +116,7 @@ commit produces "cannot find X in scope" against code that is plainly on disk. R
 the fix, and it is cheap — make it reflexive.
 
 Build & run on the tvOS Simulator or a real Apple TV. Sign in with email/password,
-or scan the QR with the signed-in Yaver phone app and approve; the TV gets an
+or scan the QR with the signed-in AwakePC phone app and approve; the TV gets an
 installation-bound 1-year companion session.
 
 Submission mirrors the iOS path (App Store Connect, same team/API key), and the bundle id is

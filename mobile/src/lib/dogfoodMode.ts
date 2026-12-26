@@ -1,5 +1,5 @@
 /**
- * dogfoodMode — the sticky "improve Yaver with Yaver" toggle + its wiring.
+ * dogfoodMode — the sticky "improve AwakePC with AwakePC" toggle + its wiring.
  *
  * While ON:
  *  - the native YaverDogfood module auto-catches screenshots (dogfoodCapture),

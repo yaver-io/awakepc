@@ -45,7 +45,7 @@ struct SettingsView: View {
                     Button("Use this VPS") { savePrivateVPS() }
                         .font(.footnote).disabled(privateVPSDraft.isEmpty)
                     if UserDefaults.standard.string(forKey: Backend.privateVPSKey) != nil {
-                        Button("Use Yaver hosted", role: .destructive) {
+                        Button("Use AwakePC hosted", role: .destructive) {
                             store.signOutStandalone()
                             UserDefaults.standard.removeObject(forKey: Backend.privateVPSKey)
                             privateVPSDraft = ""
@@ -105,12 +105,12 @@ struct SettingsView: View {
                         .font(.footnote)
 
                         if store.box?.deviceId != nil {
-                            Button("Remove box from Yaver", role: .destructive) {
+                            Button("Remove box from AwakePC", role: .destructive) {
                                 confirmRemoval = true
                             }
                             .font(.footnote)
                             .disabled(removing)
-                            Text("Removes it from every Yaver device list. A repaired or reset box can pair again.")
+                            Text("Removes it from every AwakePC device list. A repaired or reset box can pair again.")
                                 .font(.caption2).foregroundStyle(.secondary)
                         }
                         if removing { ProgressView() }
@@ -130,11 +130,11 @@ struct SettingsView: View {
             await store.syncAppearance()
             await store.resolveDeviceIdIfNeeded()
         }
-        .confirmationDialog("Remove this box from Yaver?", isPresented: $confirmRemoval) {
+        .confirmationDialog("Remove this box from AwakePC?", isPresented: $confirmRemoval) {
             Button("Remove", role: .destructive) { Task { await removeBox() } }
             Button("Cancel", role: .cancel) {}
         } message: {
-            Text("It disappears from every Yaver surface immediately. This does not delete your operating system or repositories.")
+            Text("It disappears from every AwakePC surface immediately. This does not delete your operating system or repositories.")
         }
     }
 
@@ -202,7 +202,7 @@ struct SettingsView: View {
         do {
             try await store.setAppearanceTheme(theme)
         } catch {
-            appearanceError = "Open Yaver on your iPhone to save this watch's appearance."
+            appearanceError = "Open AwakePC on your iPhone to save this watch's appearance."
         }
     }
 

@@ -93,7 +93,7 @@ class YaverCarMessagingModule(
         try {
             val ctx = reactContext.applicationContext
             val channelId = extras.getString("channelId") ?: CHANNEL_ID
-            val contactName = extras.getString("contactName") ?: "Yaver"
+            val contactName = extras.getString("contactName") ?: "AwakePC"
             val unreadText = extras.getString("unreadText") ?: ""
             val latestTimestamp =
                 if (extras.hasKey("latestTimestamp")) extras.getDouble("latestTimestamp").toLong()

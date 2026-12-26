@@ -3,7 +3,7 @@
 // Why this exists: SwiftUI TextField + @FocusState moves the tvOS *focus ring*
 // but does not reliably engage the UIKit editing session that Siri Remote
 // dictation routes into. Measured 2026-08-19 on a physical Apple TV: the mic
-// button on the Siri Remote did nothing for any Yaver prompt, while the same
+// button on the Siri Remote did nothing for any AwakePC prompt, while the same
 // remote dictated fine into YouTube's search field. This bridge wraps
 // UITextField and claims first responder AFTER the view is attached to the
 // window (with a bounded retry ladder covering sheet/keyboard animation), so

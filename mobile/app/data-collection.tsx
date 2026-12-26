@@ -1,4 +1,4 @@
-// Data Collection · Vantages — Yaver as a general user-directed data-collection
+// Data Collection · Vantages — AwakePC as a general user-directed data-collection
 // layer. See this runtime's egress identity (the IP/geo a source sees), lend or
 // borrow egress between YOUR OWN machines (peer-egress), inspect per-vantage
 // source health + blocks, and view the cross-vantage diff for a source.
@@ -414,7 +414,7 @@ export default function DataCollectionScreen() {
         {blocked.length ? (
           <View style={[styles.card, { borderColor: c.error }]}>
             <Text style={[styles.cardTitle, { color: c.error }]}>Blocked vantages</Text>
-            <Text style={[styles.muted, { marginBottom: 6 }]}>Recorded as findings — Yaver does not rotate IPs to route around a block.</Text>
+            <Text style={[styles.muted, { marginBottom: 6 }]}>Recorded as findings — AwakePC does not rotate IPs to route around a block.</Text>
             {blocked.map((b) => (
               <Text key={`${b.sourceId}|${b.vantageId}`} style={[styles.mono, { color: stateColor(c, b.state) }]}>
                 {b.sourceId} · {b.vantageId} · {b.state}

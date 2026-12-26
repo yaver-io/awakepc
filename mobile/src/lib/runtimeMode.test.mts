@@ -23,9 +23,9 @@ test("the plain installed app says nothing — no badge, no revert", () => {
 });
 
 test("the attach sentinel wins over the inner app's own preview state", () => {
-  // Inside the attached Yaver, guestBundleMounted / browserPreviewOpen describe
+  // Inside the attached AwakePC, guestBundleMounted / browserPreviewOpen describe
   // what the INNER app is previewing. Labelling ourselves by those would tell
-  // the user they're in a guest bundle when they're in the dev copy of Yaver.
+  // the user they're in a guest bundle when they're in the dev copy of AwakePC.
   assert.equal(
     resolveRuntimeMode({ attachSentinel: "1", guestBundleMounted: true, browserPreviewOpen: true }),
     "attached-yaver",
@@ -48,7 +48,7 @@ test("every non-installed mode carries the Y mark and a way back", () => {
     if (mode === "installed") continue;
     const badge = runtimeModeBadge(mode)!;
     assert.ok(badge, `${mode} has no badge`);
-    assert.equal(badge.mark, "Y", `${mode} must use Yaver's Y`);
+    assert.equal(badge.mark, "Y", `${mode} must use AwakePC's Y`);
     assert.ok(badge.revertLabel.trim().length > 0, `${mode} has no revert label`);
     assert.ok(badge.detail.length > 40, `${mode} detail is too thin to explain itself`);
     assert.notEqual(badge.tone, "error" as never, "being in a preview is not an error");

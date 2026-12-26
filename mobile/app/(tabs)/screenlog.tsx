@@ -1,5 +1,5 @@
 // Screen Monitor tab — drive the screenlog "screen as a stream of images"
-// black box on any machine signed into the owner's Yaver account
+// black box on any machine signed into the owner's AwakePC account
 // from your phone. Lists local sessions, shows the deterministic activity
 // report ("what did it spend time on"), a frame grid (loaded with auth headers
 // straight off the device's disk over the relay), and the owner consent policy
@@ -136,7 +136,7 @@ export default function ScreenlogScreen() {
       setPolicy(pol.policy || null);
       setError(null);
     } catch (e: any) {
-      setError(`Couldn't reach ${target?.name ?? "the device"} — is its Yaver agent online?`);
+      setError(`Couldn't reach ${target?.name ?? "the device"} — is its AwakePC agent online?`);
     } finally {
       setRefreshing(false);
     }
@@ -235,7 +235,7 @@ export default function ScreenlogScreen() {
           <Text style={[styles.section, { color: c.textSecondary }]}>Machine</Text>
           {pickable.length === 0 ? (
             <Text style={{ color: c.textSecondary, fontSize: 12 }}>
-              No machines registered. Install Yaver and run <Text style={{ fontFamily: "Menlo" }}>yaver serve</Text> on the PC you want to watch.
+              No machines registered. Install AwakePC and run <Text style={{ fontFamily: "Menlo" }}>yaver serve</Text> on the PC you want to watch.
             </Text>
           ) : (
             <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: 8, paddingVertical: 2 }}>
@@ -276,9 +276,9 @@ export default function ScreenlogScreen() {
           <View style={[styles.card, { backgroundColor: c.bgCard, borderColor: c.border, gap: 6 }]}>
             <Text style={[styles.cardTitle, { color: c.textPrimary }]}>{target.alias || target.name} is offline</Text>
             <Text style={{ color: c.textSecondary, fontSize: 12, lineHeight: 17 }}>
-              Screen Monitor needs the machine online. Make sure Yaver is running there
+              Screen Monitor needs the machine online. Make sure AwakePC is running there
               (<Text style={{ fontFamily: "Menlo" }}>yaver serve</Text>) and it's signed into this account.
-              V1 only supports machines signed into your own Yaver account.
+              V1 only supports machines signed into your own AwakePC account.
             </Text>
           </View>
         ) : connecting ? (

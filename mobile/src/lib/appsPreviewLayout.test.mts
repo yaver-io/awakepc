@@ -58,7 +58,7 @@ assert.doesNotMatch(sharedPreviewSrc, /quicClient\.getDevServerBundleUrl|doctorB
 assert.match(sharedPreviewSrc, /reconcilePreviewDevStatus\(previous, s, true\)/,
   "the second preview implementation must preserve its WebView on a transient poll failure");
 assert.match(sharedPreviewSrc, /openBtn:\s*\{[\s\S]{0,120}flex:\s*0/,
-  "the shared Open in Yaver action must stay compact like Stop on every client width");
+  "the shared Open in AwakePC action must stay compact like Stop on every client width");
 assert.match(sharedPreviewSrc, /const openLabel =[\s\S]{0,160}: "Open";/,
   "the shared preview must use the concise Open label");
 assert.match(sharedPreviewSrc, /cardActions:\s*\{[^\n]*alignItems:\s*"center"[^\n]*justifyContent:\s*"flex-start"/,

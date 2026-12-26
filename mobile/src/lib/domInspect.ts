@@ -1,5 +1,5 @@
 /**
- * domInspect.ts — the phone half of Yaver's DOM MODE (element inspect,
+ * domInspect.ts — the phone half of AwakePC's DOM MODE (element inspect,
  * Orca-Design-Mode style: click any element in the live preview and its HTML,
  * computed CSS, rect and a cropped screenshot reach the AI runner with the next
  * prompt).

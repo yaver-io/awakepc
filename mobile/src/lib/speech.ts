@@ -192,7 +192,7 @@ export interface RealtimeTranscribeOptions {
    * iOS AVAudioSession to acquire on start. Hands-free surfaces on a car/BT
    * route MUST pass a .playAndRecord + .voiceChat + Bluetooth-input config or
    * the mic captures silence over CarPlay. Shape matches whisper.rn's
-   * AudioSessionIos. Left undefined, Yaver acquires a voice session just for
+   * AudioSessionIos. Left undefined, AwakePC acquires a voice session just for
    * this capture and restores/deactivates it on stop.
    */
   audioSessionOnStartIos?: unknown;
@@ -281,7 +281,7 @@ export async function startRealtimeTranscribe(
     });
     if (AppState.currentState !== "active") {
       await stopCapture();
-      throw new Error("Recording cancelled because Yaver left the foreground.");
+      throw new Error("Recording cancelled because AwakePC left the foreground.");
     }
   }
 
@@ -292,7 +292,7 @@ export async function startRealtimeTranscribe(
 
 /**
  * Ask for mic access only in direct response to a recording action. Merely
- * opening Yaver must never claim an input route or disturb another app's audio.
+ * opening AwakePC must never claim an input route or disturb another app's audio.
  */
 async function ensureRealtimeMicrophonePermission(): Promise<void> {
   const { Audio } = require("expo-av");
@@ -301,7 +301,7 @@ async function ensureRealtimeMicrophonePermission(): Promise<void> {
     permission = await Audio.requestPermissionsAsync();
   }
   if (permission.status !== "granted") {
-    throw new Error("Microphone permission is denied. Enable Microphone for Yaver in Settings.");
+    throw new Error("Microphone permission is denied. Enable Microphone for AwakePC in Settings.");
   }
 }
 

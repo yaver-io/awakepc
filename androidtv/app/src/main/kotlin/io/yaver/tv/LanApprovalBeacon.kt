@@ -18,7 +18,7 @@ import java.util.Enumeration
 
 /**
  * LanApprovalBeacon — broadcast this TV's waiting sign-in on the LAN so any
- * authenticated Yaver surface on the same network can approve it with one tap
+ * authenticated AwakePC surface on the same network can approve it with one tap
  * (the "no QR, no typing" path). Mirror of tvos/YaverTV/LanApprovalBeacon.swift.
  *
  * Transport: UDP broadcast on port 19837 — the SAME port the mobile app's

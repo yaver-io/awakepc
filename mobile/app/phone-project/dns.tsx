@@ -180,7 +180,7 @@ export default function PhoneDNSScreen() {
         <Text style={{ color: c.textMuted, fontSize: 13, marginTop: 4 }}>
           Point a domain at <Text style={{ color: c.textPrimary }}>{slugStr}</Text> via
           Cloudflare. Create a Cloudflare API token with <Text style={{ color: c.textPrimary }}>Zone → DNS → Edit</Text> on the
-          zone you want to manage. Yaver never stores the token — it travels with
+          zone you want to manage. AwakePC never stores the token — it travels with
           your request and lives in device storage on this phone.
         </Text>
 

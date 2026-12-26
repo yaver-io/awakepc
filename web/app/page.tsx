@@ -1,4 +1,5 @@
 import Link from "next/link";
+import OldName from "@/components/OldName";
 import BootDemo from "@/components/BootDemo";
 import ToneStage from "@/components/ToneStage";
 
@@ -35,7 +36,7 @@ const SAFE = [
 
 const FAQ = [
   { q: "Do I install something on the PC?", a: "No. The PC sees a normal screen, keyboard and mouse. That is why it works before any system has loaded." },
-  { q: "Do I need a public address or a Cloudflare account?", a: "No. You need a Yaver account and Wi-Fi, or a network cable, for the box." },
+  { q: "Do I need a public address or a Cloudflare account?", a: "No. You need an AwakePC account and Wi-Fi, or a network cable, for the box." },
   { q: "Can it switch on a PC that is off?", a: "Yes, in one of two ways: a small cable from the box to the PC’s power button, or Wake on LAN if the PC supports it. Turning it off and restarting work without either." },
   { q: "Does it work with a Mac?", a: "Yes, any computer with a screen output and a USB port. A Mac opens its start-up options by holding the power button, so that needs a hand at the Mac." },
   { q: "Is there a monthly fee?", a: "No monthly fee is planned. Video goes straight from the box to your phone, free and without a limit. When a network blocks that, it goes through our servers: 10 GB a month for 10 years is planned with every box, with extra packs for those who need more." },
@@ -61,7 +62,8 @@ function Points({ items, cols }: { items: { title: string; text: string }[]; col
 export default function Home() {
   return (
     <ToneStage>
-      <section id="top" data-tone="paper" data-label="Yaver Box">
+      <OldName />
+      <section id="top" data-tone="paper" data-label="AwakePC Box">
         <div className="mx-auto flex min-h-[calc(100svh-4rem)] max-w-5xl flex-col justify-center px-6 py-10 text-center sm:py-14">
           <h1 className="mx-auto max-w-3xl text-[2rem] font-semibold leading-[1.08] tracking-tight sm:text-6xl"><span className="block">Your PC stays up.</span> <span className="block">You stay away.</span></h1>
           <p className="tone-soft mx-auto mt-5 max-w-xl text-lg leading-relaxed">A small box next to your PC. It keeps the PC on, starts your AI tools again, and shows you the real screen on your phone, even before Windows, Linux or macOS has loaded.</p>

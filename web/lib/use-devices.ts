@@ -109,7 +109,10 @@ export interface Device {
   deployCapabilitiesBlocked?: string[];
   /** RFC3339 timestamp of the last probe. Absent until the box's first probe. */
   deployCapabilitiesAt?: string;
-  deviceClass?: "desktop" | "edge-mobile" | "server";
+  deviceClass?: "desktop" | "edge-mobile" | "server" | "box";
+  /** What the PC next to a box is doing, as the box last said (lib/boxPcState.ts). */
+  pcState?: string;
+  pcStateSince?: number;
   edgeProfile?: {
     supportsLocalInference: boolean;
     maxModelClass: "none" | "tiny" | "small" | "medium";
@@ -606,7 +609,7 @@ export function useDevices(token: string | null): DevicesState & { hiddenIds: Se
   const [devices, setDevices] = useState<Device[]>([]);
   // `devices === []` used to mean any of: still loading, network down, backend
   // 500, token rejected, or genuinely zero devices — and the UI rendered "No
-  // devices registered. Install the Yaver CLI…" for all five, telling a user
+  // devices registered. Install the AwakePC CLI…" for all five, telling a user
   // whose backend was erroring that their machines don't exist. These three
   // fields exist to keep those cases apart. See DEVICE_TRUTH.md F1.
   const [loading, setLoading] = useState(true);
@@ -708,6 +711,8 @@ export function useDevices(token: string | null): DevicesState & { hiddenIds: Se
           : undefined,
         deployCapabilitiesAt: d.deployCapabilitiesAt ?? undefined,
         deviceClass: d.deviceClass,
+        pcState: typeof d.pcState === "string" ? d.pcState : undefined,
+        pcStateSince: typeof d.pcStateSince === "number" ? d.pcStateSince : undefined,
         edgeProfile: d.edgeProfile,
         needsAuth: Boolean(d.needsAuth ?? false),
         tunnelUrl: d.tunnelUrl,
@@ -815,7 +820,7 @@ export function useDevices(token: string | null): DevicesState & { hiddenIds: Se
       setError(
         typeof navigator !== "undefined" && navigator.onLine === false
           ? "You're offline — showing the last known state of your machines."
-          : `Couldn't reach Yaver to load your machines${e?.message ? `: ${e.message}` : "."}`,
+          : `Couldn't reach AwakePC to load your machines${e?.message ? `: ${e.message}` : "."}`,
       );
     } finally {
       setLoading(false);

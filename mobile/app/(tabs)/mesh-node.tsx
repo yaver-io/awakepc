@@ -1,4 +1,4 @@
-// mesh-node.tsx — Yaver Mesh node detail. The depth layer the old flat screen
+// mesh-node.tsx — AwakePC Mesh node detail. The depth layer the old flat screen
 // lacked: copyable addresses, connection telemetry, and the node-role PROVIDER
 // controls (serve as exit node / advertise gateway routes / bridge a Tailnet).
 // The CONSUMER choice (route this node through an exit node) opens the picker.

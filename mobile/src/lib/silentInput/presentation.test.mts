@@ -45,5 +45,5 @@ test("lip reading explains native iPhone and connected-machine requirements", ()
   assert.equal(browser.canTest, false);
   assert.match(browser.status, /iPhone/);
   assert.equal(noMachine.canTest, false);
-  assert.match(noMachine.status, /Connect a Yaver machine/);
+  assert.match(noMachine.status, /Connect an AwakePC machine/);
 });

@@ -14,9 +14,9 @@ test("the mobile overview treats discovered coding seats only as Tasks", () => {
   assert.match(tasks, /label: "Active"[\s\S]{0,120}status === "running" \|\| t\.status === "queued"/);
   assert.match(tasks, /label: "Review"[\s\S]{0,120}status === "review" \|\| t\.status === "ready"/);
   assert.doesNotMatch(tasks, /Yaver Sessions|Adopt Session|Attach Session|adoptTmuxSession/);
-  assert.doesNotMatch(tasks, /`Yaver session · \$\{\[item\.tmuxSession/,
+  assert.doesNotMatch(tasks, /`AwakePC session · \$\{\[item\.tmuxSession/,
     "task cards must not advertise the local hosting implementation");
-  assert.doesNotMatch(studio, /\? "Yaver session" : null/,
+  assert.doesNotMatch(studio, /\? "AwakePC session" : null/,
     "chat topic cards must remain Task-first");
 });
 
@@ -32,8 +32,8 @@ test("Task cards render authoritative model and reasoning metadata", () => {
 });
 
 test("hosting details remain progressive disclosure, not primary chrome", () => {
-  assert.doesNotMatch(header, /tmuxSession|tmuxLabel|Yaver session/);
-  assert.match(tasks, /label: "Yaver session"/,
+  assert.doesNotMatch(header, /tmuxSession|tmuxLabel|AwakePC session/);
+  assert.match(tasks, /label: "AwakePC session"/,
     "Agent context may identify the exact local host for diagnostics");
   assert.match(tasks, /tmuxPaneId/,
     "the exact pane address remains available to continuation routing and details");

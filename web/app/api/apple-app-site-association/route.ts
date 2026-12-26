@@ -1,6 +1,6 @@
 // Apple App Site Association.
 //
-// Apple requires this file at https://yaver.io/.well-known/apple-app-site-association
+// Apple requires this file at https://awakepc.com/.well-known/apple-app-site-association
 // served as application/json. Cloudflare's static-assets binding
 // defaults to application/octet-stream for extension-less files, so
 // the static copy in /public can't satisfy Apple's content-type check.
@@ -17,9 +17,9 @@
 //   1. A static /public/.well-known/apple-app-site-association was added with
 //      `webcredentials` NESTED INSIDE `applinks`. Apple reads `webcredentials`
 //      ONLY as a top-level key; nested, iOS finds no credential association for
-//      yaver.io, so the app can't use passkeys registered for the site — the
+//      awakepc.com, so the app can't use passkeys registered for the site — the
 //      Face ID sheet dismisses with "no credentials". Web is unaffected because
-//      Safari uses the WebAuthn RP (yaver.io) directly, not the app↔site AASA.
+//      Safari uses the WebAuthn RP (awakepc.com) directly, not the app↔site AASA.
 //   2. That static file SHADOWED this route (CF serves the physical asset before
 //      the Next rewrite runs), so even the correct structure here never reached
 //      users — AND it was served without the application/json content-type, the
@@ -32,7 +32,7 @@
 const aasa = {
   applinks: {
     // Scope universal links to the pairing / device-code deep links only.
-    // A blanket "*" would make every yaver.io link (blog, docs, dashboard)
+    // A blanket "*" would make every awakepc.com link (blog, docs, dashboard)
     // try to open the app on iOS.
     details: [
       {

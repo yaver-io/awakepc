@@ -8,11 +8,11 @@
  * TestFlight build 500, 2026-08-03. Tapping the `mobile` project on a real
  * iPhone produced ONE alert containing TWO causes:
  *
- *   "build-native: refusing to build a Hermes bundle of Yaver for the Yaver
+ *   "build-native: refusing to build a Hermes bundle of AwakePC for the AwakePC
  *    container. … Use the browser/WebRTC preview instead …"
  *
  *   "Hermes bytecode version mismatch between the project app and the selected
- *    Yaver host family. Align the project runtime to a supported family and
+ *    AwakePC host family. Align the project runtime to a supported family and
  *    retry."
  *
  * They cannot both be true. The build was REFUSED, so no bundle exists whose
@@ -51,8 +51,8 @@ const eq = (a: unknown, b: unknown, label: string) =>
 // is ever reworded, this test still holds — it keys off the code, which is the
 // entire point.
 const REFUSAL =
-  "build-native: refusing to build a Hermes bundle of Yaver for the Yaver container. " +
-  "Loading Yaver into Yaver puts two identical shake/exit owners in one React Native " +
+  "build-native: refusing to build a Hermes bundle of AwakePC for the AwakePC container. " +
+  "Loading AwakePC into AwakePC puts two identical shake/exit owners in one React Native " +
   "process, so the preview cannot be exited. Use the browser/WebRTC preview instead " +
   "(remote-runtime / 'Stream over WebRTC'), where the escape stays in the phone's " +
   "native chrome. Native-container changes still need `yaver wire push` to a real device.";
@@ -97,7 +97,7 @@ check(!fam.includes("bytecode"), "6b: and not confused with a bytecode mismatch"
 
 // 7 — TITLE. A deliberate, correct guard is not a failure, and calling it one
 //     tells the user something broke when nothing did.
-eq(nativeBuildFailureTitle(refusalResult), "Preview Yaver a Different Way",
+eq(nativeBuildFailureTitle(refusalResult), "Preview AwakePC a Different Way",
    "7: the refusal is not titled 'Load Failed'");
 eq(nativeBuildFailureTitle({ code: "BC_VERSION_MISMATCH" }), "Hermes Version Mismatch",
    "7b: a real mismatch keeps its title");

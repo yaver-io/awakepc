@@ -271,7 +271,7 @@ export default function PhoneProjectsScreen() {
   // empty and the description prompt is the user's text alone.
   const [surveyIndex, setSurveyIndex] = useState(0);
   const [surveySkipped, setSurveySkipped] = useState(false);
-  // Stack is predetermined (React Native + TypeScript + Yaver Serverless),
+  // Stack is predetermined (React Native + TypeScript + AwakePC Serverless),
   // so the optional survey starts empty and asks only product questions.
   const [surveyAnswers, setSurveyAnswers] = useState<SurveyAnswers>({});
   // Optional logo URL — concatenated into the description prompt so
@@ -360,7 +360,7 @@ export default function PhoneProjectsScreen() {
     if (activeDevice && !activeDevice.needsAuth) return activeDevice;
     return null;
   }, [activeDevice]);
-  // Yaver's three first-class runners — the only ones we surface
+  // AwakePC's three first-class runners — the only ones we surface
   // anywhere in the product. opencode wraps the long tail of
   // providers (Anthropic / OpenAI / OpenRouter / Ollama / GLM /
   // ZAI / …) via its own BYOK config, so users who want a specific
@@ -511,7 +511,7 @@ export default function PhoneProjectsScreen() {
       if (!selectedWorkspaceTarget) {
         workspaceAgentUpdateStreamRef.current = selectedWorkspaceClient.streamAgentUpdate((event) => {
           if (event.type !== "progress") return;
-          const detail = String(event.text || event.phase || "Updating Yaver agent…").trim();
+          const detail = String(event.text || event.phase || "Updating AwakePC agent…").trim();
           if (detail) setWorkspaceAgentUpdate({ kind: "updating", detail });
         });
       }
@@ -868,13 +868,13 @@ export default function PhoneProjectsScreen() {
       return;
     }
     if (codingMode === "runner" && !connected) {
-      Alert.alert("Connect a runner", "Remote coding needs a connected Yaver runner.");
+      Alert.alert("Connect a runner", "Remote coding needs a connected AwakePC runner.");
       return;
     }
     if (codingMode === "runner" && startMode === "this-phone") {
       Alert.alert(
         "Pick a backend",
-        "Remote runner coding starts after you create this project on a Yaver agent or your dev machine.",
+        "Remote runner coding starts after you create this project on an AwakePC agent or your dev machine.",
       );
       return;
     }
@@ -953,15 +953,15 @@ export default function PhoneProjectsScreen() {
         p = await createLocalPhoneProject(spec);
       } else if (startMode === "current-agent") {
         if (!connected) {
-          throw new Error("Connect a Yaver agent first.");
+          throw new Error("Connect an AwakePC agent first.");
         }
         p = await createPhoneProject(spec);
         if (p) {
-          await bindPhoneProjectToCurrentAgent(p.slug, p.slug, activeDevice?.name || "Current Yaver Agent");
+          await bindPhoneProjectToCurrentAgent(p.slug, p.slug, activeDevice?.name || "Current AwakePC Agent");
         }
       } else if (startMode === "dev-hw") {
         if (!selectedDevMachine) {
-          throw new Error("No dev machine online. Sign in with Yaver on your Mac/Pi/Linux.");
+          throw new Error("No dev machine online. Sign in with AwakePC on your Mac/Pi/Linux.");
         }
         const relayHttpUrl = quicClient.activeRelayHttpUrl;
         if (!relayHttpUrl) {
@@ -984,7 +984,7 @@ export default function PhoneProjectsScreen() {
       // brief beat so the user sees the full checklist complete before nav
       await new Promise((r) => setTimeout(r, 600));
 
-      // GitHub / GitLab is now a mirror on top of Yaver Managed Git.
+      // GitHub / GitLab is now a mirror on top of AwakePC Managed Git.
       // Best-effort: the project is already saved, versioned, and
       // checkpointed even if provider auth is missing.
       if (gitMode === "providers-now" && connected) {
@@ -1056,8 +1056,8 @@ export default function PhoneProjectsScreen() {
         Alert.alert(
           "Git is ready",
           gitMode === "providers-now"
-            ? "Yaver saved the project in managed git and tried to create the external mirror."
-            : "Yaver saved the project in managed git. You can add GitHub, GitLab, Dropbox, or your own computer as backups later.",
+            ? "AwakePC saved the project in managed git and tried to create the external mirror."
+            : "AwakePC saved the project in managed git. You can add GitHub, GitLab, Dropbox, or your own computer as backups later.",
         );
         if (gitMode === "providers-now" && connected) {
           router.navigate("/(tabs)/gitproviders" as any);
@@ -1132,7 +1132,7 @@ export default function PhoneProjectsScreen() {
             </Pressable>
             <Text style={[styles.muted, { color: c.textMuted, marginTop: 8 }]}>
               {connected
-                ? "Your primary remote device handles vibing, Yaver Serverless, and rendering."
+                ? "Your primary remote device handles vibing, AwakePC Serverless, and rendering."
                 : "Connect a remote development device to create a Mobile Workspace."}
             </Text>
             {projects.length > 0 ? (
@@ -1158,11 +1158,11 @@ export default function PhoneProjectsScreen() {
               {[
                 "You can change this later.",
                 "Your existing primary device and runner are selected. Next makes this the default for tasks.",
-                "Yaver Git is built in. GitHub and GitLab show their live integration status.",
+                "AwakePC Git is built in. GitHub and GitLab show their live integration status.",
                 "Five quick multiple-choice questions. Skip if you'd rather just type.",
                 "Getting things ready — checking AI and your runtime.",
                 "Choose the icon and palette your sandbox will carry into its browser shortcut.",
-                "Required. Tell Yaver what you're building, in your own words.",
+                "Required. Tell AwakePC what you're building, in your own words.",
               ][step]}
             </Text>
             <View style={styles.stepDots}>
@@ -1207,11 +1207,11 @@ export default function PhoneProjectsScreen() {
 
             {step === 2 ? (
               <>
-                {/* Yaver Managed Git is the default. Provider setup is
+                {/* AwakePC Managed Git is the default. Provider setup is
                  * an optional mirror/export path, not a prerequisite. */}
                 <View style={{ flexDirection: "row", gap: 8, marginTop: 4 }}>
                   {[
-                    { id: "yaver-managed" as GitMode, label: "Yaver Git · Ready" },
+                    { id: "yaver-managed" as GitMode, label: "AwakePC Git · Ready" },
                     { id: "providers-now" as GitMode, label: "Mirror now" },
                   ].map((opt) => {
                     const active = gitMode === opt.id;
@@ -1291,7 +1291,7 @@ export default function PhoneProjectsScreen() {
                       })}
                     </View>
                     <Text style={[styles.muted, { color: c.textMuted, marginTop: 10 }]}>
-                      Yaver will save versions automatically and can back them up to your computer, Dropbox, GitHub, or GitLab later.
+                      AwakePC will save versions automatically and can back them up to your computer, Dropbox, GitHub, or GitLab later.
                     </Text>
                   </>
                 ) : gitMode === "providers-now" ? (
@@ -1379,12 +1379,12 @@ export default function PhoneProjectsScreen() {
                       style={[styles.input, { color: c.textPrimary, borderColor: c.border }]}
                     />
                     <Text style={[styles.muted, { color: c.textMuted, marginTop: 6 }]}>
-                      Yaver creates its own private repo first, then mirrors this repo to {gitProvider}.com. Leave blank to use {repoNameSlug || "the project slug"}.
+                      AwakePC creates its own private repo first, then mirrors this repo to {gitProvider}.com. Leave blank to use {repoNameSlug || "the project slug"}.
                     </Text>
                   </>
                 ) : (
                   <Text style={[styles.muted, { color: c.textMuted, marginTop: 12 }]}>
-                    No managed git for now. You can turn on Yaver Managed Git or connect a provider later from the project.
+                    No managed git for now. You can turn on AwakePC Managed Git or connect a provider later from the project.
                   </Text>
                 )}
               </>
@@ -1402,7 +1402,7 @@ export default function PhoneProjectsScreen() {
                         : "Connected machine",
                       sub: activeRunnerDevice
                         ? `${activeRunnerDevice.name} will handle vibing and rendering${primaryRunnerByDevice[activeRunnerDevice.id] ? ` · ${primaryRunnerByDevice[activeRunnerDevice.id]}${primaryModelByDevice[activeRunnerDevice.id] ? ` · ${primaryModelByDevice[activeRunnerDevice.id]}` : ""}` : ""}`
-                        : "Connect a Yaver machine first",
+                        : "Connect an AwakePC machine first",
                     },
                     ...(devMachines.length > 0
                       ? [{
@@ -1439,7 +1439,7 @@ export default function PhoneProjectsScreen() {
 
                 {(
                   <>
-                    <Text style={[styles.label, { color: c.textMuted, marginTop: 12 }]}>Yaver Serverless</Text>
+                    <Text style={[styles.label, { color: c.textMuted, marginTop: 12 }]}>AwakePC Serverless</Text>
                     <View style={[styles.reviewCard, { backgroundColor: c.bg, borderColor: c.border, marginTop: 4 }]}>
                       <Text style={[styles.reviewTitle, { color: c.textPrimary }]}>
                         {startMode === "dev-hw"
@@ -1453,11 +1453,11 @@ export default function PhoneProjectsScreen() {
                       <Text style={[styles.muted, { color: c.textMuted, marginTop: 4 }]}>
                         {startMode === "dev-hw"
                             ? selectedDevMachine
-                              ? `${selectedDevMachine.name} will own this portable Yaver Serverless workspace.`
+                              ? `${selectedDevMachine.name} will own this portable AwakePC Serverless workspace.`
                               : "Choose which online box should own this workspace."
                             : activeRunnerDevice
-                              ? `${activeRunnerDevice.name} is connected. This Yaver Serverless project will be created there.`
-                              : "Open Devices to connect a Yaver machine, then come back and select Connected machine."}
+                              ? `${activeRunnerDevice.name} is connected. This AwakePC Serverless project will be created there.`
+                              : "Open Devices to connect an AwakePC machine, then come back and select Connected machine."}
                       </Text>
                       <View style={{ flexDirection: "row", gap: 8, marginTop: 10 }}>
                         {startMode === "current-agent" ? (
@@ -1529,7 +1529,7 @@ export default function PhoneProjectsScreen() {
                     {!runnerDevice ? (
                       <View style={[styles.reviewCard, { backgroundColor: c.bg, borderColor: c.border, marginTop: 4 }]}>
                         <Text style={[styles.reviewTitle, { color: c.textPrimary }]}>
-                          Connect a Yaver machine first
+                          Connect an AwakePC machine first
                         </Text>
                         <Text style={[styles.muted, { color: c.textMuted, marginTop: 4 }]}>
                           Pair a remote development box, then return here. The box will handle both vibing and rendering.
@@ -1558,7 +1558,7 @@ export default function PhoneProjectsScreen() {
                             </Text>
                             <Text style={[styles.muted, { color: c.textMuted, marginTop: 4 }]}>
                               {workspaceStatusFailure === "agent-upgrade-required"
-                                ? "This box is reachable, but its Yaver agent predates Mobile Workspace readiness checks. Update it here, then setup resumes automatically."
+                                ? "This box is reachable, but its AwakePC agent predates Mobile Workspace readiness checks. Update it here, then setup resumes automatically."
                                 : "The box did not answer the readiness probe. Its runner and provider state has not been changed."}
                             </Text>
                             {workspaceAgentUpdate.kind !== "idle" ? (
@@ -1591,7 +1591,7 @@ export default function PhoneProjectsScreen() {
                                 {workspaceAgentUpdate.kind === "updating"
                                   ? "Updating agent…"
                                   : workspaceStatusFailure === "agent-upgrade-required"
-                                    ? workspaceAgentUpdate.kind === "failed" ? "Retry agent update →" : "Update Yaver agent →"
+                                    ? workspaceAgentUpdate.kind === "failed" ? "Retry agent update →" : "Update AwakePC agent →"
                                     : "Retry readiness check →"}
                               </Text>
                             </Pressable>
@@ -2025,7 +2025,7 @@ export default function PhoneProjectsScreen() {
                 <TextInput
                   value={prompt}
                   onChangeText={setPrompt}
-                  placeholder={`Tell Yaver what you're building, in your own words. Required.
+                  placeholder={`Tell AwakePC what you're building, in your own words. Required.
 
 Example: "Browser-based checkers with a tiny lobby. Two friends paste a 4-letter code into the same URL and play. Persistent across reloads for 24 h. No accounts. Looks playful and colourful."`}
                   placeholderTextColor={c.textMuted}
@@ -2033,7 +2033,7 @@ Example: "Browser-based checkers with a tiny lobby. Two friends paste a 4-letter
                   style={[styles.input, styles.promptInput, { color: c.textPrimary, borderColor: c.border, minHeight: 180 }]}
                 />
                 <Text style={[styles.muted, { color: c.textMuted, marginTop: 6 }]}>
-                  Yaver will use this (plus the survey, if you took it) to draft the schema, seed data, and a starter UI.
+                  AwakePC will use this (plus the survey, if you took it) to draft the schema, seed data, and a starter UI.
                 </Text>
                 {/* Optional clarifying-question pass. The user can
                  * skip it entirely by just clicking Create — that's

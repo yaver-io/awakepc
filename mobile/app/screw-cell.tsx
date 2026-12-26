@@ -1,4 +1,4 @@
-// Screw Cell — Yaver as the management layer for the robotic screw cell's
+// Screw Cell — AwakePC as the management layer for the robotic screw cell's
 // shop-floor analytics. Reads the SAME agent ops verbs the firmware pushes to
 // (screw_cell_record via cell_runner.py --yaver) and the host coding agent
 // reads via the screw_cell_analytics MCP tool. KPIs + daily fail-rate trend +

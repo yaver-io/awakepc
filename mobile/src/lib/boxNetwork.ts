@@ -63,7 +63,7 @@ export interface NetworkLine { title: string; end: string; text?: string }
  *  power supply, so neither is shown. */
 export function networkLines(v: BoxNetworkView): NetworkLine[] {
   const by = { cable: "Network cable", wifi: "Wi-Fi", sim: "SIM", none: "Nothing" }[v.using];
-  const wifiName = v.using === "wifi" ? v.wifi.find((w) => w.current && !w.ssid.startsWith("Yaver-"))?.ssid : undefined;
+  const wifiName = v.using === "wifi" ? v.wifi.find((w) => w.current && !/^(AwakePC|Yaver)-/.test(w.ssid))?.ssid : undefined;
   const sim = v.links.find((l) => l.kind === "sim");
   const pcText = !v.pcPort.connected
     ? (v.pcPort.present ? "No cable from the box to the PC is in use" : "The box has no free network port for the PC")

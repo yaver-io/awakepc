@@ -149,7 +149,7 @@ export async function handleWatchTurn(
   switch (msg.kind) {
     case "appearance": {
       if (!appearance) {
-        return emit(send, reply("error", { spoken: "Open Yaver on your phone to sync appearance." }));
+        return emit(send, reply("error", { spoken: "Open AwakePC on your phone to sync appearance." }));
       }
       const result = await appearance(msg.theme);
       if (!result.ok) {
@@ -159,7 +159,7 @@ export async function handleWatchTurn(
     }
     case "wake": {
       if (!wakeBox) {
-        return emit(send, reply("error", { spoken: "I can't wake your box from here — open Yaver on your phone." }));
+        return emit(send, reply("error", { spoken: "I can't wake your box from here — open AwakePC on your phone." }));
       }
       const res = await wakeBox(msg.machineId);
       if (!res.ok) {

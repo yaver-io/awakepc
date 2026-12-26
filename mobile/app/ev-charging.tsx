@@ -58,7 +58,7 @@ function EVScanner({
       <View style={[styles.fill, styles.center, { backgroundColor: c.bg, padding: 28 }]}>
         <Text style={[styles.scanTitle, { color: c.textPrimary }]}>Scan charger QR</Text>
         <Text style={[styles.scanBody, { color: c.textSecondary }]}>
-          Yaver reads the QR locally, identifies the charging app, and waits for your approval before any provider handoff.
+          AwakePC reads the QR locally, identifies the charging app, and waits for your approval before any provider handoff.
         </Text>
         <Pressable
           onPress={() => void requestPermission()}
@@ -89,7 +89,7 @@ function EVScanner({
         </View>
         <View style={styles.scannerCopy}>
           <Text style={styles.scannerTitle}>Charger QR</Text>
-          <Text style={styles.scannerSubtitle}>Point at the socket QR. Yaver will classify it first.</Text>
+          <Text style={styles.scannerSubtitle}>Point at the socket QR. AwakePC will classify it first.</Text>
         </View>
         <View style={styles.reticle} />
       </View>
@@ -188,7 +188,7 @@ export default function EVChargingScreen() {
   const classify = useCallback((raw: string) => {
     const parsed = parseEVQr(raw);
     if (!parsed) {
-      Alert.alert("QR not readable", "Yaver could not read a charger code from that value.");
+      Alert.alert("QR not readable", "AwakePC could not read a charger code from that value.");
       return;
     }
     const next = makeEVIntent(raw, parsed);
@@ -254,7 +254,7 @@ export default function EVChargingScreen() {
       const status = await quicClient.agentRequest(activeDevice.id, "/droid/status");
       const body = status.ok ? await status.json() : null;
       if (!body?.device) {
-        Alert.alert("No Android device", "The selected Yaver machine does not report an attached Android device.");
+        Alert.alert("No Android device", "The selected AwakePC machine does not report an attached Android device.");
         setIntent((cur) => cur ? addEVEvent(cur, "remote_android_unavailable", "No attached Android device was reported.") : cur);
         return;
       }
@@ -271,8 +271,8 @@ export default function EVChargingScreen() {
       Alert.alert(
         "Remote Android opened",
         manualCode
-          ? `Yaver opened the provider app. If camera scan is unavailable in Redroid, use the app's manual station/socket-code entry: ${manualCode}. Login, SMS, payment, and final start still need your visible approval.`
-          : "Yaver opened the provider app. Login, SMS, payment, and final start still need your visible approval.",
+          ? `AwakePC opened the provider app. If camera scan is unavailable in Redroid, use the app's manual station/socket-code entry: ${manualCode}. Login, SMS, payment, and final start still need your visible approval.`
+          : "AwakePC opened the provider app. Login, SMS, payment, and final start still need your visible approval.",
         [{ text: "View Android", onPress: () => router.push("/droid-control" as any) }],
       );
     } catch (e) {
@@ -294,8 +294,8 @@ export default function EVChargingScreen() {
       login: "User approved provider login step.",
       otp: "User handled SMS/OTP in provider UI.",
       payment: "User approved provider payment/card step.",
-      start: "User reached final start confirmation. Yaver did not start automatically.",
-      stop: "User reached stop confirmation. Yaver did not stop automatically.",
+      start: "User reached final start confirmation. AwakePC did not start automatically.",
+      stop: "User reached stop confirmation. AwakePC did not stop automatically.",
     };
     setIntent(approveEV(intent, kind, labels[kind]));
   }, [intent]);
@@ -303,14 +303,14 @@ export default function EVChargingScreen() {
   const markCharging = useCallback(() => {
     if (!intent) return;
     const next = approveEV(intent, "start", "User confirmed charging started in provider UI.");
-    setIntent(setEVState(next, "charging", "Charging marked active from Yaver."));
+    setIntent(setEVState(next, "charging", "Charging marked active from AwakePC."));
     setChargingStartedAt(Date.now());
   }, [intent]);
 
   const markStopped = useCallback(() => {
     if (!intent) return;
     const next = approveEV(intent, "stop", "User confirmed charging stopped in provider UI.");
-    setIntent(setEVState(next, "complete", "Charging session marked complete from Yaver."));
+    setIntent(setEVState(next, "complete", "Charging session marked complete from AwakePC."));
     setChargingStartedAt(null);
   }, [intent]);
 
@@ -338,7 +338,7 @@ export default function EVChargingScreen() {
           <View style={{ flex: 1 }}>
             <Text style={[styles.heroTitle, { color: c.textPrimary }]}>Scan or type, approve later</Text>
             <Text style={[styles.heroText, { color: c.textSecondary }]}>
-              Yaver identifies the charger and supervises the real provider app. Redroid can use manual station codes when camera scan is unavailable.
+              AwakePC identifies the charger and supervises the real provider app. Redroid can use manual station codes when camera scan is unavailable.
             </Text>
           </View>
         </View>
@@ -480,7 +480,7 @@ export default function EVChargingScreen() {
               <View style={[styles.card, { backgroundColor: c.bgCard, borderColor: c.border }]}>
                 <Text style={[styles.cardTitle, { color: c.textPrimary }]}>Remote Android</Text>
                 <Text style={[styles.routeDescription, { color: c.textMuted, marginTop: 6 }]}>
-                  Launches the real provider app on the selected Yaver machine. Use manual station/socket entry if provider camera scan is unavailable. You still approve SMS, payment, start, and stop.
+                  Launches the real provider app on the selected AwakePC machine. Use manual station/socket entry if provider camera scan is unavailable. You still approve SMS, payment, start, and stop.
                 </Text>
                 <TextInput
                   value={packageHint}
@@ -533,7 +533,7 @@ export default function EVChargingScreen() {
             <View style={[styles.card, { backgroundColor: c.bgCard, borderColor: c.border }]}>
               <Text style={[styles.cardTitle, { color: c.textPrimary }]}>Charging state</Text>
               <Text style={[styles.routeDescription, { color: c.textMuted, marginTop: 6 }]}>
-                Use these after the provider app confirms the session. Yaver records state only; it does not command the charger.
+                Use these after the provider app confirms the session. AwakePC records state only; it does not command the charger.
               </Text>
               <View style={styles.stateActions}>
                 <Pressable

@@ -7,6 +7,7 @@ import {
   buildAuthorizationUrl,
   sanitizeReturnTo,
 } from "@/lib/oauth";
+import { startedOnOldSite } from "@/lib/oldName";
 import { DESKTOP_OLD_PROGRAM, DESKTOP_STATE_PARAM, desktopState as readDesktopState } from "@/lib/desktopHandoff";
 
 const VALID_PROVIDERS = new Set<OAuthProvider>([
@@ -50,7 +51,7 @@ export async function GET(
       { status: 400 }
     );
   }
-  // Yaver on a computer is answered in a POST body tied to its own one-time
+  // AwakePC on a computer is answered in a POST body tied to its own one-time
   // code. Without the code there is nothing safe to answer with: say so now,
   // before anyone signs in.
   const desktopState = client === "desktop" ? readDesktopState(url.searchParams.get(DESKTOP_STATE_PARAM)) : "";
@@ -60,7 +61,7 @@ export async function GET(
   const intent = url.searchParams.get("intent") === "link" ? "link" : "signin";
   const linkToken = url.searchParams.get("linkToken") || undefined;
 
-  const state = encodeOAuthState({ client, returnTo, intent, linkToken, openerOrigin, ...(desktopState ? { desktopState } : {}) });
+  const state = encodeOAuthState({ client, returnTo, intent, linkToken, openerOrigin, ...(desktopState ? { desktopState } : {}), ...(startedOnOldSite(request.headers.get("host"), request.headers.get("user-agent")) ? { oldSite: true } : {}) });
   const authUrl = buildAuthorizationUrl(provider, state);
 
   return NextResponse.redirect(authUrl);

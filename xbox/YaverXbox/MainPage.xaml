@@ -12,7 +12,7 @@
     <Grid Grid.Row="1">
       <StackPanel x:Name="SignedOutPanel" MaxWidth="920" HorizontalAlignment="Left" VerticalAlignment="Center">
         <TextBlock Text="Connect this Xbox" FontSize="34" FontWeight="SemiBold" />
-        <TextBlock Text="Approve on a phone or computer. Yaver never asks you to type your account password on the TV."
+        <TextBlock Text="Approve on a phone or computer. AwakePC never asks you to type your account password on the TV."
                    FontSize="23" TextWrapping="Wrap" Opacity="0.78" Margin="0,14,0,18" />
         <TextBlock x:Name="UserCodeText" Text="—" FontFamily="Consolas" FontSize="64" CharacterSpacing="120"
                    Foreground="{StaticResource AccentBrush}" Margin="0,8,0,4" />

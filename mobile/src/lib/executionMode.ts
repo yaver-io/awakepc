@@ -39,7 +39,7 @@ export function canComposeWithRemoteless(
 }
 
 export const REMOTELESS_OWNER_ONLY_MESSAGE =
-  "Remoteless is temporarily available only to the Yaver owner account.";
+  "Remoteless is temporarily available only to the AwakePC owner account.";
 
 /** Fail closed when an older install persisted local-only before the preview
  * gate existed. */

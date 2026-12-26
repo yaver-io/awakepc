@@ -64,6 +64,6 @@ class HetznerClientCloudAdapter extends ClientCloudProviderAdapter<HetznerServer
 }
 
 // Phase one intentionally registers Hetzner only. Future providers add native
-// endpoint adapters here; they do not add provider logic to Yaver Cloud.
+// endpoint adapters here; they do not add provider logic to AwakePC Cloud.
 export const hetznerClientCloud = new HetznerClientCloudAdapter();
 export const clientCloudProviders = Object.freeze([hetznerClientCloud] as const);

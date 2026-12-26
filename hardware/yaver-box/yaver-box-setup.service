@@ -1,5 +1,5 @@
 [Unit]
-Description=Yaver Box setup over Bluetooth and optional own Wi-Fi
+Description=AwakePC Box setup over Bluetooth and optional own Wi-Fi
 After=bluetooth.service NetworkManager.service
 Requires=bluetooth.service
 Wants=NetworkManager.service

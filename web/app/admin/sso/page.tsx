@@ -369,7 +369,7 @@ export default function AdminSso() {
                 SAML 2.0 is not implemented
               </h2>
               <p className="mt-2 max-w-2xl text-[13px] leading-relaxed text-surface-300">
-                Yaver does not yet have a SAML handler. There is no IdP metadata parser,
+                AwakePC does not yet have a SAML handler. There is no IdP metadata parser,
                 signed-assertion validator, or attribute mapper in the backend. Marketing
                 copy that claimed otherwise has been removed.
               </p>

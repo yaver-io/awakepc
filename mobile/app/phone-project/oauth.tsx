@@ -58,7 +58,7 @@ const PROVIDER_COPY: Record<ProviderId, ProviderCopy> = {
     consoleLabel: "Apple Developer portal",
     consoleURL: "https://developer.apple.com/account/resources/identifiers/list",
     description:
-      "Requires a paid Apple Developer membership ($99/yr). You'll leave Yaver, register a Services ID and a Sign-in Key, then come back to paste the IDs + the .p8 private key.",
+      "Requires a paid Apple Developer membership ($99/yr). You'll leave AwakePC, register a Services ID and a Sign-in Key, then come back to paste the IDs + the .p8 private key.",
     steps: [
       "1. Open Apple Developer → Certificates, Identifiers & Profiles → Identifiers.",
       "2. Create an App ID with Sign in with Apple enabled. Copy the Team ID from the top-right (10 uppercase chars).",
@@ -80,7 +80,7 @@ const PROVIDER_COPY: Record<ProviderId, ProviderCopy> = {
       "1. Open Google Cloud Console → APIs & Services → Credentials.",
       "2. If you haven't: OAuth consent screen → External → fill app name, support email, dev contact. Add test users if you're staying in testing mode.",
       "3. Create Credentials → OAuth client ID → Application type: Web application.",
-      `4. Under Authorized redirect URIs, add the return URL Yaver will serve (e.g. ${getYaverCloudBaseUrl()}/auth/google/callback).`,
+      `4. Under Authorized redirect URIs, add the return URL AwakePC will serve (e.g. ${getYaverCloudBaseUrl()}/auth/google/callback).`,
       "5. Copy the Client ID (ends with .apps.googleusercontent.com) and Client Secret (GOCSPX-...).",
       "6. Paste below.",
     ],
@@ -98,7 +98,7 @@ const PROVIDER_COPY: Record<ProviderId, ProviderCopy> = {
       "2. Supported account types: pick 'Any organizational directory + personal Microsoft accounts' for the widest reach. Tenant ID = 'common' in that case.",
       "3. After creation, copy the Application (client) ID and the Directory (tenant) ID from the Overview page.",
       "4. Certificates & secrets → New client secret → copy the Value IMMEDIATELY (not the Secret ID).",
-      "5. Authentication → Add platform → Web → add the redirect URI Yaver will serve.",
+      "5. Authentication → Add platform → Web → add the redirect URI AwakePC will serve.",
       "6. API permissions → add Microsoft Graph → openid, profile, email, User.Read.",
       "7. Paste below.",
     ],
@@ -169,7 +169,7 @@ export default function PhoneOAuthScreen() {
       const raw = e?.message ?? "unknown error";
       const lower = String(raw).toLowerCase();
       const hint = /network|fetch|timeout|econn|offline|unreach/.test(lower)
-        ? "Yaver couldn't reach the dev machine. Check your connection and try again."
+        ? "AwakePC couldn't reach the dev machine. Check your connection and try again."
         : /401|403|unauth/.test(lower)
           ? "Your session may have expired — sign in again from Settings."
           : /invalid|schema|required|missing/.test(lower)

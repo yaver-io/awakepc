@@ -5,7 +5,7 @@
  *
  * ── Why this guard exists ───────────────────────────────────────────────────
  *
- * Attach Mode is Yaver rendering Yaver: the phone shows the app's own RN-web
+ * Attach Mode is AwakePC rendering AwakePC: the phone shows the app's own RN-web
  * build, served from a box, full-screen. It is the dogfooding mode — you vibe
  * the app you are looking at.
  *
@@ -69,7 +69,7 @@ test("the Detach control exists and is NOT inside the WebView", () => {
   assert.ok(
     !/onPress[^\n]*detach/i.test(wv),
     "a tappable Detach lives inside the <WebView> — a broken page would take the exit with it, " +
-      "and there is no way back from inside an attached Yaver",
+      "and there is no way back from inside an attached AwakePC",
   );
   // And the real control must exist in the native overlay outside it.
   const outside = attachScreen.replace(wv, "");

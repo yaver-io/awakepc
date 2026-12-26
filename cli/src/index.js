@@ -14,7 +14,7 @@ const { run, isLocalRunToken } = require('./commands/run');
 const { maybePromptUpdate } = require('./update-check');
 
 const PUSH_HELP = `
-yaver push — Push existing React Native projects to the Yaver mobile host
+yaver push — Push existing React Native projects to the AwakePC mobile host
 
 Commands:
   push ios [repo-or-project-dir]          Discover iOS app, build IPA, upload to TestFlight
@@ -41,7 +41,7 @@ const UNIFIED_HELP = `
 yaver — single npm install for the Go agent and the RN push CLI
 
 Agent commands:
-  yaver serve                       Start the Yaver agent (downloads platform binary if needed)
+  yaver serve                       Start the AwakePC agent (downloads platform binary if needed)
   yaver auth                        Sign in and configure the agent
   yaver version                     Print agent version
   yaver <agent-command>             Forward any other command to the Go agent
@@ -65,7 +65,7 @@ Push-to-device commands:
   yaver push init                   Analyze current project and create yaver.json
   yaver push doctor                 Deep compatibility report for current project
   yaver push modules                List native modules compiled into the mobile host
-  yaver push devices                Scan LAN for Yaver mobile hosts
+  yaver push devices                Scan LAN for AwakePC mobile hosts
   yaver push reset                  Clear pushed bundle on the selected device
   yaver push status                 Show project + device push status
 

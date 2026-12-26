@@ -24,7 +24,7 @@
 // ─────────────────────────────────────────────────────────────────────────
 //  NATIVE GAP (handed to whoever owns mobile/ios + mobile/android + plugins):
 //
-//  iOS (SiriKit / App Intents): add an App Intent "Start Yaver Car Coding"
+//  iOS (SiriKit / App Intents): add an App Intent "Start AwakePC Car Coding"
 //    whose perform() opens URL `yaver://car-voice-coding?autostart=1` (or
 //    posts to the JS bridge). Donate it so "Hey Siri, start car coding" works.
 //    Add a Home-Screen quick action (UIApplicationShortcutItem) with the same

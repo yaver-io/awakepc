@@ -1,5 +1,5 @@
 /**
- * Validation vocabulary shared by every Yaver client surface. A surface must
+ * Validation vocabulary shared by every AwakePC client surface. A surface must
  * display the level actually executed; it must never present static inspection
  * as a compiler or test result.
  */

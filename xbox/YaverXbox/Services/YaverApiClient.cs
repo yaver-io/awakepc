@@ -206,7 +206,7 @@ namespace YaverXbox.Services
             return file;
         }
 
-        // ── The PC behind a Yaver box (box product, 25.12.2026) ──────────────
+        // ── The PC behind an AwakePC box (box product, 25.12.2026) ──────────────
         // Same box routes as the phone and the Apple TV (desktop/agent/box_routes.go).
         // A refusal carries the box's reason code (KVM_...) in the exception text.
 

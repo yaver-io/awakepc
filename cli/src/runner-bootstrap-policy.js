@@ -2,7 +2,7 @@
 
 /**
  * Provision binaries only. Authentication and provider/model configuration
- * remain entirely owned by each native CLI and are never changed by Yaver.
+ * remain entirely owned by each native CLI and are never changed by AwakePC.
  * A complete development/CI node has all supported runners available, so the
  * plan installs only the missing binaries without touching existing installs.
  */

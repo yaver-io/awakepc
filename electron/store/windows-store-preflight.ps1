@@ -24,7 +24,7 @@ function Fail([string] $Message) { Record "FAIL: $Message"; Save; throw $Message
 function Entries {
   @("HKCU:\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\*", "HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\*", "HKLM:\SOFTWARE\WOW6432Node\Microsoft\Windows\CurrentVersion\Uninstall\*") |
     ForEach-Object { Get-ItemProperty -Path $_ -ErrorAction SilentlyContinue } |
-    Where-Object { $_.DisplayName -eq "Yaver" }
+    Where-Object { $_.DisplayName -in @("AwakePC", "Yaver") }
 }
 function IsPE([string] $Path) {
   $stream = $null
@@ -49,14 +49,14 @@ function AssertX64PE([string] $Path) {
 function ValidSignature([string] $Path, [bool] $RequireSimkab) {
   $signature = Get-AuthenticodeSignature -LiteralPath $Path
   if ($signature.Status -ne "Valid" -or -not $signature.SignerCertificate) { Fail "Invalid Authenticode signature: $Path [$($signature.Status)]" }
-  if ($RequireSimkab -and $signature.SignerCertificate.Subject -notmatch "(?i)simkab|sİmkab") { Fail "Unexpected Yaver publisher: $($signature.SignerCertificate.Subject)" }
-  if ($RequireSimkab -and -not $signature.TimeStamperCertificate) { Fail "Yaver signature has no trusted timestamp: $Path" }
+  if ($RequireSimkab -and $signature.SignerCertificate.Subject -notmatch "(?i)simkab|sİmkab") { Fail "Unexpected AwakePC publisher: $($signature.SignerCertificate.Subject)" }
+  if ($RequireSimkab -and -not $signature.TimeStamperCertificate) { Fail "AwakePC signature has no trusted timestamp: $Path" }
   Record "Valid signature: $Path"
 }
 
 try {
-  Record "Yaver Microsoft Store EXE preflight"
-  if (@(Entries).Count -ne 0) { Fail "Yaver is already installed; use a clean disposable Windows VM." }
+  Record "AwakePC Microsoft Store EXE preflight"
+  if (@(Entries).Count -ne 0) { Fail "AwakePC is already installed; use a clean disposable Windows VM." }
   $hash = (Get-FileHash -LiteralPath $installer -Algorithm SHA256).Hash.ToLowerInvariant()
   Record "Installer SHA-256: $hash"
   if ($ExpectedSha256 -and $hash -ne $ExpectedSha256.ToLowerInvariant()) { Fail "Installer hash does not match the immutable candidate." }
@@ -76,7 +76,7 @@ try {
   if ($ExpectedVersion -and [string]$entries[0].DisplayVersion -ne $ExpectedVersion) {
     Fail "Installed apps Version is $($entries[0].DisplayVersion), expected $ExpectedVersion."
   }
-  Record "Installed apps metadata: Yaver $($entries[0].DisplayVersion), publisher $($entries[0].Publisher)"
+  Record "Installed apps metadata: AwakePC $($entries[0].DisplayVersion), publisher $($entries[0].Publisher)"
   $location = [string]$entries[0].InstallLocation
   if (-not $location) { $location = Join-Path $env:LOCALAPPDATA "Programs\Yaver" }
   if (-not (Test-Path -LiteralPath $location -PathType Container)) { Fail "Install directory not found: $location" }
@@ -155,6 +155,6 @@ try {
     }
     Record "Silent uninstall passed."
   } else { Record "Uninstall skipped; rerun with -TestUninstall before submission." }
-  Record "PASS: automated Yaver Store checks completed."
+  Record "PASS: automated AwakePC Store checks completed."
   Save
 } catch { if (-not (Test-Path -LiteralPath $ReportPath)) { Save }; Write-Error $_; exit 1 }

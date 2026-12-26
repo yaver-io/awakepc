@@ -1,4 +1,4 @@
-// Circuit Simulator — Yaver as the single management layer for an electrical
+// Circuit Simulator — AwakePC as the single management layer for an electrical
 // circuit cell. Import a SPICE netlist, a KiCad export, or an EPLAN/harness
 // connection list; simulate with the dependency-free built-in MNA engine (or
 // ngspice on the box) across op/dc/tran/ac; run a generic ERC; and SEE the
@@ -388,7 +388,7 @@ export default function CircuitScreen() {
             )}
           </>
         ) : (
-          <Text style={s.muted}>Pick a device running the Yaver agent to design & simulate circuits.</Text>
+          <Text style={s.muted}>Pick a device running the AwakePC agent to design & simulate circuits.</Text>
         )}
       </ScrollView>
     </View>

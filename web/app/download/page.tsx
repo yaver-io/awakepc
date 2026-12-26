@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { GUI_DOWNLOADS, WINDOWS_STORE_URL } from "@/lib/versions";
 
-export const metadata: Metadata = { title: "Download Yaver", description: "Yaver for iPhone, iPad, Android, Mac, Windows and Linux." };
+export const metadata: Metadata = { title: "Download AwakePC", description: "AwakePC for iPhone, iPad, Android, Mac, Windows and Linux." };
 
 const main = "inline-flex min-h-12 items-center justify-center rounded-full bg-brand px-6 text-base font-semibold text-brand-fg focus-visible:outline focus-visible:outline-4 focus-visible:outline-offset-2";
 const more = "inline-block py-2 text-base text-surface-300 underline hover:text-surface-50";
@@ -16,7 +16,7 @@ export default function DownloadPage() {
   return (
     <div className="mx-auto max-w-6xl px-5 py-16 sm:py-24">
       <h1 className="text-4xl font-bold tracking-tight text-surface-50 sm:text-5xl">Get the app</h1>
-      <p className="mt-5 max-w-2xl text-lg text-surface-300">Your phone is where you set up a box and control your PCs. Control of the Yaver Box arrives with the next app version.</p>
+      <p className="mt-5 max-w-2xl text-lg text-surface-300">Your phone is where you set up a box and control your PCs. Control of the AwakePC Box arrives with the next app version.</p>
       <div className="mt-10 grid gap-5 md:grid-cols-2">
         <section className="rounded-3xl bg-surface-950 p-7">
           <h2 className="text-2xl font-semibold text-surface-50">iPhone and iPad</h2>

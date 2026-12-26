@@ -132,7 +132,7 @@ export default function DogfoodLaunchScreen() {
           <Text style={[styles.detail, { color: c.textMuted }]}>
             {branch
               ? `Tasks and reloads use ${branch} in the prepared checkout.`
-              : "Yaver is checking the checkout, branch, Expo, and the phone route before opening the app."}
+              : "AwakePC is checking the checkout, branch, Expo, and the phone route before opening the app."}
           </Text>
         </View>
 
@@ -160,7 +160,7 @@ export default function DogfoodLaunchScreen() {
         {ready && !openError ? (
           <DogfoodLaunchingWidget
             message="Launching Dogfood…"
-            detail="The verified Yaver surface opens automatically."
+            detail="The verified AwakePC surface opens automatically."
             colors={{ background: c.bgCard, border: c.border, text: c.textPrimary, muted: c.textMuted, accent: c.accent, accentSoft: c.accentSoft }}
           />
         ) : openError ? (

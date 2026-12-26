@@ -72,8 +72,8 @@ export function remotelessCapability(capability: RemotelessCapability, surface: 
     capability, support, code: `remoteless.${capability}.unavailable`,
     summary: `${label} needs another execution target`,
     detail: capability === "flutter-render"
-      ? `The ${host} can display an already-built Flutter web artifact, but Yaver's remoteless runtime has no Flutter SDK, shell, dev server, or simulator. Build and serve it on your own capable machine or VPS.`
-      : `Yaver's remoteless runtime on this ${host} cannot provide ${label}: it has no general shell, package manager, persistent process host, simulator, native SDK, or container runtime. Use your own capable machine or VPS.`,
+      ? `The ${host} can display an already-built Flutter web artifact, but AwakePC's remoteless runtime has no Flutter SDK, shell, dev server, or simulator. Build and serve it on your own capable machine or VPS.`
+      : `AwakePC's remoteless runtime on this ${host} cannot provide ${label}: it has no general shell, package manager, persistent process host, simulator, native SDK, or container runtime. Use your own capable machine or VPS.`,
     route: { label: "Choose a capable device", path: "/devices" },
     alternateRoute: { label: "Choose a machine", path: "/devices" },
   };

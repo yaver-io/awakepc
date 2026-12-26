@@ -1,6 +1,6 @@
 {
   "expo": {
-    "name": "Yaver",
+    "name": "AwakePC",
     "slug": "yaver",
     "version": "1.18.191",
     "newArchEnabled": true,
@@ -22,6 +22,8 @@
       "bundleIdentifier": "io.yaver.mobile",
       "usesAppleSignIn": true,
       "associatedDomains": [
+        "applinks:awakepc.com",
+        "webcredentials:awakepc.com",
         "applinks:yaver.io",
         "webcredentials:yaver.io"
       ],
@@ -37,17 +39,17 @@
           "NSAllowsArbitraryLoads": true,
           "_comment_NSAllowsLocalNetworking": "REMOVED DELIBERATELY 2026-08-03: Apple IGNORES NSAllowsArbitraryLoads when NSAllowsLocalNetworking is present, so setting both left the arbitrary-loads flag INERT and kept 100.64/10 (Tailscale/Mesh CGNAT) blocked. Proven by experiment on visionOS. expo prebuild regenerates Info.plist from this file, so the two MUST agree or the next prebuild silently undoes the fix."
         },
-        "NSMicrophoneUsageDescription": "Yaver does not record sound. The microphone is not needed to see or control your PC.",
-        "NSSpeechRecognitionUsageDescription": "Yaver does not listen to speech. Speech recognition is not needed to see or control your PC.",
-        "NSCameraUsageDescription": "Yaver uses the camera to scan the code on your Yaver Box when you add it, and to scan a sign-in code shown on another screen.",
-        "NSFaceIDUsageDescription": "Yaver uses Face ID to confirm sensitive actions such as approving a TV sign-in.",
-        "NSPhotoLibraryUsageDescription": "Yaver does not need your photos to see or control your PC.",
-        "NSLocationWhenInUseUsageDescription": "Yaver does not need your location to see or control your PC.",
-        "NSLocationAlwaysAndWhenInUseUsageDescription": "Yaver does not need your location to see or control your PC.",
-        "NSBluetoothAlwaysUsageDescription": "Yaver uses Bluetooth to find your Yaver Box next to you and to set up its Wi-Fi.",
-        "NSBluetoothPeripheralUsageDescription": "Yaver uses Bluetooth to find your Yaver Box next to you and to set up its Wi-Fi.",
-        "NSMotionUsageDescription": "Yaver does not need motion data to see or control your PC.",
-        "NSLocalNetworkUsageDescription": "Yaver connects directly to your Yaver Box on the same Wi-Fi, or on the box's own Wi-Fi, to show your PC's screen and send keys without internet.",
+        "NSMicrophoneUsageDescription": "AwakePC does not record sound. The microphone is not needed to see or control your PC.",
+        "NSSpeechRecognitionUsageDescription": "AwakePC does not listen to speech. Speech recognition is not needed to see or control your PC.",
+        "NSCameraUsageDescription": "AwakePC uses the camera to scan the code on your AwakePC Box when you add it, and to scan a sign-in code shown on another screen.",
+        "NSFaceIDUsageDescription": "AwakePC uses Face ID to confirm sensitive actions such as approving a TV sign-in.",
+        "NSPhotoLibraryUsageDescription": "AwakePC does not need your photos to see or control your PC.",
+        "NSLocationWhenInUseUsageDescription": "AwakePC does not need your location to see or control your PC.",
+        "NSLocationAlwaysAndWhenInUseUsageDescription": "AwakePC does not need your location to see or control your PC.",
+        "NSBluetoothAlwaysUsageDescription": "AwakePC uses Bluetooth to find your AwakePC Box next to you and to set up its Wi-Fi.",
+        "NSBluetoothPeripheralUsageDescription": "AwakePC uses Bluetooth to find your AwakePC Box next to you and to set up its Wi-Fi.",
+        "NSMotionUsageDescription": "AwakePC does not need motion data to see or control your PC.",
+        "NSLocalNetworkUsageDescription": "AwakePC connects directly to your AwakePC Box on the same Wi-Fi, or on the box's own Wi-Fi, to show your PC's screen and send keys without internet.",
         "NSBonjourServices": [
           "_yaver._udp",
           "_yaver._tcp"
@@ -107,6 +109,11 @@
           "data": [
             {
               "scheme": "https",
+              "host": "awakepc.com",
+              "pathPrefix": "/auth/device"
+            },
+            {
+              "scheme": "https",
               "host": "yaver.io",
               "pathPrefix": "/auth/device"
             }
@@ -155,7 +162,7 @@
         "expo-secure-store",
         {
           "configureAndroidBackup": true,
-          "faceIDPermission": "Allow Yaver to access credentials protected by your device."
+          "faceIDPermission": "Allow AwakePC to access credentials protected by your device."
         }
       ],
       "expo-apple-authentication",
@@ -163,14 +170,14 @@
       [
         "expo-image-picker",
         {
-          "photosPermission": "Yaver does not need your photos to see or control your PC.",
-          "cameraPermission": "Yaver uses the camera to scan the code on your Yaver Box when you add it, and to scan a sign-in code shown on another screen."
+          "photosPermission": "AwakePC does not need your photos to see or control your PC.",
+          "cameraPermission": "AwakePC uses the camera to scan the code on your AwakePC Box when you add it, and to scan a sign-in code shown on another screen."
         }
       ],
       [
         "expo-camera",
         {
-          "cameraPermission": "Yaver uses the camera to scan the code on your Yaver Box when you add it, and to scan a sign-in code shown on another screen."
+          "cameraPermission": "AwakePC uses the camera to scan the code on your AwakePC Box when you add it, and to scan a sign-in code shown on another screen."
         }
       ],
       [
@@ -182,7 +189,7 @@
       [
         "expo-location",
         {
-          "locationAlwaysAndWhenInUsePermission": "Yaver does not need your location to see or control your PC."
+          "locationAlwaysAndWhenInUsePermission": "AwakePC does not need your location to see or control your PC."
         }
       ],
       "expo-sensors",

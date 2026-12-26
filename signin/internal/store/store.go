@@ -102,6 +102,10 @@ type state struct {
 	Shares map[string]*Share        `json:"shares"`
 	Tokens map[string][]QueuedToken `json:"tokens"`
 	Closed map[string]*ClosedEntry  `json:"closed"`
+	// Use is kept by box id and is never deleted, not even when the box is
+	// removed: removing and pairing again must not hand out a fresh month or
+	// a fresh ten years.
+	Use map[string]*Use `json:"use"`
 }
 
 func newState() *state {
@@ -110,6 +114,7 @@ func newState() *state {
 		Shares: map[string]*Share{},
 		Tokens: map[string][]QueuedToken{},
 		Closed: map[string]*ClosedEntry{},
+		Use:    map[string]*Use{},
 	}
 }
 
@@ -328,6 +333,46 @@ func (tx *Tx) InsertBox(b Box) error {
 	return nil
 }
 
+// ── data allowance ──────────────────────────────────────────────────
+
+// Use is how much a box has carried through its tunnel. Month is "YYYY-MM"
+// (UTC); UsedBytes counts that month only. StartedAt is the first pairing of
+// this box id ever, the start of its included years. LastBootID / LastBytes
+// are the box's own counter as last counted, so a repeated or late report and
+// a restart of this service never count the same bytes twice.
+type Use struct {
+	StartedAt  int64  `json:"startedAt"`
+	Month      string `json:"month"`
+	UsedBytes  int64  `json:"usedBytes"`
+	PackBytes  int64  `json:"packBytes"`
+	LastBootID string `json:"lastBootId,omitempty"`
+	LastBytes  int64  `json:"lastBytes,omitempty"`
+}
+
+// UseOf is the record for a box the caller already reached through
+// BoxForOwner / BoxForCaller, or a box proven by its own key.
+func (tx *Tx) UseOf(boxID string) (Use, bool) {
+	u, ok := tx.s.Use[boxID]
+	if !ok {
+		return Use{}, false
+	}
+	return *u, true
+}
+
+// StartUse records the first pairing of a box id; a later pairing keeps it.
+func (tx *Tx) StartUse(boxID string, now int64) {
+	if _, ok := tx.s.Use[boxID]; ok {
+		return
+	}
+	tx.s.Use[boxID] = &Use{StartedAt: now}
+}
+
+// PutUse stores the new record for a box proven by its own key.
+func (tx *Tx) PutUse(boxID string, u Use) {
+	cp := u
+	tx.s.Use[boxID] = &cp
+}
+
 // ── routes a box calls with its own device key (no user involved) ───
 
 // BoxForDevice returns the record for a box id, closed or not. Only for
@@ -474,6 +519,9 @@ func fill(s *state) {
 	}
 	if s.Closed == nil {
 		s.Closed = map[string]*ClosedEntry{}
+	}
+	if s.Use == nil {
+		s.Use = map[string]*Use{}
 	}
 }
 

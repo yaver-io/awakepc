@@ -1,4 +1,4 @@
-// BoxLiveClient.swift — the PC routes of a Yaver Box, for PCLiveView.
+// BoxLiveClient.swift — the PC routes of an AwakePC Box, for PCLiveView.
 //
 // The box shows a PC's screen through its capture card and presses keys through
 // its USB stick. Routes and replies: desktop/agent/box_live.go, physical_kvm.go,

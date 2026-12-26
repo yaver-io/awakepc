@@ -26,9 +26,9 @@ import { agentHttpBase } from "./_core/endpoints";
 const YAVER_CALLER_ID = `web-dashboard/${(webPkg as { version?: string }).version ?? "unknown"}`;
 
 function relayStatusHint(status: number): string {
-  if (status === 429) return "Yaver relay is rate limiting this connection. Wait a moment and try again.";
+  if (status === 429) return "AwakePC relay is rate limiting this connection. Wait a moment and try again.";
   if (status === 413) return "This request is larger than the relay allows. Reduce the upload size or use a direct/tunnel path.";
-  if (status === 503) return "Yaver relay is temporarily overloaded. Try again shortly or switch to another transport.";
+  if (status === 503) return "AwakePC relay is temporarily overloaded. Try again shortly or switch to another transport.";
   if (status === 401) return "Relay authentication failed. Check the relay password or sign in again.";
   return `HTTP ${status}`;
 }
@@ -319,7 +319,7 @@ export function browserSessionSettings(
     : platform === "ios" || platform === "android" ? "phone"
       : platform === "web" ? "browser" : "desktop";
   return {
-    appName: "Yaver web",
+    appName: "AwakePC web",
     appVersion: process.env.NEXT_PUBLIC_APP_VERSION ?? "",
     buildNumber: process.env.NEXT_PUBLIC_APP_BUILD ?? "",
     surface: "yaver-web-dashboard",
@@ -1098,7 +1098,7 @@ export interface VaultEntry extends VaultEntrySummary {
   value: string;
 }
 
-// Yaver Agent (control-plane LLM) types — mirrors yaver_agent_config.go.
+// AwakePC Agent (control-plane LLM) types — mirrors yaver_agent_config.go.
 export type YaverAgentProviderId = "glm" | "anthropic" | "openai" | "openrouter";
 
 export interface YaverAgentConfig {
@@ -2145,14 +2145,14 @@ export type CreateTaskParams = {
   gitRemote?: string;
   gitBranch?: string;
   autoPush?: "never" | "ask" | "always" | "";
-  /** Yaver goal-mode objective (opencode goal plugin). When set, the task
+  /** AwakePC goal-mode objective (opencode goal plugin). When set, the task
    *  runs as a persistent goal the opencode runner keeps working toward
    *  across turns (create_goal + idle auto-continue) until complete with
    *  evidence, blocked, or a safety limit. Empty = one-shot task. Only the
    *  opencode runner honors it; other runners ignore the field. Surfaces
    *  set this when the composer input is `/goal <objective>`. */
   goal?: string;
-  /** Whether the runner sees Yaver's own `yaver mcp` doorway. Defaults
+  /** Whether the runner sees AwakePC's own `yaver mcp` doorway. Defaults
    *  true (absent = include). A surface sets false when the user explicitly
    *  deselects the `yaver` chip, so the runner gets ONLY the external MCPs
    *  in mcpServers — possibly none. */
@@ -2269,7 +2269,7 @@ export class AgentClient {
   private roleBase(deviceId: string | null, role: "AI runner" | "render"): string {
     if (!deviceId) return this.baseUrl;
     // Same-origin relay proxy wins over the raw relay URL when the dashboard
-    // itself is served from the proxy host (https://yaver.io). The proxy
+    // itself is served from the proxy host (https://awakepc.com). The proxy
     // injects X-Relay-Password server-side and self-heals missing/invalid
     // passwords via /settings/repair-relay, while the raw
     // `https://public.yaver.io/d/<id>` form sends only a bearer token and
@@ -2299,14 +2299,14 @@ export class AgentClient {
   }
 
   /** True when the dashboard is served from the host that runs the /d/<id>
-   *  same-origin relay proxy (yaver.io). Cross-origin deployments (a local
+   *  same-origin relay proxy (awakepc.com). Cross-origin deployments (a local
    *  dev server on :3000, a self-hosted dashboard) fall through to the raw
    *  relay URL. */
   private get sameOriginProxyUsable(): boolean {
     if (typeof window === "undefined") return false;
     try {
       const host = window.location.hostname;
-      return host === "yaver.io" || host.endsWith(".yaver.io");
+      return host === "awakepc.com" || host.endsWith(".yaver.io");
     } catch {
       return false;
     }
@@ -2688,10 +2688,10 @@ export class AgentClient {
     gitRemote?: string;
     gitBranch?: string;
     autoPush?: "never" | "ask" | "always" | "";
-    /** Yaver goal-mode objective (opencode goal plugin). Set when the
+    /** AwakePC goal-mode objective (opencode goal plugin). Set when the
      *  composer input was `/goal <objective>`; empty for one-shot tasks. */
     goal?: string;
-    /** Whether the runner sees Yaver's own `yaver mcp` doorway (default
+    /** Whether the runner sees AwakePC's own `yaver mcp` doorway (default
      *  true). Set false when the user deselects the `yaver` chip. */
     includeYaverMcp?: boolean;
   }): Promise<Task> {
@@ -2895,7 +2895,7 @@ export class AgentClient {
     }, 10_000);
     const payload = await res.json().catch(() => ({}));
     if (!res.ok || payload?.ok === false) throw new Error(payload?.error || (res.status === 404
-      ? "Task controls are unavailable on this machine. Update its Yaver agent, reconnect, and try /model or /exit again."
+      ? "Task controls are unavailable on this machine. Update its AwakePC agent, reconnect, and try /model or /exit again."
       : `Could not load runner controls (${res.status})`));
     return payload as TaskRunnerControlCatalog;
   }
@@ -2912,7 +2912,7 @@ export class AgentClient {
     }, input.control === "exit" ? 20_000 : 10_000);
     const payload = await res.json().catch(() => ({})) as TaskRunnerControlResult;
     if (!res.ok || !payload.ok) throw new Error(payload.error || (res.status === 404
-      ? "Task controls are unavailable on this machine. Update its Yaver agent, reconnect, and try again."
+      ? "Task controls are unavailable on this machine. Update its AwakePC agent, reconnect, and try again."
       : `Runner control failed (${res.status})`));
     return payload;
   }
@@ -4563,7 +4563,7 @@ export class AgentClient {
 
   /**
    * Authed MJPEG/still URL for the home capture-card feed (own non-protected
-   * source; Yaver streams whatever the card provides, as-is). Same path-scoped
+   * source; AwakePC streams whatever the card provides, as-is). Same path-scoped
    * browser-session + relay-password scheme as remoteDesktopStreamUrl. Pass
    * "/capture/frame.jpg" for a single still.
    */
@@ -5155,7 +5155,7 @@ export class AgentClient {
     const baseHeaders: Record<string, string> = { Authorization: `Bearer ${opts.token}` };
 
     // Same-origin relay proxy leg FIRST. When the dashboard is served from the
-    // host that owns /d/<id> (yaver.io), the Next proxy injects
+    // host that owns /d/<id> (awakepc.com), the Next proxy injects
     // X-Relay-Password server-side and self-heals a rotated password via
     // /settings/repair-relay. It is the only relay path that works when this
     // browser holds the relay URL but NOT its per-user password (the plain
@@ -5770,7 +5770,7 @@ export class AgentClient {
   async getRemoteRuntimeCapabilities(workDir: string, framework: string, refresh = false): Promise<RemoteRuntimeCapabilities> {
     this.assertConnected();
     // devBaseUrl is a RELATIVE same-origin path (`/d/<deviceId>`) when the
-    // dashboard is served from yaver.io, so `new URL(...)` here threw
+    // dashboard is served from awakepc.com, so `new URL(...)` here threw
     // "cannot be parsed as a URL" — the runtime-target probe died before it
     // ever reached the box (2026-08-12, "Runtime target probe failed" with a
     // green connection check: inventory says OK, operation never happened).
@@ -6345,7 +6345,7 @@ export class AgentClient {
       // letting the bare error line time out into "still no preview".
       if (res.status === 412 && Array.isArray(data?.missingTools) && data.missingTools.length > 0) {
         const remedy = data?.installable
-          ? ` Yaver can install ${data.missingTools.join(", ")} on that machine — ${data?.helpHint || `POST ${data?.installEndpoint || "/install/<tool>"} and retry`}.`
+          ? ` AwakePC can install ${data.missingTools.join(", ")} on that machine — ${data?.helpHint || `POST ${data?.installEndpoint || "/install/<tool>"} and retry`}.`
           : ` Install ${data.missingTools.join(", ")} on that machine, then retry.`;
         const err: any = new Error((data?.error || "Cannot start dev server: toolchain missing.") + remedy);
         err.missingTools = data.missingTools;
@@ -6538,7 +6538,7 @@ export class AgentClient {
     // Same-origin proxy via /d/<deviceId>/[[...path]] — that Next.js
     // route is the one that actually exists and forwards to the relay
     // with X-Relay-Password injected server-side. /api/relay/* has no
-    // handler; using it caused the iframe to 404 with Yaver's branded
+    // handler; using it caused the iframe to 404 with AwakePC's branded
     // "page could not be found" page (which was very confusing).
     if (this._activeRelayUrl && this.deviceId) {
       return `/d/${encodeURIComponent(this.deviceId)}/dev/web-bundle/`;
@@ -6756,7 +6756,7 @@ export class AgentClient {
    *  iframe preview path; we're now using them for the event
    *  stream too.
    *
-   *  Token + password ride over HTTPS (yaver.io is TLS end-to-end),
+   *  Token + password ride over HTTPS (awakepc.com is TLS end-to-end),
    *  same as the iframe's __rp=. They never appear in clear text
    *  on disk or in nginx logs because we use ?__rp= which the relay
    *  strips before forwarding to the agent. */
@@ -7328,7 +7328,7 @@ export class AgentClient {
     return res.json();
   }
 
-  // ── Yaver Console (Docker + metrics + catalog) ───────────────────
+  // ── AwakePC Console (Docker + metrics + catalog) ───────────────────
 
   async consoleContainers(includeAll = false): Promise<{ containers?: any[]; error?: string }> {
     this.assertConnected();
@@ -8011,7 +8011,7 @@ export class AgentClient {
     this.assertConnected();
     const res = await fetch(`${this.baseUrl}/tmux/sessions`, { headers: this.authHeaders });
     const data = await res.json().catch(() => ({}));
-    if (!res.ok) throw new Error(data?.error || `Failed to list Yaver sessions: HTTP ${res.status}`);
+    if (!res.ok) throw new Error(data?.error || `Failed to list AwakePC sessions: HTTP ${res.status}`);
     return Array.isArray(data?.sessions) ? data.sessions : [];
   }
 
@@ -8057,7 +8057,7 @@ export class AgentClient {
       body: JSON.stringify({ session, ...(pane ? { pane } : {}) }),
     });
     const data = await res.json().catch(() => ({}));
-    if (!res.ok) throw new Error(data?.error || `Failed to join Yaver session: HTTP ${res.status}`);
+    if (!res.ok) throw new Error(data?.error || `Failed to join AwakePC session: HTTP ${res.status}`);
     return data;
   }
 
@@ -8069,7 +8069,7 @@ export class AgentClient {
       body: JSON.stringify({ taskId }),
     });
     const data = await res.json().catch(() => ({}));
-    if (!res.ok) throw new Error(data?.error || `Failed to detach Yaver session: HTTP ${res.status}`);
+    if (!res.ok) throw new Error(data?.error || `Failed to detach AwakePC session: HTTP ${res.status}`);
   }
 
   async closeTmuxTask(taskId: string): Promise<void> {
@@ -8080,7 +8080,7 @@ export class AgentClient {
       body: JSON.stringify({ taskId }),
     });
     const data = await res.json().catch(() => ({}));
-    if (!res.ok) throw new Error(data?.error || `Failed to close Yaver session: HTTP ${res.status}`);
+    if (!res.ok) throw new Error(data?.error || `Failed to close AwakePC session: HTTP ${res.status}`);
   }
 
   private appendRelayPwToWs(url: string): string {
@@ -8132,7 +8132,7 @@ export class AgentClient {
     if (!res.ok) throw new Error(`vault delete: HTTP ${res.status}`);
   }
 
-  // ── Yaver Agent (mobile-embedded control-plane LLM) provider config ─
+  // ── AwakePC Agent (mobile-embedded control-plane LLM) provider config ─
 
   async yaverAgentConfigGet(): Promise<{
     config: YaverAgentConfig;
@@ -9444,7 +9444,7 @@ export class AgentClient {
   // ── Phone-first mini backend ───────────────────────────────────────
   //
   // Mirrors desktop/agent/phone_backend_http.go. Each phone project is a
-  // SQLite-backed Yaver project stored at ~/.yaver/phone-projects/<slug>/.
+  // SQLite-backed AwakePC project stored at ~/.yaver/phone-projects/<slug>/.
   // Promotion reuses the 19-target switch engine.
 
   async listPhoneProjects(): Promise<PhoneProject[]> {
@@ -9736,7 +9736,7 @@ export class AgentClient {
     if (!res.ok) throw new Error(text || `HTTP ${res.status}`);
     const result = JSON.parse(text) as PhonePushResult;
     if (!result.appUrl?.startsWith("/apps/")) {
-      throw new Error("The target accepted the bundle but did not prove a runnable Home Screen app. Update the target's Yaver agent, then retry.");
+      throw new Error("The target accepted the bundle but did not prove a runnable Home Screen app. Update the target's AwakePC agent, then retry.");
     }
     return result;
   }

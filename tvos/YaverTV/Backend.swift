@@ -376,7 +376,7 @@ enum DeviceCodeAuth {
 }
 
 // Email/password sign-in for the TV (2026-08-13). The TV already holds an
-// Apple ID, but not every Yaver account is an Apple account — and even an
+// Apple ID, but not every AwakePC account is an Apple account — and even an
 // Apple account with 2FA can't finish natively on a TV. So the sign-in
 // screen offers email+password typed with the remote, hitting the SAME
 // POST /auth/login the web + CLI use. Rate-limited server-side (429), and
@@ -419,7 +419,7 @@ enum EmailAuth {
         ])
         let (data, resp) = try await URLSession.shared.data(for: req)
         guard let http = resp as? HTTPURLResponse else {
-            throw EmailAuthError.server("No response from Yaver.")
+            throw EmailAuthError.server("No response from AwakePC.")
         }
         let obj = (try? JSONSerialization.jsonObject(with: data)) as? [String: Any]
         if http.statusCode == 429 { throw EmailAuthError.lockedOut }
@@ -433,7 +433,7 @@ enum EmailAuth {
             throw EmailAuthError.requiresTwoFactor
         }
         guard let token = obj?["token"] as? String, !token.isEmpty else {
-            throw EmailAuthError.server("Yaver didn't return a session token.")
+            throw EmailAuthError.server("AwakePC didn't return a session token.")
         }
         return token
     }

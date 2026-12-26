@@ -1,5 +1,5 @@
 import { urlHost } from "./urlHost";
-// backgroundCollector.ts — periodic on-phone runner for Yaver Task Packages.
+// backgroundCollector.ts — periodic on-phone runner for AwakePC Task Packages.
 //
 // Registers an expo-background-fetch task that, on the OS's schedule, runs the
 // assigned package against the on-phone agent (127.0.0.1:18080) so the package's

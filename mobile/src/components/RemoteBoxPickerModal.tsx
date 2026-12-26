@@ -112,7 +112,7 @@ function switchErrorMessage(targetName: string, error: unknown): string {
   if (/maximum call stack size exceeded/i.test(raw)) {
     return (
       `Couldn't reach ${targetName}: the app hit a recursive connection call while switching devices. ` +
-      "This is a client-side transport bug, not a runner failure. Go back to the list and try again after the app refreshes; if it repeats, update/reopen Yaver so the fixed transport bundle is loaded."
+      "This is a client-side transport bug, not a runner failure. Go back to the list and try again after the app refreshes; if it repeats, update/reopen AwakePC so the fixed transport bundle is loaded."
     );
   }
   return raw || "Failed to switch remote box.";
@@ -289,7 +289,7 @@ function SleepingMachineRow({
             Waiting for you to sign this box in · awake {wakeClock(wakeElapsedMs)}
           </Text>
           <Text style={{ color: c.textMuted, fontSize: 10 }}>
-            The box is running and answering, but its Yaver agent session expired — it cannot
+            The box is running and answering, but its AwakePC agent session expired — it cannot
             finish on its own. It stays billed until it is signed in or parks itself.
           </Text>
           {providerNote ? (
@@ -323,7 +323,7 @@ function SleepingMachineRow({
           ) : null}
           {blockedOnSignIn ? (
             <Text style={{ color: c.textMuted, fontSize: 10 }}>
-              The box is awake, but its Yaver agent session expired — it cannot finish on its own.
+              The box is awake, but its AwakePC agent session expired — it cannot finish on its own.
             </Text>
           ) : machine.hasVolume ? (
             <Text style={{ color: c.success, fontSize: 10 }}>⚡ Fast wake — data on a persistent volume (~1-2 min).</Text>
@@ -680,7 +680,7 @@ export default function RemoteBoxPickerModal({ visible, onClose, onSelected }: P
     try {
       let waitForHetznerBoot = false;
       // BYO Hetzner is endpoint-controlled: if this exact pinned server is off,
-      // power it on directly from the phone before probing its Yaver agent.
+      // power it on directly from the phone before probing its AwakePC agent.
       // The token never crosses Convex, Cloudflare, or the relay.
       if (Platform.OS !== "web" && !target.online) {
         const managed = await hetznerClientCloud.getManagedServer().catch(() => null);
@@ -693,7 +693,7 @@ export default function RemoteBoxPickerModal({ visible, onClose, onSelected }: P
           if (server.status === "off") {
             setProbeStage(`Powering on ${managed.name} with Hetzner…`);
             await hetznerClientCloud.setPower(managed.id, "power_on");
-            setProbeStage("VPS is running — waiting for the Yaver agent…");
+            setProbeStage("VPS is running — waiting for the AwakePC agent…");
           }
         }
       }
@@ -730,19 +730,19 @@ export default function RemoteBoxPickerModal({ visible, onClose, onSelected }: P
         );
         probe = result.probe;
         if (probe?.reachable || (!waitForHetznerBoot && target.online) || attempt === probeAttempts - 1) break;
-        setProbeStage(`VPS is starting — waiting for Yaver (${attempt + 1}/${probeAttempts})…`);
+        setProbeStage(`VPS is starting — waiting for AwakePC (${attempt + 1}/${probeAttempts})…`);
         await new Promise((resolve) => setTimeout(resolve, 5_000));
       }
 
       if (probe?.reachable) {
         if (probe.authExpired) {
           throw new Error(
-            `${target.name} is reachable, but its Yaver session expired. Open Devices and run Re-auth Yaver, or use the sign-in action when this is a waking managed box.`,
+            `${target.name} is reachable, but its AwakePC session expired. Open Devices and run Re-auth AwakePC, or use the sign-in action when this is a waking managed box.`,
           );
         }
         if (probe.bootstrap) {
           throw new Error(
-            `${target.name} is reachable, but its Yaver agent is waiting to be claimed. Open Devices and reclaim/sign in this machine before using it.`,
+            `${target.name} is reachable, but its AwakePC agent is waiting to be claimed. Open Devices and reclaim/sign in this machine before using it.`,
           );
         }
         setProbeStage(`Reachable via ${probe.path === "relay" ? "relay" : "direct"} — connecting…`);
@@ -751,7 +751,7 @@ export default function RemoteBoxPickerModal({ visible, onClose, onSelected }: P
         const presence = target.online ? "its presence record says online" : "it is currently marked down";
         throw new Error(
           `Couldn't reach ${target.name} — ${presence}, and no live transport answered (${probe?.error || "no route"}). ` +
-            `Power it on from Devices if needed, then wait for the Yaver agent to reconnect.`,
+            `Power it on from Devices if needed, then wait for the AwakePC agent to reconnect.`,
         );
       }
       // Always route through DeviceContext.selectDevice — even when
@@ -821,7 +821,7 @@ export default function RemoteBoxPickerModal({ visible, onClose, onSelected }: P
       const proceed = await new Promise<boolean>((resolve) => {
         Alert.alert(
           "Sign this machine in?",
-          `${device.name} is running but its Yaver session expired. Yaver will push this phone's session to it. Your current connection will be dropped while it reconnects.`,
+          `${device.name} is running but its AwakePC session expired. AwakePC will push this phone's session to it. Your current connection will be dropped while it reconnects.`,
           [
             { text: "Cancel", style: "cancel", onPress: () => resolve(false) },
             { text: "Sign in", onPress: () => resolve(true) },
@@ -835,11 +835,11 @@ export default function RemoteBoxPickerModal({ visible, onClose, onSelected }: P
         if (!result?.ok && !result?.alreadyHealthy) {
           Alert.alert(
             "Sign-in did not finish",
-            result?.error || "Yaver could not sign this machine in. Check that it is reachable and try again.",
+            result?.error || "AwakePC could not sign this machine in. Check that it is reachable and try again.",
           );
         }
       } catch (err: any) {
-        Alert.alert("Sign-in failed", err?.message || "Yaver could not sign this machine in.");
+        Alert.alert("Sign-in failed", err?.message || "AwakePC could not sign this machine in.");
       } finally {
         setRecoveringDeviceId(null);
       }
@@ -889,7 +889,7 @@ export default function RemoteBoxPickerModal({ visible, onClose, onSelected }: P
             await wakeManagedMachine(machine.id);
           }
         } else {
-          Alert.alert("Sign-in did not finish", result?.error || "Yaver could not start remote sign-in for this box.");
+          Alert.alert("Sign-in did not finish", result?.error || "AwakePC could not start remote sign-in for this box.");
         }
       } finally {
         setRecoveringMachineId(null);

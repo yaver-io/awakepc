@@ -1,4 +1,4 @@
-/** Semantic Task narrative shared by every TypeScript Yaver surface.
+/** Semantic Task narrative shared by every TypeScript AwakePC surface.
  * Go producer: desktop/agent/task_presentation.go (schema 1). */
 
 export const TASK_PRESENTATION_SCHEMA = 1;

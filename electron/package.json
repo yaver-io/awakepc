@@ -1,6 +1,6 @@
 {
   "name": "yaver-gui",
-  "productName": "Yaver",
+  "productName": "AwakePC",
   "version": "0.1.20",
   "description": "Opens Claude, Codex and the terminal on this PC, and reaches your own PCs.",
   "main": "src/main.js",
@@ -8,7 +8,7 @@
     "name": "SIMKAB",
     "email": "kivanc.cakmak@simkab.com"
   },
-  "homepage": "https://yaver.io/download",
+  "homepage": "https://awakepc.com/download",
   "license": "FSL-1.1-Apache-2.0",
   "private": true,
   "scripts": {
@@ -40,7 +40,7 @@
   },
   "build": {
     "appId": "io.yaver.gui",
-    "productName": "Yaver",
+    "productName": "AwakePC",
     "files": [
       "src/**/*",
       "assets/**/*",
@@ -53,7 +53,7 @@
     "artifactName": "yaver-gui-${version}-${os}-${arch}.${ext}",
     "protocols": [
       {
-        "name": "Yaver",
+        "name": "AwakePC",
         "schemes": [
           "yaver"
         ]
@@ -97,9 +97,10 @@
       ]
     },
     "dmg": {
-      "title": "yaver.io"
+      "title": "AwakePC"
     },
     "win": {
+      "executableName": "Yaver",
       "icon": "assets/icon.ico",
       "requestedExecutionLevel": "asInvoker",
       "artifactName": "yaver-gui-${version}-win-${arch}-setup.${ext}",
@@ -121,7 +122,7 @@
       "maintainer": "Kivan\u00e7 \u00c7akmak <kivanc.cakmak@simkab.com>",
       "vendor": "Simkab",
       "synopsis": "Open Claude, Codex and the terminal with one press",
-      "description": "Opens Claude, Codex and the terminal on this PC, and reaches your own PCs. Includes the Yaver agent."
+      "description": "Opens Claude, Codex and the terminal on this PC, and reaches your own PCs. Includes the AwakePC agent."
     },
     "deb": {
       "packageName": "yaver-desktop",
@@ -140,8 +141,8 @@
       "allowElevation": false,
       "selectPerMachineByDefault": false,
       "allowToChangeInstallationDirectory": true,
-      "uninstallDisplayName": "Yaver",
-      "shortcutName": "Yaver",
+      "uninstallDisplayName": "AwakePC",
+      "shortcutName": "AwakePC",
       "artifactName": "yaver-gui-${version}-win-${arch}-setup.${ext}",
       "installerIcon": "assets/icon.ico",
       "uninstallerIcon": "assets/icon.ico"

@@ -51,7 +51,7 @@ export const YAVER_NATIVE_CATALOG: readonly YaverNativeCatalogApp[] = [
     id: "game_carrotbet",
     slug: "carrotbet",
     title: "Carrotbet",
-    subtitle: "Developer-owned casual strategy game pack through Yaver.",
+    subtitle: "Developer-owned casual strategy game pack through AwakePC.",
     kind: "game",
     status: "prototype",
     owner: "developer",

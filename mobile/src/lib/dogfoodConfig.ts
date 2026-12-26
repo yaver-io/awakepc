@@ -1,5 +1,5 @@
 /**
- * dogfoodConfig — shared config for the "improve Yaver with Yaver" loop.
+ * dogfoodConfig — shared config for the "improve AwakePC with AwakePC" loop.
  *
  * Stored under the SAME AsyncStorage key the Settings "Contributor dogfood"
  * section uses (`@yaver/u/<uid>/dogfood_yaver`) so the repo dir + base prompt
@@ -23,7 +23,7 @@ export interface DogfoodConfig {
 }
 
 export const DEFAULT_DOGFOOD_PROMPT =
-  "Refresh Yaver using Yaver. This Dogfood session owns the full Yaver stack: fix the mobile/client surface, the Go agent, relay/backend wiring, or more than one when the incident crosses that seam. Keep the mobile app loadable and prefer Hermes/mobile-safe workflows when the change is client-only.";
+  "Refresh AwakePC using AwakePC. This Dogfood session owns the full AwakePC stack: fix the mobile/client surface, the Go agent, relay/backend wiring, or more than one when the incident crosses that seam. Keep the mobile app loadable and prefer Hermes/mobile-safe workflows when the change is client-only.";
 
 export const DEFAULT_DOGFOOD_CONFIG: DogfoodConfig = {
   repoDir: "",

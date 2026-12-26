@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import { newAddress } from "./lib/oldName";
 
 /**
  * Force HTTPS on the yaver.io public worker.
@@ -21,6 +22,14 @@ import { NextRequest, NextResponse } from "next/server";
  * returned HTTP/1.1 200 with no Strict-Transport-Security.
  */
 export function middleware(request: NextRequest) {
+  const moved = newAddress({
+    url: request.url,
+    host: request.headers.get("host"),
+    method: request.method,
+    accept: request.headers.get("accept"),
+    userAgent: request.headers.get("user-agent"),
+  });
+  if (moved) return NextResponse.redirect(moved, 308);
   // Cloudflare terminates TLS before the worker; the original scheme is
   // relayed here. Anything else (direct worker access, preview hosts)
   // is already https and passes through untouched.

@@ -157,7 +157,7 @@ function resolveTarget(target: string, ctx: YaverAgentToolContext): ResolveDevic
 const deviceListTool: YaverAgentTool<Record<string, never>, { devices: DeviceSummary[] }> = {
   name: "device.list",
   description:
-    "List every Yaver device registered to the current user, with online state, " +
+    "List every AwakePC device registered to the current user, with online state, " +
     "auth state, and which one is primary/secondary. Always call this first when " +
     "the user references a device by name (e.g. \"mac mini\", \"cloud box\") — it " +
     "gives you the deviceId and aliases needed by other tools.",

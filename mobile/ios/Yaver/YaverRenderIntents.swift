@@ -41,7 +41,7 @@ private enum YaverIntentLink {
 @available(iOS 16.0, *)
 struct YaverRenderProjectIntent: AppIntent {
   static var title: LocalizedStringResource = "Render Project"
-  static var description = IntentDescription("Open a project in Yaver on the primary or named device.")
+  static var description = IntentDescription("Open a project in AwakePC on the primary or named device.")
   static var openAppWhenRun = true
 
   @Parameter(title: "Project")
@@ -59,18 +59,18 @@ struct YaverRenderProjectIntent: AppIntent {
 
   func perform() async throws -> some IntentResult & ProvidesDialog {
     guard let url = YaverIntentLink.render(project: project, device: device, mode: mode) else {
-      return .result(dialog: "I could not build the Yaver render link.")
+      return .result(dialog: "I could not build the AwakePC render link.")
     }
     await YaverIntentLink.open(url)
     let name = project.trimmingCharacters(in: .whitespacesAndNewlines)
-    return .result(dialog: name.isEmpty ? "Opening Yaver." : "Rendering \(name) in Yaver.")
+    return .result(dialog: name.isEmpty ? "Opening AwakePC." : "Rendering \(name) in AwakePC.")
   }
 }
 
 @available(iOS 16.0, *)
 struct YaverOpenShortcutIntent: AppIntent {
-  static var title: LocalizedStringResource = "Run Yaver Shortcut"
-  static var description = IntentDescription("Run a saved Yaver shortcut.")
+  static var title: LocalizedStringResource = "Run AwakePC Shortcut"
+  static var description = IntentDescription("Run a saved AwakePC shortcut.")
   static var openAppWhenRun = true
 
   @Parameter(title: "Shortcut")
@@ -82,10 +82,10 @@ struct YaverOpenShortcutIntent: AppIntent {
 
   func perform() async throws -> some IntentResult & ProvidesDialog {
     guard let url = YaverIntentLink.shortcut(id: shortcut) else {
-      return .result(dialog: "I could not build the Yaver shortcut link.")
+      return .result(dialog: "I could not build the AwakePC shortcut link.")
     }
     await YaverIntentLink.open(url)
-    return .result(dialog: "Running \(shortcut) in Yaver.")
+    return .result(dialog: "Running \(shortcut) in AwakePC.")
   }
 }
 
@@ -111,7 +111,7 @@ struct YaverAppShortcuts: AppShortcutsProvider {
   // Dropping them from the phrases costs nothing the user can feel: the
   // parameters still exist on the intents, so the Shortcuts app prompts for
   // them and Siri asks for the value after the phrase matches. Turning them
-  // into AppEntities is the richer fix — it would let "Render sfmg in Yaver"
+  // into AppEntities is the richer fix — it would let "Render sfmg in AwakePC"
   // match by voice — and it needs a real EntityQuery backed by the project and
   // device lists, which is a feature, not a build repair.
   //

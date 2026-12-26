@@ -1,7 +1,7 @@
 // llmRemote.ts — "remote runner" implementation of the LlmProvider contract
 // (llmClient.ts). Unlike the on-device / BYO-key cloud backends, this one does
 // NOT call a model API from the phone: it ships the sandbox's files + prompt to
-// a connected Yaver box, which runs OpenCode with that box's saved primary
+// a connected AwakePC box, which runs OpenCode with that box's saved primary
 // Codex / Claude Code / OpenCode selection and returns an EditPlan-shaped diff. The phone
 // then previews + applies that plan against its local sandbox tree, exactly like
 // every other backend.

@@ -1,6 +1,6 @@
 "use client";
 
-// My PCs: every PC with a Yaver Box on this account, and the PCs other people
+// My PCs: every PC with an AwakePC Box on this account, and the PCs other people
 // shared with me. Each one opens its live view. A box is added with the phone
 // app, not here.
 import Link from "next/link";
@@ -8,6 +8,7 @@ import { useEffect, useState } from "react";
 import { useAuth } from "@/lib/use-auth";
 import { useDevices } from "@/lib/use-devices";
 import { boxName } from "@/lib/boxLive";
+import { boxPcLine } from "@/lib/boxPcState";
 import type { SharedBox } from "@/lib/boxMore";
 import { useSharedPcs } from "@/components/box/useSharedPcs";
 import { BLUE, GRAY, INK, PALE, RED } from "@/components/box/kit";
@@ -77,7 +78,7 @@ export default function PcsPage() {
           <p className="text-lg font-bold">{loading ? "Looking for your boxes" : "No box yet"}</p>
           {loading ? null : (
             <>
-              <p className="mt-1 text-base">Add your box from the Yaver app on your phone. Have the box and its power cable ready. Its PC then shows up here.</p>
+              <p className="mt-1 text-base">Add your box from the AwakePC app on your phone. Have the box and its power cable ready. Its PC then shows up here.</p>
               {inDesktopApp ? null : <Link href="/download" className={`${button} mr-2 mt-4 text-white`} style={{ backgroundColor: BLUE }}>Get the phone app</Link>}
               <button type="button" onClick={() => { void refreshDevices(); }} className={`${button} mt-4 border bg-white`} style={{ borderColor: GRAY, color: INK }}>
                 Check again
@@ -104,10 +105,11 @@ export default function PcsPage() {
                 )}
                 <p className="mt-3 truncate text-lg font-bold">{name}</p>
                 {d.online ? (
-                  <p className="text-[15px]">Box online</p>
+                  <p className="text-[15px]">{boxPcLine(d.pcState, Date.parse(d.lastSeen || "") || 0, true, Date.now())}</p>
                 ) : (
                   <>
-                    <p className="text-[15px]">Box offline. Check that the box has power. If the Wi-Fi changed, set the box up again.</p>
+                    <p className="text-[15px]">{boxPcLine(d.pcState, Date.parse(d.lastSeen || "") || 0, false, Date.now())}</p>
+                    <p className="text-[15px]">Check that the box has power. If the Wi-Fi changed, set the box up again.</p>
                     <Link href={href} className={`${button} mt-2 border bg-white`} style={{ borderColor: GRAY, color: INK }}>Try anyway</Link>
                   </>
                 )}
@@ -129,7 +131,8 @@ export default function PcsPage() {
                   </div>
                 )}
                 <p className="mt-3 truncate text-lg font-bold">{b.name}</p>
-                <p className="text-[15px]">{b.online ? `From ${b.owner}` : `From ${b.owner}. Box offline. Ask ${b.owner} to check the box.`}</p>
+                <p className="text-[15px]">{boxPcLine(b.pcState, b.lastHeard, b.online, Date.now())}</p>
+                <p className="text-[15px]">{b.online ? `From ${b.owner}` : `From ${b.owner}. Ask ${b.owner} to check the box.`}</p>
                 {leaving?.shareId === b.shareId ? (
                   <div role="alertdialog" aria-label={`Stop using ${b.name}?`} className="mt-2">
                     <p className="text-[15px] font-semibold">Stop using {b.name}? {b.owner} has to invite you again.</p>
@@ -147,7 +150,7 @@ export default function PcsPage() {
         </ul>
       )}
       {devices.length || shared.boxes.length ? (
-        <p className="mt-6 text-[15px]">To add another box, use the Yaver app on your phone.</p>
+        <p className="mt-6 text-[15px]">To add another box, use the AwakePC app on your phone.</p>
       ) : null}
       {shared.notice ? <p className="mt-2 text-[15px]">{shared.notice}</p> : null}
     </Shell>

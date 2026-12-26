@@ -65,7 +65,7 @@ const MODE_GUIDANCE: Record<SandboxMode, string> = {
 function header(stack?: string[]): string {
   const s = stack && stack.length ? ` The stack is: ${stack.join(", ")}.` : "";
   return [
-    "You are an on-device coding assistant working inside the Yaver Mobile Sandbox",
+    "You are an on-device coding assistant working inside the AwakePC Mobile Sandbox",
     "— a phone-only project (local SQLite-backed, no remote machine).",
     s,
     "You are a small model: be precise, prefer the smallest correct change, and",

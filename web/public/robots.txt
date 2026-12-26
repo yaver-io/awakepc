@@ -2,7 +2,6 @@ User-agent: OAI-SearchBot
 Allow: /
 Disallow: /api/
 Disallow: /auth/
-Disallow: /dashboard/
 Disallow: /admin/
 Disallow: /account/
 Disallow: /pair/
@@ -11,7 +10,6 @@ User-agent: ChatGPT-User
 Allow: /
 Disallow: /api/
 Disallow: /auth/
-Disallow: /dashboard/
 Disallow: /admin/
 Disallow: /account/
 Disallow: /pair/
@@ -20,7 +18,6 @@ User-agent: Claude-SearchBot
 Allow: /
 Disallow: /api/
 Disallow: /auth/
-Disallow: /dashboard/
 Disallow: /admin/
 Disallow: /account/
 Disallow: /pair/
@@ -29,7 +26,6 @@ User-agent: Claude-User
 Allow: /
 Disallow: /api/
 Disallow: /auth/
-Disallow: /dashboard/
 Disallow: /admin/
 Disallow: /account/
 Disallow: /pair/
@@ -38,15 +34,10 @@ User-agent: *
 Allow: /
 Disallow: /api/
 Disallow: /auth/
-Disallow: /dashboard/
 Disallow: /admin/
 Disallow: /account/
 Disallow: /pair/
 
-# AI coding agents that want a canonical, human-free install guide
-# should fetch https://yaver.io/llms.txt first. MCP crawlers can also
-# read https://yaver.io/.well-known/mcp/server.json,
-# https://yaver.io/.well-known/mcp/server-card.json,
-# https://yaver.io/.well-known/mcp.json, and https://yaver.io/.mcp.json.
+# A short description of AwakePC for AI assistants: https://awakepc.com/llms.txt
 
-Sitemap: https://yaver.io/sitemap.xml
+Sitemap: https://awakepc.com/sitemap.xml

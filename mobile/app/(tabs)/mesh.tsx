@@ -1,4 +1,4 @@
-// mesh.tsx — Yaver Mesh home (mobile), Tailscale-style. Leads with a Connect
+// mesh.tsx — AwakePC Mesh home (mobile), Tailscale-style. Leads with a Connect
 // hero for THIS phone, then lists EVERY machine in the account (not just nodes
 // already on the mesh) with its mesh on/off state and a one-tap "Enable mesh"
 // that — back-to-back over P2P — stages an agent self-update and brings mesh up
@@ -346,7 +346,7 @@ export default function MeshHomeScreen() {
 
   return (
     <View style={{ flex: 1, backgroundColor: c.bg }}>
-      <AppScreenHeader title="Yaver Mesh" onBack={() => router.navigate("/(tabs)/more" as any)} />
+      <AppScreenHeader title="AwakePC Mesh" onBack={() => router.navigate("/(tabs)/more" as any)} />
       <ScrollView
         style={{ flex: 1, backgroundColor: c.bg }}
         contentContainerStyle={[{ padding: 16, gap: 16 }, tabletContent]}
@@ -435,13 +435,13 @@ export default function MeshHomeScreen() {
         {mesh.loading && machines.length === 0 ? (
           <EmptyState busy title="Looking for your machines…" />
         ) : machines.length === 0 ? (
-          // No machines: the only real next move is putting Yaver on a box.
+          // No machines: the only real next move is putting AwakePC on a box.
           // "Enable mesh" is a per-row control — with an empty roster it does
           // not exist, so we don't name it.
           <EmptyState
             icon="git-network-outline"
             title="No machines yet"
-            body="Install Yaver on a dev box and sign in. It shows up here, and joins the mesh with a stable overlay IP every other node can reach."
+            body="Install AwakePC on a dev box and sign in. It shows up here, and joins the mesh with a stable overlay IP every other node can reach."
             action={{ label: "Connect a computer", onPress: () => router.push("/onboarding-pair" as any) }}
           />
         ) : (

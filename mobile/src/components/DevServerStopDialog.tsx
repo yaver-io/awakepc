@@ -98,7 +98,7 @@ export function DevServerStopDialog({
           {phase === "confirm"
             ? `${project}${port ? ` on port ${port}` : ""} will stop serving. Your project files are not changed.`
             : phase === "stopping"
-              ? "Waiting for the Yaver agent to confirm the server process has exited."
+              ? "Waiting for the AwakePC agent to confirm the server process has exited."
               : phase === "stopped"
                 ? "The agent confirmed the server is no longer running."
                 : error}

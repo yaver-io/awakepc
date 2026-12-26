@@ -2,7 +2,7 @@ async function modules() {
   const { loadSDKManifest } = require('../sdk-manifest');
   const sdkManifest = loadSDKManifest();
 
-  console.log(`\n📦 Yaver SDK v${sdkManifest.sdkVersion} — Native Modules\n`);
+  console.log(`\n📦 AwakePC SDK v${sdkManifest.sdkVersion} — Native Modules\n`);
   console.log(`  React Native: ${sdkManifest.reactNative}`);
   console.log(`  Hermes BC:    ${sdkManifest.hermes.bytecodeVersion}`);
   console.log(`  New Arch:     ${sdkManifest.arch.newArch ? 'enabled' : 'disabled'}\n`);

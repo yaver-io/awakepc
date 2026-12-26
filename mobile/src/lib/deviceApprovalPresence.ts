@@ -12,7 +12,7 @@ export async function confirmDeviceApprovalPresence(machine: string): Promise<vo
   throw new Error("Set a device passcode or enroll Face ID / Touch ID in Settings before approving remote sign-in.");
  }
  const result=await LocalAuthentication.authenticateAsync({
-  promptMessage:`Approve Yaver sign-in for ${machine}`,
+  promptMessage:`Approve AwakePC sign-in for ${machine}`,
   disableDeviceFallback:false,
   fallbackLabel:"Use passcode",
   cancelLabel:"Cancel",

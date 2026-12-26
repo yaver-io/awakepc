@@ -1,7 +1,7 @@
 "use strict";
 
 /**
- * Desktop app uninstall planning for the Yaver GUI.
+ * Desktop app uninstall planning for the AwakePC GUI.
  *
  * The renderer (the dashboard's Settings tab) can ASK to uninstall, but it can
  * never supply a path, an executable, or a flag: like the connectivity doctor,
@@ -31,7 +31,7 @@
 const path = require("node:path");
 const fs = require("node:fs");
 
-const WINDOWS_UNINSTALLER_NAMES = ["Uninstall Yaver.exe", "Uninstall.exe"];
+const WINDOWS_UNINSTALLER_NAMES = ["Uninstall AwakePC.exe", "Uninstall Yaver.exe", "Uninstall.exe"];
 
 function pathExists(candidate, exists) {
   try {
@@ -61,7 +61,7 @@ function uninstallPlan({
     return {
       supported: false,
       action: "store",
-      detail: `This build was installed by ${storeName}. Remove it from ${storeName} (or your operating system's installed-apps list); Yaver cannot uninstall a Store-managed package from inside itself.`,
+      detail: `This build was installed by ${storeName}. Remove it from ${storeName} (or your operating system's installed-apps list); AwakePC cannot uninstall a Store-managed package from inside itself.`,
     };
   }
 
@@ -75,14 +75,14 @@ function uninstallPlan({
       return {
         supported: false,
         action: "manual",
-        detail: "Yaver could not identify its own application bundle. Drag Yaver.app to the Trash from Finder.",
+        detail: "AwakePC could not identify its own application bundle. Drag AwakePC.app to the Trash from Finder.",
       };
     }
     return {
       supported: true,
       action: "trash",
       target: bundle,
-      detail: "Yaver.app will be moved to the Trash (recoverable until you empty it). Your ~/.yaver agent data is left in place.",
+      detail: "The app will be moved to the Trash (recoverable until you empty it). Your ~/.yaver agent data is left in place.",
     };
   }
 
@@ -97,7 +97,7 @@ function uninstallPlan({
       return {
         supported: false,
         action: "package-manager",
-        detail: "The Windows uninstaller could not be located next to the app. Remove Yaver from Settings → Apps → Installed apps.",
+        detail: "The Windows uninstaller could not be located next to the app. Remove AwakePC from Settings → Apps → Installed apps.",
       };
     }
     return {
@@ -105,7 +105,7 @@ function uninstallPlan({
       action: "run-uninstaller",
       target: uninstaller,
       installDir,
-      detail: "Windows will run Yaver's uninstaller. Your ~/.yaver agent data is left in place.",
+      detail: "Windows will run AwakePC's uninstaller. Your ~/.yaver agent data is left in place.",
     };
   }
 

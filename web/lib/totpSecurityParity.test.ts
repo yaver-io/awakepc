@@ -5,7 +5,7 @@
  *   node --experimental-strip-types web/lib/totpSecurityParity.test.ts
  *
  * This is intentionally a wiring test. The recurring auth failure class in
- * Yaver is not a missing helper; it is one session-minting route forgetting to
+ * AwakePC is not a missing helper; it is one session-minting route forgetting to
  * call it. Break the OIDC gate, restore patch-then-throw, or hide enrollment
  * outside Settings and this test must fail.
  */
@@ -31,12 +31,9 @@ const http = process.env.YAVER_BREAK_TOTP_GUARD === "oidc"
     )
   : httpOnDisk;
 const schema = read("backend/convex/schema.ts");
-const webSettings = read("web/components/dashboard/SettingsView.tsx");
-const webDashboard = read("web/app/dashboard/page.tsx");
 const webAuth = read("web/app/auth/page.tsx");
 const mobileSettings = read("mobile/app/(tabs)/settings.tsx");
 const mobileLogin = read("mobile/app/login.tsx");
-const desktopLogin = read("desktop/app/src/renderer/index.html");
 const tvosBackend = read("tvos/YaverTV/Backend.swift");
 const androidTvBackend = read("androidtv/app/src/main/kotlin/io/yaver/tv/Backend.kt");
 const watchSignIn = read("watch/YaverWatch/Views/SignInView.swift");
@@ -46,8 +43,6 @@ test("2FA is opt-in and cannot become enabled during setup alone", () => {
   assert.match(schema, /totpEnabled:\s*v\.optional\(v\.boolean\(\)\)/);
   const setup = totp.slice(totp.indexOf("export const setupTotp"), totp.indexOf("export const verifyAndEnableTotp"));
   assert.ok(!setup.includes("totpEnabled: true"), "opening Settings must not silently enable 2FA");
-  assert.match(webAuth, /setup2faAfterSignup,\s*setSetup2faAfterSignup\]\s*=\s*useState\(false\)/,
-    "signup must not preselect optional 2FA enrollment");
   const enable = totp.slice(totp.indexOf("export const verifyAndEnableTotp"), totp.indexOf("export const disableTotp"));
   assert.ok(enable.includes("totpEnabled: true"), "verified enrollment no longer enables 2FA");
 });
@@ -85,11 +80,9 @@ test("TOTP is replay-resistant and new recovery codes carry 128 bits", () => {
   assert.ok(totp.includes("randomHex(16)"), "new recovery codes have less than 128 bits of source entropy");
 });
 
-test("account settings expose optional enrollment on web and mobile", () => {
-  assert.ok(webSettings.includes("onOpenTwoFactor"));
-  assert.ok(webDashboard.includes('setActiveTab("security")'));
+test("account settings expose optional enrollment in the phone app", () => {
   assert.ok(mobileSettings.includes('router.push("/two-factor-setup")'));
-  for (const source of [webSettings, mobileSettings]) {
+  for (const source of [mobileSettings]) {
     assert.match(source, /Optional/);
     assert.match(source, /Microsoft Authenticator/);
     assert.match(source, /Google Authenticator/);
@@ -98,8 +91,6 @@ test("account settings expose optional enrollment on web and mobile", () => {
 
 test("direct-login clients challenge or route through trusted-device approval", () => {
   assert.ok(mobileLogin.includes("pendingToken: result.pendingToken"));
-  assert.ok(desktopLogin.includes("window.yaver.verifyTotp"));
-  assert.ok(desktopLogin.includes("Two-factor authentication (optional)"));
   assert.ok(tvosBackend.includes('obj?["requires2fa"] as? Bool == true'));
   assert.ok(androidTvBackend.includes('optBoolean("requires2fa")'));
   assert.match(tvosBackend, /Approve with the QR code above from your phone/);

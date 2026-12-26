@@ -52,9 +52,9 @@ test("desktop command parser supports non-launching npm bootstrap", () => {
 });
 
 test("installed app candidates are per-user first", () => {
-  assert.equal(installedDesktopCandidates("darwin", {}, "/Users/tester")[0], path.join("/Users/tester", "Applications", "Yaver.app"));
+  assert.equal(installedDesktopCandidates("darwin", {}, "/Users/tester")[0], path.join("/Users/tester", "Applications", "AwakePC.app"));
   assert.equal(installedDesktopCandidates("linux", {}, "/home/tester")[0], path.join("/home/tester", ".local", "opt", "yaver", "Yaver.AppImage"));
-  assert.equal(installedDesktopCandidates("win32", { LOCALAPPDATA: "C:\\Users\\tester\\AppData\\Local" }, "C:\\Users\\tester")[0], path.join("C:\\Users\\tester\\AppData\\Local", "Programs", "Yaver", "Yaver.exe"));
+  assert.equal(installedDesktopCandidates("win32", { LOCALAPPDATA: "C:\\Users\\tester\\AppData\\Local" }, "C:\\Users\\tester")[0], path.join("C:\\Users\\tester\\AppData\\Local", "Programs", "AwakePC", "Yaver.exe"));
 });
 
 test("Windows installer trust is pinned to the Simkab publisher identity", () => {

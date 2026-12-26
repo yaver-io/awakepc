@@ -6,7 +6,7 @@
 // so it can pull in expo-sqlite without breaking the path-aliased
 // mobile-headless build (which does not have a SQLite shim).
 //
-// Self-hosted and Yaver Cloud both run the same agent binary, so a
+// Self-hosted and AwakePC Cloud both run the same agent binary, so a
 // single agentStore implementation backs both — the only thing that
 // differs is the baseUrl. That mirrors the "self-hosted and cloud
 // same" simplification documented in
@@ -99,7 +99,7 @@ export interface AgentStoreOptions {
 
 /** agentStore returns a ProjectStore that talks to a running yaver
  *  agent's /phone/projects/* endpoints. Both self-hosted and
- *  Yaver Cloud are reached the same way; only the baseUrl differs. */
+ *  AwakePC Cloud are reached the same way; only the baseUrl differs. */
 export function agentStore(opts: AgentStoreOptions): ProjectStore {
   const base = opts.baseUrl.replace(/\/+$/, "");
   const f = opts.fetchImpl ?? fetch;

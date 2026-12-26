@@ -2,7 +2,7 @@ import Link from "next/link";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Terms of Service - Yaver",
+  title: "Terms of Service - AwakePC",
 };
 
 export default function TermsOfServicePage() {
@@ -22,9 +22,9 @@ export default function TermsOfServicePage() {
           Please read these Terms of Service (&ldquo;Terms&rdquo; or &ldquo;Agreement&rdquo;)
           carefully. This is a legal agreement between you (&ldquo;you,&rdquo; &ldquo;your,&rdquo;
           or &ldquo;End-User&rdquo;) and SIMKAB ELEKTRIK (&ldquo;we,&rdquo; &ldquo;us,&rdquo; or
-          &ldquo;Developer&rdquo;) concerning your use of the Yaver Box, the Yaver applications,
+          &ldquo;Developer&rdquo;) concerning your use of the AwakePC Box, the AwakePC applications,
           and related services (the &ldquo;Service&rdquo;), made available through
-          Apple&apos;s App Store, Google Play Store, and our website at yaver.io.
+          Apple&apos;s App Store, Google Play Store, and our website at awakepc.com.
         </p>
         <p>
           By downloading, installing, or using the Service, you agree to be bound by this
@@ -63,19 +63,19 @@ export default function TermsOfServicePage() {
           3. Description of Service
         </h2>
         <p>
-          3.1 Yaver is a box that you place next to a PC. It connects to the PC&apos;s screen
+          3.1 AwakePC is a box that you place next to a PC. It connects to the PC&apos;s screen
           output and to a USB port, so that you can see the PC&apos;s real screen and use its
           keyboard, mouse and power from another device, without installing software on that
           PC. The Service consists of:
         </p>
         <ul className="list-disc space-y-2 pl-6">
-          <li>The Yaver Box and its USB stick, and the software that runs on them</li>
+          <li>The AwakePC Box and its USB stick, and the software that runs on them</li>
           <li>A mobile application (iOS and Android) for setting up a box and for seeing and controlling the PC</li>
           <li>A desktop application (macOS, Windows, Linux) and a web application for seeing and controlling the PC</li>
           <li>A backend service for sign-in, for finding your boxes, and for sharing a box with people you invite</li>
         </ul>
         <p>
-          3.2 Yaver has no artificial intelligence of its own. It can start programs that are
+          3.2 AwakePC has no artificial intelligence of its own. It can start programs that are
           already on your PC, in the way a person at its keyboard would. Those programs are
           provided by their own makers and are not part of the Service.
         </p>
@@ -248,7 +248,7 @@ export default function TermsOfServicePage() {
 
         <div className="!mt-16 border-t border-surface-800 pt-6 text-xs text-surface-600">
           <p>SIMKAB ELEKTRIK &mdash; Yunus Emre Mah. Adalar Sokak No:12, Sancaktepe, Istanbul, Turkey</p>
-          <p className="mt-1">Copyright &copy; {new Date().getFullYear()} Yaver. All Rights Reserved.</p>
+          <p className="mt-1">Copyright &copy; {new Date().getFullYear()} AwakePC. All Rights Reserved.</p>
         </div>
       </div>
     </div>

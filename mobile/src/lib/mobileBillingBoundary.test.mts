@@ -34,7 +34,7 @@ function walk(dir: string, out: string[] = []): string[] {
   return out;
 }
 
-test("mobile app has no Yaver infrastructure purchase, checkout, or cancellation endpoints", () => {
+test("mobile app has no AwakePC infrastructure purchase, checkout, or cancellation endpoints", () => {
   const hits: string[] = [];
   for (const file of scanRoots.flatMap((root) => walk(root))) {
     const text = readFileSync(file, "utf8");

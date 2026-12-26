@@ -13,6 +13,16 @@ your box", "removed" or "no such box".
 Public keys only: one or two Ed25519 public keys of the coordination service, the zone name, and a
 read binding to the closed list. No API token, no private key. A leaked Worker cannot make a grant.
 
+## A browser's pre-check
+
+A browser sends `OPTIONS` before a box request and never puts the grant on it. The gate answers it
+itself and never passes it on: `204` with CORS permission only when the name is box-shaped, the path
+is a box route, no credential is in the URL, the `Origin` is the website (`WEB_ORIGINS`, default
+`https://yaver.io`), the method is `GET`, `POST` or `DELETE`, and the asked headers are among
+`authorization`, `content-type`, `x-yaver-box-grant`, `x-yaver-box-sealed`. The answer is the same for
+every box-shaped name, so it says nothing about which boxes exist. Anything else: the usual `404`. A
+granted answer gets `Access-Control-Allow-Origin` for the website only; a refused one gets none.
+
 ## What it checks, in order
 
 1. The host is `<32 hex characters>.<box-zone>`.

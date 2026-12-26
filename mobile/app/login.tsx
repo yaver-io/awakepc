@@ -141,7 +141,7 @@ export default function LoginScreen() {
     setIsLoading(true);
     let started: { userCode: string; deviceCode: string };
     try {
-      started = await startDeviceCodeSignIn({ machineName: "Yaver mobile", platform: "mobile", environment: "mobile" });
+      started = await startDeviceCodeSignIn({ machineName: "AwakePC mobile", platform: "mobile", environment: "mobile" });
     } catch (err) {
       // Say why. A tap that appears to do nothing is the failure mode this
       // whole seam exists to remove.
@@ -161,7 +161,7 @@ export default function LoginScreen() {
         const secs = Math.round(elapsedMs / 1000);
         setDeviceCodeNote(
           unreachableReason
-            ? `Can't reach Yaver right now (${unreachableReason}) — still trying · ${secs}s`
+            ? `Can't reach AwakePC right now (${unreachableReason}) — still trying · ${secs}s`
             : `Waiting for approval… ${secs}s`,
         );
       },
@@ -181,7 +181,7 @@ export default function LoginScreen() {
       // screen that says "approved" — name it and let them retry.
       setDeviceCodeNote(
         validated.kind === "networkError"
-          ? "Signed in, but Yaver could not be reached to confirm it. Check your connection and try again."
+          ? "Signed in, but AwakePC could not be reached to confirm it. Check your connection and try again."
           : "That approval did not produce a usable session. Start a new code.",
       );
       return;
@@ -1067,7 +1067,7 @@ export default function LoginScreen() {
                         )}
 
                         {!isSignUp && (
-                          <Pressable onPress={() => Linking.openURL("https://yaver.io/auth/reset-password")}>
+                          <Pressable onPress={() => Linking.openURL("https://awakepc.com/auth/reset-password")}>
                             <Text style={[styles.forgotText, { color: c.textMuted }]}>
                               Forgot password?
                             </Text>
@@ -1090,7 +1090,7 @@ export default function LoginScreen() {
                   <View style={{ marginTop: 24, borderWidth: 1, borderColor: providerBorderColor, borderRadius: 12, backgroundColor: c.bgCard, padding: 12 }}>
                     <Pressable
                       accessibilityRole="button"
-                      accessibilityLabel="Choose Yaver server before sign in"
+                      accessibilityLabel="Choose AwakePC server before sign in"
                       onPress={() => setShowServerSetup((value) => !value)}
                       style={{ flexDirection: "row", alignItems: "center", gap: 10 }}
                     >
@@ -1098,7 +1098,7 @@ export default function LoginScreen() {
                       <View style={{ flex: 1 }}>
                         <Text style={{ color: c.textPrimary, fontWeight: "600", fontSize: 16 }}>Server</Text>
                         <Text numberOfLines={1} style={{ color: c.textMuted, fontSize: 14, marginTop: 2 }}>
-                          {getPrivateVpsUrlSync() || "Yaver"}
+                          {getPrivateVpsUrlSync() || "AwakePC"}
                         </Text>
                       </View>
                       <Ionicons name={showServerSetup ? "chevron-up" : "chevron-down"} size={17} color={c.textMuted} />
@@ -1106,7 +1106,7 @@ export default function LoginScreen() {
                     {showServerSetup ? (
                       <View style={{ marginTop: 12 }}>
                         <Text style={{ color: c.textSecondary, fontSize: 15, lineHeight: 21 }}>
-                          Only if you run your own Yaver server. The address stays on this phone.
+                          Only if you run your own AwakePC server. The address stays on this phone.
                         </Text>
                         <View style={{ flexDirection: "row", gap: 8, marginTop: 10 }}>
                           <Pressable
@@ -1134,7 +1134,7 @@ export default function LoginScreen() {
                           </Pressable>
                           {getPrivateVpsUrlSync() ? (
                             <Pressable disabled={privateVpsBusy} onPress={() => void useHostedServer()}>
-                              <Text style={{ color: c.error, fontWeight: "700" }}>Use Yaver's server</Text>
+                              <Text style={{ color: c.error, fontWeight: "700" }}>Use AwakePC's server</Text>
                             </Pressable>
                           ) : null}
                         </View>
@@ -1150,7 +1150,7 @@ export default function LoginScreen() {
             <Modal visible={showServerScanner} animationType="slide" presentationStyle="fullScreen" onRequestClose={() => setShowServerScanner(false)}>
               <PairQrScanner
                 title="Scan your private VPS QR"
-                instruction="Scan the server URL from your Yaver VPS setup. The QR must not contain a token or password."
+                instruction="Scan the server URL from your AwakePC VPS setup. The QR must not contain a token or password."
                 invalidHint="That QR doesn't contain a valid private VPS URL"
                 manualLabel="Enter the URL manually"
                 accept={(value) => !!privateVpsUrlFromQr(value)}
@@ -1178,14 +1178,14 @@ export default function LoginScreen() {
               By signing in you agree to the{" "}
               <Text
                 style={{ color: c.accent }}
-                onPress={() => Linking.openURL("https://yaver.io/terms")}
+                onPress={() => Linking.openURL("https://awakepc.com/terms")}
               >
                 Terms of Service
               </Text>{" "}
               and{" "}
               <Text
                 style={{ color: c.accent }}
-                onPress={() => Linking.openURL("https://yaver.io/privacy")}
+                onPress={() => Linking.openURL("https://awakepc.com/privacy")}
               >
                 Privacy Policy
               </Text>

@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Windows installer exit codes — Yaver",
-  description: "Return codes used by the Yaver Windows EXE installer distributed through Microsoft Store.",
+  title: "Windows installer exit codes — AwakePC",
+  description: "Return codes used by the AwakePC Windows EXE installer distributed through Microsoft Store.",
 };
 
 const codes = [
@@ -19,17 +19,17 @@ const codes = [
   {
     code: "2",
     meaning: "The installer aborted because it could not complete the requested installation.",
-    action: "Retry from a standard signed Yaver installer. If it fails again, contact Yaver support with the installer version and Windows version; do not include passwords, tokens, source code, or private file paths.",
+    action: "Retry from a standard signed AwakePC installer. If it fails again, contact AwakePC support with the installer version and Windows version; do not include passwords, tokens, source code, or private file paths.",
   },
 ] as const;
 
 export default function WindowsInstallerExitCodesPage() {
   return (
     <main className="mx-auto max-w-3xl px-6 py-16 text-surface-200">
-      <h1 className="text-3xl font-semibold text-surface-50">Yaver Windows installer exit codes</h1>
+      <h1 className="text-3xl font-semibold text-surface-50">AwakePC Windows installer exit codes</h1>
       <p className="mt-4 text-surface-400">
-        These codes apply to the signed Yaver NSIS EXE installer distributed through Microsoft Store
-        and the versioned Yaver download service. Silent installation uses <code>/S</code>.
+        These codes apply to the signed AwakePC NSIS EXE installer distributed through Microsoft Store
+        and the versioned AwakePC download service. Silent installation uses <code>/S</code>.
       </p>
 
       <div className="mt-8 overflow-hidden rounded-xl border border-surface-800">
@@ -54,12 +54,12 @@ export default function WindowsInstallerExitCodesPage() {
       </div>
 
       <p className="mt-8 text-sm text-surface-400">
-        Yaver does not currently emit distinct installer-level codes for disk-full, reboot-required,
+        AwakePC does not currently emit distinct installer-level codes for disk-full, reboot-required,
         network, already-installed, concurrent-installation, or policy-rejection scenarios. Microsoft
         Store or Windows may report those conditions independently.
       </p>
       <p className="mt-4 text-sm text-surface-400">
-        Support and legal contact information is available in the <a className="underline" href="/terms">Yaver Terms of Service</a>.
+        Support and legal contact information is available in the <a className="underline" href="/terms">AwakePC Terms of Service</a>.
       </p>
     </main>
   );

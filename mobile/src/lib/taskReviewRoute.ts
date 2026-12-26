@@ -50,7 +50,7 @@ export function taskReplyNotificationCopy(input: {
     readableNotificationText(input.taskTitle) ||
     "A coding task has a new reply.";
   return {
-    title: input.status === "review" ? "Ready to review" : "Yaver replied",
+    title: input.status === "review" ? "Ready to review" : "AwakePC replied",
     body,
   };
 }

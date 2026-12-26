@@ -12,11 +12,11 @@ import kotlinx.coroutines.tasks.await
  *
  * The watch never talks to the runner directly in this mode. It sends a turn
  * (transcript / confirm / intent) over MessageClient to the paired Android phone
- * running the Yaver mobile app, which runs the REAL carVoiceCoding loop and
+ * running the AwakePC mobile app, which runs the REAL carVoiceCoding loop and
  * pushes a reply back on PATH_REPLY (handled by ReplyListenerService).
  *
  * Node discovery: prefer the node that advertises the [WatchProtocol.CAPABILITY_PHONE]
- * capability (i.e. an actually-installed Yaver phone app). Fall back to any
+ * capability (i.e. an actually-installed AwakePC phone app). Fall back to any
  * connected node only if no capability node is present. If there is NO reachable
  * node at all, [PhoneUnreachableException] is thrown so the caller can fall back
  * to standalone mode (or show "phone not reachable") — the watch must never hang.
@@ -33,7 +33,7 @@ class PhoneBridge(context: Context) {
     /**
      * Resolve the best phone node to send to.
      *
-     * 1. Capability nodes (Yaver phone app installed + advertising). Among those,
+     * 1. Capability nodes (AwakePC phone app installed + advertising). Among those,
      *    prefer a NEARBY node (BT/Wi-Fi direct) for lowest latency.
      * 2. If none advertise the capability, fall back to any connected node —
      *    the phone app may be present but the capability not yet synced.
@@ -60,7 +60,7 @@ class PhoneBridge(context: Context) {
         connected.firstOrNull { it.isNearby }?.let { return it }
         connected.firstOrNull()?.let { return it }
 
-        throw PhoneUnreachableException("No paired Yaver phone reachable")
+        throw PhoneUnreachableException("No paired AwakePC phone reachable")
     }
 
     /** True iff a phone node is currently reachable. Used to decide transport. */
@@ -97,7 +97,7 @@ class PhoneBridge(context: Context) {
      * startManagedCloudMachine picks it up with no separate control path. The
      * phone runs the real resume; the watch drives progress via [BoxLifecycle]
      * + the box's /health. Throws [PhoneUnreachableException] if no phone node
-     * is reachable, so the caller can show "Open Yaver on your phone."
+     * is reachable, so the caller can show "Open AwakePC on your phone."
      *
      * @param machineId the managed machine id, or "" to let the phone resolve
      *   the user's current/primary managed box.

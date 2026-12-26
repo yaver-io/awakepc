@@ -20,7 +20,7 @@ export async function POST(request: Request) {
   }
 
   if (body?.convexUrl && body.convexUrl !== convexSiteUrl) {
-    return NextResponse.json({ error: "Use the configured Yaver backend." }, { status: 400 });
+    return NextResponse.json({ error: "Use the configured AwakePC backend." }, { status: 400 });
   }
 
   const upstream = await fetch(`${convexSiteUrl}/auth/device-code/authorize`, {

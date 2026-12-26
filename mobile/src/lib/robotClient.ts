@@ -124,7 +124,7 @@ export type ArrayParams = {
   captureOrigin?: boolean;
 };
 
-// Printable klemens jig (matches the grid array). Yaver generates the design;
+// Printable klemens jig (matches the grid array). AwakePC generates the design;
 // you render + print it on your own printer.
 export type JigParams = {
   cols?: number;

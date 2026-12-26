@@ -1,5 +1,5 @@
 import { urlHost } from "./urlHost";
-// screwCellClient — reads Yaver's screw-cell shop-floor analytics over the
+// screwCellClient — reads AwakePC's screw-cell shop-floor analytics over the
 // YAVER MESH (LAN-first via /ops, relay fallback), the same agent verbs the
 // firmware pushes to (screw_cell_record via cell_runner.py --yaver) and the
 // coding agent reads via the screw_cell_analytics MCP tool. Runs live in the

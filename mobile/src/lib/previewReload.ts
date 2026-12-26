@@ -13,7 +13,7 @@ export interface PreviewReloadPlan {
 }
 
 /**
- * Shared Fast/Full reload routing for Yaver's mobile preview surfaces.
+ * Shared Fast/Full reload routing for AwakePC's mobile preview surfaces.
  *
  * Browser/WebView previews must stay in the browser lane. Falling through to
  * /dev/reload-app asks the agent to validate Hermes/mobile SDK listeners, which
@@ -58,7 +58,7 @@ export function planPreviewReload(input: {
 
 // ── Post-task render: which surface refreshes when a coding turn lands ───────
 //
-// This encodes the defect that made "vibe on Yaver and watch it update"
+// This encodes the defect that made "vibe on AwakePC and watch it update"
 // impossible, so it cannot come back silently.
 //
 // Until 2026-08-02 the ONLY post-task render path on mobile was

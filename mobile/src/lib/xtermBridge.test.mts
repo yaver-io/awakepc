@@ -54,7 +54,7 @@ test("isTerminalMetaFrame: control JSON is meta, plain output is not", () => {
 // `{"pong":1}` — no `type`, no `sessionId`. This helper used to require one of
 // those fields, so the reply classified as OUTPUT. On the web twin, which had
 // no filter at all, that is literally what a user photographed: an idle prompt
-// line reading `{"pong":1}{"pong":1}`, Yaver's own heartbeat rendered as if
+// line reading `{"pong":1}{"pong":1}`, AwakePC's own heartbeat rendered as if
 // they had typed it.
 //
 // The old assertion here was `isTerminalMetaFrame('{"cols":80}') === false`

@@ -1,5 +1,5 @@
 import { urlHost } from "./urlHost";
-// ciClient — configure a Yaver box as a GitHub/GitLab self-hosted CI runner over
+// ciClient — configure an AwakePC box as a GitHub/GitLab self-hosted CI runner over
 // the YAVER MESH, addressed by device (LAN-first, relay fallback). Mirrors
 // armClient's transport. Drives the ci_runner_* / ci_workflow_* ops verbs so the
 // box runs the user's existing workflows (runs-on: [self-hosted, yaver]) for $0

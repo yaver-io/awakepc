@@ -95,16 +95,16 @@ test("normalizes manual TV codes without weakening the camera boundary", () => {
   assert.equal(extractUserCode("abcd1234"), "ABCD-1234");
 });
 
-test("camera accepts only canonical Yaver TV verification links", () => {
-  assert.equal(extractScannedDeviceCode("https://yaver.io/auth/device?code=abcd1234"), "ABCD-1234");
-  assert.equal(extractScannedDeviceCode("https://yaver.io/auth/device/?code=ABCD-1234"), "ABCD-1234");
+test("camera accepts only canonical AwakePC TV verification links", () => {
+  assert.equal(extractScannedDeviceCode("https://awakepc.com/auth/device?code=abcd1234"), "ABCD-1234");
+  assert.equal(extractScannedDeviceCode("https://awakepc.com/auth/device/?code=ABCD-1234"), "ABCD-1234");
   assert.equal(extractScannedDeviceCode("yaver://auth/device?code=ABCD-1234"), "ABCD-1234");
 
   for (const hostile of [
     "https://evil.example/auth/device?code=ABCD-1234",
-    "http://yaver.io/auth/device?code=ABCD-1234",
+    "http://awakepc.com/auth/device?code=ABCD-1234",
     "https://yaver.io.evil.example/auth/device?code=ABCD-1234",
-    "https://yaver.io/other?code=ABCD-1234",
+    "https://awakepc.com/other?code=ABCD-1234",
     "ABCD-1234",
   ]) {
     assert.equal(extractScannedDeviceCode(hostile), "", hostile);

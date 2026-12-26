@@ -260,14 +260,14 @@ export default function ShellScreen() {
   }, [target.kind]);
 
   const summarizeClosed = useCallback((label: string, killed: Array<{ name: string; runner?: string; error?: string }>) => {
-    if (killed.length === 0) return `${label}: no Yaver sessions found`;
+    if (killed.length === 0) return `${label}: no AwakePC sessions found`;
     return `${label}: ${killed.map((s) => s.runner ? `${s.name} (${s.runner})` : s.name).join(", ")}`;
   }, []);
 
   const closeSelectedSessions = useCallback(() => {
     if (!activeDevice || closingSessions) return;
     const label = activeDevice.alias ? `@${activeDevice.alias}` : activeDevice.name;
-    Alert.alert("Close Yaver sessions?", `This ends all Yaver sessions on ${label}, including Claude, Codex, OpenCode, and shells.`, [
+    Alert.alert("Close AwakePC sessions?", `This ends all AwakePC sessions on ${label}, including Claude, Codex, OpenCode, and shells.`, [
       { text: "Cancel", style: "cancel" },
       {
         text: "Close sessions",
@@ -296,7 +296,7 @@ export default function ShellScreen() {
       Alert.alert("No online machines", "No online owned machines are available.");
       return;
     }
-    Alert.alert("Close sessions on all machines?", `This ends Yaver sessions on ${targets.length} online owned machine${targets.length === 1 ? "" : "s"}.`, [
+    Alert.alert("Close sessions on all machines?", `This ends AwakePC sessions on ${targets.length} online owned machine${targets.length === 1 ? "" : "s"}.`, [
       { text: "Cancel", style: "cancel" },
       {
         text: "Close all",
@@ -397,7 +397,7 @@ export default function ShellScreen() {
             {activeDevice.alias ? `@${activeDevice.alias}` : activeDevice.name}'s agent needs to sign back in
           </Text>
           <Text style={{ color: c.textMuted, fontSize: 13, lineHeight: 19, textAlign: "center" }}>
-            This agent-backed terminal needs a Yaver session. Direct SSH uses the machine's SSH login independently.
+            This agent-backed terminal needs an AwakePC session. Direct SSH uses the machine's SSH login independently.
           </Text>
           <Pressable accessibilityRole="button" onPress={() => router.navigate("/plain")} style={[styles.reconnectBtn, { marginTop: 8 }]}>
             <Text style={styles.reconnectText}>Connect with direct SSH</Text>
@@ -410,9 +410,9 @@ export default function ShellScreen() {
   const deviceLabel = activeDevice.alias ? `@${activeDevice.alias}` : activeDevice.name;
   const surfaceLabel =
     target.kind === "runner"
-      ? `${target.runner} · Yaver session`
+      ? `${target.runner} · AwakePC session`
       : target.kind === "tmux"
-        ? `${target.sessionName} · Yaver session`
+        ? `${target.sessionName} · AwakePC session`
         : "PTY";
 
   return (

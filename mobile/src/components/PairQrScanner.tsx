@@ -28,7 +28,7 @@ export default function PairQrScanner({
   accept = (value) => !!parsePairUrl(value),
   title = "Scan the QR on your machine",
   instruction = "Run yaver auth pair on the machine, then allow camera access to scan the QR it prints.",
-  invalidHint = "That isn't a Yaver pairing QR",
+  invalidHint = "That isn't an AwakePC pairing QR",
   manualLabel = "Enter a code or link instead",
 }: Props) {
   const c = useColors();

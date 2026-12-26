@@ -51,7 +51,7 @@ private final class ExecCapture: ChannelInboundHandler {
 }
 
 /// All commands stay inside an independently authenticated, host-pinned SSH
-/// channel. This module never reads a Yaver token, registry, or relay address.
+/// channel. This module never reads an AwakePC token, registry, or relay address.
 public final class SSHWire {
  private static let group=NIOTSEventLoopGroup(loopCount:1)
  private var channel:Channel?

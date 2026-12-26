@@ -64,7 +64,7 @@ test("mobile placement helper defers only cloud work that is not ready to dispat
   );
 });
 
-test("mobile Yaver artifact storage helper is Cloud Workspace only", () => {
+test("mobile AwakePC artifact storage helper is Cloud Workspace only", () => {
   assert.equal(planIncludesYaverArtifactStorage("cloud-workspace"), true);
   assert.equal(planIncludesYaverArtifactStorage("cloud-agent"), true);
   assert.equal(planIncludesYaverArtifactStorage("yaver-cloud-byok"), true);

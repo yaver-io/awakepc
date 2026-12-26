@@ -3,7 +3,7 @@ package io.yaver.wear
 import android.app.Application
 
 /**
- * Application class for the Yaver Wear OS app.
+ * Application class for the AwakePC Wear OS app.
  *
  * Deliberately minimal: the watch owns nothing. There is no agent, no chromedp,
  * no coding loop here — those live on the paired phone (default) or the remote

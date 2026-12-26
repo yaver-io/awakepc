@@ -139,7 +139,7 @@ struct VisionSessionView: View {
                     .onSubmit { Task { await sendPrompt() } }
 
                 // DICTATION. In a headset the alternative is the floating
-                // virtual keyboard, for the longest strings Yaver asks anyone
+                // virtual keyboard, for the longest strings AwakePC asks anyone
                 // to type — so this is the primary input here, not a nicety.
                 //
                 // Shown ONLY when this headset can transcribe without sending
@@ -268,7 +268,7 @@ struct VisionSessionView: View {
             if runnerControlBusy { ProgressView("Checking the runner on this machine…") }
             if mode == "model", let catalog = runnerControlCatalog {
                 if catalog.isAdopted == true {
-                    Text("This terminal was adopted. Change its model in Runner details so Yaver never guesses at terminal menu positions.")
+                    Text("This terminal was adopted. Change its model in Runner details so AwakePC never guesses at terminal menu positions.")
                         .font(.footnote).foregroundStyle(.orange)
                 }
                 ScrollView(.horizontal) {
@@ -298,7 +298,7 @@ struct VisionSessionView: View {
                 }
             }
             if mode == "exit" {
-                Text("Stops the real runner seat. Yaver verifies it is gone before reporting success.")
+                Text("Stops the real runner seat. AwakePC verifies it is gone before reporting success.")
                     .font(.footnote).foregroundStyle(.secondary)
                 Button("Exit and verify", role: .destructive) { Task { await exitRunnerSession() } }
                     .buttonStyle(.borderedProminent)
@@ -387,7 +387,7 @@ struct VisionSessionView: View {
                 throw AgentError(message: "This task no longer has an owning runner conversation.")
             }
             try await agentClient.continueTask(taskId, input: text, mode: "")
-            narrative = "Follow-up sent to the same Yaver task."
+            narrative = "Follow-up sent to the same AwakePC task."
         } catch {
             if store.handleAuthenticationFailure(error) { return }
             self.error = error.localizedDescription
@@ -471,7 +471,7 @@ struct VisionSessionView: View {
         error = nil
         guard mode == "model" else { return }
         guard let taskId = selectedTaskID else {
-            error = "This is an adopted live terminal. Open Runner details to use its own model menu; Yaver will not guess at menu positions."
+            error = "This is an adopted live terminal. Open Runner details to use its own model menu; AwakePC will not guess at menu positions."
             return
         }
         guard let agentClient else {

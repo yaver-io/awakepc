@@ -29,7 +29,7 @@ test("a closed preview still surfaces the status failure", () => {
   assert.equal(reconcilePreviewDevStatus(running, fetchFailure, false), fetchFailure);
 });
 
-test("Open in Yaver falls back to the measured running route", () => {
+test("Open in AwakePC falls back to the measured running route", () => {
   assert.equal(usablePreviewDevStatus(fetchFailure, running), running);
 });
 

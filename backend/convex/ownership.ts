@@ -178,7 +178,7 @@ export function inheritedScope(callerScope: string | null | undefined): NarrowSc
 // ── Old product: tokens for a code repository ────────────────────────
 
 /**
- * May this caller get a write token for a GitHub repository through the Yaver
+ * May this caller get a write token for a GitHub repository through the AwakePC
  * GitHub App? The backend holds no record that ties a user to a repository,
  * so the repository name in the request proves nothing: any user could name
  * another customer's repository. Until such a record exists only the platform
@@ -191,7 +191,7 @@ export function mayMintRepoToken(caller: { isOwner: boolean; emailVerified: bool
 /**
  * May the caller write a provider server id onto this machine row? Only on
  * their own row, only one they brought themselves, and only once. A row that
- * Yaver manages is deleted with Yaver's own provider key, so a client-chosen
+ * AwakePC manages is deleted with AwakePC's own provider key, so a client-chosen
  * id there would point that key at somebody else's server.
  */
 export function mayCompleteOwnMachine(
@@ -331,7 +331,7 @@ export function mayReviveRemovedDevice(device: { removed?: boolean; removedAt?: 
 /** The one text for "this machine is not there for you". */
 export const MACHINE_NOT_FOUND = "Machine not found";
 
-/** Is this a machine Yaver rents and may delete with its own provider key?
+/** Is this a machine AwakePC rents and may delete with its own provider key?
  *  A row the user brought never is, whatever server id it carries. */
 export function isYaverManagedMachine(machine: { origin?: string | null } | null | undefined): boolean {
   return !!machine && (machine.origin ?? "managed") === "managed";

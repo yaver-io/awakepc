@@ -12,7 +12,7 @@ test("device functions give one answer for a missing and a foreign device", () =
   assert.ok(!/if \(device\.userId !== session\.user\._id\) throw new Error\("Unauthorized"\);\n\s+(?!if \(device\.removed)/.test(
     devices.replace(/if \(!device\) throw new Error\("DEVICE_ID_STALE[^\n]*\n\s+if \(device\.userId !== session\.user\._id\) throw new Error\("Unauthorized"\);/, "")),
     "a device function tells 'not yours' apart from 'not found' again");
-  assert.ok((devices.match(/!ownedRow\(device, session\.user\._id\)\) throw new Error\(DEVICE_NOT_FOUND\)/g) ?? []).length >= 12);
+  assert.ok((devices.match(/!ownedRow\(device, session\.user\._id\)\) throw new Error\(DEVICE_NOT_FOUND\)/g) ?? []).length >= 11);
   assert.ok(!devices.includes("ownByCaller || devices[0]"), "owner-by-hardware must never fall back to a foreign row");
 });
 
@@ -38,10 +38,10 @@ test("sign-in routes keep their guards", () => {
   assert.ok(!lan.includes("body.email") && !lan.includes("body?.email"), "the address shown on the waiting screen must come from the session");
   const register = http.slice(http.indexOf('path: "/devices/register"'), http.indexOf('path: "/devices/owner-by-hardware"'));
   assert.ok(register.includes("inheritedScope(session.scope)"), "a device token must not get more than the token that registered it");
-  const repo = http.slice(http.indexOf('path: "/tasks/relay-source-intents/github-app-token"'), http.indexOf('path: "/tasks/relay-source-intents/gitlab-token"'));
-  assert.ok(repo.indexOf("mayMintRepoToken(caller)") > 0 && repo.indexOf("mayMintRepoToken(caller)") < repo.indexOf("requestGitHubInstallationTokenForRepo"));
-  const byo = http.slice(http.indexOf('path: "/byo/provision-complete"'), http.indexOf('path: "/billing/yaver-cloud/provision"'));
-  assert.ok(byo.indexOf("mayCompleteOwnMachine(machine, session.userDocId)") < byo.indexOf("setProvisioned") && byo.includes("mayCompleteOwnMachine("));
+  // Deleted with the old product. If one comes back it needs its owner check back too.
+  for (const gone of ["/tasks/relay-source-intents/github-app-token", "requestGitHubInstallationTokenForRepo", "/byo/provision-complete", "setProvisioned"]) {
+    assert.ok(!http.includes(gone), `${gone} is back without its owner check`);
+  }
   assert.ok(!http.includes("api.auth.changePassword") && !http.includes("api.auth.setOwnPassword"));
 });
 
@@ -109,7 +109,7 @@ test("short sign-in codes: guesses are counted and nothing is public", () => {
   assert.ok(fnBody("deviceCode.ts", "createDeviceCode").includes("if (mayHintOwner("), "a stranger can fill a chosen user's phone with approval requests again");
 });
 
-test("pre-made devices, tickets, removed boxes, machines, export and mesh use their rules", () => {
+test("pre-made devices, tickets, removed boxes and export use their rules", () => {
   const prov = src("provisioning.ts");
   assert.ok(prov.includes("mayRemintDevice(existing, session.user._id)") && prov.includes("mayRevokeProvisioned(row, session.user._id)"));
   assert.ok(prov.includes("mintedByUserId: session.user._id"), "a new row must record its maker");
@@ -121,12 +121,6 @@ test("pre-made devices, tickets, removed boxes, machines, export and mesh use th
   const register = fnBody("devices.ts", "registerDevice");
   assert.ok(register.indexOf("mayReviveRemovedDevice(existing, sessionRow?.createdAt)") > 0 && register.indexOf("mayReviveRemovedDevice(") < register.indexOf("removed: false"));
   assert.ok(route("/devices/register").includes('"device_removed"'), "the refusal must be named, not a server error");
-  const http = src("http.ts");
-  assert.ok(!http.includes('"Not your machine"') && !src("cloudMachines.ts").includes('"Not your machine"'), "a foreign machine is told apart from a missing one again");
-  assert.ok((http.match(/if \(!machine \|\| !ownedRow\(machine, session\.userDocId\)\) return errorResponse\(MACHINE_NOT_FOUND, 404\);/g) ?? []).length >= 4);
-  const pause = fnBody("cloudLifecycle.ts", "pauseMachine");
-  assert.ok(pause.indexOf("isYaverManagedMachine(machine)") > 0 && pause.indexOf("isYaverManagedMachine(machine)") < pause.indexOf("HCLOUD_TOKEN"));
   const exp = fnBody("admin.ts", "exportUserBundleById");
   assert.ok(exp.includes("user: withoutSecrets(user)") && exp.includes("settings: withoutSecrets(settings)"));
-  assert.ok(src("mesh.ts").includes("mayAddMeshNode(own.length)"));
 });

@@ -13,7 +13,7 @@ final class YaverCarPlaySceneDelegate: UIResponder, CPTemplateApplicationSceneDe
 
     let ready = CPVoiceControlState(
       identifier: "ready",
-      titleVariants: ["Yaver is ready"],
+      titleVariants: ["AwakePC is ready"],
       image: UIImage(systemName: "waveform.circle"),
       repeats: true
     )

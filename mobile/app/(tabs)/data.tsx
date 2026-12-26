@@ -66,7 +66,7 @@ export default function DataScreen() {
               Pick a project with a configured backend
             </Text>
             <Text style={{ color: c.textMuted, fontSize: 11, marginTop: 4, lineHeight: 16 }}>
-              Leave the field blank to use the agent cwd, or paste a project directory that contains a Yaver backend config.
+              Leave the field blank to use the agent cwd, or paste a project directory that contains an AwakePC backend config.
             </Text>
           </View>
         ) : (

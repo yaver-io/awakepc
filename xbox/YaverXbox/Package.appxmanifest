@@ -7,7 +7,7 @@
   <Identity Name="io.yaver.xbox.dev" Publisher="CN=Development" Version="0.1.0.0" ProcessorArchitecture="x64" />
   <mp:PhoneIdentity PhoneProductId="b6c07c68-2334-45fb-b771-c255ba4178f1" PhonePublisherId="00000000-0000-0000-0000-000000000000" />
   <Properties>
-    <DisplayName>Yaver</DisplayName>
+    <DisplayName>AwakePC</DisplayName>
     <PublisherDisplayName>SIMKAB</PublisherDisplayName>
     <Logo>Assets\StoreLogo.png</Logo>
   </Properties>
@@ -17,7 +17,7 @@
   <Resources><Resource Language="en-us" /></Resources>
   <Applications>
     <Application Id="App" Executable="$targetnametoken$.exe" EntryPoint="YaverXbox.App">
-      <uap:VisualElements DisplayName="Yaver" Description="View your Yaver machine availability from Xbox"
+      <uap:VisualElements DisplayName="AwakePC" Description="View your AwakePC machine availability from Xbox"
                           BackgroundColor="#090B10" Square150x150Logo="Assets\Square150x150Logo.png"
                           Square44x44Logo="Assets\Square44x44Logo.png">
         <uap:DefaultTile Wide310x150Logo="Assets\Wide310x150Logo.png" />

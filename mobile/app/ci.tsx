@@ -1,4 +1,4 @@
-// Self-hosted CI — configure a Yaver box as a GitHub/GitLab self-hosted runner
+// Self-hosted CI — configure an AwakePC box as a GitHub/GitLab self-hosted runner
 // from the phone, over the mesh. Register a repo → its existing workflows
 // (runs-on: [self-hosted, yaver]) run on the box for $0 GitHub minutes. Shows
 // the savings ledger and scaffolds deploy workflows (npm / TestFlight / Play

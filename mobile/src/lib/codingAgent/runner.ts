@@ -57,7 +57,7 @@ export function defaultDeepSeekCodingAgentConfig(apiKey: string): CodingAgentCon
 
 // ── System prompt (opencode discipline, distilled) ─────────────────────
 
-export const CODING_AGENT_SYSTEM_PROMPT = `You are Yaver's coding agent, editing a project directly on the user's phone. There is no desktop, no shell, no native build runtime, and no renderer on this device — you act ONLY through the tools provided.
+export const CODING_AGENT_SYSTEM_PROMPT = `You are AwakePC's coding agent, editing a project directly on the user's phone. There is no desktop, no shell, no native build runtime, and no renderer on this device — you act ONLY through the tools provided.
 
 Work in a loop:
 1. Understand the request, then list_files / grep / read_file to learn the relevant code. Do NOT guess file contents — read before you edit.

@@ -89,7 +89,7 @@ class DesktopVoiceClient(
     }
 
     suspend fun listHetznerServers(): List<HetznerPowerServer> = withContext(Dispatchers.IO) {
-        if (!hasPrivatePeerRoute()) error("Use the same LAN, Tailscale, or Yaver Mesh for Hetzner control.")
+        if (!hasPrivatePeerRoute()) error("Use the same LAN, Tailscale, or AwakePC Mesh for Hetzner control.")
         http.newCall(opsRequest("hetzner_power", JSONObject().put("action", "list"))).execute().use { resp ->
             val root = JSONObject(resp.body?.string().orEmpty())
             if (!root.optBoolean("ok", false)) error(root.optString("error", "Could not list Hetzner servers."))
@@ -111,7 +111,7 @@ class DesktopVoiceClient(
     suspend fun setHetznerServerPower(serverId: String, powerOn: Boolean): WatchProtocol.Reply =
         withContext(Dispatchers.IO) {
             if (!hasPrivatePeerRoute()) {
-                return@withContext WatchProtocol.Reply.Error("Connect over your private network or Yaver Mesh first.")
+                return@withContext WatchProtocol.Reply.Error("Connect over your private network or AwakePC Mesh first.")
             }
             if (!serverId.matches(Regex("^[1-9][0-9]*$"))) {
                 return@withContext WatchProtocol.Reply.Error("An exact server number is required.")

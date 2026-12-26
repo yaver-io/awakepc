@@ -2,7 +2,7 @@
  * promptFramingParity.test.ts — `npx tsx src/lib/promptFramingParity.test.ts`.
  * No RN, no jest — reads the GO source and compares it to the TS constants.
  *
- * WHY THIS EXISTS. The rule "the user never sees Yaver's prompt frame" is
+ * WHY THIS EXISTS. The rule "the user never sees AwakePC's prompt frame" is
  * enforced in Go (desktop/agent/prompt_echo_guard.go keeps the frame out of the
  * stream in the first place). The TS side is a fallback for phones talking to
  * an OLDER agent — and a fallback that has drifted is worse than none, because
@@ -82,14 +82,14 @@ const goSource = readFileSync(
 // --- 3. behaviour: slice after the LAST boundary, never the first ------------
 {
   const echoed =
-    "make it red\n\n[Yaver wrapper capabilities]\n…\n" +
+    "make it red\n\n[AwakePC wrapper capabilities]\n…\n" +
     YAVER_PROMPT_BOUNDARY +
     "\n[Screen the user is looking at] route: /settings\n" +
     YAVER_PROMPT_BOUNDARY +
     "\nDone — Header.tsx now uses the accent colour.";
   const got = sliceAfterFrameBoundary(echoed);
   ok(
-    !got.includes(YAVER_PROMPT_BOUNDARY) && !got.includes("[Yaver wrapper capabilities]"),
+    !got.includes(YAVER_PROMPT_BOUNDARY) && !got.includes("[AwakePC wrapper capabilities]"),
     `sliceAfterFrameBoundary left framing behind: ${JSON.stringify(got)}`,
   );
   ok(
@@ -109,7 +109,7 @@ const goSource = readFileSync(
 
 // --- 5. the readback guard recognises framing --------------------------------
 {
-  ok(containsYaverFraming("[Yaver wrapper capabilities]\nYou are running inside Yaver"), "must catch wrapper capabilities");
+  ok(containsYaverFraming("[AwakePC wrapper capabilities]\nYou are running inside AwakePC"), "must catch wrapper capabilities");
   ok(containsYaverFraming(YAVER_PROMPT_BOUNDARY), "must catch the bare sentinel");
   ok(!containsYaverFraming("Done — the header is sticky now."), "must not refuse to speak a real answer");
 }

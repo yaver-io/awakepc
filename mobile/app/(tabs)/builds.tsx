@@ -367,13 +367,13 @@ export default function BuildsScreen() {
     try {
       await quicClient.sendTask(
         `Run ${name} on my phone`,
-        `Start the dev server for ${name} at ${path} and load it on the phone via the Yaver P2P channel.`,
+        `Start the dev server for ${name} at ${path} and load it on the phone via the AwakePC P2P channel.`,
       );
       router.navigate("/(tabs)/tasks");
     } catch (e) {
       Alert.alert(
         "Couldn't Start Project",
-        `Yaver couldn't start ${name} on your phone. Check your connection and try again.\n\n${e instanceof Error ? e.message : String(e)}`,
+        `AwakePC couldn't start ${name} on your phone. Check your connection and try again.\n\n${e instanceof Error ? e.message : String(e)}`,
       );
     } finally {
       setStartingProject(null);
@@ -494,7 +494,7 @@ export default function BuildsScreen() {
             <EmptyState
               icon="folder-open-outline"
               title="No projects found"
-              body="Scan your machine for repos Yaver can build, publish, and hot-reload."
+              body="Scan your machine for repos AwakePC can build, publish, and hot-reload."
               action={{
                 label: discovering ? "Scanning…" : "Discover",
                 onPress: () => { void handleDiscover(); },

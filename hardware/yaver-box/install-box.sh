@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Turns a Raspberry Pi 4 with Raspberry Pi OS Lite 64-bit into a Yaver Box:
+# Turns a Raspberry Pi 4 with Raspberry Pi OS Lite 64-bit into an AwakePC Box:
 # the agent, setup from the phone over Bluetooth, the network ports, the screen
 # and the lock button. Safe to run again, for example with a newer agent.
 # Usage: sudo ./install-box.sh ./yaver-agent-linux-arm64
@@ -23,7 +23,7 @@ pip3 install --quiet --break-system-packages --no-deps bluezero==0.9.1
 
 CONFIG=/boot/firmware/config.txt
 if [ -f "$CONFIG" ] && ! grep -q '^dtparam=spi=on' "$CONFIG"; then
-  printf '\n# Yaver Box screen\ndtparam=spi=on\n' >> "$CONFIG"
+  printf '\n# AwakePC Box screen\ndtparam=spi=on\n' >> "$CONFIG"
 fi
 
 install -m 0644 "$HERE/yaver_box_setup.py" "$HERE/yaver_box_screen.py" /usr/local/lib/yaver/
@@ -35,5 +35,5 @@ systemctl daemon-reload
 systemctl enable yaver-box-setup.service yaver-box-screen.service
 
 echo
-echo "The Yaver Box is installed. Restart it now: sudo reboot"
-echo "Then open the Yaver app and add the box. Its name is on the box's screen."
+echo "The AwakePC Box is installed. Restart it now: sudo reboot"
+echo "Then open the AwakePC app and add the box. Its name is on the box's screen."

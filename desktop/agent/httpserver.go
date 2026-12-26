@@ -2759,6 +2759,9 @@ func agentCORSOriginAllowed(origin string) bool {
 			return true
 		}
 	}
+	if normalized == "https://awakepc.com" || normalized == "https://www.awakepc.com" {
+		return true
+	}
 	if normalized == "https://yaver.io" || normalized == "https://www.yaver.io" || agentCORSOriginMatches("https://*.yaver.io", normalized) {
 		return true
 	}

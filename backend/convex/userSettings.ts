@@ -4,13 +4,12 @@ import { validateSessionInternal, randomHex } from "./auth";
 import { isOwner } from "./ownerAllowlist";
 import { relayPasswordVerdict } from "./ownership";
 import { sanitizeRuntimeGitRemote } from "./runtimeGitRemote";
-import { subscriptionHasServiceAccess } from "./billingWebhook";
 
 // Shared validator for the per-subsystem managed toggle. Each field
 // accepts boolean (true=Yaver-managed, false=self-hosted) or null
 // (explicit clear). Omitting a key leaves its stored value untouched.
 // Adding a new subsystem here + in schema.ts is the only place a
-// developer touches to surface a new toggle across every Yaver UI.
+// developer touches to surface a new toggle across every AwakePC UI.
 const managedPatchValidator = v.object({
   relay:     v.optional(v.union(v.boolean(), v.null())),
   dns:       v.optional(v.union(v.boolean(), v.null())),
@@ -808,23 +807,7 @@ export async function relayEntitlementForUser(ctx: any, userId: any): Promise<{
   if (user && isOwner((user as any).email, String(userId))) {
     return { plan: "owner-dev", isPaid: true };
   }
-  const subscriptions = await ctx.db
-    .query("subscriptions")
-    .withIndex("by_user", (q: any) => q.eq("userId", userId))
-    .collect();
-  const active = subscriptions
-    .filter((s: any) => subscriptionHasServiceAccess(s.status, s.currentPeriodEnd))
-    .sort((a: any, b: any) => (b.updatedAt ?? b.createdAt ?? 0) - (a.updatedAt ?? a.createdAt ?? 0));
-  const cloud = active.find((s: any) => {
-    const plan = String(s.plan || "");
-    return plan === "cloud-workspace" || plan === "cloud-agent" || plan.startsWith("yaver-cloud");
-  });
-  if (cloud) return { plan: "cloud-workspace", isPaid: true };
-  const relay = active.find((s: any) => {
-    const plan = String(s.plan || "");
-    return plan === "relay-pro" || plan === "relay-monthly" || plan === "relay-yearly" || plan === "managed-relay";
-  });
-  if (relay) return { plan: "relay-pro", isPaid: true };
+  // Paid plans are gone (no subscriptions); everyone else is on the free plan.
   return { plan: "free", isPaid: false };
 }
 
@@ -1877,15 +1860,8 @@ export const validateRelayPassword = internalQuery({
           .withIndex("by_deviceId", (q) => q.eq("deviceId", deviceId))
           .first()
       : null;
-    // Phone mesh nodes have no devices row, so bind them to their meshNodes
-    // owner instead — otherwise anyone could register (and intercept the
-    // DERP frame stream for) another user's phone deviceId.
-    const meshNode = deviceId && action === "register" && !device
-      ? await ctx.db
-          .query("meshNodes")
-          .withIndex("by_device", (q) => q.eq("deviceId", deviceId))
-          .first()
-      : null;
+    // Phone mesh nodes are gone: a deviceId without a devices row has no owner.
+    const meshNode = null;
 
     const verdict = relayPasswordVerdict({
       action,

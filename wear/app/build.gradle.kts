@@ -1,4 +1,4 @@
-// App module for the standalone Yaver Wear OS app.
+// App module for the standalone AwakePC Wear OS app.
 //
 // Dependency versions are plausible-and-recent but MAY need a sync with the
 // build machine's toolchain (Compose compiler ↔ Kotlin pairing especially).
@@ -105,7 +105,7 @@ dependencies {
     implementation("androidx.wear.compose:compose-navigation:1.3.1")
 
     // --- Wear Data Layer (MessageClient / NodeClient / CapabilityClient) ----
-    // This is THE default transport: watch ⇄ paired Android phone Yaver app.
+    // This is THE default transport: watch ⇄ paired Android phone AwakePC app.
     implementation("com.google.android.gms:play-services-wearable:18.2.0")
 
     // --- Coroutines ---------------------------------------------------------

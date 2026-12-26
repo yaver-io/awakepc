@@ -95,7 +95,7 @@ export default function StreamCameraScreen() {
         <AppScreenHeader title="Stream camera" onBack={() => router.back()} />
         <ScrollView contentContainerStyle={{ padding: 16 }}>
           <Text style={{ color: c.textPrimary, fontSize: 15, fontWeight: "700", marginBottom: 12 }}>Pick the box to stream to</Text>
-          <Text style={{ color: c.textMuted, fontSize: 12, marginBottom: 14 }}>Your signed-in Yaver surfaces watch the camera through this box.</Text>
+          <Text style={{ color: c.textMuted, fontSize: 12, marginBottom: 14 }}>Your signed-in AwakePC surfaces watch the camera through this box.</Text>
           {(devices || []).map((d) => (
             <Pressable key={d.id || d.deviceId} onPress={() => setDeviceId(d.id || d.deviceId)} style={{ flexDirection: "row", justifyContent: "space-between", backgroundColor: c.bgCard, borderColor: c.borderSubtle, borderWidth: 1, borderRadius: 12, padding: 14, marginBottom: 10 }}>
               <Text style={{ color: c.textPrimary, fontWeight: "600" }}>{d.name || d.alias || d.id || d.deviceId}</Text>

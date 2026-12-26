@@ -64,13 +64,13 @@ import { DevServerStopDialog, type DevServerStopPhase } from "./DevServerStopDia
 /**
  * Dev Preview.
  *
- * Expo / React Native in the Yaver mobile app must stay on the native
+ * Expo / React Native in the AwakePC mobile app must stay on the native
  * Hermes bridge path. WebView is only for browser-style web projects.
  *
  * Flow:
  * 1. Agent starts a dev server (via POST /dev/start or Claude Code task)
  * 2. DevPreview polls /dev/status and detects it
- * 3. Native mobile projects use "Open in Yaver" + Hermes reload
+ * 3. Native mobile projects use "Open in AwakePC" + Hermes reload
  * 4. Web projects open a full-screen WebView through relay
  */
 function isHermesNativeFramework(status: DevServerStatus | null): boolean {
@@ -91,7 +91,7 @@ function currentYaverConsumerContract() {
   };
 }
 
-// The exact command Yaver runs to serve the web target, per framework — shown
+// The exact command AwakePC runs to serve the web target, per framework — shown
 // in the "starting" loader so the user sees what's happening.
 function devServerSteps(framework: string): string {
   const fw = (framework || "").toLowerCase();
@@ -227,7 +227,7 @@ export function DevPreview({
   // The named capability gap behind a failed start (missing Flutter/toolchain),
   // produced by the agent and carried on the /dev/events error frame AND
   // /dev/status. This screen is the OTHER browser-preview implementation: it
-  // used to offer Retry and "Fix in Yaver" — an LLM run — for a class whose
+  // used to offer Retry and "Fix in AwakePC" — an LLM run — for a class whose
   // deterministic one-command fix already existed, and no Install at all.
   const [previewGap, setPreviewGap] = useState<CapabilityGap | null>(null);
   const [gapFixRunning, setGapFixRunning] = useState(false);
@@ -401,13 +401,13 @@ export function DevPreview({
   // own phone-frame pane, so the preview must be treated as ALWAYS open — no
   // card, no full-screen <Modal>, the WebView fills the host frame. showPreview
   // drives the status-poll / SSE / shake / auto-render effects below, so flip
-  // it on once on mount instead of waiting for an "Open in Yaver" tap.
+  // it on once on mount instead of waiting for an "Open in AwakePC" tap.
   useEffect(() => {
     if (paneMode) setShowPreview(true);
   }, [paneMode]);
 
   // Shake-to-feedback for the BROWSER lane. The app runs in a WebView inside
-  // Yaver, so a phone shake (caught by the global bridge in feedbackTrigger.ts)
+  // AwakePC, so a phone shake (caught by the global bridge in feedbackTrigger.ts)
   // is forwarded IN HERE and injected into the WebView, opening the guest's own
   // web / Flutter feedback SDK — the same "shake → feedback" the Hermes lane
   // gets from the native container. Without this, shaking a Flutter/web preview
@@ -487,7 +487,7 @@ export function DevPreview({
     const unsubscribe = previewClient.subscribeDevEvents((event: any) => {
               setLastByteAt(Date.now());
               {
-                // Yaver Protocol v1: structured progress + snapshots
+                // AwakePC Protocol v1: structured progress + snapshots
                 // for Hermes/Metro/Expo Web. The mobile DevPreview
                 // banner shows a real percentage + currentFile while
                 // a bundle compiles instead of a vague "Building…".
@@ -643,7 +643,7 @@ export function DevPreview({
     });
   }, [lastLogLine, logLines, onLogStateChange, status?.building, status?.running, webContentLoaded]);
 
-  // Yaver Protocol v1: per-topic structured progress + transport
+  // AwakePC Protocol v1: per-topic structured progress + transport
   // liveness. The DevPreview banner reads progressState to render
   // a real percentage + currentFile while a bundle compiles. The
   // user never sees a vague "Building…" again. lastByteAt drives
@@ -684,7 +684,7 @@ export function DevPreview({
     building: status?.building,
   });
 
-  // Listen for bundle unload events (user pressed "Back to Yaver")
+  // Listen for bundle unload events (user pressed "Back to AwakePC")
   useEffect(() => {
     let mounted = true;
     void isBundleLoaded()
@@ -706,7 +706,7 @@ export function DevPreview({
     };
   }, []);
 
-  // Load the app inside Yaver via the secondary RCTBridge (super-host mode).
+  // Load the app inside AwakePC via the secondary RCTBridge (super-host mode).
   // This gives full native module access (camera, BLE, GPS, etc.) without
   // needing a separate dev client app installed on the phone.
   // Declared before handleOpen so the latter can close over it without
@@ -812,7 +812,7 @@ export function DevPreview({
       const aborted = err?.name === "AbortError" || buildAbort.signal.aborted;
       const message = aborted
         ? "Build did not respond in 12 minutes. The agent may be stuck or unreachable — check the project's node_modules and retry."
-        : err?.message || "Could not load bundle in Yaver";
+        : err?.message || "Could not load bundle in AwakePC";
       const title = aborted
         ? "Build Timed Out"
         : err?.buildResult ? nativeBuildFailureTitle(err.buildResult) : "Load Failed";
@@ -946,7 +946,7 @@ export function DevPreview({
       // iosInstallMethod is a global preference about how *native RN apps* get
       // onto a phone and says nothing about a Flutter project. Reading it here
       // labelled a Flutter preview "native install · this device" — a lane that
-      // cannot exist (Flutter is DevServerKindWeb and never loads into the Yaver
+      // cannot exist (Flutter is DevServerKindWeb and never loads into the AwakePC
       // container), on a card whose only other line was "Failed to compile
       // application." The user was told they were doing something impossible and
       // then shown an unexplained failure of it (2026-07-25 recording).
@@ -954,7 +954,7 @@ export function DevPreview({
         ? "browser preview"
         : (status.iosInstallMethod === "native"
             ? "native install"
-            : "Hermes bundle in Yaver");
+            : "Hermes bundle in AwakePC");
   const targetLabel = status.targetDeviceName || "this device";
   const isBusy = !!status.building || nativeLoading;
   const openLabel = status.building
@@ -980,7 +980,7 @@ export function DevPreview({
             banner squeezed the project name + meta into a small block
             beside a heavy two-line green button; this layout puts the
             project name at the visual centre and lets the action row
-            (Open in Yaver / Reload / Stop) sit underneath with the
+            (Open in AwakePC / Reload / Stop) sit underneath with the
             same three-button rhythm Apps uses. */}
         <View style={styles.cardHeader}>
           {status.building ? (
@@ -1024,7 +1024,7 @@ export function DevPreview({
             )}
           </Pressable>
           {/* Reload only makes sense after the bundle is actually
-              mounted on this device — before the first Open in Yaver
+              mounted on this device — before the first Open in AwakePC
               tap there's nothing loaded to reload. Hiding it in that
               state stops the "tapped Reload, nothing happened" trap
               the user was hitting. For the web WebView path, the
@@ -1082,14 +1082,14 @@ export function DevPreview({
           constraint tasks.tsx's handoffModal works around). When this
           component is rendered INSIDE an already-presented modal (the Tasks
           task-detail sheet), a nested <Modal> is exactly that dead end: "Open
-          in Yaver" set showPreview and nothing visible happened. So a hosted
+          in AwakePC" set showPreview and nothing visible happened. So a hosted
           instance renders the preview as an absolute-fill overlay inside the
           host modal instead of presenting a second one. */}
       {(() => {
         const previewBody = (
         <View style={[styles.container, { backgroundColor: c.bg }, hostedInModal && styles.inlineOverlay]}>
           {/* Native/Hermes keeps its runtime controls. A browser preview is the
-              guest surface itself: no Yaver nav bar, reload row, DOM inspector,
+              guest surface itself: no AwakePC nav bar, reload row, DOM inspector,
               or debug inventory over its pixels. Its sole host affordance is
               the floating Vibing bubble rendered below. */}
           {mustUseNativePreview ? (
@@ -1219,7 +1219,7 @@ export function DevPreview({
                     </Pressable>
                   )}
 
-                  {/* Run in Yaver (super-host: load bundle inside Yaver's RCTBridge) */}
+                  {/* Run in AwakePC (super-host: load bundle inside AwakePC's RCTBridge) */}
                   <Pressable
                     onPress={handleRunInYaver}
                     disabled={nativeLoading}
@@ -1228,7 +1228,7 @@ export function DevPreview({
                     {nativeLoading ? (
                       <ActivityIndicator size="small" color="#22c55e" />
                     ) : (
-                      <Text style={[styles.nativeBtnText, { color: "#22c55e" }]}>Open in Yaver</Text>
+                      <Text style={[styles.nativeBtnText, { color: "#22c55e" }]}>Open in AwakePC</Text>
                     )}
                   </Pressable>
                   <Text style={{ fontSize: 11, color: "#555", textAlign: "center", marginTop: 4 }}>
@@ -1395,7 +1395,7 @@ export function DevPreview({
                          dump with the truth buried. Full output follows. */
 	                      const compileCard = detectCompileFailure(status?.error, logLines);
                       // A named capability gap outranks the compile card and the
-                      // "Fix in Yaver" escalation below: it has a deterministic,
+                      // "Fix in AwakePC" escalation below: it has a deterministic,
                       // streamed, one-tap fix. Escalating a known capability gap
                       // to a coding agent is the most expensive possible answer
                       // to the cheapest possible question.
@@ -1475,7 +1475,7 @@ export function DevPreview({
                           ) : (
                             <>
                               <Text style={[styles.previewSubtle, { color: "#f59e0b", textAlign: "left" }]} selectable>
-                                {gapConstraint(gap) || "Yaver has no installer for this on this machine."}
+                                {gapConstraint(gap) || "AwakePC has no installer for this on this machine."}
                               </Text>
                               {/* NO DETERMINISTIC FIXER, BUT A CODING AGENT CAN
                                   TRY. The constraint stays visible above — the
@@ -1774,7 +1774,7 @@ const styles = StyleSheet.create({
     alignItems: "flex-start",
     gap: 10,
   },
-  // Single-row pair: prominent green "Open in Yaver" + flat "Stop"
+  // Single-row pair: prominent green "Open in AwakePC" + flat "Stop"
   // pill. Mirrors the Projects-tab action row styling.
   bannerActionRow: {
     flexDirection: "row",
@@ -1953,7 +1953,7 @@ const styles = StyleSheet.create({
   container: { flex: 1 },
   // Hosted-in-modal presentation: cover the host modal's content instead of
   // presenting a second native <Modal> (which iOS mounts invisibly behind the
-  // first — the "Open in Yaver did nothing" dead end).
+  // first — the "Open in AwakePC did nothing" dead end).
   inlineOverlay: {
     position: "absolute",
     top: 0,

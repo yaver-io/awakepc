@@ -1,6 +1,6 @@
-// TokenStore.swift - Keychain storage for the TV's Yaver bearer token.
+// TokenStore.swift - Keychain storage for the TV's AwakePC bearer token.
 //
-// The token is a one-year Yaver session. UserDefaults is acceptable for the
+// The token is a one-year AwakePC session. UserDefaults is acceptable for the
 // selected box and UI preferences, but not for a bearer credential.
 
 import Foundation

@@ -106,7 +106,7 @@ func wsOriginAllowed(r *http.Request) bool {
 		return true
 	}
 	switch originHost {
-	case "yaver.io", "www.yaver.io", "localhost", "127.0.0.1":
+	case "awakepc.com", "www.awakepc.com", "yaver.io", "www.yaver.io", "localhost", "127.0.0.1":
 		return true
 	default:
 		return false

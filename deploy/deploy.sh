@@ -72,8 +72,6 @@ Targets:
   convex       Alias for backend
   cloudflare   Cloudflare Workers web deploy
   web          Alias for cloudflare
-  access-channel
-               Cloudflare hibernating WebSocket control plane
   ios          TestFlight deploy
   testflight   Alias for ios
   android      Play internal deploy + upload
@@ -97,7 +95,6 @@ Targets:
   android-xr   Verify/upload the headset-compatible shared Android AAB
   npm          CLI npm release via `yaver deploy npm`
   cli          Alias for npm
-  feedback-sdk Publish the React Native feedback SDK to npm
   relay <host> Deploy the relay binary atomically to one verified Yaver relay
   desktop      Signed macOS/Windows + Linux GUI release via protected gui/v* tag
   gui          Alias for desktop
@@ -112,7 +109,6 @@ Targets:
   desktop-mas  Build + locally verify the sandboxed macOS App Store package
   desktop-testflight
                Build, validate, and upload macOS desktop to TestFlight
-  mcp          Publish/sync MCP registry metadata
 
 Common:
   --dry-run    Print the command instead of running it where the target supports it
@@ -121,7 +117,6 @@ Examples:
   ./deploy/deploy.sh all --dry-run
   ./deploy/deploy.sh backend
   ./deploy/deploy.sh cloudflare
-  ./deploy/deploy.sh access-channel
   ./deploy/deploy.sh ios
 USAGE
 }
@@ -216,10 +211,6 @@ case "$target" in
     require_deploy_boundary
     run "$ROOT/scripts/deploy-web.sh"
     ;;
-  access-channel)
-    require_deploy_boundary
-    run "$ROOT/scripts/deploy-access-channel.sh"
-    ;;
   ios|testflight)
     require_deploy_boundary
     run "$ROOT/scripts/deploy-testflight.sh"
@@ -272,10 +263,6 @@ case "$target" in
     else
       (cd "$ROOT/desktop/agent" && go run . deploy npm)
     fi
-    ;;
-  feedback-sdk|feedback-rn)
-    require_deploy_boundary
-    run "$ROOT/scripts/publish-feedback-rn.sh"
     ;;
   relay)
     require_deploy_boundary
@@ -347,10 +334,6 @@ case "$target" in
   desktop-testflight|macos-testflight|mac-testflight)
     require_deploy_boundary
     run_shell 'source ~/.appstoreconnect/yaver.env 2>/dev/null; bash "$ROOT/scripts/deploy-macos-testflight.sh" --upload'
-    ;;
-  mcp)
-    require_deploy_boundary
-    run "$ROOT/scripts/publish-mcp-registries.sh" --all
     ;;
   tvos)
     require_deploy_boundary

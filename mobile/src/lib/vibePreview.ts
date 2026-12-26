@@ -1,4 +1,4 @@
-// vibePreview.ts — mobile client for the Yaver vibe-preview feature.
+// vibePreview.ts — mobile client for the AwakePC vibe-preview feature.
 // See docs/vibe-preview-streaming.md and desktop/agent/vibe_preview.go.
 //
 // One module, two surfaces:

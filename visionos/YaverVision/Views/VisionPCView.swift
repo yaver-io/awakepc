@@ -24,7 +24,7 @@ struct VisionPCHome: View {
                 VStack(alignment: .leading, spacing: 24) {
                     HStack {
                         VStack(alignment: .leading, spacing: 4) {
-                            Text("Yaver").font(.largeTitle.weight(.heavy))
+                            Text("AwakePC").font(.largeTitle.weight(.heavy))
                             Text("PC: \(box.name)").foregroundStyle(.secondary)
                         }
                         Spacer()

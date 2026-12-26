@@ -51,7 +51,7 @@ export default function PlainVoice(){
   <Pressable accessibilityRole="button" onPress={()=>{stop();router.canGoBack()?router.back():router.replace("/");}}><Text style={{color:c.accent}}>‹ Back</Text></Pressable>
   <View style={{flex:1,justifyContent:"center",gap:24}}><Text style={{color:c.textPrimary,fontSize:22}}>SSH voice</Text><Text style={{color:c.textSecondary}}>{status}</Text>
    <Pressable accessibilityRole="button" onPress={()=>busy?stop():void start()} style={{padding:24,backgroundColor:c.bgCard,borderRadius:16}}><Text style={{color:c.textPrimary}}>{busy?"Pause SSH voice":"Speak to selected pane"}</Text></Pressable>
-   <Pressable accessibilityRole="button" disabled={busy} onPress={()=>void saveSSHVoiceTarget(null).then(()=>router.replace("/car-voice-coding"))}><Text style={{color:c.textMuted}}>Use Yaver tasks for CarPlay instead</Text></Pressable>
+   <Pressable accessibilityRole="button" disabled={busy} onPress={()=>void saveSSHVoiceTarget(null).then(()=>router.replace("/car-voice-coding"))}><Text style={{color:c.textMuted}}>Use AwakePC tasks for CarPlay instead</Text></Pressable>
   </View>
  </SafeAreaView>;
 }

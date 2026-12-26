@@ -35,7 +35,7 @@ enum BoxPhase: String, CaseIterable, Equatable {
     case connecting   // agent starting + registering over the free relay
     case online       // reachable, finishing up
     case ready        // fully reachable and usable
-    case needsAuth    // box is UP but its Yaver session expired — blocked on the user
+    case needsAuth    // box is UP but its AwakePC session expired — blocked on the user
 
     /// One/two-word chip label — identical to PHASE_META `short`.
     var short: String {
@@ -210,7 +210,7 @@ final class BoxLifecycle: ObservableObject {
                 // parks itself again for "not authorized in time". The TV can't
                 // sign it in — that needs the phone — so say so and stop.
                 setPhase(.needsAuth)
-                finish(error: "This box is awake but signed out. Sign it in from Yaver on your phone.")
+                finish(error: "This box is awake but signed out. Sign it in from AwakePC on your phone.")
                 return
             }
             if probe.answered {
@@ -268,7 +268,7 @@ final class BoxLifecycle: ObservableObject {
     /// What a /health poll actually told us.
     ///
     /// `ok` is NOT "the box is usable" — it only means the agent process
-    /// answered. A box whose Yaver session expired replies 200 with
+    /// answered. A box whose AwakePC session expired replies 200 with
     /// `{"ok":true,"authExpired":true,"lifecycle":{"state":"yaver-auth-expired",
     /// "usable":false}}`. Reading only `ok` drove the ladder to Ready for a box
     /// that could not run a single turn.

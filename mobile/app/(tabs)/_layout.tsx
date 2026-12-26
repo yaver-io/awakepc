@@ -18,7 +18,7 @@ import { useResponsiveLayout } from "../../src/hooks/useResponsiveLayout";
 // (DeviceAttentionBanner / HeaderWithBanner removed — see commit
 // notes. Recovery is now silent: the agent and the per-tab UI hooks
 // kick recoverDeviceAuth themselves when needed, and on hard auth
-// failures we route the user through the normal Yaver web OAuth
+// failures we route the user through the normal AwakePC web OAuth
 // flow rather than surfacing a confusing global "Reclaim" CTA.)
 
 function WebTabGlyph({ label, color }: { label: string; color: string }) {
@@ -163,7 +163,7 @@ export default function TabLayout() {
   // Reload + Projects tabs. We INTENTIONALLY do not auto-navigate to
   // any tab when the dev server starts. The previous behaviour ripped
   // the user out of Hot Reload (where they had just tapped "Open in
-  // Yaver" and were watching progress) the moment Metro flipped to
+  // AwakePC" and were watching progress) the moment Metro flipped to
   // running, dumping them on Projects with a stale state and a "no
   // device selected" appearance — even though the loading was healthy
   // in the tab they came from. Loading state belongs to the tab the
@@ -241,7 +241,7 @@ export default function TabLayout() {
         if (!isBundleLoaderAvailable()) {
           Alert.alert(
             "Bundle Loader Unavailable",
-            "This build of Yaver can't mount the requested bundle. Update Yaver to the latest version and try again.",
+            "This build of AwakePC can't mount the requested bundle. Update AwakePC to the latest version and try again.",
           );
           await quicClient.pushBlackBoxEvents(resolved.id, [{
             type: "state",
@@ -521,7 +521,7 @@ export default function TabLayout() {
       />
       <Tabs.Screen
         name="mesh"
-        options={{ href: null, title: "Yaver Mesh", headerShown: false }}
+        options={{ href: null, title: "AwakePC Mesh", headerShown: false }}
       />
       <Tabs.Screen
         name="mesh-node"

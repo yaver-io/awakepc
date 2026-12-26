@@ -10,25 +10,25 @@ import {
 
 const actions: MobileProjectAction[] = [
   { label: "Project Overview", target: ".", type: "project" },
-  { label: "Open in Yaver", target: ".", type: "open-native", framework: "react-native", supported: true },
+  { label: "Open in AwakePC", target: ".", type: "open-native", framework: "react-native", supported: true },
   { label: "Compile Hermes", target: ".", type: "compile-hermes", framework: "react-native", supported: true },
   { label: "Stream over WebRTC", target: ".", type: "remote-runtime", framework: "react-native", supported: true },
   { label: "Git Sync", target: ".", type: "git-sync" },
 ];
 
-test("detects the Yaver monorepo and mobile app as self-development", () => {
+test("detects the AwakePC monorepo and mobile app as self-development", () => {
   assert.equal(isYaverSelfDevelopmentProject("yaver.io", "/workspace/yaver.io", ""), true);
   assert.equal(isYaverSelfDevelopmentProject("mobile", "/Users/me/Workspace/yaver.io/mobile", ""), true);
-  assert.equal(isYaverSelfDevelopmentProject("Yaver", "/tmp/repo", "git@github.com:yaver-io/yaver.io.git"), true);
+  assert.equal(isYaverSelfDevelopmentProject("AwakePC", "/tmp/repo", "git@github.com:yaver-io/yaver.io.git"), true);
 });
 
-test("does not classify third-party RN apps as Yaver self-development", () => {
+test("does not classify third-party RN apps as AwakePC self-development", () => {
   assert.equal(isYaverSelfDevelopmentProject("todo", "/Users/me/Workspace/todo/mobile", "git@github.com:acme/todo.git"), false);
   assert.equal(isYaverSelfDevelopmentProject("todo", "/Users/me/Workspace/not-yaver.io-copy/mobile", ""), false);
   assert.equal(isYaverSelfDevelopmentProject("todo", "/tmp/repo", "git@github.com:acme/yaver-io-helper.git"), false);
 });
 
-test("Yaver self-development preserves browser, Hermes, and WebRTC actions", () => {
+test("AwakePC self-development preserves browser, Hermes, and WebRTC actions", () => {
   const planned = guardYaverSelfDevelopmentActions(actions, "mobile", "/Users/me/Workspace/yaver.io/mobile");
   assert.deepEqual(planned.map((a) => a.type), actions.map((a) => a.type));
   assert.equal(planned.find((a) => a.type === "open-native")?.supported, true);
@@ -48,7 +48,7 @@ test("third-party RN apps keep the agent/fallback order", () => {
 
 test("applyPreviewCapabilities strips Hermes actions for Flutter", () => {
   const actions: MobileProjectAction[] = [
-    { label: "Open in Yaver", target: ".", type: "open-native", framework: "expo" },
+    { label: "Open in AwakePC", target: ".", type: "open-native", framework: "expo" },
     { label: "Compile", target: ".", type: "compile-hermes", framework: "expo" },
     { label: "Dev server", target: ".", type: "dev-server", framework: "flutter" },
   ];
@@ -170,7 +170,7 @@ test("applyPreviewCapabilities keeps Browser Reload first for react-native when 
 
 test("applyPreviewCapabilities carries the agent's reason onto a disabled action", () => {
   const out = applyPreviewCapabilities(
-    [{ label: "Open in Yaver", target: ".", type: "open-native", framework: "expo", supported: true }],
+    [{ label: "Open in AwakePC", target: ".", type: "open-native", framework: "expo", supported: true }],
     {
       framework: "expo",
       options: [

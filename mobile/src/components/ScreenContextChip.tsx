@@ -164,7 +164,7 @@ export function ScreenContextChip({
         <View style={{ borderTopWidth: 1, borderTopColor: c.border, paddingTop: 4, gap: 2 }}>
           {unattachable ? (
             <Text style={{ color: c.textSecondary, fontSize: 10 }}>
-              Seen in the preview, but Yaver doesn&apos;t know which project it belongs to yet, so nothing was
+              Seen in the preview, but AwakePC doesn&apos;t know which project it belongs to yet, so nothing was
               attached. Start the dev server from a project so the preview reports a working directory.
             </Text>
           ) : enabled ? (

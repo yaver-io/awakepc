@@ -3,7 +3,7 @@
  *
  * The vibing loop's one phone-specific interceptor: while you talk to code on a
  * box, you can also say "load me the todo app with Hermes", "load sfmg over
- * webrtc", or just "load it" — and the Yaver container loads that app (with the
+ * webrtc", or just "load it" — and the AwakePC container loads that app (with the
  * feedback overlay) so you keep vibing on the running thing instead of texting.
  *
  * Pure TS, no imports — classifies the spoken instruction into {app, mode}. The

@@ -55,7 +55,7 @@ const box = memSandbox({
 
 const prompt =
   "Add an exclamation mark to the greeting so it returns 'Hello, <name>!', and " +
-  "update App so it greets 'Yaver' instead of 'world'. Keep everything else.";
+  "update App so it greets 'AwakePC' instead of 'world'. Keep everything else.";
 
 console.log("-> running agentic loop on GLM (glm-4.7)...\n");
 const t0 = Date.now();
@@ -92,6 +92,6 @@ for (const [p, content] of Object.entries(box.dump())) {
 // Lightweight assertions so the smoke test fails loudly if GLM didn't do the job.
 const greeting = box.dump()["lib/greeting.ts"] ?? "";
 const app = box.dump()["App.tsx"] ?? "";
-const ok = greeting.includes("!") && app.includes("Yaver");
-console.log("\n", ok ? "✅ live smoke PASSED" : "❌ live smoke FAILED (expected '!' in greeting + 'Yaver' in App)");
+const ok = greeting.includes("!") && app.includes("AwakePC");
+console.log("\n", ok ? "✅ live smoke PASSED" : "❌ live smoke FAILED (expected '!' in greeting + 'AwakePC' in App)");
 process.exit(ok ? 0 : 1);

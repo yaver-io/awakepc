@@ -1,7 +1,7 @@
 // OAuthSignIn.swift — in-app OAuth for the surfaces that have a browser.
 //
 // This is the SAME flow the phone runs (mobile/app/login.tsx::handleOAuth), on
-// the same endpoints, so every provider Yaver already supports — and all of the
+// the same endpoints, so every provider AwakePC already supports — and all of the
 // account-linking machinery behind them — works here with no backend change:
 //
 //   open   https://yaver.io/api/auth/oauth/<provider>?client=mobile
@@ -62,7 +62,7 @@ enum OAuthSignInError: Error, LocalizedError {
     var errorDescription: String? {
         switch self {
         case .cancelled: return nil
-        case .noToken: return "Sign-in finished but Yaver didn't return a session token."
+        case .noToken: return "Sign-in finished but AwakePC didn't return a session token."
         case .failed(let message): return message
         }
     }
@@ -73,7 +73,7 @@ final class OAuthSignIn: NSObject, ASWebAuthenticationPresentationContextProvidi
 
     private var session: ASWebAuthenticationSession?
 
-    /// Run the provider's consent screen and come back with a Yaver session token.
+    /// Run the provider's consent screen and come back with an AwakePC session token.
     func signIn(with provider: OAuthProvider) async throws -> String {
         var comps = URLComponents(
             url: Backend.webBaseURL

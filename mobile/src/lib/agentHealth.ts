@@ -1,5 +1,5 @@
 /**
- * Decode operation-level proof that an HTTP endpoint is a Yaver agent.
+ * Decode operation-level proof that an HTTP endpoint is an AwakePC agent.
  *
  * A 2xx alone is not proof: an SPA/dev server also returns 200 HTML for
  * unknown `/health` paths. Treating that as connected routed later `/tasks`

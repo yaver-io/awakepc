@@ -207,7 +207,7 @@ function InnerLayout() {
   );
 }
 
-// The app is only for Yaver Boxes now. Screens of the earlier product are still in
+// The app is only for AwakePC Boxes now. Screens of the earlier product are still in
 // the code, but no link or notification can open them.
 function RouteGuard() {
   const path = usePathname();

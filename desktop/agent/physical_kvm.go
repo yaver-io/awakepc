@@ -100,19 +100,22 @@ func (m *physicalKVMManager) selectCaptureDevice(raw string) error {
 }
 
 type physicalKVMStatus struct {
-	OK               bool   `json:"ok"`
-	Protocol         string `json:"protocol"`
-	Version          string `json:"version,omitempty"`
-	DeviceID         string `json:"deviceId,omitempty"`
-	IP               string `json:"ip,omitempty"`
-	Mode             string `json:"mode,omitempty"`
-	PairingState     string `json:"pairingState,omitempty"`
-	KeyboardLayout   string `json:"keyboardLayout,omitempty"`
-	USBReady         bool   `json:"usbReady"`
-	Armed            bool   `json:"armed"`
-	Off              bool   `json:"off,omitempty"`
-	Asleep           bool   `json:"asleep,omitempty"`
-	BIOS             bool   `json:"bios,omitempty"` // the PC is before its operating system
+	OK             bool   `json:"ok"`
+	Protocol       string `json:"protocol"`
+	Version        string `json:"version,omitempty"`
+	DeviceID       string `json:"deviceId,omitempty"`
+	IP             string `json:"ip,omitempty"`
+	Mode           string `json:"mode,omitempty"`
+	PairingState   string `json:"pairingState,omitempty"`
+	KeyboardLayout string `json:"keyboardLayout,omitempty"`
+	USBReady       bool   `json:"usbReady"`
+	Armed          bool   `json:"armed"`
+	Off            bool   `json:"off,omitempty"`
+	Asleep         bool   `json:"asleep,omitempty"`
+	BIOS           bool   `json:"bios,omitempty"` // the PC is before its operating system
+	// CapsLock: the PC's Caps Lock light (stick firmware 0.1.3 and later).
+	// nil = the stick did not say, which means unknown, never "off".
+	CapsLock         *bool  `json:"capsLock,omitempty"`
 	LeaseActive      bool   `json:"leaseActive"`
 	LeaseRemainingMS uint32 `json:"leaseRemainingMs,omitempty"`
 	Code             string `json:"code,omitempty"`

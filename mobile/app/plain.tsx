@@ -195,13 +195,13 @@ export default function PlainScreen() {
         <View style={styles.header}>
           <AppBackButton onPress={() => {detach();if(router.canGoBack()) router.back();else router.replace("/");}} />
           <Text style={{color:c.textPrimary, fontSize:18, fontWeight:"700"}}>Plain SSH</Text>
-          {button("Yaver", () => setAccountCard((visible) => !visible), false)}
+          {button("AwakePC", () => setAccountCard((visible) => !visible), false)}
           {(pane || panes) && button("Detach", detach, false)}
         </View>
         {accountCard && <><YaverAccountCard onClose={() => setAccountCard(false)} />{connection.current && <RemoteSSHEnrollment connectionId={connection.current} />}</>}
         {!!status && <Text accessibilityLiveRegion="polite" style={[styles.note, {color:c.textMuted}]}>{status}</Text>}
         {!!error && <Text accessibilityRole="alert" style={[styles.note, {color:c.error}]}>{error}</Text>}
-        {plainSSHUnavailable ? <View style={styles.content}><Text style={{color:c.textPrimary}}>{plainSSHUnavailable}</Text>{button("Open Yaver chat", () => router.push("/"), false)}</View>
+        {plainSSHUnavailable ? <View style={styles.content}><Text style={{color:c.textPrimary}}>{plainSSHUnavailable}</Text>{button("Open AwakePC chat", () => router.push("/"), false)}</View>
           : pane ? <>
             <XtermView submittedInput={submittedInput} ref={terminal} style={{flex:1}} columns={pane.width} rows={pane.height} onError={setError} onData={(bytes) => {void send(bytes).catch(() => {});}} onReady={() => {
               ready.current = true; for (const bytes of pendingOutput.current) terminal.current?.write(bytes); pendingOutput.current = [];
@@ -232,7 +232,7 @@ export default function PlainScreen() {
               {!panes.length && <Text style={{color:c.textMuted}}>No tmux panes are running for this SSH user. On the host, run tmux new -s work and start your runner, then refresh.</Text>}
               {selected && button("Refresh panes", () => {void connect(selected);})}
             </> : <>
-              <Text style={{color:c.textMuted}}>Continue an existing tmux pane over SSH. No Yaver account required.</Text>
+              <Text style={{color:c.textMuted}}>Continue an existing tmux pane over SSH. No AwakePC account required.</Text>
               {hosts.map((item) => <View key={item.id} style={styles.saved}>
                 <View style={{flex:1}}>{button(`${item.user}@${item.host}`, () => {void connect(item);})}</View>
                 {button(`Forget ${item.host}`, () => {void removeSSHHost(item.id).then(loadSSHHosts).then(setHosts).catch(report);})}

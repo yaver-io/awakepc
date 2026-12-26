@@ -3,7 +3,7 @@
 // matter which screen the user signed in on.
 //
 // Flow this serves: a signed-OUT phone scans an Apple TV / remote-box QR
-// (https://yaver.io/auth/device?code=ABCD-1234) → app/approve-device.tsx stashes
+// (https://awakepc.com/auth/device?code=ABCD-1234) → app/approve-device.tsx stashes
 // the code and sends the user to sign in → after sign-in the approver must
 // re-open with that code, or the TV waits forever.
 //

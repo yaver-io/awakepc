@@ -1,4 +1,4 @@
-// Command signin is the Yaver Box coordination service, stage 1.
+// Command signin is the AwakePC Box coordination service, stage 1.
 // See README.md.
 package main
 

@@ -580,14 +580,14 @@ export default function HotReloadScreen() {
   }, []);
 
   const handleOpen = useCallback(async () => {
-    // Loading a guest app inside the Yaver container needs the native
+    // Loading a guest app inside the AwakePC container needs the native
     // YaverBundleLoader module (iOS + Android). Guard on the capability,
     // not the platform, so an old build / web preview without the module
     // fails fast instead of building a bundle it can't mount.
     if (!isBundleLoaderAvailable()) {
       Alert.alert(
         "Bundle Loader Unavailable",
-        "This build of Yaver can't mount project bundles. Update Yaver to the latest version and try again.",
+        "This build of AwakePC can't mount project bundles. Update AwakePC to the latest version and try again.",
       );
       return;
     }
@@ -595,7 +595,7 @@ export default function HotReloadScreen() {
     if (!baseUrl) {
       Alert.alert(
         "Dev Machine Not Connected",
-        "Yaver isn't connected to your dev machine. Check your connection on the Devices tab and try again.",
+        "AwakePC isn't connected to your dev machine. Check your connection on the Devices tab and try again.",
       );
       return;
     }
@@ -749,7 +749,7 @@ export default function HotReloadScreen() {
       const aborted = err?.name === "AbortError" || buildAbort.signal.aborted;
       const message = aborted
         ? "Build did not respond in 12 minutes. The agent may be stuck or unreachable — check the project's node_modules and retry."
-        : err?.message || "Could not load bundle in Yaver";
+        : err?.message || "Could not load bundle in AwakePC";
       const title = aborted
         ? "Build Timed Out"
         : err?.buildResult ? nativeBuildFailureTitle(err.buildResult) : "Load Failed";
@@ -1300,7 +1300,7 @@ export default function HotReloadScreen() {
                           <Ionicons name="phone-portrait-outline" size={16} color="#fff" />
                         </View>
                         <View style={s.primaryActionTextWrap}>
-                          <Text style={s.openBtnText}>Open in Yaver</Text>
+                          <Text style={s.openBtnText}>Open in AwakePC</Text>
                           <Text style={s.openBtnSubtext}>
                             {bundleMounted ? "Tap to bring it back on this device" : "Tap to load it on this device"}
                           </Text>
@@ -1505,8 +1505,8 @@ export default function HotReloadScreen() {
                           ? `Still scanning ${host}. Longer than usual — worth a look.`
                           : `Looking for mobile projects on ${host}.`
                         : projects.length > 0
-                          ? `No mobile projects on ${host}. Yaver looks for Hermes apps and native Swift/Kotlin projects.`
-                          : `Yaver found nothing to build on ${host}.`
+                          ? `No mobile projects on ${host}. AwakePC looks for Hermes apps and native Swift/Kotlin projects.`
+                          : `AwakePC found nothing to build on ${host}.`
                     }
                     action={
                       projectsScanning
@@ -1690,7 +1690,7 @@ const s = StyleSheet.create({
   projectPath: { ...typography.path, marginTop: 3 },
   // 40 was not enough to clear the bottom tab bar (~83px on notched iPhones plus
   // the home indicator), so the running-app card's last action row ("Open in
-  // Yaver" / Stop) was trapped behind the bar and looked unscrollable. 128 lifts
+  // AwakePC" / Stop) was trapped behind the bar and looked unscrollable. 128 lifts
   // it fully into view.
   listContent: { paddingBottom: 128 },
   cacheBanner: {

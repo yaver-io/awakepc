@@ -256,7 +256,7 @@ export default function SandboxAiScreen() {
 
           <Text style={{ color: c.textMuted, fontSize: 11, marginTop: 14, lineHeight: 16 }}>
             Keys are stored only in this device's keychain and used directly from the phone — they
-            are never sent to Yaver's servers. On-device models run fully offline.
+            are never sent to AwakePC's servers. On-device models run fully offline.
           </Text>
         </ScrollView>
       )}

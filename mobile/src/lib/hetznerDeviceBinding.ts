@@ -6,8 +6,8 @@ function normalized(value: unknown): string {
 }
 
 /**
- * Match a Yaver device to the single Hetzner server explicitly pinned in this
- * endpoint's secure storage. IP is authoritative; the user-owned Yaver alias
+ * Match an AwakePC device to the single Hetzner server explicitly pinned in this
+ * endpoint's secure storage. IP is authoritative; the user-owned AwakePC alias
  * is the safe fallback because a daemon's generated device name is commonly a
  * hardware id rather than the provider hostname.
  */

@@ -1,4 +1,4 @@
-// BoxlessDeepSeekClient.swift — the native tvOS Yaver Code lane.
+// BoxlessDeepSeekClient.swift — the native tvOS AwakePC Code lane.
 //
 // tvOS has no shell, package manager, filesystem workspace, or OpenCode
 // process. It therefore must not claim to run OpenCode locally. This lane is
@@ -15,7 +15,7 @@ enum BoxlessDeepSeekError: LocalizedError {
 
     var errorDescription: String? {
         switch self {
-        case .missingKey: return "No DeepSeek credential is available. Approve access from the Yaver iPhone app or select a remote Yaver machine."
+        case .missingKey: return "No DeepSeek credential is available. Approve access from the AwakePC iPhone app or select a remote AwakePC machine."
         case .invalidResponse: return "DeepSeek returned an unreadable response."
         case .provider(let message): return message
         }
@@ -96,7 +96,7 @@ struct BoxlessDeepSeekClient {
     func answer(prompt: String, mode: String = "chat") async throws -> String {
         guard !apiKey.isEmpty else { throw BoxlessDeepSeekError.missingKey }
         let system = """
-        You are Yaver Code on Apple TV. You are a provider-direct DeepSeek V4 Flash assistant, not OpenCode. You have no shell, filesystem, simulator, package manager, or deploy capability. For deep audits, reason carefully, identify evidence needed, cite likely file/symbol locations only when supplied by the user, separate facts from hypotheses, and end with the smallest next action. For Git or coding execution, explain that a remote Yaver runner is required and give the exact handoff needed. Mode: \(mode).
+        You are AwakePC Code on Apple TV. You are a provider-direct DeepSeek V4 Flash assistant, not OpenCode. You have no shell, filesystem, simulator, package manager, or deploy capability. For deep audits, reason carefully, identify evidence needed, cite likely file/symbol locations only when supplied by the user, separate facts from hypotheses, and end with the smallest next action. For Git or coding execution, explain that a remote AwakePC runner is required and give the exact handoff needed. Mode: \(mode).
         """
         let body: [String: Any] = [
             "model": model,

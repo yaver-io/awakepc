@@ -7,12 +7,16 @@ compatibility_flags = ["nodejs_compat"]
 
 assets = { directory = ".open-next/assets", binding = "ASSETS" }
 
-# Route worker to yaver.io (domain already on Cloudflare DNS)
+# awakepc.com is the site. yaver.io, the old name, only forwards to it (middleware.ts).
 routes = [
+  { pattern = "awakepc.com", custom_domain = true },
+  { pattern = "www.awakepc.com", custom_domain = true },
   { pattern = "yaver.io/*", zone_name = "yaver.io" },
   { pattern = "www.yaver.io/*", zone_name = "yaver.io" },
 ]
 
 [vars]
 CONVEX_SITE_URL = "https://perceptive-minnow-557.eu-west-1.convex.site"
-NEXT_PUBLIC_BASE_URL = "https://yaver.io"
+NEXT_PUBLIC_BASE_URL = "https://awakepc.com"
+# Remove when all five sign-in providers list https://awakepc.com/api/auth/oauth/<name>/callback.
+OAUTH_CALLBACK_BASE_URL = "https://yaver.io"

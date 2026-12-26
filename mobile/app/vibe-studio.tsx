@@ -1,6 +1,6 @@
 // vibe-studio.tsx — tablet Vibe Studio.
 //
-// Landscape (tablet-landscape): lean Yaver Studio —
+// Landscape (tablet-landscape): lean AwakePC Studio —
 //   LEFT  30%  selected app/runtime lane
 //   RIGHT 70%  the remote box's real SSH PTY/tmux workspace
 // The left pane has two lanes:
@@ -10,7 +10,7 @@
 //   - "Live"    — LivePreviewPane frame lane (/vibing/preview/* SSE frames;
 //     headless Chrome runs on the box, so use relay-wifi/cell profiles).
 //   - "Device"  — a continuously streamed, interactive physical Android
-//     phone/tablet attached to the remote Yaver host.
+//     phone/tablet attached to the remote AwakePC host.
 //
 // Studio opens with a short machine/project/runner setup. The terminal is not
 // chat: Codex, Claude Code, OpenCode, tmux and arbitrary shell/TUI programs

@@ -1,5 +1,5 @@
 // Browser-lane exceptions happen inside the guest WebView, while the controls
-// that can recover them live in the native Yaver host. This bridge carries a
+// that can recover them live in the native AwakePC host. This bridge carries a
 // bounded, structured exception across that boundary so the host can replace
 // Metro's raw red wall with a named cause and give the coding runner the exact
 // URL + stack. It carries no authority and never sends data to Convex.
@@ -84,7 +84,7 @@ export function dogfoodExceptionFixPrompt(input: {
   const guestUrl = safeEvidenceUrl(exception.url);
   const previewUrl = safeEvidenceUrl(input.previewUrl);
   return [
-    `Fix the captured Yaver Dogfood browser exception in ${input.checkout || "the active Yaver checkout"}.`,
+    `Fix the captured AwakePC Dogfood browser exception in ${input.checkout || "the active AwakePC checkout"}.`,
     `Failure code: ${exception.code}`,
     `Kind: ${exception.kind}`,
     `Message: ${exception.message}`,

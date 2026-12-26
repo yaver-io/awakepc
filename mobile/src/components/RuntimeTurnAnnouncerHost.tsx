@@ -46,7 +46,7 @@ async function deliver(a: RuntimeTurnAnnouncement, deviceId: string): Promise<vo
     try {
       await presentCarConversation({
         conversationId: `runtime-turn:${deviceId}`,
-        contactName: "Yaver",
+        contactName: "AwakePC",
         messages: [{ from: "agent", text: a.spoken, timestamp: Date.now() }],
       });
     } catch {

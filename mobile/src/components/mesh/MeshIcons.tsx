@@ -1,4 +1,4 @@
-// MeshIcons.tsx — hand-rolled inline SVG icons for the Yaver Mesh surface.
+// MeshIcons.tsx — hand-rolled inline SVG icons for the AwakePC Mesh surface.
 // Per project convention (feedback_no_lucide_use_inline_svg) we do NOT pull in
 // an icon library: feather-style, stroke 1.6, currentColor via the `color` prop.
 

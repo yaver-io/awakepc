@@ -1,5 +1,5 @@
 import { urlHost } from "./urlHost";
-// evChargingClient — drives Yaver's EV-charging DISCOVERY verbs over the mesh,
+// evChargingClient — drives AwakePC's EV-charging DISCOVERY verbs over the mesh,
 // addressed by device, with YOUR bearer + machine:"local" (LAN-first, relay
 // fallback). Transport mirrors circuitClient/printerClient/armClient.
 //

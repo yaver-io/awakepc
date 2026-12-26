@@ -21,7 +21,6 @@ import {
   type SecondaryAgentRef,
 } from "./deviceIdentityMerge";
 import { agentInstanceRelation } from "./aliasShadowing";
-import { deriveBrowserReach, deriveDeviceLifecycleState } from "./device-lifecycle";
 
 const NOW = 1_800_000_000_000;
 const HWID = "hw-ubuntu-4gb-hel1-1";
@@ -126,51 +125,4 @@ test("web: the second agent survives the merge as a named secondary", () => {
   assert.equal(merged.secondaryAgents?.length, 1);
   assert.equal(merged.secondaryAgents?.[0].port, 18090);
   assert.equal(merged.secondaryAgents?.[0].agentVersion, "1.99.259");
-});
-
-// ---------------------------------------------------------------------------
-// The RECLAIM gate. page.tsx used to render Reclaim/Re-auth off `lifecycle`
-// alone, so a row that had been hijacked by a tunnel-less agent offered a
-// button whose only possible outcome was a 502.
-// ---------------------------------------------------------------------------
-
-/** The exact predicate app/dashboard/page.tsx applies before rendering RECLAIM. */
-function reclaimOffered(d: {
-  online: boolean;
-  needsAuth: boolean;
-  lastSeen: string;
-  probeState?: "ok" | "auth-expired" | "unreachable";
-  probeError?: string;
-  secondaryAgents?: SecondaryAgentRef[];
-}): boolean {
-  const lifecycle = deriveDeviceLifecycleState(d as never);
-  const reach = deriveBrowserReach(d as never, null, NOW);
-  const secondAgents = d.secondaryAgents || [];
-  const noViableTransport = reach.unreachable || (secondAgents.length > 0 && reach.state === "offline");
-  const recoveryWanted = lifecycle === "bootstrap" || lifecycle === "yaver-auth-expired";
-  return recoveryWanted && !noViableTransport;
-}
-
-test("RECLAIM is withheld when the browser has PROVEN it cannot reach the row", () => {
-  const hijacked = {
-    online: true,
-    needsAuth: true,
-    lastSeen: new Date(NOW - 1_000).toISOString(),
-    probeState: "unreachable" as const,
-    probeError: "relay.device_not_connected",
-    secondaryAgents: [{ deviceId: "2ed7da41", port: 18090, needsAuth: false, hasTransport: true }],
-  };
-  assert.equal(deriveDeviceLifecycleState(hijacked as never), "bootstrap");
-  assert.equal(reclaimOffered(hijacked), false);
-});
-
-test("RECLAIM is still offered on a needs-auth box we have no bad news about", () => {
-  // `claimed` (heartbeating, unprobed) must NOT be treated as unreachable —
-  // refusing to try would be its own kind of lie. See device-lifecycle.ts.
-  const plain = {
-    online: true,
-    needsAuth: true,
-    lastSeen: new Date(NOW - 1_000).toISOString(),
-  };
-  assert.equal(reclaimOffered(plain), true);
 });

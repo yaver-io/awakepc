@@ -1,4 +1,4 @@
-// domInspectBridge.ts — the phone's forwarding half of Yaver's DOM MODE
+// domInspectBridge.ts — the phone's forwarding half of AwakePC's DOM MODE
 // (element inspect: click any element in the live preview and its HTML, CSS,
 // rect and screenshot reach the runner with the next prompt).
 //

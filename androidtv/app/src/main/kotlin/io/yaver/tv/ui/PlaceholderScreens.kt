@@ -125,11 +125,11 @@ fun TaskComposerScreen(store: TvStore, nav: NavHostController) {
         verticalArrangement = Arrangement.spacedBy(22.dp),
     ) {
         BackBar("New task", box?.name?.let { "A separate runner seat on $it" }, onBack = { nav.popBackStack() })
-        Text("Describe the outcome. You can continue the same runner conversation from any Yaver surface.", color = TvColors.TextSecondary, fontSize = 19.sp)
+        Text("Describe the outcome. You can continue the same runner conversation from any AwakePC surface.", color = TvColors.TextSecondary, fontSize = 19.sp)
         OutlinedTextField(
             value = prompt,
             onValueChange = { prompt = it },
-            label = { Text("What should Yaver build or change?") },
+            label = { Text("What should AwakePC build or change?") },
             minLines = 4,
             modifier = Modifier.fillMaxWidth(),
             colors = OutlinedTextFieldDefaults.colors(
@@ -332,7 +332,7 @@ fun TaskDetailScreen(store: TvStore, nav: NavHostController, taskId: String) {
                         val content = turn.optString("content")
                         if (role == "assistant" && content.isNotEmpty()) lastAssistantText = content
                         if (content.isNotEmpty()) Text(
-                            "${if (role == "user") "You" else "Yaver"}: $content",
+                            "${if (role == "user") "You" else "AwakePC"}: $content",
                             color = if (role == "user") TvColors.Accent else TvColors.TextPrimary,
                             fontSize = 18.sp,
                             modifier = Modifier.fillMaxWidth().background(TvColors.Card, RoundedCornerShape(14.dp)).padding(16.dp),
@@ -340,7 +340,7 @@ fun TaskDetailScreen(store: TvStore, nav: NavHostController, taskId: String) {
                     }
                 }
                 presentation.lastOrNull { it.kind == "message" && it.role == "assistant" && it.text != lastAssistantText }?.let { message ->
-                    Text("Yaver: ${message.text}", color = TvColors.TextPrimary, fontSize = 18.sp, modifier = Modifier.fillMaxWidth().background(TvColors.Card, RoundedCornerShape(14.dp)).padding(16.dp))
+                    Text("AwakePC: ${message.text}", color = TvColors.TextPrimary, fontSize = 18.sp, modifier = Modifier.fillMaxWidth().background(TvColors.Card, RoundedCornerShape(14.dp)).padding(16.dp))
                 }
                 runnerControl?.let { mode ->
                     Column(verticalArrangement = Arrangement.spacedBy(10.dp), modifier = Modifier.fillMaxWidth().background(TvColors.Card, RoundedCornerShape(14.dp)).padding(16.dp)) {
@@ -354,7 +354,7 @@ fun TaskDetailScreen(store: TvStore, nav: NavHostController, taskId: String) {
                         runnerControlError?.let { Text(it, color = TvColors.Orange, fontSize = 16.sp) }
                         val catalog = runnerControlCatalog
                         if (mode == "model" && catalog != null) {
-                            if (catalog.isAdopted) Text("This is an adopted terminal. Change its model in the live runner details so Yaver never guesses at terminal menu positions.", color = TvColors.Orange, fontSize = 16.sp)
+                            if (catalog.isAdopted) Text("This is an adopted terminal. Change its model in the live runner details so AwakePC never guesses at terminal menu positions.", color = TvColors.Orange, fontSize = 16.sp)
                             catalog.models.forEach { option ->
                                 TvTextButton("${if (option.id == catalog.model) "✓ " else ""}${option.name ?: option.id}", onClick = {
                                     runnerControlModel = option.id
@@ -371,7 +371,7 @@ fun TaskDetailScreen(store: TvStore, nav: NavHostController, taskId: String) {
                             }
                         }
                         if (mode == "exit") {
-                            Text("Stops this task's real runner seat. Yaver verifies it is gone before reporting success.", color = TvColors.TextSecondary, fontSize = 16.sp)
+                            Text("Stops this task's real runner seat. AwakePC verifies it is gone before reporting success.", color = TvColors.TextSecondary, fontSize = 16.sp)
                             TvTextButton("Exit and verify", onClick = ::exitRunner)
                         }
                         TvTextButton("Close", onClick = { runnerControl = null })

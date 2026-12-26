@@ -117,7 +117,7 @@ final class VisionDashboardUITests: XCTestCase {
     func testSignInDoesNotAskTheUserToScanAQRCodeTheyAreWearing() throws {
         let app = launchSignedOut()
 
-        XCTAssertTrue(waitForText(app, containing: "Sign in to Yaver"), "should land on sign-in when signed out")
+        XCTAssertTrue(waitForText(app, containing: "Sign in to AwakePC"), "should land on sign-in when signed out")
         XCTAssertFalse(waitForText(app, containing: "Scan this code", timeout: 3),
                        "a headset cannot photograph its own virtual display — this instruction is impossible to follow")
         XCTAssertFalse(waitForText(app, containing: "Scan", timeout: 2),
@@ -179,7 +179,7 @@ final class VisionDashboardUITests: XCTestCase {
         // the panels), or we actually got in.
         let explained = waitForText(app, containing: "Apple sign-in isn't available", timeout: 20)
             || waitForText(app, containing: "two-factor", timeout: 1)
-            || waitForText(app, containing: "already signs in to Yaver with", timeout: 1)
+            || waitForText(app, containing: "already signs in to AwakePC with", timeout: 1)
             || app.buttons["Hot Reload"].exists          // signed in for real
             || waitForText(app, containing: "Add Your Machine", timeout: 1)
 

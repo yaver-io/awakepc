@@ -112,7 +112,7 @@ class YaverShakeDetectorModule(private val ctx: ReactApplicationContext) :
     // Intentionally keep the process-wide detector alive if this module
     // owns it. Bridge swaps to a guest bundle invalidate the host React
     // context, but we still need native shake handling while that guest
-    // is running so Android can jump back into Yaver and resume feedback.
+    // is running so Android can jump back into AwakePC and resume feedback.
     if (keepAliveOwner != this) {
       stopListening()
     }
@@ -173,11 +173,11 @@ class YaverShakeDetectorModule(private val ctx: ReactApplicationContext) :
 
   private fun emitShake() {
     // When a guest bundle is loaded, the React JS running is the
-    // GUEST's bundle (e.g. todo-rn) — Yaver's feedback overlay JS
+    // GUEST's bundle (e.g. todo-rn) — AwakePC's feedback overlay JS
     // never gets a chance to subscribe to `YaverShakeDetected`, so
     // emitting the JS event would just dead-letter. Preserve the
     // guest-shake intent in SharedPreferences, then unload the guest
-    // and recreate back into Yaver's own bundle. On startup the host
+    // and recreate back into AwakePC's own bundle. On startup the host
     // JS consumes that flag via YaverInfo.consumePendingFeedbackLaunch()
     // and re-opens feedback as `native-guest-shake`, which preserves
     // the unconditional launch path and guest-aware `/vibing/execute`
@@ -190,7 +190,7 @@ class YaverShakeDetectorModule(private val ctx: ReactApplicationContext) :
       unloadGuestAndRecreate(prefs)
       return
     }
-    // No guest active — emit JS event so Yaver's feedback bridge
+    // No guest active — emit JS event so AwakePC's feedback bridge
     // can open the overlay. JS subscription lives in
     // mobile/src/lib/feedbackTrigger.ts.
     if (!ctx.hasActiveReactInstance()) return

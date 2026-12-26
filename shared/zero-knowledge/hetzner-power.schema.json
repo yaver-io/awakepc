@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://yaver.io/protocol/hetzner-power-v1.schema.json",
-  "title": "Yaver endpoint-only Hetzner power request",
+  "title": "AwakePC endpoint-only Hetzner power request",
   "description": "Inner protocol payload. It must be encrypted before crossing a Yaver-operated relay. The Hetzner credential is never a field in this protocol.",
   "type": "object",
   "required": ["action"],

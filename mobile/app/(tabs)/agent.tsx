@@ -260,7 +260,7 @@ export default function AgentModeScreen() {
                 ))}
               </View>
               <Text style={[styles.helper, { color: c.textSecondary }]}>
-                Select one or several machines. SSH workers use the master&apos;s direct OS access and do not need a Yaver sign-in; registered devices keep normal same-owner Yaver auth. Yaver respects runner caps and measured capabilities on both lanes.
+                Select one or several machines. SSH workers use the master&apos;s direct OS access and do not need an AwakePC sign-in; registered devices keep normal same-owner AwakePC auth. AwakePC respects runner caps and measured capabilities on both lanes.
               </Text>
             </>
           )}

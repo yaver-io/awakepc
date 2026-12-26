@@ -1,6 +1,6 @@
 // tv-signin.tsx — exactly two TV account-login choices:
 //   1. email + password on the TV;
-//   2. a QR approved by an already-authenticated Yaver phone/remote device.
+//   2. a QR approved by an already-authenticated AwakePC phone/remote device.
 // OAuth providers stay on that approving device; the TV never grows a provider
 // grid or embeds a browser.
 //
@@ -145,7 +145,7 @@ export default function TVSignInScreen() {
           await finishIfAuthorized(r, start.deviceCode);
           if (r.status === "authorized" || r.status === "expired") return;
         } catch (e: any) {
-          if (!cancelled) setUnreachable(e?.message || "Can't reach Yaver. Retrying...");
+          if (!cancelled) setUnreachable(e?.message || "Can't reach AwakePC. Retrying...");
         }
       }
     })();
@@ -166,7 +166,7 @@ export default function TVSignInScreen() {
           clearInterval(id);
         }
       } catch (e: any) {
-        setUnreachable(e?.message || "Can't reach Yaver. Retrying...");
+        setUnreachable(e?.message || "Can't reach AwakePC. Retrying...");
       }
     }, POLL_MS);
     return () => clearInterval(id);
@@ -257,9 +257,9 @@ export default function TVSignInScreen() {
       ) : (
       <View style={styles.row}>
         <View style={styles.left}>
-          <Text style={[styles.title, { color: c.textPrimary }]}>Sign in to Yaver</Text>
-          <Text style={[styles.step, { color: c.textSecondary }]}>1. Open the Yaver app on your phone</Text>
-          <Text style={[styles.step, { color: c.textSecondary }]}>2. Scan this code (or visit yaver.io/auth/device)</Text>
+          <Text style={[styles.title, { color: c.textPrimary }]}>Sign in to AwakePC</Text>
+          <Text style={[styles.step, { color: c.textSecondary }]}>1. Open the AwakePC app on your phone</Text>
+          <Text style={[styles.step, { color: c.textSecondary }]}>2. Scan this code (or visit awakepc.com/auth/device)</Text>
           <Text style={[styles.step, { color: c.textSecondary }]}>3. Tap Approve — this TV signs in instantly</Text>
 
           {start ? (

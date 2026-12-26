@@ -75,7 +75,7 @@ export function taskPlacementRequestBody(
 
 export function activationBlockReason(activation: PlacementActivationHelper): string | null {
   if (activation.action === "yaver_auth_required") {
-    return activation.reason || "The selected remote machine needs Yaver account authorization before this task can run.";
+    return activation.reason || "The selected remote machine needs AwakePC account authorization before this task can run.";
   }
   if (activation.action === "runner_auth_required") {
     return activation.reason || "The selected remote machine is online, but the selected runner needs browser authorization.";

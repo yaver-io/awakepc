@@ -1,5 +1,5 @@
 import { urlHost } from "./urlHost";
-// studioClient — drives the Yaver store-asset Studio over the YAVER MESH,
+// studioClient — drives the AwakePC store-asset Studio over the YAVER MESH,
 // addressed by device, with your bearer + machine:"local" (LAN-first, relay
 // fallback). Mirrors armClient's transport. Today it exposes the offline
 // permission-justification path (analyze an app's manifest → Play Console prose

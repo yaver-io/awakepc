@@ -127,7 +127,7 @@ export default function SecureHandoffScreen() {
     if (scanFor === "request" && parsed.type === "yaver-credential-request") {
       setScanFor(null);
       if (parsed.accountFingerprint !== accountFingerprint) {
-        Alert.alert("Different account", "The receiving device is signed in to a different Yaver account.");
+        Alert.alert("Different account", "The receiving device is signed in to a different AwakePC account.");
         return;
       }
       setBusy(true);
@@ -194,7 +194,7 @@ export default function SecureHandoffScreen() {
       const found = await findCredentialHandoffBleReceiver();
       if (found.accountFingerprint !== accountFingerprint) {
         await disconnectCredentialHandoffBle();
-        throw new Error("The nearby receiving device is signed in to a different Yaver account.");
+        throw new Error("The nearby receiving device is signed in to a different AwakePC account.");
       }
       await verifyCredentialHandoffReceiver(token || "", found);
       setScannedRequest(found);
@@ -309,7 +309,7 @@ export default function SecureHandoffScreen() {
             {!scannedRequest ? (
               <>
                 <Text style={[styles.cardTitle, { color: c.textPrimary }]}>Scan the receiving device</Text>
-                <Text style={[styles.body, { color: c.textMuted }]}>Yaver verifies the same account before any credential can be approved.</Text>
+                <Text style={[styles.body, { color: c.textMuted }]}>AwakePC verifies the same account before any credential can be approved.</Text>
                 <Pressable onPress={() => setScanFor("request")} style={[styles.primary, { backgroundColor: c.accent }]}>
                   <Text style={styles.primaryText}>Scan request QR</Text>
                 </Pressable>
@@ -367,7 +367,7 @@ function HandoffScanner({ expected, onScanned, onClose }: { expected: Exclude<Sc
     return (
       <View style={[styles.fill, styles.center, { backgroundColor: c.bg, padding: 28 }]}>
         <Text style={[styles.cardTitle, { color: c.textPrimary }]}>Camera access is required</Text>
-        <Text style={[styles.body, { color: c.textMuted, textAlign: "center" }]}>Yaver only accepts a structured secure-handoff QR on this screen.</Text>
+        <Text style={[styles.body, { color: c.textMuted, textAlign: "center" }]}>AwakePC only accepts a structured secure-handoff QR on this screen.</Text>
         <Pressable onPress={() => void (permission?.canAskAgain === false ? Linking.openSettings() : requestPermission())} style={[styles.primary, { backgroundColor: c.accent }]}>
           <Text style={styles.primaryText}>{permission?.canAskAgain === false ? "Open settings" : "Allow camera"}</Text>
         </Pressable>

@@ -18,7 +18,7 @@ test("explicit build request becomes implementation", () => {
   const plan = buildWatchPrompt("add this to sfmg owner mode");
   assert.equal(plan.mode, "implementation");
   assert.match(plan.prompt, /permission to work/i);
-  assert.match(plan.prompt, /active Yaver device, current repo, selected project/i);
+  assert.match(plan.prompt, /active AwakePC device, current repo, selected project/i);
   assert.match(plan.prompt, /Never put code, diffs, secrets, tokens, file dumps, or long logs/i);
 });
 

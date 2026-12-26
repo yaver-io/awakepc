@@ -286,7 +286,7 @@ async function downloadAndCacheAgent(asset, { quiet }) {
   const tmpPath = path.join(installDir, asset.downloadName);
 
   if (!quiet) {
-    console.error(`Installing Yaver agent ${asset.version} for ${asset.cacheKey}...`);
+    console.error(`Installing AwakePC agent ${asset.version} for ${asset.cacheKey}...`);
   }
 
   await downloadToFile(asset.url, tmpPath);
@@ -366,7 +366,7 @@ async function runAgentCommand(args, options = {}) {
       ) {
         const healed = await attemptSigkillRecovery(spawnSpec.command, { quiet: options.quiet });
         if (healed) {
-          console.error(`Yaver agent: recovered from SIGKILL (${healed}). Retrying...`);
+          console.error(`AwakePC agent: recovered from SIGKILL (${healed}). Retrying...`);
           continue;
         }
       }
@@ -434,7 +434,7 @@ function spawnAndWait(spawnSpec, args) {
 }
 
 // attemptSigkillRecovery tries the three things that actually fix a
-// SIGKILL on a cached Yaver binary:
+// SIGKILL on a cached AwakePC binary:
 //   1. strip macOS quarantine xattrs (Gatekeeper-killed Mach-Os)
 //   2. re-adhoc-sign the Mach-O (fixes broken signature from the
 //      agent's in-place auto-update — kernel refuses to exec, logs
@@ -456,7 +456,7 @@ async function attemptSigkillRecovery(binaryPath, { quiet = false } = {}) {
       fs.rmSync(binaryPath, { force: true });
       resolvedAssetPromiseByKey.clear();
     } catch (_err) {}
-    if (!quiet) console.error('Yaver agent: cached binary was corrupt, redownloading...');
+    if (!quiet) console.error('AwakePC agent: cached binary was corrupt, redownloading...');
     return 'redownload-corrupt-binary';
   }
 
@@ -523,7 +523,7 @@ function diagnoseAbnormalSignal(signal, args = []) {
       if (cmd === 'auth') {
         lines.push(
           `       Note: \`yaver auth\` doesn't need a running agent. If one is`,
-          `       already up in bootstrap mode, pair from your Yaver mobile app instead`,
+          `       already up in bootstrap mode, pair from your AwakePC mobile app instead`,
           `       of running \`yaver auth\` again.`,
         );
       }

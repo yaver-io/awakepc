@@ -52,7 +52,7 @@ final class YaverCarPlaySceneDelegate: UIResponder, CPTemplateApplicationSceneDe
     self.interfaceController = interfaceController
 
     let template = CPVoiceControlTemplate(voiceControlStates: [
-      Self.state(.ready, "Yaver is ready", "waveform.circle"),
+      Self.state(.ready, "AwakePC is ready", "waveform.circle"),
       Self.state(.listening, "Listening", "mic.circle"),
       Self.state(.working, "Working on your request", "gearshape.2"),
       Self.state(.speaking, "Reading back status", "speaker.wave.2.circle"),
@@ -77,7 +77,7 @@ final class YaverCarPlaySceneDelegate: UIResponder, CPTemplateApplicationSceneDe
     startTurn()
   }
 
-  /// Criterion 1: voice is the primary modality *on launch*. Launching Yaver
+  /// Criterion 1: voice is the primary modality *on launch*. Launching AwakePC
   /// from the CarPlay home screen IS the gesture — the driver should not have
   /// to find a button. This routes through the identical path as the phone's
   /// home-screen quick action, so there is exactly one way into a car turn.

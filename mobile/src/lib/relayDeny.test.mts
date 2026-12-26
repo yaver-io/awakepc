@@ -18,7 +18,7 @@ const mobileRoot = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
 test("device_mismatch is named terminal with a remedy", () => {
   const msg = explainRelayDeny("relay password owner does not own this deviceId (reason=device_mismatch)");
   assert.ok(msg);
-  assert.match(msg!, /different Yaver account/);
+  assert.match(msg!, /different AwakePC account/);
   assert.match(msg!, /yaver auth/);
 });
 

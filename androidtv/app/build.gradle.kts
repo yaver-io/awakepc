@@ -1,4 +1,4 @@
-// App module for the standalone Yaver Android TV app.
+// App module for the standalone AwakePC Android TV app.
 //
 // Native Kotlin/Compose counterpart of the tvOS app (tvos/YaverTV) — the same
 // lean-back runtime-control surface, same LAN-first / relay-second transport,

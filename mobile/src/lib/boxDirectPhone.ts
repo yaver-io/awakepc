@@ -63,7 +63,7 @@ export async function forgetBox(userId: string, id: string): Promise<KnownBox[]>
 
 /** While the phone reaches its box the normal, signed-in way: give the box this
  *  phone's public key and remember the box. Safe to repeat; says false when the
- *  box is too old or is not a Yaver Box. */
+ *  box is too old or is not an AwakePC Box. */
 export async function enrolPhone(userId: string, way: BoxWay, box: { id: string; name: string; publicKey?: string }): Promise<boolean> {
   if (!box.publicKey) return false;
   const key = await phoneKey(userId);

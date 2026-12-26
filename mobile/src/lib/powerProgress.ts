@@ -117,8 +117,8 @@ export function rebootProgressFor(p: RebootProbe): RebootProgress {
         `${humanizeRebootSeconds(eta)}. A reboot can legitimately take longer (disk check, FileVault, ` +
         `a slow BIOS), so this is not proof anything is wrong.`,
       remedy:
-        `Yaver will keep watching. If it stays down: check the machine has power and network, and that ` +
-        `the Yaver agent is set to start on boot (\`yaver serve\` installs the launchd/systemd unit).`,
+        `AwakePC will keep watching. If it stays down: check the machine has power and network, and that ` +
+        `the AwakePC agent is set to start on boot (\`yaver serve\` installs the launchd/systemd unit).`,
     };
   }
 

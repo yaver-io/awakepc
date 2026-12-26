@@ -1,5 +1,5 @@
 // The browser companion binds only loopback and accepts one local UI origin.
-// Remote authorization is still the SSH handshake, never a Yaver bearer.
+// Remote authorization is still the SSH handshake, never an AwakePC bearer.
 package main
 
 import (
@@ -63,7 +63,7 @@ func main() {
 	}
 	u, err := url.Parse(*origin)
 	if err != nil || u.User != nil || u.RawQuery != "" || u.Fragment != "" || u.Path != "" || (u.Scheme != "http" && u.Scheme != "https") || (u.Hostname() != "localhost" && (net.ParseIP(u.Hostname()) == nil || !net.ParseIP(u.Hostname()).IsLoopback()) && *origin != "https://yaver.io" && *origin != "https://www.yaver.io") {
-		log.Fatal("approved origin must be an exact local HTTP(S) origin or the explicitly selected Yaver HTTPS origin")
+		log.Fatal("approved origin must be an exact local HTTP(S) origin or the explicitly selected AwakePC HTTPS origin")
 	}
 	server := &http.Server{Addr: *listen, Handler: handler(*origin), ReadHeaderTimeout: 5 * time.Second, ReadTimeout: 20 * time.Second, WriteTimeout: 45 * time.Second, IdleTimeout: 30 * time.Second}
 	fmt.Println("Plain SSH companion ready for the approved local UI; SSH host verification remains required.")

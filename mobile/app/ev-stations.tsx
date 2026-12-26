@@ -1,4 +1,4 @@
-// EV Stations — find nearby charging stations through one of your Yaver boxes.
+// EV Stations — find nearby charging stations through one of your AwakePC boxes.
 // The box runs the ev_charging DISCOVERY verb (OpenChargeMap, keyless-friendly)
 // over the mesh; this phone supplies its GPS location and the filters. Defaults
 // are Turkey-first CCS2 (Togg T10X / MG ZS EV) so the screen is useful out of

@@ -32,9 +32,9 @@ export function buildWatchPrompt(text: string): WatchPromptPlan {
   const mode = classifyWatchPrompt(original);
   const shared = [
     "Surface: Apple Watch / smartwatch voice command.",
-    "The user is invoking Yaver through STT on a tiny wrist screen and will hear the reply through TTS.",
+    "The user is invoking AwakePC through STT on a tiny wrist screen and will hear the reply through TTS.",
     "Treat the transcript as an instruction to act, not as normal chat, unless it is clearly a question or idea.",
-    "Input may be short, noisy, under-specified, or missing app names; infer from the active Yaver device, current repo, selected project, and recent session when that is safer than asking.",
+    "Input may be short, noisy, under-specified, or missing app names; infer from the active AwakePC device, current repo, selected project, and recent session when that is safer than asking.",
     "Do not ask for long clarification on the watch; ask only for credentials, irreversible/destructive authorization, payment, CAPTCHA/consent, or truly ambiguous target selection.",
     "Optimize for an async wrist workflow: start useful work, keep detailed reasoning/logs/code on phone/desktop, and make the first/final watch reply one short spoken sentence.",
     "Never put code, diffs, secrets, tokens, file dumps, or long logs in the watch summary.",
@@ -45,7 +45,7 @@ export function buildWatchPrompt(text: string): WatchPromptPlan {
     case "implementation":
       instruction = [
         "Treat this as permission to work on the remote runtime after the watch risk gate has passed.",
-        "Resolve ambiguous app/repo references from current Yaver context before asking; if multiple plausible targets remain, prepare a concise plan and hand the choice to phone.",
+        "Resolve ambiguous app/repo references from current AwakePC context before asking; if multiple plausible targets remain, prepare a concise plan and hand the choice to phone.",
         "For code changes, make focused edits, run the smallest useful check, leave detailed results in the task output, and summarize the outcome in one sentence for the watch.",
       ].join(" ");
       break;

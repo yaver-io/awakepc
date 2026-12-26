@@ -55,7 +55,7 @@ export function SilentInputControlPanel({
   const probe = useCallback(async () => {
     if (!targetDeviceId) {
       setCapability(null);
-      setProbeError("Connect a Yaver machine to use private remote lip reading.");
+      setProbeError("Connect an AwakePC machine to use private remote lip reading.");
       return;
     }
     setProbing(true);
@@ -160,7 +160,7 @@ export function SilentInputControlPanel({
     <View style={[styles.root, compact && styles.compact]} accessibilityLabel="Silent Input lip reading controls">
       {compact ? (
         <>
-          <Text style={[styles.compactIntro, { color: c.textSecondary }]}>No audio. Use your connected Yaver machine to read private mouth crops.</Text>
+          <Text style={[styles.compactIntro, { color: c.textSecondary }]}>No audio. Use your connected AwakePC machine to read private mouth crops.</Text>
           <View style={styles.choiceRow}>
             <Choice label="Off" selected={!config.enabled} onPress={() => void choose(false)} colors={c} />
             <Choice label="Remote box" selected={config.enabled} onPress={() => void choose(true)} colors={c} />
@@ -183,7 +183,7 @@ export function SilentInputControlPanel({
                 onValueChange={(enabled) => void choose(enabled)}
                 trackColor={{ false: c.border, true: c.accent }}
                 accessibilityLabel="Enable lip reading"
-                accessibilityHint="Uses the front camera and your connected Yaver machine"
+                accessibilityHint="Uses the front camera and your connected AwakePC machine"
               />
             </View>
           </View>
@@ -229,7 +229,7 @@ export function SilentInputControlPanel({
       </View>
       {testResult ? <Text accessibilityLabel="Lip reading test transcript" style={{ color: c.textPrimary, fontSize: 13, marginTop: 10 }}>Test transcript: “{testResult}”</Text> : null}
 
-      {!compact ? <Text style={[styles.privacy, { color: c.textMuted }]}>No audio is recorded. Only temporary 96×96 grayscale mouth crops cross your encrypted Yaver connection.</Text> : null}
+      {!compact ? <Text style={[styles.privacy, { color: c.textMuted }]}>No audio is recorded. Only temporary 96×96 grayscale mouth crops cross your encrypted AwakePC connection.</Text> : null}
 
       {Platform.OS === "ios" && targetDeviceId ? (
         <SilentInputModal

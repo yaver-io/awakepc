@@ -15,7 +15,7 @@
 // stays auditable and testable on any host.
 //
 // "A box" is any compute target: the local phone (sandbox), a paired LAN
-// machine, a managed Yaver Cloud box, or a BYO Hetzner box. The local phone is
+// machine, a managed AwakePC Cloud box, or a BYO Hetzner box. The local phone is
 // handled specially (no remote agent, no git mirror — its claude capability is
 // the mirrored subscription token), so the same checklist describes every
 // target the user can code on.

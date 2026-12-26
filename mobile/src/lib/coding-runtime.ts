@@ -153,7 +153,7 @@ export async function getLocalProvider(): Promise<LlmProvider> {
   return value === "openai-compatible" || value === "ollama" ? value : "deepseek";
 }
 export async function setLocalProvider(provider: LlmProvider): Promise<void> { await AsyncStorage.setItem(PROVIDER_KEY, provider); }
-// Native boxless Yaver Code defaults to the same DeepSeek V4 Flash model as
+// Native boxless AwakePC Code defaults to the same DeepSeek V4 Flash model as
 // the remote OpenCode lane. The remote lane keeps its provider-qualified id;
 // this direct OpenAI-compatible endpoint takes the provider's model id only.
 export async function getLocalModel(): Promise<string> { return (await AsyncStorage.getItem(MODEL_KEY)) || "deepseek-v4-flash"; }
@@ -185,9 +185,9 @@ export async function createLocalWorkspace(input: { name: string; repoUrl?: stri
   await ensureDir(workspace.root);
   if (!workspace.repoUrl) {
     await git.init({ fs, dir: workspace.root, defaultBranch: workspace.branch });
-    await fs.writeFile(`${workspace.root}README.md`, `# ${workspace.name}\n\nCreated in Yaver phone-only mode.\n`);
+    await fs.writeFile(`${workspace.root}README.md`, `# ${workspace.name}\n\nCreated in AwakePC phone-only mode.\n`);
     await git.add({ fs, dir: workspace.root, filepath: "README.md" });
-    await git.commit({ fs, dir: workspace.root, message: "Initialize Yaver workspace", author: { name: "Yaver", email: "yaver@localhost" } });
+    await git.commit({ fs, dir: workspace.root, message: "Initialize AwakePC workspace", author: { name: "AwakePC", email: "yaver@localhost" } });
   }
   await saveLocalWorkspace(workspace);
   return workspace;
@@ -300,7 +300,7 @@ export async function gitCommit(workspace: LocalWorkspace, message: string): Pro
     if (workdir === 0) await git.remove({ fs, dir: workspace.root, filepath: path });
     else await git.add({ fs, dir: workspace.root, filepath: path });
   }
-  const sha = await git.commit({ fs, dir: workspace.root, message, author: { name: "Yaver", email: "yaver@localhost" } });
+  const sha = await git.commit({ fs, dir: workspace.root, message, author: { name: "AwakePC", email: "yaver@localhost" } });
   await saveLocalWorkspace({ ...workspace, baseCommit: sha, dirty: false, updatedAt: Date.now() });
   return sha;
 }
@@ -356,13 +356,13 @@ async function callModel(provider: LlmProvider, model: string, messages: any[]):
 export async function runLocalPrompt(prompt: string, workspace: LocalWorkspace): Promise<LocalTaskResult> {
   const provider = await getLocalProvider();
   const model = await getLocalModel();
-  const messages: any[] = [{ role: "system", content: `You are Yaver Local, a device-local coding assistant. Work only through the tools provided.
+  const messages: any[] = [{ role: "system", content: `You are AwakePC Local, a device-local coding assistant. Work only through the tools provided.
 
 You CAN: read/search/write files in this workspace; inspect Git status and changed files; run the deterministic static preflight; create a local Git commit when explicitly asked.
 
 You CANNOT: run shell commands; run npm, npx, yarn, pnpm, bun, pip, ruby, gradle, xcodebuild, pod, fastlane, or any package manager; start servers; install dependencies; use Docker; access a simulator/emulator/device; compile, test, lint, typecheck, build iOS/Android/web/native apps; browse; deploy; push Git; create pull requests; or execute OpenCode/Codex.
 
-For an iOS, Android, TV, or dependency/test/build request, make safe source edits if appropriate, then clearly say: "Not executed — device-local Yaver has no shell or native build runtime." State the exact command or CI job the user should run later, but never claim it ran or infer a pass/fail result. Do not invent tool output, files, dependencies, commit SHAs, test results, screenshots, or external state. Prefer a small reviewable diff. Before a destructive or broad edit, explain the intended change and ask for confirmation.` }, { role: "user", content: prompt }];
+For an iOS, Android, TV, or dependency/test/build request, make safe source edits if appropriate, then clearly say: "Not executed — device-local AwakePC has no shell or native build runtime." State the exact command or CI job the user should run later, but never claim it ran or infer a pass/fail result. Do not invent tool output, files, dependencies, commit SHAs, test results, screenshots, or external state. Prefer a small reviewable diff. Before a destructive or broad edit, explain the intended change and ask for confirmation.` }, { role: "user", content: prompt }];
   const changed = new Set<string>();
   for (let turn = 0; turn < 8; turn++) {
     const message = await callModel(provider, model, messages);

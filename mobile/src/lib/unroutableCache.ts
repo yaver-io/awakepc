@@ -36,7 +36,7 @@
 const DEFAULT_TTL_MS = 5 * 60 * 1000; // 5 minutes
 
 /**
- * Tunnel-dependent legs (Tailscale / Yaver Mesh) expire much faster, and can be
+ * Tunnel-dependent legs (Tailscale / AwakePC Mesh) expire much faster, and can be
  * dropped outright by forgetTunnelLegs().
  *
  * THE BUG THIS FIXES (2026-07-20). The header above promises this cache will

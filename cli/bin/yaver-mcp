@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// yaver-mcp — one-shot entry point that launches the Yaver MCP stdio
+// yaver-mcp — one-shot entry point that launches the AwakePC MCP stdio
 // server. Equivalent to running `yaver mcp`, but exposed as its own
 // bin so MCP clients + the MCP Registry can invoke it as
 //

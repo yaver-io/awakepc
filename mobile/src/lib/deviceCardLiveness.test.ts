@@ -5,13 +5,13 @@ const down = describeDeviceCardPing({ reachable: false, elapsedMs: 3012, errorCo
 assert.equal(down.ok, false);
 assert.match(down.headline, /^Not live · no response after 3\.0s$/);
 assert.match(down.guidance, /powered on/);
-assert.match(down.guidance, /Yaver is running/);
+assert.match(down.guidance, /AwakePC is running/);
 
 const live = describeDeviceCardPing({ reachable: true, path: "relay", elapsedMs: 87 });
 assert.deepEqual(live, {
   ok: true,
   headline: "Live · relay · 87ms",
-  guidance: "The agent answered. Connecting to Yaver…",
+  guidance: "The agent answered. Connecting to AwakePC…",
 });
 
 const missingRelayAuth = describeDeviceCardPing({

@@ -2,7 +2,6 @@ import { v } from "convex/values";
 import { mutation, query, internalMutation, internalQuery, QueryCtx, MutationCtx } from "./_generated/server";
 import { Id } from "./_generated/dataModel";
 import { internal } from "./_generated/api";
-import { deleteInfraGrantArtifactsForUser } from "./access";
 import { deleteBoxSharesForUser } from "./boxes";
 import { isOwner } from "./ownerAllowlist";
 import { mayJoinByEmail, providerProvesEmail } from "./ownership";
@@ -16,15 +15,6 @@ import {
 } from "./email";
 import { base32Decode, matchingTOTPStep } from "./totp";
 import * as ed from "@noble/ed25519";
-import {
-  dogfoodActionAllowed,
-  dogfoodControlActionMessage,
-  dogfoodControlOnboardingSeenAt,
-  dogfoodInstallationAuthorized,
-  dogfoodTesterAssigned,
-  dogfoodTesterBinding,
-  normalizeDogfoodTesterEmail,
-} from "./dogfoodEnrollmentPolicy";
 
 ed.etc.sha512Async = async (...messages: Uint8Array[]) => {
   const joined = ed.etc.concatBytes(...messages);
@@ -253,7 +243,7 @@ function scheduleSecurityEmail(
 ) {
   if (!to) return;
   void ctx.scheduler.runAfter(0, internal.email.send, {
-    from: "Yaver Security <kivanc@yaver.io>",
+    from: "AwakePC Security <kivanc@yaver.io>",
     to,
     subject,
     html,
@@ -401,17 +391,7 @@ async function mergeUserInto(
     targetValue: Id<"users"> | string;
   }> = [
     { table: "passkeys", index: "by_userId", field: "userId", sourceValue: sourceUserId, targetValue: targetUserId },
-    { table: "subscriptions", index: "by_user", field: "userId", sourceValue: sourceUserId, targetValue: targetUserId },
-    { table: "managedRelays", index: "by_user", field: "userId", sourceValue: sourceUserId, targetValue: targetUserId },
-    { table: "cloudMachines", index: "by_user", field: "userId", sourceValue: sourceUserId, targetValue: targetUserId },
-    { table: "sdkTokens", index: "by_userId", field: "userId", sourceValue: sourceUserId, targetValue: targetUserId },
     { table: "securityEvents", index: "by_userId", field: "userId", sourceValue: sourceUserId, targetValue: targetUserId },
-    { table: "userProjects", index: "by_user", field: "userId", sourceValue: sourceUserId, targetValue: targetUserId },
-    { table: "userServices", index: "by_user", field: "userId", sourceValue: sourceUserId, targetValue: targetUserId },
-    { table: "userDeployments", index: "by_user", field: "userId", sourceValue: sourceUserId, targetValue: targetUserId },
-    { table: "userActivity", index: "by_user", field: "userId", sourceValue: sourceUserId, targetValue: targetUserId },
-    { table: "runnerUsage", index: "by_userId", field: "userId", sourceValue: sourceUser.userId, targetValue: targetUser.userId },
-    { table: "dailyTaskCounts", index: "by_userId_date", field: "userId", sourceValue: sourceUser.userId, targetValue: targetUser.userId },
   ];
   for (const { table, index, field, sourceValue, targetValue } of singleOwnerTables) {
     const rows = await ctx.db
@@ -462,56 +442,13 @@ async function mergeUserInto(
     }
   }
 
-  // Removed account-sharing tombstones still need reassignment during an
-  // account merge so historical rows do not become orphaned.
-  const legacyDelegationTables: Array<{ table: any; hostIndex: string; guestIndex: string }> = [
-    { table: "guestInvitations", hostIndex: "by_hostUserId", guestIndex: "" },
-    { table: "guestAccess", hostIndex: "by_hostUserId", guestIndex: "by_guestUserId" },
-    { table: "guestUsage", hostIndex: "by_host_guest_date", guestIndex: "" },
-    { table: "infraAccessGrants", hostIndex: "by_hostUserId", guestIndex: "by_guestUserId" },
-    { table: "infraAccessGrantDevices", hostIndex: "by_hostUserId", guestIndex: "by_guestUserId" },
-    { table: "infraAccessGrantMachines", hostIndex: "by_hostUserId", guestIndex: "by_guestUserId" },
-    { table: "hostShareInvites", hostIndex: "by_hostUserId", guestIndex: "by_guestUserId" },
-    { table: "hostShareSessions", hostIndex: "by_host_status", guestIndex: "by_guest_status" },
-  ];
-  for (const { table, hostIndex, guestIndex } of legacyDelegationTables) {
-    if (hostIndex) {
-      const rows = await ctx.db
-        .query(table as any)
-        .withIndex(hostIndex as any, (q: any) => q.eq("hostUserId", sourceUserId))
-        .collect();
-      for (const row of rows as any[]) {
-        await ctx.db.patch(row._id, { hostUserId: targetUserId } as any);
-      }
-    }
-    if (guestIndex) {
-      const rows = await ctx.db
-        .query(table as any)
-        .withIndex(guestIndex as any, (q: any) => q.eq("guestUserId", sourceUserId))
-        .collect();
-      for (const row of rows as any[]) {
-        await ctx.db.patch(row._id, { guestUserId: targetUserId } as any);
-      }
-    }
-  }
-
-  // Yaver Box sharing. A share with myself would be pointless, so it goes.
+  // AwakePC Box sharing. A share with myself would be pointless, so it goes.
   for (const row of await ctx.db.query("boxShares").withIndex("by_owner", (q) => q.eq("ownerUserId", sourceUserId)).collect()) {
     await ctx.db.patch(row._id, { ownerUserId: targetUserId });
   }
   for (const row of await ctx.db.query("boxShares").withIndex("by_guest", (q) => q.eq("guestUserId", sourceUserId)).collect()) {
     if (row.ownerUserId === targetUserId || row.ownerUserId === sourceUserId) await ctx.db.delete(row._id);
     else await ctx.db.patch(row._id, { guestUserId: targetUserId });
-  }
-
-  // guestInvitations also stores guestUserId optionally.
-  const invitedAsGuest = await ctx.db
-    .query("guestInvitations")
-    .collect();
-  for (const row of invitedAsGuest) {
-    if (row.guestUserId === sourceUserId) {
-      await ctx.db.patch(row._id, { guestUserId: targetUserId });
-    }
   }
 
   // Ephemeral tables — clear source-owned rows rather than reassign.
@@ -648,38 +585,6 @@ export async function validateSessionInternal(
   if (!user) return null;
 
   return { user, sessionId: session._id, scope: session.scope ?? "full" };
-}
-
-/**
- * Resolve a live SDK credential, including the online Dogfood-installation
- * binding. Keep every backend consumer on this helper: reading sdkTokens
- * directly would make a revoked installation valid on whichever route forgot
- * to repeat the device-status check.
- */
-export async function validateSdkTokenRowInternal(
-  ctx: QueryCtx | MutationCtx,
-  tokenHash: string,
-) {
-  const sdkToken = await ctx.db
-    .query("sdkTokens")
-    .withIndex("by_tokenHash", (q) => q.eq("tokenHash", tokenHash))
-    .unique();
-  if (!sdkToken || sdkToken.expiresAt < Date.now() || sdkToken.delegatedGuestUserId) return null;
-
-  if (sdkToken.dogfoodInstallationId) {
-    const installation = await ctx.db
-      .query("dogfoodInstallations")
-      .withIndex("by_app_installation", (q) => q
-        .eq("appId", sdkToken.dogfoodAppId ?? "")
-        .eq("installationId", sdkToken.dogfoodInstallationId!))
-      .unique();
-    if (!installation || installation.status !== "active") return null;
-    if (installation.userId !== sdkToken.userId) return null;
-    if (installation.sessionVersion !== sdkToken.dogfoodSessionVersion) return null;
-  }
-
-  if (sdkToken.replacedAt && Date.now() - sdkToken.replacedAt > 5 * 60 * 1000) return null;
-  return sdkToken;
 }
 
 // ── Mutations ────────────────────────────────────────────────────────
@@ -849,9 +754,9 @@ export const createOrUpdateUser = internalMutation({
     await ensureAuthIdentity(ctx, userDocId, args.provider, args.providerId, email);
 
     await ctx.scheduler.runAfter(0, internal.email.send, {
-      from: "Kivanc from Yaver <kivanc@yaver.io>",
+      from: "Kivanc from AwakePC <kivanc@yaver.io>",
       to: email,
-      subject: "Welcome to Yaver",
+      subject: "Welcome to AwakePC",
       html: welcomeHtml(args.fullName || email),
       replyTo: "kivanc@yaver.io",
     });
@@ -1080,7 +985,7 @@ export const unlinkAuthIdentity = mutation({
  * Manual account-merge: the currently signed-in user starts an intent. A
  * separate session (the SOURCE account) approves it by calling
  * completeAccountMerge with the same mergeToken. This lets a user who
- * accidentally created two Yaver accounts fold one into the other without
+ * accidentally created two AwakePC accounts fold one into the other without
  * going through an OAuth provider collision.
  */
 export const createAccountMergeIntent = mutation({
@@ -1134,7 +1039,7 @@ export const createAccountMergeIntent = mutation({
       scheduleSecurityEmail(
         ctx,
         result.user.email,
-        "Yaver account-merge request started",
+        "AwakePC account-merge request started",
         mergeStartedHtml(result.user.fullName || "", result.user.email),
       );
     }
@@ -1225,7 +1130,7 @@ export const completeAccountMerge = mutation({
       scheduleSecurityEmail(
         ctx,
         target.email,
-        "Yaver accounts merged",
+        "AwakePC accounts merged",
         accountsMergedHtml(target.fullName || "", sourceEmailSnapshot, target.email),
       );
     }
@@ -1235,7 +1140,7 @@ export const completeAccountMerge = mutation({
       scheduleSecurityEmail(
         ctx,
         sourceEmailSnapshot,
-        "Your Yaver account was merged",
+        "Your AwakePC account was merged",
         accountsMergedHtml(sourceNameSnapshot, sourceEmailSnapshot, target.email),
       );
     }
@@ -1574,9 +1479,9 @@ export const createEmailUser = internalMutation({
 
     // Send welcome email
     await ctx.scheduler.runAfter(0, internal.email.send, {
-      from: "Kivanc from Yaver <kivanc@yaver.io>",
+      from: "Kivanc from AwakePC <kivanc@yaver.io>",
       to: args.email,
-      subject: "Welcome to Yaver",
+      subject: "Welcome to AwakePC",
       html: welcomeHtml(args.fullName || args.email),
       replyTo: "kivanc@yaver.io",
     });
@@ -1679,9 +1584,9 @@ async function scheduleEmailVerification(
   }
 
   await ctx.scheduler.runAfter(0, internal.email.send, {
-    from: "Yaver <kivanc@yaver.io>",
+    from: "AwakePC <kivanc@yaver.io>",
     to: normalized,
-    subject: "Verify your email for Yaver",
+    subject: "Verify your email for AwakePC",
     html: verifyEmailHtml(fullName || normalized, token),
     replyTo: "kivanc@yaver.io",
   });
@@ -1889,746 +1794,9 @@ export const deleteAccount = mutation({
     }
 
     await deleteBoxSharesForUser(ctx, userId);
-    await deleteInfraGrantArtifactsForUser(ctx, userId);
 
     // Delete the user
     await ctx.db.delete(userId);
-  },
-});
-
-// ── SDK Tokens ──────────────────────────────────────────────────────
-
-/** Default scopes for SDK tokens — feedback-related only, no task execution. */
-const DEFAULT_SDK_SCOPES = ["feedback", "blackbox", "voice", "builds"];
-const DOGFOOD_DEFAULT_SCOPES = ["feedback", "blackbox"];
-const DOGFOOD_ALLOWED_SCOPES = new Set(["feedback", "blackbox", "voice", "builds", "spatial", "browser-shortcut"]);
-const DOGFOOD_CHALLENGE_MS = 10 * 60 * 1000;
-
-function dogfoodBytes(value: string): Uint8Array {
-  const binary = atob(value);
-  return Uint8Array.from(binary, (character) => character.charCodeAt(0));
-}
-
-async function verifyDogfoodSignature(publicKey: string, signature: string, message: string): Promise<boolean> {
-  try {
-    return await ed.verifyAsync(dogfoodBytes(signature), new TextEncoder().encode(message), dogfoodBytes(publicKey));
-  } catch {
-    return false;
-  }
-}
-
-function dogfoodEnrollmentMessage(appId: string, installationId: string, challenge: string): string {
-  return `yaver-dogfood-enroll-v1\n${appId}\n${installationId}\n${challenge}`;
-}
-
-function dogfoodSessionMessage(appId: string, installationId: string, challenge: string): string {
-  return `yaver-dogfood-session-v1\n${appId}\n${installationId}\n${challenge}`;
-}
-
-/**
- * Create an SDK token for the Feedback SDK.
- * Requires a valid CLI session token. The SDK token is independent —
- * CLI reauth does not invalidate it.
- */
-export const createSdkToken = mutation({
-  args: {
-    tokenHash: v.string(),
-    sessionTokenHash: v.string(),
-    label: v.optional(v.string()),
-    scopes: v.optional(v.array(v.string())),
-    allowedCIDRs: v.optional(v.array(v.string())),
-    allowedProjects: v.optional(v.array(v.string())),
-    expiresInMs: v.optional(v.number()), // custom expiry (default 1 year)
-  },
-  handler: async (ctx, args) => {
-    const session = await validateSessionInternal(ctx, args.sessionTokenHash);
-    if (!session) throw new Error("Unauthorized");
-    if (session.scope && session.scope !== "full") throw new Error("Full session required");
-
-    const existing = await ctx.db
-      .query("sdkTokens")
-      .withIndex("by_tokenHash", (q) => q.eq("tokenHash", args.tokenHash))
-      .unique();
-    if (existing) throw new Error("SDK token already exists");
-
-    const expiresIn = args.expiresInMs ?? 365 * 24 * 60 * 60 * 1000;
-    const expiresAt = Date.now() + expiresIn;
-    await ctx.db.insert("sdkTokens", {
-      tokenHash: args.tokenHash,
-      userId: session.user._id,
-      label: args.label,
-      scopes: args.scopes ?? DEFAULT_SDK_SCOPES,
-      allowedCIDRs: args.allowedCIDRs,
-      allowedProjects: args.allowedProjects,
-      expiresAt,
-      createdAt: Date.now(),
-    });
-    return { expiresAt };
-  },
-});
-
-/**
- * Validate an SDK token. Returns user info, scopes, and allowedCIDRs.
- * Handles rotation grace period: a replaced token is valid for 5 minutes.
- */
-export const validateSdkToken = query({
-  args: {
-    tokenHash: v.string(),
-  },
-  handler: async (ctx, args) => {
-    const sdkToken = await validateSdkTokenRowInternal(ctx, args.tokenHash);
-    if (!sdkToken) return null;
-
-    const user = await ctx.db.get(sdkToken.userId);
-    if (!user) return null;
-
-    return {
-      userId: user.userId,
-      email: user.email,
-      fullName: user.fullName,
-      provider: user.provider,
-      scopes: sdkToken.scopes ?? DEFAULT_SDK_SCOPES,
-      allowedCIDRs: sdkToken.allowedCIDRs ?? [],
-      sourceSurface: sdkToken.sourceSurface,
-      targetDeviceId: sdkToken.targetDeviceId,
-      allowedProjects: sdkToken.allowedProjects ?? [],
-      dogfoodAppId: sdkToken.dogfoodAppId,
-      dogfoodInstallationId: sdkToken.dogfoodInstallationId,
-    };
-  },
-});
-
-/**
- * Rotate an SDK token: create a new one, mark old as replaced (5min grace).
- * Called with the current SDK token hash (for auth) and a new token hash.
- */
-export const rotateSdkToken = mutation({
-  args: {
-    currentTokenHash: v.string(),
-    newTokenHash: v.string(),
-  },
-  handler: async (ctx, args) => {
-    const current = await ctx.db
-      .query("sdkTokens")
-      .withIndex("by_tokenHash", (q) => q.eq("tokenHash", args.currentTokenHash))
-      .unique();
-    if (!current) throw new Error("Invalid token");
-    if (current.expiresAt < Date.now()) throw new Error("Token expired");
-    if (current.replacedAt) throw new Error("Token already rotated");
-    if (current.delegatedGuestUserId) throw new Error("Legacy delegated SDK tokens are invalid; create an owner SDK token");
-    if (current.dogfoodInstallationId) {
-      throw new Error("Dogfood session tokens cannot be rotated; exchange a fresh device session");
-    }
-
-    // Create new token inheriting scopes and allowedCIDRs
-    const expiresAt = Date.now() + 365 * 24 * 60 * 60 * 1000;
-    await ctx.db.insert("sdkTokens", {
-      tokenHash: args.newTokenHash,
-      userId: current.userId,
-      label: current.label,
-      scopes: current.scopes,
-      allowedCIDRs: current.allowedCIDRs,
-      sourceSurface: current.sourceSurface,
-      targetDeviceId: current.targetDeviceId,
-      allowedProjects: current.allowedProjects,
-      expiresAt,
-      createdAt: Date.now(),
-    });
-
-    // Mark old token as replaced (5min grace period)
-    await ctx.db.patch(current._id, {
-      replacedBy: args.newTokenHash,
-      replacedAt: Date.now(),
-    });
-
-    return { expiresAt };
-  },
-});
-
-/**
- * List all SDK tokens for the authenticated user.
- */
-export const listSdkTokens = query({
-  args: {
-    sessionTokenHash: v.string(),
-  },
-  handler: async (ctx, args) => {
-    const session = await validateSessionInternal(ctx, args.sessionTokenHash);
-    if (!session) return [];
-
-    const tokens = await ctx.db
-      .query("sdkTokens")
-      .withIndex("by_userId", (q) => q.eq("userId", session.user._id))
-      .collect();
-
-    return tokens.map((t) => ({
-      label: t.label,
-      scopes: t.scopes,
-      allowedCIDRs: t.allowedCIDRs,
-      createdAt: t.createdAt,
-      expiresAt: t.expiresAt,
-      expired: t.expiresAt < Date.now(),
-      rotated: !!t.replacedAt,
-    }));
-  },
-});
-
-/**
- * Revoke (delete) an SDK token.
- */
-export const revokeSdkToken = mutation({
-  args: {
-    sessionTokenHash: v.string(),
-    sdkTokenHash: v.string(),
-  },
-  handler: async (ctx, args) => {
-    const session = await validateSessionInternal(ctx, args.sessionTokenHash);
-    if (!session) throw new Error("Unauthorized");
-
-    const sdkToken = await ctx.db
-      .query("sdkTokens")
-      .withIndex("by_tokenHash", (q) => q.eq("tokenHash", args.sdkTokenHash))
-      .unique();
-
-    if (!sdkToken) return;
-    if (sdkToken.userId !== session.user._id) {
-      throw new Error("Unauthorized");
-    }
-    await ctx.db.delete(sdkToken._id);
-  },
-});
-
-// ── Third-party Dogfood enrollment ──────────────────────────────────
-
-async function dogfoodAssignmentsForTester(ctx: any, appId: string, tester: any) {
-  const email = normalizeDogfoodTesterEmail(tester.email || "");
-  const byEmail = email
-    ? await ctx.db.query("dogfoodAppTesters").withIndex("by_app_email", (q: any) => q.eq("appId", appId).eq("testerEmail", email)).collect()
-    : [];
-  const byUser = await ctx.db.query("dogfoodAppTesters").withIndex("by_tester", (q: any) => q.eq("testerUserId", tester._id)).collect();
-  const rows = [...byEmail, ...byUser.filter((row: any) => row.appId === appId)];
-  return rows.filter((row, index) => rows.findIndex((candidate) => candidate._id === row._id) === index);
-}
-
-async function dogfoodTesterCanUseApp(ctx: any, app: any, tester: any) {
-  const assignments = await dogfoodAssignmentsForTester(ctx, app.appId, tester);
-  return {
-    assignments,
-    allowed: dogfoodTesterAssigned({
-      appOwnerUserId: String(app.userId),
-      sessionUserId: String(tester._id),
-      sessionEmail: tester.email || "",
-      assignments: assignments.map((row: any) => ({
-        status: row.status,
-        testerEmail: row.testerEmail,
-        testerUserId: row.testerUserId ? String(row.testerUserId) : undefined,
-      })),
-    }),
-  };
-}
-
-export const registerDogfoodControlDevice = mutation({
-  args: {
-    sessionTokenHash: v.string(), deviceId: v.string(), publicKey: v.string(),
-    platform: v.string(), label: v.optional(v.string()), signedAt: v.number(), signature: v.string(),
-  },
-  handler: async (ctx, args) => {
-    const session = await validateSessionInternal(ctx, args.sessionTokenHash);
-    if (!session || (session.scope && session.scope !== "full")) throw new Error("Unauthorized");
-    if (!/^[a-zA-Z0-9_-]{16,128}$/.test(args.deviceId)) throw new Error("Invalid control device id");
-    if (dogfoodBytes(args.publicKey).length !== 32) throw new Error("Invalid Ed25519 public key");
-    if (Math.abs(Date.now() - args.signedAt) > DOGFOOD_CHALLENGE_MS) throw new Error("Control device proof expired");
-    const proofMessage = `yaver-dogfood-control-v1\n${args.deviceId}\n${args.publicKey}\n${args.signedAt}`;
-    if (!(await verifyDogfoodSignature(args.publicKey, args.signature, proofMessage))) throw new Error("Invalid control device proof");
-    const rows = await ctx.db.query("dogfoodControlDevices")
-      .withIndex("by_user_device", (q) => q.eq("userId", session.user._id).eq("deviceId", args.deviceId)).collect();
-    const active = rows.find((row) => row.status === "active");
-    if (active?.publicKey === args.publicKey) return { id: active._id, generation: active.generation, status: "active" };
-    const now = Date.now();
-    for (const row of rows) {
-      if (row.status === "active") await ctx.db.patch(row._id, { status: "superseded", supersededAt: now, updatedAt: now });
-    }
-    const generation = Math.max(0, ...rows.map((row) => row.generation)) + 1;
-    const id = await ctx.db.insert("dogfoodControlDevices", {
-      userId: session.user._id, deviceId: args.deviceId, publicKey: args.publicKey,
-      platform: args.platform.slice(0, 32), label: args.label?.trim().slice(0, 80),
-      generation, status: "active", createdAt: now, updatedAt: now,
-    });
-    return { id, generation, status: "active" };
-  },
-});
-
-export const listDogfoodControlDevices = query({
-  args: { sessionTokenHash: v.string() },
-  handler: async (ctx, args) => {
-    const session = await validateSessionInternal(ctx, args.sessionTokenHash);
-    if (!session || (session.scope && session.scope !== "full")) return [];
-    return await ctx.db.query("dogfoodControlDevices").withIndex("by_user", (q) => q.eq("userId", session.user._id)).collect();
-  },
-});
-
-export const upsertDogfoodApp = mutation({
-  args: {
-    sessionTokenHash: v.string(),
-    appId: v.string(),
-    label: v.string(),
-    projectSlug: v.optional(v.string()),
-    targetDeviceId: v.optional(v.string()),
-    activationUrl: v.optional(v.string()),
-    allowedScopes: v.optional(v.array(v.string())),
-    enabled: v.optional(v.boolean()),
-  },
-  handler: async (ctx, args) => {
-    const session = await validateSessionInternal(ctx, args.sessionTokenHash);
-    if (!session || (session.scope && session.scope !== "full")) throw new Error("Unauthorized");
-    const appId = args.appId.trim();
-    const label = args.label.trim();
-    if (!/^[a-zA-Z0-9][a-zA-Z0-9._-]{2,127}$/.test(appId)) throw new Error("Invalid appId");
-    const expectedActivationUrl = `yaver-dogfood-${appId.toLowerCase().replace(/[^a-z0-9.-]/g, "-")}://activate`;
-    if (args.activationUrl && args.activationUrl.trim() !== expectedActivationUrl) {
-      throw new Error(`activationUrl must be ${expectedActivationUrl}`);
-    }
-    if (!label || label.length > 80) throw new Error("Invalid label");
-    const requestedScopes = args.allowedScopes ?? DOGFOOD_DEFAULT_SCOPES;
-    const scopes = requestedScopes
-      .map((scope) => scope.trim())
-      .filter((scope, index, all) => DOGFOOD_ALLOWED_SCOPES.has(scope) && all.indexOf(scope) === index);
-    if (scopes.length === 0) throw new Error("At least one valid scope is required");
-    const existing = await ctx.db.query("dogfoodApps")
-      .withIndex("by_user_app", (q) => q.eq("userId", session.user._id).eq("appId", appId)).unique();
-    const now = Date.now();
-    const values = {
-      label,
-      projectSlug: args.projectSlug !== undefined
-        ? args.projectSlug.trim() || undefined
-        : existing?.projectSlug,
-      targetDeviceId: args.targetDeviceId !== undefined
-        ? args.targetDeviceId.trim() || undefined
-        : existing?.targetDeviceId,
-      activationUrl: expectedActivationUrl,
-      allowedScopes: args.allowedScopes === undefined && existing ? existing.allowedScopes : scopes,
-      enabled: args.enabled ?? existing?.enabled ?? true,
-      updatedAt: now,
-    };
-    if (existing) {
-      await ctx.db.patch(existing._id, values);
-      return { id: existing._id, appId, ...values };
-    }
-    // appId is the public tenant routing identifier. Refuse an ambiguous
-    // duplicate rather than enrolling a tester into the wrong owner account.
-    const claimed = await ctx.db.query("dogfoodApps").withIndex("by_app", (q) => q.eq("appId", appId)).first();
-    if (claimed) throw new Error("appId is already registered");
-    const id = await ctx.db.insert("dogfoodApps", { userId: session.user._id, appId, createdAt: now, ...values });
-    return { id, appId, ...values };
-  },
-});
-
-export const listDogfoodApps = query({
-  args: { sessionTokenHash: v.string() },
-  handler: async (ctx, args) => {
-    const session = await validateSessionInternal(ctx, args.sessionTokenHash);
-    if (!session || (session.scope && session.scope !== "full")) return [];
-    return await ctx.db.query("dogfoodApps").withIndex("by_user", (q) => q.eq("userId", session.user._id)).collect();
-  },
-});
-
-export const listDogfoodAppTesters = query({
-  args: { sessionTokenHash: v.string(), appId: v.optional(v.string()) },
-  handler: async (ctx, args) => {
-    const session = await validateSessionInternal(ctx, args.sessionTokenHash);
-    if (!session || (session.scope && session.scope !== "full")) return [];
-    const rows = args.appId
-      ? await ctx.db.query("dogfoodAppTesters").withIndex("by_owner_app", (q) => q.eq("ownerUserId", session.user._id).eq("appId", args.appId!)).collect()
-      : await ctx.db.query("dogfoodAppTesters").withIndex("by_owner", (q) => q.eq("ownerUserId", session.user._id)).collect();
-    return await Promise.all(rows.map(async (row) => {
-      const tester = row.testerUserId ? await ctx.db.get(row.testerUserId) : null;
-      return {
-        ...row,
-        tester: tester ? { name: tester.fullName, email: tester.email } : { email: row.testerEmail },
-      };
-    }));
-  },
-});
-
-export const setDogfoodAppTester = mutation({
-  args: {
-    sessionTokenHash: v.string(), appId: v.string(), testerEmail: v.string(), enabled: v.boolean(),
-  },
-  handler: async (ctx, args) => {
-    const session = await validateSessionInternal(ctx, args.sessionTokenHash);
-    if (!session || (session.scope && session.scope !== "full")) throw new Error("Unauthorized");
-    const appId = args.appId.trim();
-    const app = await ctx.db.query("dogfoodApps")
-      .withIndex("by_user_app", (q) => q.eq("userId", session.user._id).eq("appId", appId)).unique();
-    if (!app) throw new Error("Dogfood app not found");
-    const testerEmail = normalizeDogfoodTesterEmail(args.testerEmail);
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(testerEmail) || testerEmail.length > 254) throw new Error("Valid tester email required");
-    const tester = await ctx.db.query("users").withIndex("by_email", (q) => q.eq("email", testerEmail)).first();
-    const existing = await ctx.db.query("dogfoodAppTesters")
-      .withIndex("by_app_email", (q) => q.eq("appId", appId).eq("testerEmail", testerEmail)).first();
-    const now = Date.now();
-    if (args.enabled) {
-      // Once an email assignment has resolved to an account id, restoring it
-      // must not silently rebind it to a later account that happens to own the
-      // same email. The owner can create a fresh assignment only after the old
-      // identity is deliberately removed through a future audited workflow.
-      const boundTesterUserId = dogfoodTesterBinding(
-        existing?.testerUserId ? String(existing.testerUserId) : undefined,
-        tester?._id ? String(tester._id) : undefined,
-      );
-      const values = {
-        testerUserId: boundTesterUserId ? boundTesterUserId as Id<"users"> : undefined,
-        status: "active" as const,
-        updatedAt: now,
-      };
-      if (existing) {
-        if (existing.ownerUserId !== session.user._id) throw new Error("Tester assignment belongs to another app owner");
-        await ctx.db.patch(existing._id, values);
-        return { id: existing._id, appId, testerEmail, ...values };
-      }
-      const id = await ctx.db.insert("dogfoodAppTesters", {
-        ownerUserId: session.user._id, appId, testerEmail, ...values, createdAt: now,
-      });
-      return { id, appId, testerEmail, ...values };
-    }
-    if (!existing || existing.ownerUserId !== session.user._id) throw new Error("Tester assignment not found");
-    await ctx.db.patch(existing._id, { status: "revoked", updatedAt: now });
-    const testerUserId = existing.testerUserId ?? tester?._id;
-    let revokedInstallations = 0;
-    if (testerUserId) {
-      const installations = await ctx.db.query("dogfoodInstallations")
-        .withIndex("by_user_app", (q) => q.eq("userId", session.user._id).eq("appId", appId)).collect();
-      for (const installation of installations) {
-        if (installation.testerUserId !== testerUserId) continue;
-        if (installation.status === "pending") {
-          await ctx.db.patch(installation._id, { status: "cancelled", revokedAt: now, updatedAt: now });
-          revokedInstallations += 1;
-        } else if (installation.status === "active") {
-          await ctx.db.patch(installation._id, { status: "revoked", revokedAt: now, updatedAt: now });
-          revokedInstallations += 1;
-        }
-      }
-    }
-    return { id: existing._id, appId, testerEmail, status: "revoked", revokedInstallations };
-  },
-});
-
-export const listDogfoodCatalog = query({
-  args: { sessionTokenHash: v.string() },
-  handler: async (ctx, args) => {
-    const session = await validateSessionInternal(ctx, args.sessionTokenHash);
-    if (!session || (session.scope && session.scope !== "full")) return [];
-    const owned = await ctx.db.query("dogfoodApps").withIndex("by_user", (q) => q.eq("userId", session.user._id)).collect();
-    const assignedByUser = await ctx.db.query("dogfoodAppTesters").withIndex("by_tester", (q) => q.eq("testerUserId", session.user._id)).collect();
-    const email = normalizeDogfoodTesterEmail(session.user.email || "");
-    const assignedByEmail = email
-      ? await ctx.db.query("dogfoodAppTesters").withIndex("by_email", (q) => q.eq("testerEmail", email)).collect()
-      : [];
-    const appIds = new Set([
-      ...owned.map((row) => row.appId),
-      ...assignedByUser.filter((row) => row.status === "active").map((row) => row.appId),
-      ...assignedByEmail.filter((row) => row.status === "active" && (!row.testerUserId || row.testerUserId === session.user._id)).map((row) => row.appId),
-    ]);
-    const rows = await Promise.all([...appIds].map((appId) => ctx.db.query("dogfoodApps").withIndex("by_app", (q) => q.eq("appId", appId)).unique()));
-    return rows.filter((row) => !!row?.enabled && !!row.activationUrl).map((row) => ({
-      appId: row!.appId,
-      label: row!.label,
-      activationUrl: row!.activationUrl!,
-    }));
-  },
-});
-
-/** App + tester + installation ACL for third-party SDK presentation. A valid
- * Yaver login is intentionally insufficient: the same full account must have
- * enrolled this exact active phone key for this enabled app. App ownership is
- * returned for management UI but does not replace phone enrollment. */
-export const getDogfoodAppAccess = query({
-  args: { sessionTokenHash: v.string(), appId: v.string(), installationId: v.optional(v.string()) },
-  handler: async (ctx, args) => {
-    const session = await validateSessionInternal(ctx, args.sessionTokenHash);
-    if (!session || (session.scope && session.scope !== "full")) {
-      return { authenticated: false, ownerAuthorized: false, installationAuthorized: false };
-    }
-    const app = await ctx.db.query("dogfoodApps")
-      .withIndex("by_app", (q) => q.eq("appId", args.appId.trim()))
-      .unique();
-    const installation = args.installationId
-      ? await ctx.db.query("dogfoodInstallations")
-          .withIndex("by_app_installation", (q) => q.eq("appId", args.appId.trim()).eq("installationId", args.installationId!))
-          .unique()
-      : null;
-    const testerAccess = app
-      ? await dogfoodTesterCanUseApp(ctx, app, session.user)
-      : { allowed: false, assignments: [] };
-    const installationAuthorized = !!app && dogfoodInstallationAuthorized({
-      appEnabled: app.enabled,
-      appOwnerUserId: String(app.userId),
-      sessionUserId: String(session.user._id),
-      installationStatus: installation?.status,
-      testerUserId: installation?.testerUserId ? String(installation.testerUserId) : undefined,
-      testerAssigned: testerAccess.allowed,
-    });
-    return {
-      authenticated: true,
-      ownerAuthorized: !!app?.enabled && app.userId === session.user._id,
-      accountAuthorized: !!app?.enabled && testerAccess.allowed,
-      installationAuthorized,
-      label: app?.label,
-      controlPresentation: installation?.testerUserId === session.user._id
-        ? installation.controlPresentation
-        : undefined,
-      gestureSupported: installation?.testerUserId === session.user._id
-        ? installation.gestureSupported
-        : undefined,
-      gestureCapabilityReason: installation?.testerUserId === session.user._id
-        ? installation.gestureCapabilityReason
-        : undefined,
-      controlOnboardingSeen: installation?.testerUserId === session.user._id
-        ? !!installation.controlOnboardingSeenAt
-        : false,
-    };
-  },
-});
-
-/** Persist presentation/capability against this exact tester installation.
- * Capability is advisory inventory for Settings; ACL decisions never read it. */
-export const setDogfoodControlPreference = mutation({
-  args: {
-    sessionTokenHash: v.string(),
-    appId: v.string(),
-    installationId: v.string(),
-    presentation: v.union(v.literal("auto"), v.literal("minimized-y")),
-    gestureSupported: v.boolean(),
-    gestureCapabilityReason: v.string(),
-    gesturePlatform: v.string(),
-    controlOnboardingSeen: v.optional(v.boolean()),
-  },
-  handler: async (ctx, args) => {
-    const session = await validateSessionInternal(ctx, args.sessionTokenHash);
-    if (!session || (session.scope && session.scope !== "full")) throw new Error("Unauthorized");
-    const row = await ctx.db.query("dogfoodInstallations")
-      .withIndex("by_app_installation", (q) => q.eq("appId", args.appId.trim()).eq("installationId", args.installationId.trim()))
-      .unique();
-    if (!row || row.testerUserId !== session.user._id) throw new Error("Installation not found");
-    if (row.status !== "active") throw new Error(`Installation is ${row.status}`);
-    const now = Date.now();
-    await ctx.db.patch(row._id, {
-      controlPresentation: args.presentation,
-      gestureSupported: args.gestureSupported,
-      gestureCapabilityReason: args.gestureCapabilityReason.trim().slice(0, 80),
-      gesturePlatform: args.gesturePlatform.trim().slice(0, 32),
-      gestureCheckedAt: now,
-      controlOnboardingSeenAt: dogfoodControlOnboardingSeenAt(
-        row.controlOnboardingSeenAt,
-        args.controlOnboardingSeen === true,
-        now,
-      ),
-      updatedAt: now,
-    });
-    return { ok: true, presentation: args.presentation };
-  },
-});
-
-export const startDogfoodEnrollment = mutation({
-  args: {
-    sessionTokenHash: v.string(),
-    appId: v.string(), installationId: v.string(), registrationSlot: v.string(),
-    publicKey: v.string(), platform: v.string(), label: v.optional(v.string()),
-  },
-  handler: async (ctx, args) => {
-    const tester = await validateSessionInternal(ctx, args.sessionTokenHash);
-    if (!tester || (tester.scope && tester.scope !== "full")) throw new Error("A full Yaver account is required");
-    const app = await ctx.db.query("dogfoodApps").withIndex("by_app", (q) => q.eq("appId", args.appId)).unique();
-    if (!app || !app.enabled) throw new Error("Dogfood is not enabled for this app");
-    const testerAccess = await dogfoodTesterCanUseApp(ctx, app, tester.user);
-    if (!testerAccess.allowed) throw new Error("The app owner has not enabled Dogfood for this Yaver account");
-    for (const assignment of testerAccess.assignments) {
-      if (assignment.status === "active" && !assignment.testerUserId) {
-        await ctx.db.patch(assignment._id, { testerUserId: tester.user._id, updatedAt: Date.now() });
-      }
-    }
-    if (!/^[a-zA-Z0-9_-]{16,128}$/.test(args.installationId)) throw new Error("Invalid installationId");
-    if (!/^[a-zA-Z0-9_-]{16,128}$/.test(args.registrationSlot)) throw new Error("Invalid registrationSlot");
-    if (dogfoodBytes(args.publicKey).length !== 32) throw new Error("Invalid Ed25519 public key");
-    const existing = await ctx.db.query("dogfoodInstallations")
-      .withIndex("by_app_installation", (q) => q.eq("appId", args.appId).eq("installationId", args.installationId)).unique();
-    const now = Date.now();
-    const challenge = randomHex(32);
-    if (existing) {
-      if (existing.publicKey !== args.publicKey || existing.registrationSlot !== args.registrationSlot) {
-        throw new Error("Installation identity conflict; re-register with a new installationId");
-      }
-      if (existing.testerUserId && existing.testerUserId !== tester.user._id) {
-        throw new Error("This installation is registered to another Yaver account; re-register it");
-      }
-      if (!existing.testerUserId) await ctx.db.patch(existing._id, { testerUserId: tester.user._id, updatedAt: Date.now() });
-      if (existing.status === "active") return { status: "active", installationId: existing.installationId };
-      if (existing.status !== "pending") throw new Error(`Installation is ${existing.status}; re-register with a new installationId`);
-      await ctx.db.patch(existing._id, { proofChallenge: challenge, proofChallengeExpiresAt: now + DOGFOOD_CHALLENGE_MS, updatedAt: now });
-      return { status: "pending", installationId: existing.installationId, challenge };
-    }
-    await ctx.db.insert("dogfoodInstallations", {
-      userId: app.userId, testerUserId: tester.user._id, appId: args.appId, installationId: args.installationId,
-      registrationSlot: args.registrationSlot, publicKey: args.publicKey,
-      platform: args.platform.slice(0, 32), label: args.label?.trim().slice(0, 80),
-      status: "pending", proofChallenge: challenge,
-      proofChallengeExpiresAt: now + DOGFOOD_CHALLENGE_MS,
-      sessionVersion: 0, createdAt: now, updatedAt: now,
-    });
-    return { status: "pending", installationId: args.installationId, challenge };
-  },
-});
-
-export const proveDogfoodEnrollment = mutation({
-  args: { appId: v.string(), installationId: v.string(), signature: v.string() },
-  handler: async (ctx, args) => {
-    const row = await ctx.db.query("dogfoodInstallations")
-      .withIndex("by_app_installation", (q) => q.eq("appId", args.appId).eq("installationId", args.installationId)).unique();
-    if (!row || row.status !== "pending") throw new Error("Pending installation not found");
-    if (row.proofChallengeExpiresAt < Date.now()) throw new Error("Enrollment challenge expired");
-    const valid = await verifyDogfoodSignature(row.publicKey, args.signature,
-      dogfoodEnrollmentMessage(row.appId, row.installationId, row.proofChallenge));
-    if (!valid) throw new Error("Invalid installation proof");
-    const now = Date.now();
-    await ctx.db.patch(row._id, { proofVerifiedAt: now, updatedAt: now });
-    return { status: "pending", proofVerified: true };
-  },
-});
-
-export const dogfoodInstallationStatus = query({
-  args: { appId: v.string(), installationId: v.string() },
-  handler: async (ctx, args) => {
-    const row = await ctx.db.query("dogfoodInstallations")
-      .withIndex("by_app_installation", (q) => q.eq("appId", args.appId).eq("installationId", args.installationId)).unique();
-    if (!row) return null;
-    return { status: row.status, proofVerified: !!row.proofVerifiedAt, approvedAt: row.approvedAt };
-  },
-});
-
-export const listDogfoodInstallations = query({
-  args: { sessionTokenHash: v.string(), appId: v.optional(v.string()) },
-  handler: async (ctx, args) => {
-    const session = await validateSessionInternal(ctx, args.sessionTokenHash);
-    if (!session || (session.scope && session.scope !== "full")) return [];
-    const rows = args.appId
-      ? await ctx.db.query("dogfoodInstallations").withIndex("by_user_app", (q) => q.eq("userId", session.user._id).eq("appId", args.appId!)).collect()
-      : await ctx.db.query("dogfoodInstallations").withIndex("by_user", (q) => q.eq("userId", session.user._id)).collect();
-    return await Promise.all(rows.map(async ({ proofChallenge: _proof, sessionChallenge: _session, ...row }) => {
-      const tester = row.testerUserId ? await ctx.db.get(row.testerUserId) : null;
-      return {
-        ...row,
-        tester: tester ? { name: tester.fullName, email: tester.email } : undefined,
-      };
-    }));
-  },
-});
-
-export const setDogfoodInstallationStatus = mutation({
-  args: {
-    sessionTokenHash: v.string(), installationDocId: v.id("dogfoodInstallations"),
-    action: v.union(v.literal("approve"), v.literal("cancel"), v.literal("revoke")),
-    controlDeviceId: v.optional(v.string()), signedAt: v.optional(v.number()), signature: v.optional(v.string()),
-  },
-  handler: async (ctx, args) => {
-    const session = await validateSessionInternal(ctx, args.sessionTokenHash);
-    if (!session || (session.scope && session.scope !== "full")) throw new Error("Unauthorized");
-    const row = await ctx.db.get(args.installationDocId);
-    if (!row || row.userId !== session.user._id) throw new Error("Installation not found");
-    const now = Date.now();
-    let controlDeviceId: string | undefined;
-    if (args.controlDeviceId || args.signedAt || args.signature) {
-      if (!args.controlDeviceId || !args.signedAt || !args.signature) throw new Error("Complete control device proof is required");
-      if (Math.abs(now - args.signedAt) > DOGFOOD_CHALLENGE_MS) throw new Error("Control device action proof expired");
-      const devices = await ctx.db.query("dogfoodControlDevices")
-        .withIndex("by_user_device", (q) => q.eq("userId", session.user._id).eq("deviceId", args.controlDeviceId!)).collect();
-      const device = devices.find((candidate) => candidate.status === "active");
-      if (!device) throw new Error("Register this Yaver device before approving Dogfood installations");
-      const message = dogfoodControlActionMessage({
-        deviceId: args.controlDeviceId,
-        installationDocId: String(args.installationDocId),
-        action: args.action,
-        signedAt: args.signedAt,
-      });
-      if (!(await verifyDogfoodSignature(device.publicKey, args.signature, message))) throw new Error("Invalid control device action proof");
-      controlDeviceId = device.deviceId;
-    }
-    if (args.action === "approve") {
-      if (!dogfoodActionAllowed(row.status, "approve", !!row.proofVerifiedAt)) throw new Error("A verified pending installation is required");
-      const app = await ctx.db.query("dogfoodApps").withIndex("by_app", (q) => q.eq("appId", row.appId)).unique();
-      const tester = row.testerUserId ? await ctx.db.get(row.testerUserId) : null;
-      if (!app || !tester || !(await dogfoodTesterCanUseApp(ctx, app, tester)).allowed) {
-        throw new Error("Enable this tester for the app before approving the installation");
-      }
-      const prior = await ctx.db.query("dogfoodInstallations")
-        .withIndex("by_user_app_slot", (q) => q.eq("userId", row.userId).eq("appId", row.appId).eq("registrationSlot", row.registrationSlot)).collect();
-      for (const candidate of prior) {
-        if (candidate._id !== row._id && candidate.status === "active") {
-          await ctx.db.patch(candidate._id, { status: "superseded", supersededBy: row.installationId, revokedAt: now, updatedAt: now });
-        }
-      }
-      await ctx.db.patch(row._id, { status: "active", approvedAt: now, approvedByControlDeviceId: controlDeviceId, updatedAt: now });
-      return { status: "active", superseded: prior.filter((item) => item._id !== row._id && item.status === "active").length };
-    }
-    if (args.action === "cancel") {
-      if (!dogfoodActionAllowed(row.status, "cancel", !!row.proofVerifiedAt)) throw new Error("Only pending enrollment can be cancelled");
-      await ctx.db.patch(row._id, { status: "cancelled", revokedAt: now, revokedByControlDeviceId: controlDeviceId, updatedAt: now });
-      return { status: "cancelled" };
-    }
-    if (row.status === "revoked" || row.status === "superseded") return { status: row.status };
-    if (!dogfoodActionAllowed(row.status, "revoke", !!row.proofVerifiedAt)) throw new Error("Only an active installation can be revoked");
-    await ctx.db.patch(row._id, { status: "revoked", revokedAt: now, revokedByControlDeviceId: controlDeviceId, updatedAt: now });
-    return { status: "revoked" };
-  },
-});
-
-export const startDogfoodSessionChallenge = mutation({
-  args: { appId: v.string(), installationId: v.string() },
-  handler: async (ctx, args) => {
-    const row = await ctx.db.query("dogfoodInstallations")
-      .withIndex("by_app_installation", (q) => q.eq("appId", args.appId).eq("installationId", args.installationId)).unique();
-    if (!row || row.status !== "active") throw new Error("Installation is not active");
-    const app = await ctx.db.query("dogfoodApps").withIndex("by_app", (q) => q.eq("appId", row.appId)).unique();
-    const tester = row.testerUserId ? await ctx.db.get(row.testerUserId) : null;
-    if (!app || !app.enabled || !tester || !(await dogfoodTesterCanUseApp(ctx, app, tester)).allowed) {
-      throw new Error("Dogfood access is no longer enabled for this account");
-    }
-    const challenge = randomHex(32);
-    await ctx.db.patch(row._id, { sessionChallenge: challenge, sessionChallengeExpiresAt: Date.now() + DOGFOOD_CHALLENGE_MS });
-    return { challenge };
-  },
-});
-
-export const activateDogfoodSession = mutation({
-  args: { appId: v.string(), installationId: v.string(), signature: v.string(), tokenHash: v.string() },
-  handler: async (ctx, args) => {
-    const row = await ctx.db.query("dogfoodInstallations")
-      .withIndex("by_app_installation", (q) => q.eq("appId", args.appId).eq("installationId", args.installationId)).unique();
-    if (!row || row.status !== "active" || !row.sessionChallenge || !row.sessionChallengeExpiresAt) throw new Error("Session challenge required");
-    if (row.sessionChallengeExpiresAt < Date.now()) throw new Error("Session challenge expired");
-    const valid = await verifyDogfoodSignature(row.publicKey, args.signature,
-      dogfoodSessionMessage(row.appId, row.installationId, row.sessionChallenge));
-    if (!valid) throw new Error("Invalid installation proof");
-    const app = await ctx.db.query("dogfoodApps").withIndex("by_user_app", (q) => q.eq("userId", row.userId).eq("appId", row.appId)).unique();
-    if (!app || !app.enabled) throw new Error("Dogfood is disabled for this app");
-    const tester = row.testerUserId ? await ctx.db.get(row.testerUserId) : null;
-    if (!tester || !(await dogfoodTesterCanUseApp(ctx, app, tester)).allowed) {
-      throw new Error("Dogfood access is no longer enabled for this account");
-    }
-    const now = Date.now();
-    const sessionVersion = row.sessionVersion + 1;
-    const expiresAt = now + 24 * 60 * 60 * 1000;
-    await ctx.db.insert("sdkTokens", {
-      tokenHash: args.tokenHash, userId: row.userId, label: `${app.label} · ${row.label || row.platform}`,
-      scopes: app.allowedScopes, sourceSurface: "dogfood-installation",
-      targetDeviceId: app.targetDeviceId, allowedProjects: app.projectSlug ? [app.projectSlug] : [],
-      dogfoodAppId: row.appId, dogfoodInstallationId: row.installationId,
-      dogfoodSessionVersion: sessionVersion, expiresAt, createdAt: now,
-    });
-    await ctx.db.patch(row._id, {
-      sessionVersion, sessionChallenge: undefined, sessionChallengeExpiresAt: undefined,
-      lastSeenAt: now, updatedAt: now,
-    });
-    return { expiresAt, scopes: app.allowedScopes, projectSlug: app.projectSlug, targetDeviceId: app.targetDeviceId };
   },
 });
 
@@ -2639,7 +1807,7 @@ export const activateDogfoodSession = mutation({
  */
 export const reportSecurityEvent = mutation({
   args: {
-    tokenHash: v.string(), // for auth — can be session or SDK token
+    tokenHash: v.string(), // session token
     eventType: v.string(),
     details: v.string(),   // JSON blob
   },
@@ -2649,12 +1817,6 @@ export const reportSecurityEvent = mutation({
     const session = await validateSessionInternal(ctx, args.tokenHash);
     if (session) {
       userId = session.user._id;
-    } else {
-      // Try SDK token
-      const sdkToken = await validateSdkTokenRowInternal(ctx, args.tokenHash);
-      if (sdkToken) {
-        userId = sdkToken.userId;
-      }
     }
     if (!userId) throw new Error("Unauthorized");
 

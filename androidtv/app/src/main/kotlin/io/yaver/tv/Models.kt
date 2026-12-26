@@ -49,7 +49,7 @@ data class BoxTarget(
     data class Endpoint(val url: String, val relay: Boolean)
 
     /** Ordered /ops endpoints to try: direct first, relay second.
-     *  Direct-first / relay-fallback is Yaver's documented connection strategy. */
+     *  Direct-first / relay-fallback is AwakePC's documented connection strategy. */
     val opsEndpoints: List<Endpoint>
         get() = requestEndpoints("/ops")
 

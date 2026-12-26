@@ -84,14 +84,14 @@ export function YaverAgentTasksHint({
           onPress={onOpenSettings}
           hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
           accessibilityRole="button"
-          accessibilityLabel="Open Yaver Agent settings"
+          accessibilityLabel="Open AwakePC Agent settings"
         >
           <Ionicons name="settings-outline" size={18} color={c.warn} />
         </Pressable>
       </View>
 
       <Text style={[styles.sub, { color: c.textPrimary }]}>
-        Yaver Agent runs control-plane tasks (auth, status, primary
+        AwakePC Agent runs control-plane tasks (auth, status, primary
         management) without needing a connected machine. Configure a
         provider in Settings, then tap a suggestion below to start.
       </Text>

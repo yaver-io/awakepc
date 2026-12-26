@@ -1,4 +1,4 @@
-// YaverMeshVpnService.kt — Yaver Mesh on-device WireGuard tunnel (Android).
+// YaverMeshVpnService.kt — AwakePC Mesh on-device WireGuard tunnel (Android).
 //
 // REFERENCE IMPLEMENTATION. NOT yet wired into the Android build — see
 // docs/mesh-mobile-tunnel.md for the gradle dependency, manifest entries, and
@@ -67,11 +67,11 @@ class YaverMeshVpnService : VpnService() {
         val nm = getSystemService(NotificationManager::class.java)
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
             nm.createNotificationChannel(
-                NotificationChannel(CHANNEL_ID, "Yaver Mesh", NotificationManager.IMPORTANCE_LOW)
+                NotificationChannel(CHANNEL_ID, "AwakePC Mesh", NotificationManager.IMPORTANCE_LOW)
             )
         }
         return Notification.Builder(this, CHANNEL_ID)
-            .setContentTitle("Yaver Mesh")
+            .setContentTitle("AwakePC Mesh")
             .setContentText("Connected to your mesh")
             .setSmallIcon(applicationInfo.icon)
             .setOngoing(true)

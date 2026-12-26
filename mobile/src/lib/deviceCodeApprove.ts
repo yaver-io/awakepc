@@ -68,7 +68,7 @@ export async function fetchDeviceCodeInfoResult(
     );
     if (res.status === 404 || res.status === 410) return { kind: "not_found" };
     if (!res.ok) {
-      return { kind: "unreachable", message: `Yaver could not verify the TV (${res.status}). Try again.` };
+      return { kind: "unreachable", message: `AwakePC could not verify the TV (${res.status}). Try again.` };
     }
     return { kind: "found", info: (await res.json()) as DeviceCodeInfo };
   } catch (err: any) {
@@ -76,7 +76,7 @@ export async function fetchDeviceCodeInfoResult(
       kind: "unreachable",
       message: err?.name === "AbortError"
         ? "TV verification timed out. Check your connection and try again."
-        : "Couldn't reach Yaver to verify this TV. Check your connection and try again.",
+        : "Couldn't reach AwakePC to verify this TV. Check your connection and try again.",
     };
   }
 }
@@ -150,6 +150,6 @@ export async function approveDeviceCode(userCode: string, token: string): Promis
         error: "The approval request timed out. Check your connection and try again.",
       };
     }
-    return { ok: false, error: "Couldn't reach Yaver to approve the machine. Check your connection." };
+    return { ok: false, error: "Couldn't reach AwakePC to approve the machine. Check your connection." };
   }
 }

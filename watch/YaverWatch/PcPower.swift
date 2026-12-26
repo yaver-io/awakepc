@@ -1,4 +1,4 @@
-// PcPower.swift — the PC behind the Yaver box, on the wrist (box product,
+// PcPower.swift — the PC behind the AwakePC box, on the wrist (box product,
 // 25.12.2026): is the PC on, turn it on, restart it. No picture.
 //
 // Same box route and answers as the phone (mobile/app/pc-rescue.tsx) and the

@@ -78,7 +78,7 @@ def lines(box, locked, now, net):
         return {"title": "Locked", "rows": [("Nobody can see or", WHITE), ("control the PC.", WHITE),
                                             ("Hold the button for", GREY), ("2 seconds to unlock.", GREY)]}
     if not box.owned():
-        return {"title": box.name(), "rows": [("Open the Yaver app", WHITE), ("and choose this name.", WHITE)]}
+        return {"title": box.name(), "rows": [("Open the AwakePC app", WHITE), ("and choose this name.", WHITE)]}
     agent = read_json(box.agent_dir / "box-screen.json")
     fresh = now - float(agent.get("at") or 0) < OLD
     pc = {"on": ("PC is on", GREEN), "off": ("PC is off or asleep", GREY)}.get(agent.get("pc") if fresh else "", ("PC: not known", GREY))

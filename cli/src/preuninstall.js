@@ -12,7 +12,7 @@
 //      YAVER_SKIP_PREUNINSTALL_WIPE=1 if a user wants `npm uninstall +
 //      reinstall` without losing their device row.
 //
-//   2. `yaver mcp unregister` — removes the Yaver MCP server entry
+//   2. `yaver mcp unregister` — removes the AwakePC MCP server entry
 //      from Claude Code / Codex / opencode configs (yaver's three
 //      first-class runners).
 //

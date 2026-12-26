@@ -1,4 +1,4 @@
-// Settings for the standalone Yaver Wear OS app.
+// Settings for the standalone AwakePC Wear OS app.
 //
 // This is a SELF-CONTAINED Gradle build that lives OUTSIDE mobile/android on
 // purpose: Wear OS is plain Jetpack Compose (no React Native), and a `:wear`

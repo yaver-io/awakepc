@@ -1,4 +1,4 @@
-// withMeshTunnel.js — Expo config plugin that wires the on-device Yaver Mesh
+// withMeshTunnel.js — Expo config plugin that wires the on-device AwakePC Mesh
 // tunnel (Phase 7) into the native projects that `expo prebuild --clean`
 // regenerates. See docs/mesh-mobile-tunnel.md.
 //

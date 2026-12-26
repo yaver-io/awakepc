@@ -98,7 +98,7 @@ export default function BrowserShortcutExportModal({
     return {
       phase: 'blocked', activeStep: 'connection', progress: 0,
       code: 'BROWSER_SHORTCUT_BOX_OFFLINE', message: 'This project’s machine is not connected.',
-      remedy: 'Reconnect or wake it. Yaver will not start a build while it is offline.',
+      remedy: 'Reconnect or wake it. AwakePC will not start a build while it is offline.',
     };
   }, [connected, snapshot]);
 
@@ -182,7 +182,7 @@ export default function BrowserShortcutExportModal({
             }}
             editable={!busy}
             accessibilityLabel="Custom browser shortcut HTTPS origin"
-            placeholder="Automatic isolated Yaver URL"
+            placeholder="Automatic isolated AwakePC URL"
             placeholderTextColor={c.textMuted}
             keyboardType="url"
             autoCapitalize="none"
@@ -190,14 +190,14 @@ export default function BrowserShortcutExportModal({
             style={{ color: c.textPrimary, borderColor: c.border, backgroundColor: c.bg, borderWidth: 1, borderRadius: 10, padding: 11, fontSize: 12, opacity: busy ? 0.6 : 1 }}
           />
           <Text style={{ color: c.textMuted, fontSize: 10, lineHeight: 15 }}>
-            Blank uses a stable per-app HTTPS hostname through the connected Yaver relay. IP addresses and auth tokens are never installed in the shortcut.
+            Blank uses a stable per-app HTTPS hostname through the connected AwakePC relay. IP addresses and auth tokens are never installed in the shortcut.
           </Text>
 
           {['swift', 'kotlin'].includes(String(project.framework || '').toLowerCase()) ? (
             <View style={{ borderRadius: 11, borderWidth: 1, borderColor: c.border, backgroundColor: c.bg, padding: 11, gap: 4 }}>
               <Text style={{ color: c.textPrimary, fontSize: 12, fontWeight: '700' }}>Native app stays native</Text>
               <Text style={{ color: c.textMuted, fontSize: 10, lineHeight: 15 }}>
-                The Home Screen icon opens a full-screen viewer. Yaver builds and launches the Swift app in an iOS Simulator or the Kotlin app in an Android emulator, then carries only pixels and touch input over WebRTC.
+                The Home Screen icon opens a full-screen viewer. AwakePC builds and launches the Swift app in an iOS Simulator or the Kotlin app in an Android emulator, then carries only pixels and touch input over WebRTC.
               </Text>
             </View>
           ) : null}

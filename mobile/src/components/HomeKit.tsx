@@ -1,4 +1,4 @@
-// The few building blocks of the Yaver Box app. Big text, big buttons, one main action per screen.
+// The few building blocks of the AwakePC Box app. Big text, big buttons, one main action per screen.
 import React from "react";
 import { ActivityIndicator, Pressable, ScrollView, StyleSheet, Text, TextInput, View, type TextInputProps } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
@@ -86,7 +86,7 @@ export function Line({ title, text, end, onPress }: { title: string; text?: stri
 export function BoxPicture({ light = "#c9cad0" }: { light?: string }) {
   const c = useColors();
   return (
-    <View accessible accessibilityLabel="Yaver Box" style={[s.picture, { backgroundColor: c.bgCard }]}>
+    <View accessible accessibilityLabel="AwakePC Box" style={[s.picture, { backgroundColor: c.bgCard }]}>
       <View style={s.box}><View style={[s.ring, { borderColor: light }]} /></View>
     </View>
   );

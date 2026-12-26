@@ -59,7 +59,7 @@ export async function createMicrophoneRecording(
     liveRecordings.set(recording, staysActiveInBackground);
     if (!staysActiveInBackground && AppState.currentState !== "active") {
       await discardMicrophoneRecording(recording);
-      throw new Error("Recording cancelled because Yaver left the foreground.");
+      throw new Error("Recording cancelled because AwakePC left the foreground.");
     }
     return recording;
   } catch (error) {

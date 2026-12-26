@@ -570,7 +570,7 @@ function DeviceCard({
           headline: `Not live · connection check failed`,
           guidance: error instanceof Error
             ? error.message
-            : "Make sure the machine is powered on and Yaver is running, then ping again.",
+            : "Make sure the machine is powered on and AwakePC is running, then ping again.",
         },
       });
       return;
@@ -580,8 +580,8 @@ function DeviceCard({
     // A successful operation-level ping should continue the user's original
     // intent without demanding a second tap. If the agent answers in
     // bootstrap/expired-auth mode, repair ownership first; otherwise enter
-    // the normal Yaver connect ladder immediately. Keep a recovery failure
-    // distinct from a ping failure: the agent was live even if Yaver auth was
+    // the normal AwakePC connect ladder immediately. Keep a recovery failure
+    // distinct from a ping failure: the agent was live even if AwakePC auth was
     // not repaired.
     try {
       if (probe.bootstrap || probe.authExpired) {
@@ -593,10 +593,10 @@ function DeviceCard({
         pinging: false,
         outcome: {
           ok: false,
-          headline: "Live agent · Yaver connection failed",
+          headline: "Live agent · AwakePC connection failed",
           guidance: error instanceof Error
             ? error.message
-            : "The agent answered, but the Yaver session did not connect. Open Details for recovery.",
+            : "The agent answered, but the AwakePC session did not connect. Open Details for recovery.",
         },
       });
     }
@@ -621,20 +621,20 @@ function DeviceCard({
   });
   useEffect(() => {
     if (!pingState.outcome?.ok) return;
-    if (isActive && connectionStatus === "connected" && pingState.outcome.guidance !== "Connected to Yaver.") {
+    if (isActive && connectionStatus === "connected" && pingState.outcome.guidance !== "Connected to AwakePC.") {
       setPingState((current) => current.outcome?.ok
-        ? { ...current, outcome: { ...current.outcome, guidance: "Connected to Yaver." } }
+        ? { ...current, outcome: { ...current.outcome, guidance: "Connected to AwakePC." } }
         : current);
       return;
     }
-    if (isStale && pingState.outcome.headline !== "Live agent · Yaver connection failed") {
+    if (isStale && pingState.outcome.headline !== "Live agent · AwakePC connection failed") {
       setPingState((current) => current.outcome?.ok
         ? {
             ...current,
             outcome: {
               ok: false,
-              headline: "Live agent · Yaver connection failed",
-              guidance: "The agent answered, but the Yaver session did not connect. Open Details for recovery.",
+              headline: "Live agent · AwakePC connection failed",
+              guidance: "The agent answered, but the AwakePC session did not connect. Open Details for recovery.",
             },
           }
         : current);
@@ -793,7 +793,7 @@ function DeviceCard({
           {lifecycleState === "bootstrap" || lifecycleState === "yaver-auth-expired" || lifecycleState === "ready-to-connect" || lifecycleState === "offline" || isActive ? (
             <Text style={[styles.deviceMeta, { color: c.textSecondary, marginTop: 4 }]}>
               {lifecycleState === "bootstrap"
-                ? "Machine is up in bootstrap mode. Reclaim Yaver from this phone."
+                ? "Machine is up in bootstrap mode. Reclaim AwakePC from this phone."
                 : lifecycleState === "yaver-auth-expired"
                   ? "Machine is up, but the agent session expired."
                   : lifecycleState === "ready-to-connect"
@@ -819,7 +819,7 @@ function DeviceCard({
           ) : null}
           {agentVersion || projectSummary ? (
             <Text style={[styles.deviceMeta, { color: c.textSecondary, marginTop: 4 }]}>
-              {[agentVersion ? `Yaver v${agentVersion}` : "", projectSummary ? `${projectCount} project${projectCount === 1 ? "" : "s"}` : ""].filter(Boolean).join(" · ")}
+              {[agentVersion ? `AwakePC v${agentVersion}` : "", projectSummary ? `${projectCount} project${projectCount === 1 ? "" : "s"}` : ""].filter(Boolean).join(" · ")}
             </Text>
           ) : null}
         </View>
@@ -1013,7 +1013,7 @@ function SetupInstructions() {
     <ScrollView contentContainerStyle={styles.setupContainer}>
       <Text style={[styles.emptyTitle, { color: c.textPrimary }]}>Set Up Your Desktop</Text>
       <Text style={[styles.emptySubtitle, { color: c.textSecondary }]}>
-        Install the Yaver agent on your dev machine, then pull to refresh.
+        Install the AwakePC agent on your dev machine, then pull to refresh.
       </Text>
 
       <View style={styles.platformTabs}>
@@ -1049,7 +1049,7 @@ function SetupInstructions() {
 
           <Text style={[styles.stepLabel, { color: c.textSecondary }]}>Supported Windows path</Text>
           <Text style={[styles.stepHint, { color: c.textMuted }]}>
-            Run Yaver inside WSL2, then sign in from the browser that opens on Windows.
+            Run AwakePC inside WSL2, then sign in from the browser that opens on Windows.
           </Text>
 
           <Text style={[styles.stepLabel, { color: c.textSecondary }]}>2. Sign in & start</Text>
@@ -1128,7 +1128,7 @@ export default function DevicesScreen() {
   // DeviceContext fires router.push("/(tabs)/devices?openDetails=...")
   // when the active device hits auth-expired and the silent recovery
   // loop fails — that drops the user directly on the per-card
-  // DeviceDetailsModal scrolled to the Recover Yaver Auth button so
+  // DeviceDetailsModal scrolled to the Recover AwakePC Auth button so
   // they can run the manual recovery without hunting through the UI.
   const params = useLocalSearchParams<{ openDetails?: string; focus?: string }>();
   const openDetailsId = typeof params.openDetails === "string" ? params.openDetails : "";
@@ -1257,7 +1257,7 @@ export default function DevicesScreen() {
   const handleAdoptBootstrap = useCallback(
     async (dev: DiscoveredDevice) => {
       if (!token) {
-        Alert.alert("Not signed in", "Sign into the Yaver app first, then try again.");
+        Alert.alert("Not signed in", "Sign into the AwakePC app first, then try again.");
         return;
       }
       if (!dev.bootstrapPasskey) {
@@ -1608,13 +1608,13 @@ export default function DevicesScreen() {
               authExpired={activeDevice?.id === item.id && connectionStatus === "connected" && agentAuthExpired}
               forceDetailsOpen={openDetailsId === item.id}
               onLongPress={() => {
-                const actionLabel = item.hosting === "yaver-hosted" ? "Manage cloud box" : "Remove from Yaver";
+                const actionLabel = item.hosting === "yaver-hosted" ? "Manage cloud box" : "Remove from AwakePC";
                 const isConnectedHere = connectedSet.has(item.id);
                 const message = item.hosting === "yaver-hosted"
                   ? "This is a legacy hosted resource. Manage or cancel it from Billing on the web so its provider resources are removed too."
                   : isConnectedHere
-                    ? "Disconnect, or remove this device from every Yaver surface? Remove also asks the connected agent to uninstall its local Yaver service and data. Your repositories and operating system are not touched. Pair it again after repair to recreate it."
-                    : "Remove this device from every Yaver surface? It is offline, so Yaver will revoke its sessions and keep a hidden tombstone. Pair it again after repair to recreate it.";
+                    ? "Disconnect, or remove this device from every AwakePC surface? Remove also asks the connected agent to uninstall its local AwakePC service and data. Your repositories and operating system are not touched. Pair it again after repair to recreate it."
+                    : "Remove this device from every AwakePC surface? It is offline, so AwakePC will revoke its sessions and keep a hidden tombstone. Pair it again after repair to recreate it.";
                 const isThisPrimary = primaryDeviceId === item.id;
                 const isThisSecondary = secondaryDeviceId === item.id;
                 const primaryAction = isThisPrimary
@@ -1665,11 +1665,11 @@ export default function DevicesScreen() {
                 try {
                   const result = await recoverDeviceAuth(item);
                   if (result?.ok && result.mode === "device-code") {
-                    Alert.alert("Continue In Browser", "Finish sign-in in your phone browser. Yaver already opened the authorization page.");
+                    Alert.alert("Continue In Browser", "Finish sign-in in your phone browser. AwakePC already opened the authorization page.");
                     return;
                   }
                   if (result?.ok) {
-                    Alert.alert("Recovered", `${item.name} is signing back into Yaver now.`);
+                    Alert.alert("Recovered", `${item.name} is signing back into AwakePC now.`);
                     return;
                   }
                   if (result?.rateLimited) {

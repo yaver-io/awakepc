@@ -79,7 +79,7 @@ export async function clearYaverAgentLocalConfig(): Promise<void> {
 
 /** The system prompt is intentionally tight: define identity, scope,
  *  forbid coding tasks, forbid leaking secrets. Provider-agnostic. */
-export const YAVER_AGENT_SYSTEM_PROMPT = `You are Yaver Agent, an assistant embedded in the Yaver mobile app for control-plane tasks only.
+export const YAVER_AGENT_SYSTEM_PROMPT = `You are AwakePC Agent, an assistant embedded in the AwakePC mobile app for control-plane tasks only.
 
 In scope:
 - Yaver-level device authentication (sign in, headless re-auth, primary management)
@@ -205,7 +205,7 @@ export async function runYaverAgent(opts: RunYaverAgentOptions): Promise<YaverAg
   const cfg = opts.config ?? (await loadYaverAgentLocalConfig());
   if (!cfg) {
     throw new Error(
-      "Yaver Agent is not configured yet — open Settings → Yaver Agent and save a provider + API key.",
+      "AwakePC Agent is not configured yet — open Settings → AwakePC Agent and save a provider + API key.",
     );
   }
   if (cfg.provider === "anthropic") {
@@ -572,7 +572,7 @@ export async function pingYaverAgent(
   try {
     const config = cfg ?? (await loadYaverAgentLocalConfig());
     if (!config) {
-      return { ok: false, error: "Yaver Agent is not configured yet.", latencyMs: 0 };
+      return { ok: false, error: "AwakePC Agent is not configured yet.", latencyMs: 0 };
     }
     const f = fetchImpl ?? fetch;
     if (config.provider === "anthropic") {

@@ -95,7 +95,7 @@ console.log("ok runner failure auth plumbing");
 
 // ── Real provider failure shapes (researched 2026-08-02) ───────────────────
 // Every string below is a shape Claude Code / OpenCode actually emit. The
-// point of each case is the SAME: none of these is a broken Yaver credential,
+// point of each case is the SAME: none of these is a broken AwakePC credential,
 // so none may route the user into a sign-in flow that cannot fix them.
 
 const billing = diagnoseRunnerFailure({
@@ -128,7 +128,7 @@ const providerKey = diagnoseRunnerFailure({
 });
 assert.equal(providerKey?.kind, "provider-key",
   "a missing provider key is its own fault, not runner auth");
-assert.equal(/separate from yaver sign-in/i.test(providerKey?.remedy || ""), true,
+assert.equal(/separate from AwakePC sign-in/i.test(providerKey?.remedy || ""), true,
   "…and the remedy says which credential it means");
 
 assert.equal(diagnoseRunnerFailure({

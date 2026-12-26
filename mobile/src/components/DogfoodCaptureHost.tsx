@@ -72,7 +72,7 @@ export function DogfoodCaptureHost() {
       if (!result.send) return; // staged for batch
 
       if (result.mode === "vibe" && !vibeAvailable) {
-        await updateDogfoodItem(item.id, { status: "failed", error: "No connected box with the Yaver source." });
+        await updateDogfoodItem(item.id, { status: "failed", error: "No connected box with the AwakePC source." });
         Alert.alert("Can't vibe yet", "Set the repo dir in Dogfood settings and connect a box, or switch to PR mode.");
         return;
       }

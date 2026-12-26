@@ -1,9 +1,9 @@
 "use strict";
 
 /**
- * Yaver GUI — main process.
+ * AwakePC GUI — main process.
  *
- * A hardened desktop shell around the Yaver web dashboard. Design rules from
+ * A hardened desktop shell around the AwakePC web dashboard. Design rules from
  * docs/audits/webui-chat-vibing-gui-2026-08-12.md:
  *
  *  1. The GUI is a shell, not a fork — it loads the dashboard-owned Studio
@@ -48,18 +48,20 @@ const {
 
 // The development runtime's bundle is named Electron.app. Override its
 // application-facing name before ready so Dock/taskbar hover, the application
-// menu, dialogs and crash UI say Yaver. Packaged builds also pin productName in
+// menu, dialogs and crash UI say AwakePC. Packaged builds also pin productName in
 // both builder configurations, but keeping this here prevents the generic
 // runtime name from leaking back into local/dev launches.
-app.setName("Yaver");
+app.setName("AwakePC");
+// The app was called Yaver. Its settings and sign-in stay in the folder they were always in.
+app.setPath("userData", path.join(app.getPath("appData"), "Yaver"));
 
-// "My PCs" opens the web page /pcs: every PC with a Yaver Box, each with its
+// "My PCs" opens the web page /pcs: every PC with an AwakePC Box, each with its
 // live screen. It used to open the Studio tab of the old dashboard.
-const PCS_PRODUCTION_URL = "https://yaver.io/pcs";
+const PCS_PRODUCTION_URL = "https://awakepc.com/pcs";
 const DEV_SERVER_URL = "http://localhost:3000";
 const DEV_PCS_URL = `${DEV_SERVER_URL}/pcs`;
 // Only for the tray's "Find a problem", which still lives in the old dashboard.
-const DASHBOARD_PRODUCTION_URL = "https://yaver.io/dashboard";
+const DASHBOARD_PRODUCTION_URL = "https://awakepc.com/dashboard";
 // The sandboxed Mac App Store package is client-only. The Microsoft Store
 // package is a full-trust packaged desktop app and includes the native Windows
 // agent, so it supports client-only use, local-agent use, and both together.
@@ -85,7 +87,7 @@ if (masJitlessWorkaround) {
 
 // Chromium's secure-storage backend uses the macOS login keychain. An
 // unpackaged Electron binary has Electron's development identity, not the
-// stable signed Yaver identity, so repeated automated launches can trigger an
+// stable signed AwakePC identity, so repeated automated launches can trigger an
 // OS keychain prompt that no headless driver can answer. Keep production on
 // the OS-protected store; only unpackaged automation gets Chromium's mock
 // keychain and an isolated profile. Packaged builds cannot opt into this path.
@@ -122,7 +124,7 @@ const guiFailureFixture = (process.env.GUI_FAILURE_FIXTURE || "").trim();
 let agentManager = null;
 let agentStatus = storeClientOnly ? "client-only" : "starting";
 let agentStatusDetail = storeClientOnly
-  ? `${storeName} app: shows the PCs that have a Yaver box`
+  ? `${storeName} app: shows the PCs that have an AwakePC box`
   : null;
 let keepAwakeBlockerId = null;
 let updateTimer = null;
@@ -289,16 +291,16 @@ function ensureDirectUpdater() {
   autoUpdater.allowPrerelease = false;
   autoUpdater.autoDownload = settings.automaticUpdates;
   autoUpdater.autoInstallOnAppQuit = settings.automaticUpdates;
-  autoUpdater.on("checking-for-update", () => publishUpdateStatus("checking", "Checking signed Yaver releases…"));
-  autoUpdater.on("update-not-available", () => publishUpdateStatus("current", "Yaver is up to date"));
-  autoUpdater.on("update-available", (info) => publishUpdateStatus("available", `Yaver ${info.version} is available`));
+  autoUpdater.on("checking-for-update", () => publishUpdateStatus("checking", "Checking signed AwakePC releases…"));
+  autoUpdater.on("update-not-available", () => publishUpdateStatus("current", "AwakePC is up to date"));
+  autoUpdater.on("update-available", (info) => publishUpdateStatus("available", `AwakePC ${info.version} is available`));
   autoUpdater.on("download-progress", (progress) => publishUpdateStatus("downloading", `Downloading ${Math.round(progress.percent || 0)}%`));
   autoUpdater.on("update-downloaded", (info) => {
-    publishUpdateStatus("ready", `Yaver ${info.version} will install when the app quits`);
+    publishUpdateStatus("ready", `AwakePC ${info.version} will install when the app quits`);
     if (Notification.isSupported()) {
       const notice = new Notification({
-        title: "Yaver update ready",
-        body: `Version ${info.version} will install when Yaver quits.`,
+        title: "AwakePC update ready",
+        body: `Version ${info.version} will install when AwakePC quits.`,
         icon: path.join(__dirname, "..", "assets", "icon.png"),
       });
       notice.on("click", () => {
@@ -411,6 +413,8 @@ function reconcileLaunchAtLogin() {
       return;
     }
     app.setLoginItemSettings({
+      // Windows keeps one start-up entry per name; the old name lets a new version switch it off.
+      ...(process.platform === "win32" ? { name: "electron.app.Yaver" } : {}),
       openAtLogin: settings.launchAtLogin,
       // Windows should start as a tray node, not steal focus at sign-in.
       args: process.platform === "win32" ? ["--hidden"] : [],
@@ -551,7 +555,7 @@ function sendTaskNotification(kind, title, taskId = "") {
   }
   if (Notification.isSupported()) {
     new Notification({
-      title: "Yaver",
+      title: "AwakePC",
       body: title || (kind === "completed" ? "Finished." : "Something needs a look."),
       icon: path.join(__dirname, "..", "assets", "icon.png"),
       silent: false,
@@ -630,20 +634,20 @@ async function performUninstallRequest() {
     await dialog.showMessageBox(mainWindow || undefined, {
       type: "info",
       buttons: ["OK"],
-      title: "Uninstall Yaver",
-      message: "Yaver cannot uninstall itself here",
+      title: "Uninstall AwakePC",
+      message: "AwakePC cannot uninstall itself here",
       detail: plan.detail,
     });
     return { ok: false, requiresUserAction: true, detail: plan.detail };
   }
   const confirm = await dialog.showMessageBox(mainWindow || undefined, {
     type: "warning",
-    buttons: ["Cancel", "Uninstall Yaver"],
+    buttons: ["Cancel", "Uninstall AwakePC"],
     defaultId: 0,
     cancelId: 0,
     noLink: true,
-    title: "Uninstall Yaver",
-    message: "Uninstall Yaver from this computer?",
+    title: "Uninstall AwakePC",
+    message: "Uninstall AwakePC from this computer?",
     detail: `${plan.detail}\n\nYour ~/.yaver agent data and project files are NOT removed.`,
   });
   if (confirm.response !== 1) return { ok: false, cancelled: true };
@@ -686,27 +690,27 @@ ipcMain.handle("yaver:run-desktop-connectivity-diagnostics", async () => {
       const rd = await localAgentJSON("/rd/status");
       let check;
       if (!rd.supported) {
-        check = { id: "yaver-remote-desktop", name: "Yaver Remote Desktop", status: "fail", detail: "This agent build does not support screen capture/input on this operating system.", aiEligible: true };
+        check = { id: "yaver-remote-desktop", name: "AwakePC Remote Desktop", status: "fail", detail: "This agent build does not support screen capture/input on this operating system.", aiEligible: true };
       } else if (rd.engineError || rd.displaysError) {
         check = {
           id: "yaver-remote-desktop",
-          name: "Yaver Remote Desktop",
+          name: "AwakePC Remote Desktop",
           status: "warn",
           detail: `Capture/input is blocked: ${rd.engineError || rd.displaysError}`,
           fix: process.platform === "darwin" ? { id: "macos-privacy", label: "Open permissions" } : undefined,
           aiEligible: true,
         };
       } else if (!rd.viewConsentSet) {
-        check = { id: "yaver-remote-desktop", name: "Yaver Remote Desktop", status: "warn", detail: "Screen view is waiting for an explicit choice on this machine. Remote callers cannot grant first consent.", fix: { id: "enable-yaver-view", label: "Enable local view" }, aiEligible: true };
+        check = { id: "yaver-remote-desktop", name: "AwakePC Remote Desktop", status: "warn", detail: "Screen view is waiting for an explicit choice on this machine. Remote callers cannot grant first consent.", fix: { id: "enable-yaver-view", label: "Enable local view" }, aiEligible: true };
       } else if (!rd.viewEnabled) {
-        check = { id: "yaver-remote-desktop", name: "Yaver Remote Desktop", status: "warn", detail: "The local owner has disabled screen view.", fix: { id: "enable-yaver-view", label: "Enable local view" }, aiEligible: true };
+        check = { id: "yaver-remote-desktop", name: "AwakePC Remote Desktop", status: "warn", detail: "The local owner has disabled screen view.", fix: { id: "enable-yaver-view", label: "Enable local view" }, aiEligible: true };
       } else {
-        check = { id: "yaver-remote-desktop", name: "Yaver Remote Desktop", status: "pass", detail: rd.controlEnabled ? "Screen view and remote input are enabled." : "Screen view is enabled; remote input remains off." };
+        check = { id: "yaver-remote-desktop", name: "AwakePC Remote Desktop", status: "pass", detail: rd.controlEnabled ? "Screen view and remote input are enabled." : "Screen view is enabled; remote input remains off." };
       }
       report.checks.push(check);
       report.ok = report.ok && check.status !== "fail";
     } catch (error) {
-      report.checks.push({ id: "yaver-remote-desktop", name: "Yaver Remote Desktop", status: "warn", detail: `The local policy probe did not answer: ${error.message || error}`, aiEligible: true });
+      report.checks.push({ id: "yaver-remote-desktop", name: "AwakePC Remote Desktop", status: "warn", detail: `The local policy probe did not answer: ${error.message || error}`, aiEligible: true });
     }
   }
   return report;
@@ -726,7 +730,7 @@ ipcMain.handle("yaver:apply-desktop-connectivity-fix", async (_event, rawId) => 
       await shell.openExternal("https://login.tailscale.com/admin/machines");
       return { ok: true, requiresUserAction: true };
     case "open-download":
-      await shell.openExternal("https://yaver.io/download");
+      await shell.openExternal("https://awakepc.com/download");
       return { ok: true, requiresUserAction: true };
     case "windows-rdp-settings":
       if (process.platform !== "win32") return { ok: false, error: "Windows Remote Desktop settings are only available on Windows." };
@@ -826,7 +830,7 @@ async function createWindow() {
     minHeight: 640,
     show: false,
     backgroundColor: "#0a0a0c",
-    title: "Yaver",
+    title: "AwakePC",
     // Keep the real operating-system frame. A frameless web rectangle loses
     // macOS' rounded outer corners, shadow, resize affordances and stable
     // traffic-light placement (and looks especially wrong beside Chrome or
@@ -953,7 +957,7 @@ async function createWindow() {
     }
     desktopLog.write("info", "renderer_loaded", loadedURL);
     if (mainWindow && !mainWindow.isDestroyed()) {
-      mainWindow.setTitle("Yaver");
+      mainWindow.setTitle("AwakePC");
       mainWindow.webContents.send("yaver:agent-status", {
         state: agentStatus,
         detail: agentStatusDetail,
@@ -963,7 +967,7 @@ async function createWindow() {
   });
   mainWindow.webContents.on("did-fail-load", (_event, code, description, validatedURL, isMainFrame) => {
     if (!isMainFrame) return;
-    // The only data: document Yaver loads is the terminal recovery surface.
+    // The only data: document AwakePC loads is the terminal recovery surface.
     // A failed/superseded recovery navigation must not recursively diagnose
     // itself as another dashboard failure.
     if (String(validatedURL || "").startsWith("data:text/html")) return;
@@ -1059,7 +1063,7 @@ async function createAppChildWindow(target) {
     show: false,
     parent: mainWindow,
     backgroundColor: "#0a0a0c",
-    title: "Yaver",
+    title: "AwakePC",
     icon: path.join(__dirname, "..", "assets", "icon.png"),
     webPreferences: {
       preload: path.join(__dirname, "preload.js"),
@@ -1166,9 +1170,9 @@ function showRendererFailure(failure) {
   // goes back to My PCs.
   const retryUrl = failedPageToRetry(browserUrl, lastGoodHomeUrl || PCS_PRODUCTION_URL);
   const safeRetryUrl = JSON.stringify(retryUrl);
-  const html = `<!doctype html><meta charset="utf-8"><title>Yaver could not open</title>
+  const html = `<!doctype html><meta charset="utf-8"><title>AwakePC could not open</title>
     <style>body{margin:0;background:#0a0a0c;color:#f5f5f5;font:15px -apple-system,BlinkMacSystemFont,system-ui,sans-serif;display:flex;min-height:100vh;align-items:center;justify-content:center}main{width:min(620px,calc(100vw - 48px));padding:32px}h1{font-size:24px;margin:0 0 12px}p{color:#a1a1aa;line-height:1.5;white-space:pre-wrap}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}button,.button{border:0;border-radius:8px;padding:11px 16px;background:#34d399;color:#052e1b;font-weight:650;cursor:pointer}.button{display:inline-block;text-decoration:none}button.secondary,.button.secondary{background:#27272a;color:#f4f4f5}</style>
-    <main><h1>Yaver could not open this page</h1><p id="detail"></p><p>Yaver stopped trying by itself, so you are not left with an empty window.</p><div class="actions"><a class="button" href=${safeRetryUrl}>Try again</a><a class="button secondary" href=${safeUrl}>Open in browser</a></div></main>
+    <main><h1>AwakePC could not open this page</h1><p id="detail"></p><p>AwakePC stopped trying by itself, so you are not left with an empty window.</p><div class="actions"><a class="button" href=${safeRetryUrl}>Try again</a><a class="button secondary" href=${safeUrl}>Open in browser</a></div></main>
     <script>document.getElementById('detail').textContent=${safeDetail}</script>`;
   mainWindow.show();
   void mainWindow.loadURL(`data:text/html;charset=utf-8,${encodeURIComponent(html)}`);
@@ -1190,28 +1194,28 @@ function trayIcon() {
 function rebuildTray() {
   if (!tray) return;
   const agentLabel = {
-    running: "Yaver on this computer · running ✓",
-    adopted: "Yaver on this computer · running ✓",
-    pairing: "Yaver on this computer · sign in to finish",
-    starting: "Yaver on this computer · starting…",
-    missing: "Yaver on this computer · a file is missing, install Yaver again",
-    crashed: "Yaver on this computer · restarting…",
-    stopped: "Yaver on this computer · stopped",
+    running: "AwakePC on this computer · running ✓",
+    adopted: "AwakePC on this computer · running ✓",
+    pairing: "AwakePC on this computer · sign in to finish",
+    starting: "AwakePC on this computer · starting…",
+    missing: "AwakePC on this computer · a file is missing, install AwakePC again",
+    crashed: "AwakePC on this computer · restarting…",
+    stopped: "AwakePC on this computer · stopped",
     "client-only": "App Store app · shows your PCs",
-  }[agentStatus] || "Yaver on this computer · " + agentStatus;
+  }[agentStatus] || "AwakePC on this computer · " + agentStatus;
   const menu = Menu.buildFromTemplate([
-    { label: "Show Yaver", click: showLauncher },
+    { label: "Show AwakePC", click: showLauncher },
     { type: "separator" },
     ...launcher.list().filter((program) => program.installed).map((program) => ({
       label: `Open ${program.name}`,
       click: async () => {
         const done = await openProgram(program.id);
-        if (!done.ok) dialog.showErrorBox("Yaver", done.error);
+        if (!done.ok) dialog.showErrorBox("AwakePC", done.error);
       },
     })),
     { type: "separator" },
     { label: "My PCs", click: () => { void showWindow(); } },
-    { label: "SSH · no Yaver sign-in", click: async () => { await showWindow(); void mainWindow?.loadURL(new URL("/ssh", app.isPackaged ? DASHBOARD_PRODUCTION_URL : DEV_SERVER_URL).href); } },
+    { label: "SSH · no AwakePC sign-in", click: async () => { await showWindow(); void mainWindow?.loadURL(new URL("/ssh", app.isPackaged ? DASHBOARD_PRODUCTION_URL : DEV_SERVER_URL).href); } },
     { label: agentLabel, enabled: false },
     {
       label: "Notifications",
@@ -1234,7 +1238,7 @@ function rebuildTray() {
       },
     }] : []),
     ...(!storeManaged && isLoginItemSupported() ? [{
-      label: "Start Yaver at login",
+      label: "Start AwakePC at login",
       type: "checkbox",
       checked: settings.launchAtLogin,
       click: (item) => {
@@ -1279,13 +1283,13 @@ function rebuildTray() {
     },
     { type: "separator" },
     {
-      label: "Uninstall Yaver…",
+      label: "Uninstall AwakePC…",
       click: () => { void performUninstallRequest(); },
     },
-    { label: "Quit Yaver", click: () => { isQuitting = true; app.quit(); } },
+    { label: "Quit AwakePC", click: () => { isQuitting = true; app.quit(); } },
   ]);
   tray.setContextMenu(menu);
-  tray.setToolTip("Yaver");
+  tray.setToolTip("AwakePC");
 }
 
 function createTray() {
@@ -1377,7 +1381,7 @@ function showLauncher() {
     height: 520,
     minWidth: 340,
     minHeight: 420,
-    title: "Yaver",
+    title: "AwakePC",
     autoHideMenuBar: true,
     icon: path.join(__dirname, "..", "assets", "icon.png"),
     webPreferences: {

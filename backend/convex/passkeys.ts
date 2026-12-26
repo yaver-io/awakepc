@@ -1,5 +1,5 @@
 "use node";
-// WebAuthn / passkey support for yaver.io web sign-in.
+// WebAuthn / passkey support for awakepc.com web sign-in.
 //
 // Strictly additive to the existing Apple / Google / GitHub / GitLab /
 // Microsoft / email flows. A user can attach 1..N passkeys to their
@@ -22,10 +22,13 @@ import {
 } from "@simplewebauthn/server";
 
 // Allowlist of RP IDs / origins the backend accepts. localhost is dev;
-// yaver.io is production. Requests outside this set are rejected
+// awakepc.com is production. Requests outside this set are rejected
 // before any crypto runs. Override with WEBAUTHN_EXTRA_ORIGINS (comma
 // list) for staging / preview deploys.
 const STATIC_ORIGINS = [
+  "https://awakepc.com",
+  "https://www.awakepc.com",
+  // The old name: phone apps installed before AwakePC hold passkeys made for it.
   "https://yaver.io",
   "https://www.yaver.io",
   "http://localhost:3000",
@@ -43,14 +46,14 @@ function allowedOrigins(): string[] {
 function rpIdForOrigin(origin: string): string {
   try {
     const url = new URL(origin);
-    return url.hostname === "www.yaver.io" ? "yaver.io" : url.hostname;
+    return url.hostname.replace(/^www\./, "");
   } catch {
-    return "yaver.io";
+    return "awakepc.com";
   }
 }
 
 function rpName(): string {
-  return process.env.WEBAUTHN_RP_NAME || "Yaver";
+  return process.env.WEBAUTHN_RP_NAME || "AwakePC";
 }
 
 // Convert SimpleWebAuthn's Uint8Array credentialID/publicKey into the

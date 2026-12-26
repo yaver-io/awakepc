@@ -26,17 +26,17 @@ export default function TermsOfServiceScreen() {
     {
       title: "3. Description of Service",
       content: [
-        "3.1 Yaver is a box that sits next to a PC. It lets you see the PC's screen, use its keys and mouse, and turn it on or off from the Yaver app, also when the PC itself is not running normally. The Service consists of:",
+        "3.1 AwakePC is a box that sits next to a PC. It lets you see the PC's screen, use its keys and mouse, and turn it on or off from the AwakePC app, also when the PC itself is not running normally. The Service consists of:",
       ],
       bullets: [
-        "The Yaver Box and the software on it",
-        "The Yaver app (iOS and Android) for seeing and controlling the PC",
+        "The AwakePC Box and the software on it",
+        "The AwakePC app (iOS and Android) for seeing and controlling the PC",
         "A website for sign-in and account management",
         "Servers for sign-in, for finding your Box, and for passing on the picture and keys when a direct connection is not possible",
       ],
       after: [
         "3.2 The picture of the PC's screen and the keys you send go directly between your phone and your Box when that is possible. Otherwise they are passed on through our relay servers and are not stored there.",
-        "3.3 Yaver has no AI of its own. If you ask it to, the Box starts programs that are already on your PC by typing on the PC as a person would. Those programs and their makers' terms are your responsibility.",
+        "3.3 AwakePC has no AI of its own. If you ask it to, the Box starts programs that are already on your PC by typing on the PC as a person would. Those programs and their makers' terms are your responsibility.",
         "3.4 The Box can turn a PC off, restart it and stop programs on it. Unsaved work on the PC can be lost. The app asks you before it does any of these.",
       ],
     },
@@ -143,7 +143,7 @@ export default function TermsOfServiceScreen() {
         <Text style={[styles.lastUpdated, { color: c.textMuted }]}>Effective Date: December 25, 2026</Text>
 
         <Text style={[styles.body, { color: c.textSecondary }]}>
-          Please read these Terms of Service ("Terms" or "Agreement") carefully. This is a legal agreement between you ("you," "your," or "End-User") and SIMKAB ELEKTRIK ("we," "us," or "Developer") concerning your use of the Yaver app, the Yaver Box, and related services (the "Service"), made available through Apple's App Store, Google Play Store, and our website at yaver.io.
+          Please read these Terms of Service ("Terms" or "Agreement") carefully. This is a legal agreement between you ("you," "your," or "End-User") and SIMKAB ELEKTRIK ("we," "us," or "Developer") concerning your use of the AwakePC app, the AwakePC Box, and related services (the "Service"), made available through Apple's App Store, Google Play Store, and our website at awakepc.com.
         </Text>
         <Text style={[styles.body, { color: c.textSecondary }]}>
           By downloading, installing, or using the Service, you agree to be bound by this Agreement. If you do not agree, do not download, install, or use the Service.
@@ -171,7 +171,7 @@ export default function TermsOfServiceScreen() {
             SIMKAB ELEKTRIK {"\u2014"} Yunus Emre Mah. Adalar Sokak No:12, Sancaktepe, Istanbul, Turkey
           </Text>
           <Text style={[styles.footerText, { color: c.textMuted }]}>
-            Copyright {"\u00A9"} {new Date().getFullYear()} Yaver. All Rights Reserved.
+            Copyright {"\u00A9"} {new Date().getFullYear()} AwakePC. All Rights Reserved.
           </Text>
         </View>
       </ScrollView>

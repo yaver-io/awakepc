@@ -1,19 +1,19 @@
-# Yaver
+# AwakePC
 
-> Yaver lets you see and control a PC from your phone, even in the BIOS or when
+> AwakePC lets you see and control a PC from your phone, even in the BIOS or when
 > the system will not start. Open source.
 
-A Yaver Box sits beside the PC. It reads the PC's screen over HDMI, and a small
+An AwakePC Box sits beside the PC. It reads the PC's screen over HDMI, and a small
 USB stick works as the PC's keyboard and mouse. Nothing is installed on the PC.
-Yaver uses no AI.
+AwakePC uses no AI.
 
 - If the internet fails, the box changes to its own SIM card. A battery unit that
   keeps a mini PC and the box running for 24 hours is the goal.
 - The box is in development and cannot be bought yet.
 - Source code and build plans: https://github.com/yaver-io/yaver.io
 - Box and stick: `hardware/yaver-box` and `hardware/yaver-physical-kvm`
-- App: https://yaver.io/download
-- Company: https://yaver.io/about
+- App: https://awakepc.com/download
+- Company: https://awakepc.com/about
 
 ## Control and safety
 
@@ -24,5 +24,5 @@ Yaver uses no AI.
   the picture until somebody presses it again.
 - The box needs no public address and no open router port.
 
-Earlier versions of Yaver were a remote AI coding tool. Pages about that are out
+Earlier versions of AwakePC were a remote AI coding tool. Pages about that are out
 of date.

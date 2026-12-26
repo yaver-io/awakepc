@@ -50,7 +50,7 @@ import {
   stripAnsi,
   stripMarkdownForPreview,
 } from "../../src/lib/taskPreview";
-// ONE definition of "what Yaver's prompt frame looks like", shared with
+// ONE definition of "what AwakePC's prompt frame looks like", shared with
 // FeedbackOverlay and parity-tested against the Go source.
 import { SYSTEM_CONTEXT_END_MARKERS, containsYaverFraming } from "../../src/lib/promptFraming";
 import EmptyState from "../../src/components/EmptyState";
@@ -398,7 +398,7 @@ type ComposerProject = {
 // Top-level only — the composer contract (2026-08-09). A nested git clone
 // inside another repo (e.g. <ws>/yaver.io/mobile inside <ws>/yaver.io) is NOT
 // a pickable project: the outermost repo root wins, so the picker offers
-// medici.ai / yaver.io / talos / sfmg — never "yaver mobile" or
+// medici.ai / awakepc.com / talos / sfmg — never "yaver mobile" or
 // "<root> / <app>" sub-project rows. This is the client-side twin of the
 // agent's collapseNestedRepos: if a box still reports a nested repo (older
 // agent), the picker must not leak it.
@@ -1138,7 +1138,7 @@ function ChatBubbleImpl({
         copiedTimerRef.current = setTimeout(() => setCopied(false), 1400);
       })
       .catch(() => {
-        Alert.alert("Copy failed", "Yaver could not access the clipboard. Try again.");
+        Alert.alert("Copy failed", "AwakePC could not access the clipboard. Try again.");
       })
       .finally(() => {
         copyInFlightRef.current = false;
@@ -1376,7 +1376,7 @@ function TaskCardInner({
     item.pendingCloudBlockedAction === "resize_required" ||
     item.pendingCloudBlockedAction === "resize_failed" ||
     item.pendingCloudBlockedAction === "wake_failed" ? "Retry" :
-    item.pendingCloudBlockedAction ? "Open Yaver web" :
+    item.pendingCloudBlockedAction ? "Open AwakePC web" :
     "";
 
   return (
@@ -1738,7 +1738,7 @@ function buildAgentContextRows(
   }
   const yaverSession = task.executionSession;
   if (yaverSession?.yaverSessionId) {
-    rows.push({ label: "Yaver session", value: yaverSession.yaverSessionId, mono: true });
+    rows.push({ label: "AwakePC session", value: yaverSession.yaverSessionId, mono: true });
     rows.push({
       label: "Session route",
       value: [
@@ -1771,7 +1771,7 @@ function buildAgentContextRows(
   if (task.tmuxSession || task.tmuxSessionId || task.executionSession?.tmuxSession) {
     const tmux = task.executionSession;
     rows.push({
-      label: "Yaver session",
+      label: "AwakePC session",
       value: [
         tmux?.tmuxSession || task.tmuxSession,
         tmux?.tmuxSessionId || task.tmuxSessionId,
@@ -2129,7 +2129,7 @@ function RunnerControlPanelContent({
             </Text>
             <Text style={{ color: c.textMuted, fontSize: 12, marginTop: 3 }}>
               {mode === "exit"
-                ? "Yaver will ask the runner to exit, verify it stopped, and keep this conversation in history."
+                ? "AwakePC will ask the runner to exit, verify it stopped, and keep this conversation in history."
                 : catalog ? `${catalog.runnerId} · live catalog from ${catalog.modelSource || "this machine"}` : "Loading the runner on this task's machine…"}
             </Text>
           </View>
@@ -2142,7 +2142,7 @@ function RunnerControlPanelContent({
         {mode === "model" && catalog?.isAdopted ? (
           <View style={{ borderWidth: 1, borderColor: "#f59e0b", borderRadius: 12, padding: 10, marginVertical: 8 }}>
             <Text style={{ color: c.textPrimary, fontSize: 13, fontWeight: "700" }}>Live terminal session</Text>
-            <Text style={{ color: c.textMuted, fontSize: 12, marginTop: 3 }}>Models are shown from the real runner, but Yaver will not guess at terminal menu positions. Change this adopted session from Runner details.</Text>
+            <Text style={{ color: c.textMuted, fontSize: 12, marginTop: 3 }}>Models are shown from the real runner, but AwakePC will not guess at terminal menu positions. Change this adopted session from Runner details.</Text>
           </View>
         ) : null}
 
@@ -2197,7 +2197,7 @@ export default function TasksScreen() {
   const insets = useSafeAreaInsets();
   const taskRouter = useRouter();
   const layout = useResponsiveLayout();
-  // Browser Dogfood is already the Yaver dev server rendered inside the
+  // Browser Dogfood is already the AwakePC dev server rendered inside the
   // native host. Showing that same server as a DevPreview card here creates a
   // confusing Yaver-inside-Yaver control that can stop its own host surface.
   const attachedDogfoodRuntime = dogfoodRuntime.active ||
@@ -2302,7 +2302,7 @@ export default function TasksScreen() {
   const explicitProjectChoiceRef = useRef<{ deviceId: string; path: string } | null>(null);
   const [availableMcpServers, setAvailableMcpServers] = useState<McpServer[]>([]);
   const [selectedMcpServers, setSelectedMcpServers] = useState<string[]>([]);
-  // Yaver's own MCP doorway is task authority, so it starts OFF with every
+  // AwakePC's own MCP doorway is task authority, so it starts OFF with every
   // other MCP unless the user selects it or enables Use latest.
   const [includeYaverMcp, setIncludeYaverMcp] = useState(false);
   const [showProjectPicker, setShowProjectPicker] = useState(false);
@@ -2499,7 +2499,7 @@ export default function TasksScreen() {
           <View style={s.keepLastRow}>
             <View style={{ flex: 1 }}>
               <Text style={{ color: c.textPrimary, fontSize: 14, fontWeight: "600" }}>Use latest MCP selection</Text>
-              <Text style={{ color: c.textMuted, fontSize: 12, marginTop: 2 }}>Off means every task starts with No MCP, including Yaver MCP.</Text>
+              <Text style={{ color: c.textMuted, fontSize: 12, marginTop: 2 }}>Off means every task starts with No MCP, including AwakePC MCP.</Text>
             </View>
             <Switch
               value={useLatestMCP}
@@ -2738,14 +2738,14 @@ export default function TasksScreen() {
               { borderColor: includeYaverMcp ? c.accent : c.border, backgroundColor: includeYaverMcp ? withAlpha(c.accent, "1f") : c.bg },
             ]}
             accessibilityRole="button"
-            accessibilityLabel="Toggle Yaver tools"
+            accessibilityLabel="Toggle AwakePC tools"
           >
             <View style={{ flex: 1, minWidth: 0 }}>
               <Text style={{ color: c.textPrimary, fontSize: 14, fontWeight: "700" }} numberOfLines={1}>
                 yaver{includeYaverMcp ? "" : " (off)"}
               </Text>
               <Text style={{ color: c.textMuted, fontSize: 11, marginTop: 3 }} numberOfLines={1}>
-                Yaver's own MCP doorway — agent state, tasks, projects, feedback.
+                AwakePC's own MCP doorway — agent state, tasks, projects, feedback.
               </Text>
             </View>
             {includeYaverMcp ? <Ionicons name="checkmark-circle" size={20} color={c.accent} /> : <Ionicons name="ellipse-outline" size={20} color={c.textMuted} />}
@@ -4036,8 +4036,8 @@ export default function TasksScreen() {
       return;
     }
     if (action === "yaver_auth_required" || action === "billing_required") {
-      await Linking.openURL("https://yaver.io").catch(() => {
-        Alert.alert("Open Yaver web", "Go to https://yaver.io from a browser to finish account setup.");
+      await Linking.openURL("https://awakepc.com").catch(() => {
+        Alert.alert("Open AwakePC web", "Go to https://awakepc.com from a browser to finish account setup.");
       });
       return;
     }
@@ -4877,7 +4877,7 @@ export default function TasksScreen() {
   // PlayAndRecord session are deliberately acquired inside
   // startRealtimeTranscribe, after the user taps a mic. Activating that session
   // here switched connected cars/headphones from A2DP music to the call route
-  // for the entire time Yaver was open, even when voice input was idle.
+  // for the entire time AwakePC was open, even when voice input was idle.
   useEffect(() => {
     initWhisper().catch((e) => console.warn("[speech] Pre-init failed:", e));
   }, []);
@@ -4955,7 +4955,7 @@ export default function TasksScreen() {
       if (speechProvider === "on-device" && whisperInitError) {
         Alert.alert(
           "On-Device Voice Unavailable",
-          `${whisperInitError}\n\nSwitch to a cloud provider in Settings → Voice, or reinstall Yaver from the App / Play Store to restore the on-device voice model.`,
+          `${whisperInitError}\n\nSwitch to a cloud provider in Settings → Voice, or reinstall AwakePC from the App / Play Store to restore the on-device voice model.`,
         );
         return;
       }
@@ -4973,7 +4973,7 @@ export default function TasksScreen() {
         } else {
           Alert.alert(
             "Microphone Access",
-            "Microphone permission was denied. Please enable it in Settings > Yaver > Microphone.",
+            "Microphone permission was denied. Please enable it in Settings > AwakePC > Microphone.",
             [
               { text: "Cancel", style: "cancel" },
               { text: "Open Settings", onPress: () => Linking.openSettings() },
@@ -5139,13 +5139,13 @@ export default function TasksScreen() {
 
   const speakTaskResult = (text: string) => {
     if (!ttsEnabled) return;
-    // Never read Yaver's own prompt frame aloud. The agent keeps it out of the
+    // Never read AwakePC's own prompt frame aloud. The agent keeps it out of the
     // stream now, but this app talks to boxes that can be many versions behind,
-    // and "You are running inside Yaver, not a generic terminal…" spoken into a
+    // and "You are running inside AwakePC, not a generic terminal…" spoken into a
     // room is the worst shape this bug takes. Staying silent is the better
     // failure — the text is still on screen.
     if (containsYaverFraming(text)) {
-      console.warn("[speech] refusing to read Yaver prompt framing aloud (stale agent?)");
+      console.warn("[speech] refusing to read AwakePC prompt framing aloud (stale agent?)");
       return;
     }
     speakConfiguredText(text, { provider: ttsProvider, apiKey: speechApiKey, model: ttsModel, voice: ttsVoice }).catch((err: unknown) => {
@@ -5163,7 +5163,7 @@ export default function TasksScreen() {
     if (Platform.OS !== "web" && !isBundleLoaderAvailable()) {
       Alert.alert(
         "Reload unavailable",
-        "This build of Yaver can't mount project bundles. Update Yaver to the latest version, or use the Reload tab's dev-server controls.",
+        "This build of AwakePC can't mount project bundles. Update AwakePC to the latest version, or use the Reload tab's dev-server controls.",
       );
       return;
     }
@@ -5457,7 +5457,7 @@ export default function TasksScreen() {
     }
 
     // Explicit phone-local target: this is the repository-scoped DeepSeek
-    // agent, not the control-plane Yaver agent and not a remote fallback.
+    // agent, not the control-plane AwakePC agent and not a remote fallback.
     if (selectedPhoneCheckout && taskExecutionPlacement.lane !== "remote") {
       await runPhoneLocalTask(submittedText);
       return;
@@ -5472,8 +5472,8 @@ export default function TasksScreen() {
       const localCfg = await loadYaverAgentLocalConfig();
       if (!localCfg) {
         Alert.alert(
-          "Configure Yaver Agent first",
-          "No host device is connected. To run control-plane prompts (auth, status, primary management) without a host, save a provider + API key in Settings → Yaver Agent.",
+          "Configure AwakePC Agent first",
+          "No host device is connected. To run control-plane prompts (auth, status, primary management) without a host, save a provider + API key in Settings → AwakePC Agent.",
         );
         return;
       }
@@ -5496,7 +5496,7 @@ export default function TasksScreen() {
         turns: [{ role: "user", content: promptText, timestamp: startedAtIso }],
         createdAt: startedAt,
         updatedAt: startedAt,
-        deviceName: "Yaver Agent",
+        deviceName: "AwakePC Agent",
       };
       setTasks((prev) => [initialTask, ...prev]);
       pendingOpenTaskRef.current = initialTask;
@@ -5630,7 +5630,7 @@ export default function TasksScreen() {
       const effectiveRunner = pendingTarget?.runner
         ? normalizeTaskRunnerId(pendingTarget.runner)
         : resolveRunnerForSend(undefined, executionDeviceId);
-      // Yaver goal-mode: `/goal <objective>` in the composer arms a
+      // AwakePC goal-mode: `/goal <objective>` in the composer arms a
       // persistent goal on the opencode runner. The objective travels as
       // the structured `goal` field (NOT a raw runner command) so the
       // agent's <yaver_goal> wrapper fires. Only opencode honors it; other
@@ -5735,7 +5735,7 @@ export default function TasksScreen() {
       }
       const taskParams = {
         // In goal mode the objective IS the task — never show "/goal x"
-        // as the title or send it to the runner wrapped in Yaver's
+        // as the title or send it to the runner wrapped in AwakePC's
         // preamble. Use the bare objective everywhere.
         title: goalIntent ? goalText : title,
         description: goalIntent ? goalText : title,
@@ -5853,7 +5853,7 @@ export default function TasksScreen() {
         setShowNewTask(false);
         Alert.alert(
           "Remote machine is preparing",
-          "Yaver kept this prompt on your phone and will dispatch it when the assigned machine is ready.",
+          "AwakePC kept this prompt on your phone and will dispatch it when the assigned machine is ready.",
         );
       } else if (isAuthError(e)) {
         setTaskSubmitError("Session expired. Sign in again to send this task; your prompt is still here.");
@@ -6338,7 +6338,7 @@ export default function TasksScreen() {
         setIsSendingFollowUp(false);
         Alert.alert(
           "Images need a remote box",
-          "Yaver Agent follow-ups are text only for now. Your message and images are still here; switch to a remote task to send them.",
+          "AwakePC Agent follow-ups are text only for now. Your message and images are still here; switch to a remote task to send them.",
         );
         return;
       }
@@ -6915,7 +6915,7 @@ export default function TasksScreen() {
           gitRemote: project.gitRemote ? String(project.gitRemote) : undefined,
         }));
       // Top-level only + Convex/agent merge (Snowball, 2026-08-09): a box's
-      // discovery can leak nested clones (yaver.io/mobile) and the picker
+      // discovery can leak nested clones (awakepc.com/mobile) and the picker
       // must fold them into their root; the Convex catalog enriches what the
       // agent reports. Both sources, one top-level list.
       normalizedProjects = mergeConvexCatalogIntoProjects(normalizedProjects, catalogRow?.projects);
@@ -7214,7 +7214,7 @@ export default function TasksScreen() {
                 <View style={s.bannerActionRow}>
                   <View style={{ width: 6, height: 6, borderRadius: 3, backgroundColor: c.warn }} />
                   <Text style={[s.bannerStatusCopy, { color: c.warn, flex: 1 }]}>
-                    Machine is up but Yaver auth on it expired.
+                    Machine is up but AwakePC auth on it expired.
                   </Text>
                   {activeDevice ? (
                     <Pressable
@@ -7708,7 +7708,7 @@ export default function TasksScreen() {
                       onPress={() => taskRouter.navigate("/(tabs)/settings?linkAccount=1" as any)}
                     >
                       <Text style={[s.emptyEscapeText, { color: c.textMuted }]}>
-                        Already use Yaver with another sign-in? Link it
+                        Already use AwakePC with another sign-in? Link it
                       </Text>
                     </Pressable>
                   </View>
@@ -9519,7 +9519,7 @@ export default function TasksScreen() {
                 {/* Dev server banner — shown inside task detail so user doesn't have to go back.
                     hostedInModal: this sits INSIDE the task-detail <Modal>, and iOS won't
                     reliably present a second native Modal on top (it mounts invisibly —
-                    "Open in Yaver" looked like it did nothing). The prop makes DevPreview
+                    "Open in AwakePC" looked like it did nothing). The prop makes DevPreview
                     render its preview as an in-modal overlay instead. */}
                 {isEffectivelyConnected && !attachedDogfoodRuntime ? <DevPreview hostedInModal /> : null}
 

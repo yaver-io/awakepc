@@ -326,7 +326,14 @@ func boxMCPKeys(ctx context.Context, raw json.RawMessage) interface{} {
 	boxMCPLine.text = ""
 	boxMCPLine.mu.Unlock()
 	for i := 0; i < args.Times; i++ {
-		if err := boxRecipes.send(ctx, map[string]any{"kind": "key", "key": keys}); err != nil {
+		press := func() error { return boxRecipes.send(ctx, map[string]any{"kind": "key", "key": keys}) }
+		var err error
+		if keys == "capslock" {
+			err = pressCapsLockAndWatch(ctx, press) // a PC that answers is not stuck
+		} else {
+			err = press()
+		}
+		if err != nil {
 			return boxMCPErr(err)
 		}
 	}

@@ -1,0 +1,79 @@
+package main
+
+// The pairing proof: what the phone or the website sends to the coordination
+// service to add this box to an account (signin/server.go, handlePair). The box
+// signs, with its own signing key, its id, its sealing key, its signing key, a
+// time and a one-time nonce. The service checks the signature, a five-minute
+// window and that the nonce is new.
+//
+// Only the owner's own sign-in reaches it (s.auth); the direct and remote ways
+// in never do (boxDirectMay lists no /box/pair-proof).
+
+import (
+	"crypto/rand"
+	"encoding/base64"
+	"encoding/json"
+	"errors"
+	"net/http"
+	"strconv"
+	"strings"
+	"time"
+)
+
+// boxPairProofDomain MUST stay what signin/server.go calls pairProofDomain.
+const boxPairProofDomain = "yaver-box-pair-v1"
+
+type boxPairProofBody struct {
+	BoxID     string `json:"boxId"`
+	PublicKey string `json:"publicKey"`
+	SignKey   string `json:"signKey"`
+	Proof     struct {
+		Time      int64  `json:"time"`
+		Nonce     string `json:"nonce"`
+		Signature string `json:"signature"`
+	} `json:"proof"`
+}
+
+// boxPairProofText MUST stay byte for byte signin/server.go pairProofText.
+func boxPairProofText(boxID, publicKey, signKey, unix, nonce string) []byte {
+	return []byte(strings.Join([]string{boxPairProofDomain, boxID, publicKey, signKey, unix, nonce}, "\n"))
+}
+
+var errBoxPairNoID = errors.New("the box is not signed in yet, so it has no id to pair")
+
+func makeBoxPairProof(boxID string, keys *DeviceKeys, sk *DeviceSigningKey, now time.Time) (*boxPairProofBody, error) {
+	if !boxDirectID.MatchString(boxID) {
+		return nil, errBoxPairNoID
+	}
+	var raw [24]byte
+	if _, err := rand.Read(raw[:]); err != nil {
+		return nil, err
+	}
+	p := &boxPairProofBody{BoxID: boxID, PublicKey: keys.PublicKeyBase64(), SignKey: sk.SignPublicKeyBase64()}
+	p.Proof.Time = now.Unix()
+	p.Proof.Nonce = base64.RawURLEncoding.EncodeToString(raw[:])
+	p.Proof.Signature = sk.Sign(boxPairProofText(p.BoxID, p.PublicKey, p.SignKey, strconv.FormatInt(p.Proof.Time, 10), p.Proof.Nonce))
+	return p, nil
+}
+
+func (s *HTTPServer) handleBoxPairProof(w http.ResponseWriter, r *http.Request) {
+	if r.Method != http.MethodPost {
+		w.Header().Set("Allow", http.MethodPost)
+		jsonError(w, http.StatusMethodNotAllowed, "POST only")
+		return
+	}
+	keys, err1 := LoadOrGenerateKeys()
+	sk, err2 := LoadOrGenerateSigningKey()
+	if err1 != nil || err2 != nil {
+		jsonError(w, http.StatusServiceUnavailable, "the box keys cannot be read")
+		return
+	}
+	proof, err := makeBoxPairProof(s.deviceID, keys, sk, time.Now())
+	if err != nil {
+		jsonError(w, http.StatusConflict, err.Error())
+		return
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.Header().Set("Cache-Control", "no-store")
+	_ = json.NewEncoder(w).Encode(proof)
+}

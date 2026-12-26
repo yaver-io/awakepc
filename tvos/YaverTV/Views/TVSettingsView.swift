@@ -56,7 +56,7 @@ struct TVSettingsView: View {
                                 .background(Color.blue.opacity(0.14), in: RoundedRectangle(cornerRadius: 12))
                             VStack(alignment: .leading, spacing: 4) {
                                 Text("Private VPS URL").font(.system(size: 22, weight: .semibold))
-                                Text(Backend.privateVPSURL?.absoluteString ?? "Yaver hosted server")
+                                Text(Backend.privateVPSURL?.absoluteString ?? "AwakePC hosted server")
                                     .font(.system(size: 15)).foregroundStyle(.secondary).lineLimit(1)
                             }
                             Spacer(minLength: 30)
@@ -86,7 +86,7 @@ struct TVSettingsView: View {
                         settingRow(
                             icon: "desktopcomputer",
                             title: "Primary device",
-                            detail: "The machine Yaver connects to first"
+                            detail: "The machine AwakePC connects to first"
                         ) { deviceMenu }
 
                         settingRow(
@@ -167,7 +167,7 @@ struct TVSettingsView: View {
             }
         }
         .task { await load() }
-        .alert("Sign out of Yaver?", isPresented: $showSignOutConfirmation) {
+        .alert("Sign out of AwakePC?", isPresented: $showSignOutConfirmation) {
             Button("Cancel", role: .cancel) {}
             Button("Sign out", role: .destructive) {
                 store.signOut()
@@ -521,7 +521,7 @@ struct TVSettingsView: View {
                         let pref = deviceId.flatMap { store.lastMCPServersByDevice[$0] }
                         saveMCP(Set(pref?.mcpServers ?? []), includeYaver: !(pref?.includeYaverMcp ?? false))
                     } label: {
-                        selectionLabel("Yaver MCP", selected: deviceId.flatMap { store.lastMCPServersByDevice[$0]?.includeYaverMcp } ?? false)
+                        selectionLabel("AwakePC MCP", selected: deviceId.flatMap { store.lastMCPServersByDevice[$0]?.includeYaverMcp } ?? false)
                     }
                     ForEach(mcpServers, id: \.self) { name in
                         Button {
@@ -752,7 +752,7 @@ private struct PrivateVPSSettingsView: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 26) {
             Text("Private VPS URL").font(.largeTitle.bold())
-            Text("Use your own Yaver backend on this Apple TV. The address stays in local UserDefaults and is never synced to your account.")
+            Text("Use your own AwakePC backend on this Apple TV. The address stays in local UserDefaults and is never synced to your account.")
                 .font(.title3).foregroundStyle(.secondary).frame(maxWidth: 900, alignment: .leading)
             HStack(spacing: 16) {
                 Button("Scan QR") { showScanner = true }.buttonStyle(.borderedProminent)
@@ -764,7 +764,7 @@ private struct PrivateVPSSettingsView: View {
             HStack(spacing: 16) {
                 Button("Use this VPS") { save() }.buttonStyle(.borderedProminent).disabled(draft.isEmpty)
                 if Backend.privateVPSURL != nil {
-                    Button("Use Yaver hosted server", role: .destructive) {
+                    Button("Use AwakePC hosted server", role: .destructive) {
                         store.signOutForServerSwitch()
                         Backend.setPrivateVPSURL(nil)
                         dismiss()

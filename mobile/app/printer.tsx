@@ -1,4 +1,4 @@
-// 3D Printer — Yaver as the single management layer for a 3D printer cell. Today
+// 3D Printer — AwakePC as the single management layer for a 3D printer cell. Today
 // the Bambu Lab P1/P1S/A1/X1 over the LAN: discover (SSDP, no credentials),
 // status (temps / progress / stage), chamber camera, and control (light, pause /
 // resume / stop, set temps). Remote CAD closes the loop — write OpenSCAD on a
@@ -26,7 +26,7 @@ import {
 
 const ACCENT = "#4f9cf9";
 
-const DEMO_SCAD = `// Yaver remote CAD demo — a parametric box
+const DEMO_SCAD = `// AwakePC remote CAD demo — a parametric box
 w = 30; d = 20; h = 15; wall = 2;
 difference() {
   cube([w, d, h], center=true);

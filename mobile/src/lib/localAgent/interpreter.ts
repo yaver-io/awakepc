@@ -129,11 +129,11 @@ const MATCHERS: Matcher[] = [
       ),
     };
   },
-  // Yaver agent auth expired.
+  // AwakePC agent auth expired.
   (msg, ctx) => {
     if (!reAuthExpired.test(msg)) return null;
     return {
-      summary: "The machine's Yaver session expired. Reconnect to refresh it.",
+      summary: "The machine's AwakePC session expired. Reconnect to refresh it.",
       needsLlm: false,
       chips: chips({ label: "Reconnect", actionId: "device.recoverAuth", deviceRef: ctx.deviceRef }),
     };

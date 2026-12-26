@@ -1,4 +1,4 @@
-// Store Testers — Yaver as the single management layer for app-store BETA
+// Store Testers — AwakePC as the single management layer for app-store BETA
 // testers + builds, for a third-party dev's OWN app. apple = TestFlight beta
 // testers/groups/builds; google = Play internal track Google-Groups + rollout.
 // Backed by the store_* MCP ops verbs on the box (LAN-first, relay fallback,

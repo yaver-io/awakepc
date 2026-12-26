@@ -1,6 +1,6 @@
 /**
  * Event bus for OS-share-sheet payloads. The ShareIntentReceiver
- * (mounted at app root) decodes images shared into Yaver from any app's
+ * (mounted at app root) decodes images shared into AwakePC from any app's
  * share sheet and emits them here; ShareComposeModal subscribes and
  * opens the WhatsApp-style "add a comment + pick machines" sheet.
  *

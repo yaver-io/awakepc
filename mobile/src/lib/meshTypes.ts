@@ -1,4 +1,4 @@
-// meshTypes.ts — shared shapes + the node-role taxonomy for the Yaver Mesh
+// meshTypes.ts — shared shapes + the node-role taxonomy for the AwakePC Mesh
 // mobile surface. The roles here are the UI vocabulary documented in
 // docs/yaver-mesh-mobile-tailscale-ui-design.md §2; they are DERIVED from the
 // fields the Convex control plane already returns on /mesh/peers, not new

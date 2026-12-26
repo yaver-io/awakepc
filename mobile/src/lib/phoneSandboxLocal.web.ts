@@ -31,7 +31,7 @@ function metaKey(slug: string): string {
 function unsupported(op: string): Error {
   return new Error(
     `phoneSandboxLocal.${op} is not available in the web preview. ` +
-      `Open the project in the Yaver mobile app to read or modify its sandbox database.`,
+      `Open the project in the AwakePC mobile app to read or modify its sandbox database.`,
   );
 }
 

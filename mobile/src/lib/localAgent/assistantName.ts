@@ -1,7 +1,7 @@
 // localAgent/assistantName.ts — the spoken wake name for the on-device
 // voice helper, the mobile mirror of desktop/agent/voice_control.go's
-// assistantWakeWords. Single source of truth so "Yaver on my phone" and
-// "Yaver on my Mac" answer to the same name.
+// assistantWakeWords. Single source of truth so "AwakePC on my phone" and
+// "AwakePC on my Mac" answer to the same name.
 //
 // Default is "yaver". The user can rename it ("sam", "feyi", "kole", …) and
 // "hey sam, deploy web" is then stripped down to "deploy web" before the

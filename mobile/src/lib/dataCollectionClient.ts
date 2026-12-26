@@ -1,5 +1,5 @@
 import { urlHost } from "./urlHost";
-// dataCollectionClient — drives Yaver's general data-collection cell over the
+// dataCollectionClient — drives AwakePC's general data-collection cell over the
 // YAVER MESH, addressed by device, with YOUR bearer + machine:"local" (LAN-first,
 // relay fallback). Mirrors circuitClient/armClient transport. Read this runtime's
 // egress identity, lend/borrow egress between your own machines (peer-egress),

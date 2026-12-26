@@ -131,7 +131,7 @@ export function SilentInputModal({ visible, colors: c, targetDeviceId, projectNa
           </View>
         </View>
         <View style={[styles.panel, { backgroundColor: c.bgCard }]}>
-          <Text style={[styles.status, { color: c.textPrimary }]}>{backendReady === null ? "Checking your Yaver machine…" : processing ? "Reading lips locally on your machine…" : capturing ? "Listening visually… release when finished" : "Hold to Lip Read"}</Text>
+          <Text style={[styles.status, { color: c.textPrimary }]}>{backendReady === null ? "Checking your AwakePC machine…" : processing ? "Reading lips locally on your machine…" : capturing ? "Listening visually… release when finished" : "Hold to Lip Read"}</Text>
           {processing || backendReady === null ? <ActivityIndicator color={c.accent} style={{ marginVertical: 12 }} /> : null}
           {text ? <Text style={[styles.transcription, { color: c.textPrimary }]}>{text}</Text> : null}
           {error ? <Text accessibilityRole="alert" style={{ color: c.error, marginTop: 10 }}>{error}</Text> : null}
@@ -162,7 +162,7 @@ export function SilentInputModal({ visible, colors: c, targetDeviceId, projectNa
               accessibilityLabel="Use silent transcription in composer"
             ><Text style={{ color: c.accent, fontWeight: "700" }}>Use transcription</Text></Pressable>
           </View>
-          <Text style={[styles.privacy, { color: c.textMuted }]}>No audio is captured. The temporary full video is deleted after on-phone mouth cropping; only 96×96 grayscale mouth crops cross your encrypted Yaver connection. Review the text, then tap Send.</Text>
+          <Text style={[styles.privacy, { color: c.textMuted }]}>No audio is captured. The temporary full video is deleted after on-phone mouth cropping; only 96×96 grayscale mouth crops cross your encrypted AwakePC connection. Review the text, then tap Send.</Text>
         </View>
       </View>
     </Modal>

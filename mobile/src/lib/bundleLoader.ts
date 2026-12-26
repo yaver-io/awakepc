@@ -13,15 +13,15 @@ const emitter = YaverBundleLoader
 // to gate UI; this message is the fallback when a load is attempted anyway.
 function bundleLoaderUnavailableMessage(): string {
   return Platform.OS === "web"
-    ? "Loading apps inside Yaver isn't available in the web preview — use the iOS or Android app."
-    : "Yaver's bundle loader isn't available in this build. Update Yaver to the latest version and try again.";
+    ? "Loading apps inside AwakePC isn't available in the web preview — use the iOS or Android app."
+    : "AwakePC's bundle loader isn't available in this build. Update AwakePC to the latest version and try again.";
 }
 
 /**
  * True when the native YaverBundleLoader module is present, i.e. this build
  * can mount a guest Hermes bundle. iOS + Android (≥ the build that shipped
  * YaverBundleLoaderModule) → true; web / older builds → false. Use this to
- * gate "Open in Yaver" / Hermes-reload UI instead of checking Platform.OS,
+ * gate "Open in AwakePC" / Hermes-reload UI instead of checking Platform.OS,
  * so the capability — not the platform name — drives the decision.
  */
 export function isBundleLoaderAvailable(): boolean {
@@ -37,8 +37,8 @@ export interface BundleLoadResult {
 }
 
 /**
- * Load an external React Native JS bundle and run it full-screen inside the Yaver app.
- * The loaded app has access to all native modules compiled into Yaver (camera, BLE, GPS, etc.).
+ * Load an external React Native JS bundle and run it full-screen inside the AwakePC app.
+ * The loaded app has access to all native modules compiled into AwakePC (camera, BLE, GPS, etc.).
  *
  * @param bundleUrl - Metro bundle URL, e.g. "http://192.168.1.10:18080/dev/index.bundle?platform=ios&dev=true"
  * @param moduleName - The registered app name (usually "main" for Expo apps)
@@ -58,13 +58,13 @@ export async function loadApp(
  * Iteration optimization: like loadApp, but skips download + bridge
  * reload entirely when the freshly-built bundle's md5 matches what's
  * already loaded. Use this from in-app reload flows (Hot Reload tab,
- * DevPreview banner) — NOT from the Apps-tab "Open in Yaver" entry,
+ * DevPreview banner) — NOT from the Apps-tab "Open in AwakePC" entry,
  * because a backed-out user expects "Open" to re-enter the guest even
  * when the bytes haven't changed.
  *
  * Falls through to full loadApp on:
  *   - empty / missing expectedMd5 (initial load — agent may also omit it)
- *   - native module without getLoadedBundleMd5 (Android, older Yaver)
+ *   - native module without getLoadedBundleMd5 (Android, older AwakePC)
  *   - any error reading the persisted md5
  *   - md5 mismatch (the normal "user changed JS" path)
  */
@@ -94,7 +94,7 @@ export async function loadAppIfChanged(
 }
 
 /**
- * Unload the current external app and return to the Yaver UI.
+ * Unload the current external app and return to the AwakePC UI.
  */
 export async function unloadApp(): Promise<{ unloaded: boolean }> {
   if (!YaverBundleLoader) {
@@ -104,7 +104,7 @@ export async function unloadApp(): Promise<{ unloaded: boolean }> {
 }
 
 /**
- * Get the list of native modules available in this Yaver binary.
+ * Get the list of native modules available in this AwakePC binary.
  * Used for compatibility checking before loading a bundle.
  */
 export async function getAvailableModules(): Promise<string[]> {

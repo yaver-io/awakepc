@@ -1,5 +1,5 @@
 /**
- * @bacons/apple-targets config for the Yaver Mesh on-device WireGuard tunnel.
+ * @bacons/apple-targets config for the AwakePC Mesh on-device WireGuard tunnel.
  *
  * STAGED — NOT yet activated. `@bacons/apple-targets` is installed but
  * deliberately NOT in app.json `plugins`, so `expo prebuild` ignores this
@@ -23,7 +23,7 @@
 module.exports = (config) => ({
   type: "network-packet-tunnel",
   name: "YaverMeshTunnel",
-  displayName: "Yaver Mesh",
+  displayName: "AwakePC Mesh",
   // Dot-prefixed → appended to the app id → io.yaver.mobile.YaverMeshTunnel.
   // Must match `tunnelBundleId` in native-mesh/ios/YaverMeshModule.swift.
   bundleIdentifier: ".YaverMeshTunnel",

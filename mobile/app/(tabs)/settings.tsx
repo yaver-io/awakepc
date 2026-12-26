@@ -833,7 +833,7 @@ export default function SettingsScreen() {
   const handleShutdownAgent = () => {
     Alert.alert(
       "Shutdown Agent",
-      "This will stop the Yaver agent on your desktop. You won't be able to send tasks until it's restarted.",
+      "This will stop the AwakePC agent on your desktop. You won't be able to send tasks until it's restarted.",
       [
         { text: "Cancel", style: "cancel" },
         {
@@ -847,7 +847,7 @@ export default function SettingsScreen() {
               disconnect();
               Alert.alert("Done", "Agent has been shut down.");
             } else {
-              Alert.alert("Couldn't Shut Down Agent", "Yaver couldn't reach the agent to shut it down. Check your connection and try again.");
+              Alert.alert("Couldn't Shut Down Agent", "AwakePC couldn't reach the agent to shut it down. Check your connection and try again.");
             }
           },
         },
@@ -891,7 +891,7 @@ export default function SettingsScreen() {
       }
       Alert.alert("Saved", "AI provider settings saved.");
     } catch {
-      Alert.alert("Couldn't Save Settings", "Yaver couldn't save your AI provider settings on this device. Try again.");
+      Alert.alert("Couldn't Save Settings", "AwakePC couldn't save your AI provider settings on this device. Try again.");
     } finally {
       setIsSavingAiProviders(false);
     }
@@ -899,15 +899,15 @@ export default function SettingsScreen() {
 
   const syncAiProvidersToVault = async () => {
     if (connectionStatus !== "connected") {
-      Alert.alert("Connect a device", "Connect to your own Yaver machine to sync provider keys into its vault.");
+      Alert.alert("Connect a device", "Connect to your own AwakePC machine to sync provider keys into its vault.");
       return;
     }
     setIsSyncingAiVault(true);
     try {
       const entries = [
-        { provider: "openai" as const, name: "OPENAI_API_KEY", value: openAiApiKey, notes: "Owner-only AI provider key synced from Yaver mobile." },
-        { provider: "glm" as const, name: "GLM_API_KEY", value: glmApiKey, notes: "Owner-only AI provider key synced from Yaver mobile." },
-        { provider: "anthropic" as const, name: "ANTHROPIC_API_KEY", value: anthropicApiKey, notes: "Owner-only AI provider key synced from Yaver mobile." },
+        { provider: "openai" as const, name: "OPENAI_API_KEY", value: openAiApiKey, notes: "Owner-only AI provider key synced from AwakePC mobile." },
+        { provider: "glm" as const, name: "GLM_API_KEY", value: glmApiKey, notes: "Owner-only AI provider key synced from AwakePC mobile." },
+        { provider: "anthropic" as const, name: "ANTHROPIC_API_KEY", value: anthropicApiKey, notes: "Owner-only AI provider key synced from AwakePC mobile." },
       ];
       let changed = 0;
       const now = Date.now();
@@ -950,7 +950,7 @@ export default function SettingsScreen() {
       }
       Alert.alert("Vault synced", changed > 0 ? `Synced ${changed} provider key${changed === 1 ? "" : "s"} to the connected machine vault.` : "No non-empty provider keys to sync.");
     } catch {
-      Alert.alert("Vault Sync Failed", "Yaver couldn't sync your provider keys to the connected machine's vault. Check your connection and try again.");
+      Alert.alert("Vault Sync Failed", "AwakePC couldn't sync your provider keys to the connected machine's vault. Check your connection and try again.");
     } finally {
       setIsSyncingAiVault(false);
     }
@@ -1010,7 +1010,7 @@ export default function SettingsScreen() {
 
   const startGitOAuthOnboarding = async (provider: "github" | "gitlab") => {
     if (connectionStatus !== "connected") {
-      Alert.alert("Connect a device", "Connect to your own Yaver machine to authorize GitHub or GitLab.");
+      Alert.alert("Connect a device", "Connect to your own AwakePC machine to authorize GitHub or GitLab.");
       return;
     }
     if (selectedOnboardingTargets.length !== 1) {
@@ -1029,7 +1029,7 @@ export default function SettingsScreen() {
       if (!start.ok || !start.sessionId || !start.userCode || !start.verificationUri) {
         Alert.alert(
           "Couldn't Start Authorization",
-          start.error || "The runtime could not start provider authorization. The Yaver OAuth app client ID may not be configured on that runtime yet.",
+          start.error || "The runtime could not start provider authorization. The AwakePC OAuth app client ID may not be configured on that runtime yet.",
         );
         return;
       }
@@ -1042,10 +1042,10 @@ export default function SettingsScreen() {
       setGitOAuthFlow(flow);
       await ExpoClipboard.setStringAsync(start.userCode).catch(() => {});
       await Linking.openURL(start.verificationUri).catch(() => {});
-      Alert.alert("Authorize Git", `Code ${start.userCode} was copied. Approve ${provider} in the browser, then return to Yaver.`);
+      Alert.alert("Authorize Git", `Code ${start.userCode} was copied. Approve ${provider} in the browser, then return to AwakePC.`);
     } catch (error) {
       const message = error instanceof Error ? error.message : "Failed to start provider authorization.";
-      Alert.alert("Authorization Failed", `Yaver couldn't start Git authorization on ${device.name}.\n\n${message}`);
+      Alert.alert("Authorization Failed", `AwakePC couldn't start Git authorization on ${device.name}.\n\n${message}`);
     } finally {
       setStartingGitOAuthProvider(null);
     }
@@ -1091,7 +1091,7 @@ export default function SettingsScreen() {
 
   const syncAiProvidersToRunners = async () => {
     if (connectionStatus !== "connected") {
-      Alert.alert("Connect a device", "Connect to your own Yaver machine to configure runner auth.");
+      Alert.alert("Connect a device", "Connect to your own AwakePC machine to configure runner auth.");
       return;
     }
     const jobs = [
@@ -1100,7 +1100,7 @@ export default function SettingsScreen() {
         payload: {
           runner: "codex" as const,
           openaiApiKey: openAiApiKey.trim(),
-          notes: "Runner auth synced from Yaver mobile.",
+          notes: "Runner auth synced from AwakePC mobile.",
         },
       },
       {
@@ -1108,7 +1108,7 @@ export default function SettingsScreen() {
         payload: {
           runner: "claude" as const,
           anthropicApiKey: anthropicApiKey.trim(),
-          notes: "Runner auth synced from Yaver mobile.",
+          notes: "Runner auth synced from AwakePC mobile.",
         },
       },
       {
@@ -1118,7 +1118,7 @@ export default function SettingsScreen() {
           openaiApiKey: openAiApiKey.trim(),
           anthropicApiKey: anthropicApiKey.trim(),
           glmApiKey: glmApiKey.trim(),
-          notes: "Runner auth synced from Yaver mobile.",
+          notes: "Runner auth synced from AwakePC mobile.",
         },
       },
     ].filter((job) =>
@@ -1142,7 +1142,7 @@ export default function SettingsScreen() {
       Alert.alert("Runner auth synced", `Updated ${savedRunners.join(", ")} on the connected machine.`);
     } catch (error) {
       const message = error instanceof Error ? error.message : "Failed to sync runner auth.";
-      Alert.alert("Runner Auth Sync Failed", `Yaver couldn't sync runner auth to the connected machine. Check your connection and try again.\n\n${message}`);
+      Alert.alert("Runner Auth Sync Failed", `AwakePC couldn't sync runner auth to the connected machine. Check your connection and try again.\n\n${message}`);
     } finally {
       setIsSyncingRunnerAuth(false);
     }
@@ -1150,7 +1150,7 @@ export default function SettingsScreen() {
 
   const applyMachineOnboarding = async () => {
     if (connectionStatus !== "connected") {
-      Alert.alert("Connect a device", "Connect to your own Yaver machine to configure OpenAI, GitHub, and GitLab.");
+      Alert.alert("Connect a device", "Connect to your own AwakePC machine to configure OpenAI, GitHub, and GitLab.");
       return;
     }
     if (!openAiApiKey.trim() && !githubToken.trim() && !gitlabToken.trim()) {
@@ -1174,7 +1174,7 @@ export default function SettingsScreen() {
           gitlabHost: gitlabHost.trim() || "gitlab.com",
           applyClone: true,
           applyCiToken: true,
-          notes: "Saved from Yaver mobile settings.",
+          notes: "Saved from AwakePC mobile settings.",
         }, resolveOnboardingTargetArg(device.id));
         if (!res.ok) {
           failures.push(`${device.name}: ${res.error || "Failed to apply machine onboarding"}`);
@@ -1203,7 +1203,7 @@ export default function SettingsScreen() {
       );
     } catch (error) {
       const message = error instanceof Error ? error.message : "Failed to apply machine onboarding.";
-      Alert.alert("Onboarding Didn't Apply", `Yaver couldn't apply machine onboarding. Check your connection and try again.\n\n${message}`);
+      Alert.alert("Onboarding Didn't Apply", `AwakePC couldn't apply machine onboarding. Check your connection and try again.\n\n${message}`);
     } finally {
       setIsApplyingMachineOnboarding(false);
     }
@@ -1211,7 +1211,7 @@ export default function SettingsScreen() {
 
   const removeMachineOnboarding = async (provider: "github" | "gitlab") => {
     if (connectionStatus !== "connected") {
-      Alert.alert("Connect a device", "Connect to your own Yaver machine to remove GitHub or GitLab credentials.");
+      Alert.alert("Connect a device", "Connect to your own AwakePC machine to remove GitHub or GitLab credentials.");
       return;
     }
     if (selectedOnboardingTargets.length === 0) {
@@ -1253,7 +1253,7 @@ export default function SettingsScreen() {
       );
     } catch (error) {
       const message = error instanceof Error ? error.message : "Failed to remove machine onboarding.";
-      Alert.alert("Couldn't Remove Onboarding", `Yaver couldn't remove machine onboarding. Check your connection and try again.\n\n${message}`);
+      Alert.alert("Couldn't Remove Onboarding", `AwakePC couldn't remove machine onboarding. Check your connection and try again.\n\n${message}`);
     } finally {
       setRemovingOnboardingProvider(null);
     }
@@ -1363,7 +1363,7 @@ export default function SettingsScreen() {
       return;
     }
     if (!selectedToolchainSource) {
-      Alert.alert("No source machine", "Bring another one of your Yaver machines online so it can act as the source toolchain.");
+      Alert.alert("No source machine", "Bring another one of your AwakePC machines online so it can act as the source toolchain.");
       return;
     }
     if (!selectedToolchainSource.online) {
@@ -1401,7 +1401,7 @@ export default function SettingsScreen() {
       return;
     }
     if (!selectedToolchainSource) {
-      Alert.alert("No source machine", "Bring another one of your Yaver machines online so it can act as the source toolchain.");
+      Alert.alert("No source machine", "Bring another one of your AwakePC machines online so it can act as the source toolchain.");
       return;
     }
     if (!selectedToolchainSource.online) {
@@ -1460,7 +1460,7 @@ export default function SettingsScreen() {
       await refreshUser();
       setIsEditingName(false);
     } catch {
-      Alert.alert("Couldn't Update Name", "Yaver couldn't save your name. Check your connection and try again.");
+      Alert.alert("Couldn't Update Name", "AwakePC couldn't save your name. Check your connection and try again.");
     } finally {
       setIsSavingName(false);
     }
@@ -1487,7 +1487,7 @@ export default function SettingsScreen() {
               await clearCache();
               Alert.alert("Done", "Task cache has been cleared.");
             } catch {
-              Alert.alert("Couldn't Clear Cache", "Yaver couldn't clear the local task cache. Try again.");
+              Alert.alert("Couldn't Clear Cache", "AwakePC couldn't clear the local task cache. Try again.");
             } finally {
               setIsClearing(false);
             }
@@ -1512,7 +1512,7 @@ export default function SettingsScreen() {
               const result = await quicClient.cleanAgent(30);
               Alert.alert("Done", `Removed ${result.tasksRemoved} tasks, freed ${(result.bytesFreed / 1024 / 1024).toFixed(1)} MB.`);
             } catch {
-              Alert.alert("Cleanup Failed", "Yaver couldn't clean up your dev machine. Check your connection and try again.");
+              Alert.alert("Cleanup Failed", "AwakePC couldn't clean up your dev machine. Check your connection and try again.");
             } finally {
               setIsCleaning(false);
             }
@@ -1531,7 +1531,7 @@ export default function SettingsScreen() {
       await logout();
       router.replace("/login");
     } else {
-      Alert.alert("Couldn't Delete Account", "Yaver couldn't delete your account. Check your connection and try again.");
+      Alert.alert("Couldn't Delete Account", "AwakePC couldn't delete your account. Check your connection and try again.");
       setDeletingAccount(false);
     }
   };
@@ -1632,8 +1632,8 @@ export default function SettingsScreen() {
         Alert.alert(
           "Machine removal started",
           manualSteps
-            ? `Yaver is being removed from ${activeDevice.name}.\n\nManual package cleanup if needed:\n${manualSteps}`
-            : `Yaver is being removed from ${activeDevice.name}.`,
+            ? `AwakePC is being removed from ${activeDevice.name}.\n\nManual package cleanup if needed:\n${manualSteps}`
+            : `AwakePC is being removed from ${activeDevice.name}.`,
         );
         return;
       }
@@ -1654,7 +1654,7 @@ export default function SettingsScreen() {
           status === "error" ? "Removal failed" : "Machine removed",
           status === "error"
             ? (errStr || detail || "See the step list above.")
-            : `Yaver has been entirely removed from ${activeDevice.name}.`,
+            : `AwakePC has been entirely removed from ${activeDevice.name}.`,
         );
       };
       const cleanup = quicClient.streamLog(
@@ -1681,7 +1681,7 @@ export default function SettingsScreen() {
         },
       );
     } catch (error) {
-      Alert.alert("Couldn't Remove Machine", `Yaver couldn't remove the machine. Check your connection and try again.\n\n${error instanceof Error ? error.message : "Failed to remove machine."}`);
+      Alert.alert("Couldn't Remove Machine", `AwakePC couldn't remove the machine. Check your connection and try again.\n\n${error instanceof Error ? error.message : "Failed to remove machine."}`);
     } finally {
       setRemovingMachine(false);
     }
@@ -1758,7 +1758,7 @@ export default function SettingsScreen() {
     setSettingsPane("account");
     setLinkingProvider(null);
     refreshIdentities();
-    Alert.alert("Linked", `${linkedProviderParam} added to this Yaver account.`);
+    Alert.alert("Linked", `${linkedProviderParam} added to this AwakePC account.`);
     // Clear the param so a navigation back here doesn't re-toast.
     try {
       router.setParams({ linkedProvider: "" });
@@ -1829,7 +1829,7 @@ export default function SettingsScreen() {
       const linkedProvider = (parsed.queryParams?.linkedProvider as string | undefined) || "provider";
       setLinkingProvider(null);
       refreshIdentities();
-      Alert.alert("Linked", `${linkedProvider} added to this Yaver account.`);
+      Alert.alert("Linked", `${linkedProvider} added to this AwakePC account.`);
     });
     return () => sub.remove();
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -1855,7 +1855,7 @@ export default function SettingsScreen() {
         const linkedProvider =
           (parsed.queryParams?.linkedProvider as string | undefined) || provider;
         refreshIdentities();
-        Alert.alert("Linked", `${linkedProvider} added to this Yaver account.`);
+        Alert.alert("Linked", `${linkedProvider} added to this AwakePC account.`);
         return;
       }
 
@@ -2030,7 +2030,7 @@ export default function SettingsScreen() {
       setRuntimeProjectMessage(`Default saved for ${runtimeProjectDisplayName(project)}.`);
     } catch (e: any) {
       setRuntimeProjectMessage(e?.message || "Could not save runtime project default.");
-      Alert.alert("Couldn't Save Runtime Default", e?.message || "Yaver couldn't save this default project. Try again.");
+      Alert.alert("Couldn't Save Runtime Default", e?.message || "AwakePC couldn't save this default project. Try again.");
     } finally {
       setRuntimeProjectSaving(null);
     }
@@ -2061,7 +2061,7 @@ export default function SettingsScreen() {
       setRuntimeProjectMessage(`Applied to ${count} machine${count === 1 ? "" : "s"} with a matching project.`);
     } catch (e: any) {
       setRuntimeProjectMessage(e?.message || "Could not apply runtime default to machines.");
-      Alert.alert("Couldn't Apply Runtime Default", e?.message || "Yaver couldn't save defaults for these machines. Try again.");
+      Alert.alert("Couldn't Apply Runtime Default", e?.message || "AwakePC couldn't save defaults for these machines. Try again.");
     } finally {
       setRuntimeProjectSaving(null);
     }
@@ -2075,11 +2075,11 @@ export default function SettingsScreen() {
         onBack={() => settingsPane ? setSettingsPane(null) : router.navigate("/(tabs)/more" as any)}
       />
       {!settingsPane && <View
-        accessibilityLabel={`Yaver mobile version ${APP_VERSION}, ${mobileDistributionLabel()}${APP_BUILD ? `, build ${APP_BUILD}` : ""}, ${mobileRuntimeMode()} mode`}
+        accessibilityLabel={`AwakePC mobile version ${APP_VERSION}, ${mobileDistributionLabel()}${APP_BUILD ? `, build ${APP_BUILD}` : ""}, ${mobileRuntimeMode()} mode`}
         style={[styles.runtimeIdentityBar, { backgroundColor: c.bgCard, borderColor: c.border }]}
       >
         <View style={{ flex: 1 }}>
-          <Text style={[styles.runtimeIdentityTitle, { color: c.textPrimary }]}>Yaver mobile v{APP_VERSION}</Text>
+          <Text style={[styles.runtimeIdentityTitle, { color: c.textPrimary }]}>AwakePC mobile v{APP_VERSION}</Text>
           <Text style={[styles.runtimeIdentityDetail, { color: c.textMuted }]}>
             {mobileDistributionLabel()}{APP_BUILD ? ` · build ${APP_BUILD}` : ""}
           </Text>
@@ -2101,13 +2101,13 @@ export default function SettingsScreen() {
         <Ionicons name="qr-code-outline" size={22} color={c.accent} />
         <View style={{ flex: 1 }}>
           <Text style={[styles.aboutLabel, { color: c.textPrimary, fontWeight: "700" }]}>Sign in a TV</Text>
-          <Text style={{ color: c.textMuted, fontSize: 11 }}>Scan its Yaver QR code</Text>
+          <Text style={{ color: c.textMuted, fontSize: 11 }}>Scan its AwakePC QR code</Text>
         </View>
         <Text style={[styles.aboutValue, { color: c.accent }]}>Scan ›</Text>
       </Pressable>}
       {!settingsPane && <Pressable
         accessibilityRole="button"
-        accessibilityLabel="Open Yaver Access Channel settings"
+        accessibilityLabel="Open AwakePC Access Channel settings"
         onPress={() => router.push("/access-channel")}
         style={({ pressed }) => [
           styles.tvSignInBar,
@@ -2170,7 +2170,7 @@ export default function SettingsScreen() {
             <View style={[styles.card, { backgroundColor: c.bgCard, borderColor: c.border, padding: 16 }]}>
               <Text style={[styles.aboutLabel, { color: c.textPrimary, fontWeight: "700", fontSize: 16 }]}>Private VPS URL</Text>
               <Text style={{ color: c.textMuted, fontSize: 12, lineHeight: 18, marginTop: 6 }}>
-                Use your own Yaver backend on this device. The address stays in local app storage and is never synced to your account.
+                Use your own AwakePC backend on this device. The address stays in local app storage and is never synced to your account.
               </Text>
               <View style={{ flexDirection: "row", gap: 10, marginTop: 16 }}>
                 <Pressable
@@ -2241,7 +2241,7 @@ export default function SettingsScreen() {
                   }}
                   style={({ pressed }) => [{ marginTop: 10, minHeight: 44, alignItems: "center", justifyContent: "center", opacity: pressed ? 0.65 : 1 }]}
                 >
-                  <Text style={{ color: "#ef4444", fontWeight: "700" }}>Use Yaver hosted server</Text>
+                  <Text style={{ color: "#ef4444", fontWeight: "700" }}>Use AwakePC hosted server</Text>
                 </Pressable>
               ) : null}
               <Text style={{ color: c.textMuted, fontSize: 11, lineHeight: 16, marginTop: 10 }}>
@@ -2251,7 +2251,7 @@ export default function SettingsScreen() {
             <Modal visible={showPrivateVpsScanner} animationType="slide" presentationStyle="fullScreen" onRequestClose={() => setShowPrivateVpsScanner(false)}>
               <PairQrScanner
                 title="Scan your private VPS QR"
-                instruction="Scan the server URL QR from your Yaver VPS setup. The QR must not contain a token or password."
+                instruction="Scan the server URL QR from your AwakePC VPS setup. The QR must not contain a token or password."
                 invalidHint="That QR doesn't contain a valid private VPS URL"
                 manualLabel="Enter the URL manually"
                 accept={(value) => !!privateVpsUrlFromQr(value)}
@@ -2340,7 +2340,7 @@ export default function SettingsScreen() {
                   } catch (e: any) {
                     Alert.alert(
                       "Couldn't Update Routing",
-                      `Yaver couldn't save the device choice. Check your connection and try again.${e?.message ? `\n\n${e.message}` : ""}`,
+                      `AwakePC couldn't save the device choice. Check your connection and try again.${e?.message ? `\n\n${e.message}` : ""}`,
                     );
                   }
                 },
@@ -2350,7 +2350,7 @@ export default function SettingsScreen() {
             Alert.alert(
               kind === "primary" ? "Pick primary device" : "Pick secondary device",
               kind === "primary"
-                ? "The primary box is what Yaver auto-connects to and routes new tasks at by default."
+                ? "The primary box is what AwakePC auto-connects to and routes new tasks at by default."
                 : "The secondary box is the watchdog fallback when primary is unreachable.",
               buttons,
             );
@@ -2422,7 +2422,7 @@ export default function SettingsScreen() {
                       <Pressable
                         onPress={async () => {
                           try { await setSecondaryDevice(null); }
-                          catch (e: any) { Alert.alert("Couldn't Update Routing", `Yaver couldn't clear the secondary device. Check your connection and try again.${e?.message ? `\n\n${e.message}` : ""}`); }
+                          catch (e: any) { Alert.alert("Couldn't Update Routing", `AwakePC couldn't clear the secondary device. Check your connection and try again.${e?.message ? `\n\n${e.message}` : ""}`); }
                         }}
                         style={({ pressed }) => [
                           { paddingHorizontal: 10, paddingVertical: 8, borderRadius: 8, backgroundColor: c.bgCardElevated },
@@ -3039,7 +3039,7 @@ export default function SettingsScreen() {
           <Text style={[styles.sectionLabel, { color: c.textMuted }]}>Sign-In Methods</Text>
           <View style={[styles.card, { backgroundColor: c.bgCard, borderColor: c.border, padding: 14 }]}>
             <Text style={{ color: c.textMuted, fontSize: 12, lineHeight: 18 }}>
-              Link Apple, GitHub, GitLab, Google, or Microsoft to this same Yaver account. Future sign-ins with any linked provider open the same machines and devices.
+              Link Apple, GitHub, GitLab, Google, or Microsoft to this same AwakePC account. Future sign-ins with any linked provider open the same machines and devices.
             </Text>
             {authError && (
               <Text style={{ color: c.error, fontSize: 12, marginTop: 10 }}>{authError}</Text>
@@ -3100,7 +3100,7 @@ export default function SettingsScreen() {
             <View style={{ marginTop: 14, borderTopWidth: 1, borderTopColor: c.border, paddingTop: 14 }}>
               <Text style={{ color: c.textPrimary, fontSize: 14, fontWeight: "700" }}>Email / Password</Text>
               <Text style={{ color: c.textMuted, fontSize: 12, marginTop: 6, lineHeight: 18 }}>
-                Add a password credential to this same account for automated web, redroid, and simulator tests. Keep the raw password in the local keychain or GitHub Secrets; Yaver stores only a password hash.
+                Add a password credential to this same account for automated web, redroid, and simulator tests. Keep the raw password in the local keychain or GitHub Secrets; AwakePC stores only a password hash.
               </Text>
               {!emailPasswordEnabled ? (
                 <Text style={{ color: c.textMuted, fontSize: 12, marginTop: 10, lineHeight: 18 }}>
@@ -3215,7 +3215,7 @@ export default function SettingsScreen() {
           <View style={[styles.card, { backgroundColor: c.bgCard, borderColor: c.border, padding: 14, marginTop: 12 }]}>
             <Text style={{ color: c.textPrimary, fontSize: 15, fontWeight: "600" }}>Merge another account</Text>
             <Text style={{ color: c.textMuted, fontSize: 12, marginTop: 6, lineHeight: 18 }}>
-              Accidentally created two Yaver accounts? Merge them into this one. You&apos;ll get an approval URL to open on any browser where the OTHER account is signed in.
+              Accidentally created two AwakePC accounts? Merge them into this one. You&apos;ll get an approval URL to open on any browser where the OTHER account is signed in.
             </Text>
             {!mergeIntent ? (
               <Pressable
@@ -3350,7 +3350,7 @@ export default function SettingsScreen() {
             passkey to their account. iCloud Keychain / Google
             Password Manager syncs across the user's devices, so one
             enrollment from this phone surfaces on macOS Safari, Mac
-            Yaver, etc. */}
+            AwakePC, etc. */}
         <View style={styles.section}>
           <Text style={[styles.sectionLabel, { color: c.textMuted }]}>Passkeys</Text>
           <View style={[styles.card, { backgroundColor: c.bgCard, borderColor: c.border, padding: 14 }]}>
@@ -3539,7 +3539,7 @@ export default function SettingsScreen() {
               <View style={{ flex: 1 }}>
                 <Text style={[styles.themeLabel, { color: c.textPrimary }]}>Toolchain Sync</Text>
                 <Text style={{ fontSize: 11, color: c.textMuted, marginTop: 2 }}>
-                  Clone tools, runner setup, provider-key state, and Git integration from one Yaver machine to another. No user files are copied.
+                  Clone tools, runner setup, provider-key state, and Git integration from one AwakePC machine to another. No user files are copied.
                 </Text>
               </View>
               <Text style={{ color: c.textMuted }}>{showToolchainSync ? "\u25B2" : "\u25BC"}</Text>
@@ -3550,11 +3550,11 @@ export default function SettingsScreen() {
             <View style={[styles.card, { backgroundColor: c.bgCard, borderColor: c.border, marginTop: 4, padding: 16 }]}>
               {connectionStatus !== "connected" || !activeDevice ? (
                 <Text style={{ color: c.textMuted, fontSize: 13 }}>
-                  Connect to the target machine first. Toolchain Sync always applies to the machine currently connected in Yaver.
+                  Connect to the target machine first. Toolchain Sync always applies to the machine currently connected in AwakePC.
                 </Text>
               ) : toolchainSourceCandidates.length === 0 ? (
                 <Text style={{ color: c.textMuted, fontSize: 13 }}>
-                  No source machine available yet. Bring your development Mac/Linux box online in Yaver, then come back and sync its toolchain into this target.
+                  No source machine available yet. Bring your development Mac/Linux box online in AwakePC, then come back and sync its toolchain into this target.
                 </Text>
               ) : (
                 <>
@@ -4004,10 +4004,10 @@ export default function SettingsScreen() {
           </View>
         )}
 
-        {/* Yaver Usage */}
+        {/* AwakePC Usage */}
         {!LEAN_SETTINGS_SURFACE && usageSummary && usageSummary.daily.length > 0 && (
           <View style={styles.section}>
-            <Text style={[styles.sectionLabel, { color: c.textMuted }]}>Yaver Usage (30 days)</Text>
+            <Text style={[styles.sectionLabel, { color: c.textMuted }]}>AwakePC Usage (30 days)</Text>
             <View style={[styles.card, { backgroundColor: c.bgCard, borderColor: c.border }]}>
               <View style={styles.aboutRow}>
                 <Text style={[styles.aboutLabel, { color: c.textPrimary }]}>Total Tasks</Text>
@@ -4061,7 +4061,7 @@ export default function SettingsScreen() {
               <View style={{ flex: 1, paddingRight: 12 }}>
                 <Text style={[styles.aboutLabel, { color: c.textPrimary }]}>Auto-render Vibing mode</Text>
                 <Text style={[styles.aboutValue, { color: c.textMuted, fontSize: 12, marginTop: 3 }]}>
-                  Off by default. When on, Yaver may render after the agent reports UI-visible changes. Explicit render requests always work.
+                  Off by default. When on, AwakePC may render after the agent reports UI-visible changes. Explicit render requests always work.
                 </Text>
               </View>
               <Switch
@@ -4112,7 +4112,7 @@ export default function SettingsScreen() {
               })}
             </View>
             <Text style={{ color: c.textMuted, fontSize: 11, marginTop: 8 }}>
-              Which tab Yaver opens on. Applies next launch.
+              Which tab AwakePC opens on. Applies next launch.
             </Text>
           </View>
         </View>
@@ -4139,7 +4139,7 @@ export default function SettingsScreen() {
                           appearanceThemeForSurface: { surface: "mobile", theme: next },
                         }).catch(() => {
                           setTheme(previous);
-                          Alert.alert("Couldn't Save Appearance", "Yaver kept your previous theme. Reconnect and try again.");
+                          Alert.alert("Couldn't Save Appearance", "AwakePC kept your previous theme. Reconnect and try again.");
                         });
                       }}
                       style={{
@@ -4558,7 +4558,7 @@ export default function SettingsScreen() {
               <View style={{ flex: 1 }}>
                 <Text style={[styles.themeLabel, { color: c.textPrimary }]}>Debug Logs</Text>
                 <Text style={[{ fontSize: 12, color: c.textMuted, marginTop: 2 }]}>
-                  Send connection diagnostics to Yaver servers for troubleshooting
+                  Send connection diagnostics to AwakePC servers for troubleshooting
                 </Text>
               </View>
               <Switch
@@ -4645,7 +4645,7 @@ export default function SettingsScreen() {
                 </Text>
                 <Text
                   style={{ fontSize: 12, color: c.accent, marginTop: 4 }}
-                  onPress={() => Linking.openURL("https://yaver.io/docs/self-hosting")}
+                  onPress={() => Linking.openURL("https://awakepc.com/docs/self-hosting")}
                 >
                   Learn more about self-hosting a relay
                 </Text>
@@ -4712,7 +4712,7 @@ export default function SettingsScreen() {
                 <View style={{ flex: 1, marginRight: 12 }}>
                   <Text style={{ fontSize: 14, color: c.textPrimary, fontWeight: "500" }}>Sync to cloud</Text>
                   <Text style={{ fontSize: 11, color: c.textMuted, marginTop: 2 }}>
-                    Sync relay URLs to your account so your devices can connect through Yaver Relay. Passwords and secrets are always stored locally only.
+                    Sync relay URLs to your account so your devices can connect through AwakePC Relay. Passwords and secrets are always stored locally only.
                   </Text>
                 </View>
                 <Switch
@@ -4749,8 +4749,8 @@ export default function SettingsScreen() {
               {guideSection === "connections" && (
                 <View style={{ paddingBottom: 12 }}>
                   <Text style={{ fontSize: 12, color: c.textMuted, lineHeight: 18 }}>
-                    Yaver tries connections in this order:{"\n\n"}
-                    1. Yaver Relay for remote access{"\n"}
+                    AwakePC tries connections in this order:{"\n\n"}
+                    1. AwakePC Relay for remote access{"\n"}
                     2. Direct local network when available{"\n\n"}
                     Keep relay enabled for the normal experience. Network transitions are handled automatically while the app reconnects.
                   </Text>
@@ -4848,12 +4848,12 @@ export default function SettingsScreen() {
           <Text style={[styles.sectionLabel, { color: c.textMuted }]}>About Relay Servers</Text>
           <View style={[styles.card, { backgroundColor: c.bgCard, borderColor: c.border, padding: 16 }]}>
             <Text style={{ fontSize: 13, color: c.textSecondary, lineHeight: 19 }}>
-              Yaver includes a free shared relay. If you need a dedicated relay or a managed box later, use the web app. Billing is intentionally web-only.
+              AwakePC includes a free shared relay. If you need a dedicated relay or a managed box later, use the web app. Billing is intentionally web-only.
             </Text>
           </View>
         </View>}
 
-        {/* The "Dogfood Yaver" panel used to live here. Removed 2026-08-02,
+        {/* The "Dogfood AwakePC" panel used to live here. Removed 2026-08-02,
             replaced by Attach Mode above. It was dead in three ways at once:
               - wrapped in {!LEAN_SETTINGS_SURFACE && …} where the flag is a
                 hardcoded `true`, so it never rendered;
@@ -4862,7 +4862,7 @@ export default function SettingsScreen() {
                 mode} in, so editing the path here silently reset the Dogfood
                 tab's runner and mode;
               - "Kick Hermes refresh" dispatched a CODING TASK asking the agent
-                to prepare a Hermes flow for Yaver — rendering routed through
+                to prepare a Hermes flow for AwakePC — rendering routed through
                 the runner system (which devLane.ts forbids), aimed at the one
                 target the recursion guard 409s. A button that could not
                 succeed. */}
@@ -4872,7 +4872,7 @@ export default function SettingsScreen() {
           <Text style={[styles.sectionLabel, { color: c.textMuted }]}>About</Text>
           <View style={[styles.linksCard, { backgroundColor: c.bgCard, borderColor: c.border }]}>
             {[
-              { label: "Website", onPress: () => Linking.openURL("https://yaver.io").catch(() => {}) },
+              { label: "Website", onPress: () => Linking.openURL("https://awakepc.com").catch(() => {}) },
               { label: "Privacy Policy", onPress: () => router.push("/legal/privacy") },
               { label: "Terms of Service", onPress: () => router.push("/legal/terms") },
               { label: "Contact", onPress: () => Linking.openURL("mailto:kivanc.cakmak@simkab.com").catch(() => {}) },
@@ -5020,7 +5020,7 @@ export default function SettingsScreen() {
                 {providerKeyStatusLabel(providerKeyStates["anthropic:host-vault"] || providerKeyStates["anthropic:phone-local"])}
               </Text>
               <Text style={{ color: c.textMuted, fontSize: 11, marginTop: 6 }}>
-                Yaver account signup still uses Apple, Google, Microsoft, or email. OpenAI and Claude are connected as tooling providers, not Yaver login providers.
+                AwakePC account signup still uses Apple, Google, Microsoft, or email. OpenAI and Claude are connected as tooling providers, not AwakePC login providers.
               </Text>
               <Text style={{ color: c.textMuted, fontSize: 11, marginTop: 6 }}>
                 Provider secrets sync only to machines owned by this signed-in account.
@@ -5158,7 +5158,7 @@ export default function SettingsScreen() {
                 padding: 12,
                 gap: 10,
               }}>
-                <Text style={{ color: c.textPrimary, fontWeight: "600", fontSize: 13 }}>Step 1 · Connect provider to Yaver</Text>
+                <Text style={{ color: c.textPrimary, fontWeight: "600", fontSize: 13 }}>Step 1 · Connect provider to AwakePC</Text>
                 <Text style={{ color: c.textMuted, fontSize: 11, lineHeight: 16 }}>
                   Optional for sign-in and account recovery. Runtime authorization below is what grants repo access.
                 </Text>
@@ -5509,17 +5509,17 @@ export default function SettingsScreen() {
               {user?.provider ? `Primary: ${user.provider}` : "Manage linked providers"}
             </Text>
             <Text style={{ color: c.textMuted, fontSize: 13, marginTop: 8, lineHeight: 18 }}>
-              Link Apple, Google, and Microsoft to the same Yaver account so any of them opens the same machines and devices. If you accidentally created a split account, linking from the web dashboard will merge it back into this account.
+              Link Apple, Google, and Microsoft to the same AwakePC account so any of them opens the same machines and devices. If you accidentally created a split account, linking from the web dashboard will merge it back into this account.
             </Text>
             <Pressable
-              onPress={() => Linking.openURL("https://yaver.io/dashboard")}
+              onPress={() => Linking.openURL("https://awakepc.com/dashboard")}
               style={({ pressed }) => [
                 styles.signOutButton,
                 { marginTop: 14, backgroundColor: c.bgCardElevated, borderWidth: 1, borderColor: c.border },
                 pressed && { opacity: 0.7 },
               ]}
             >
-              <Text style={{ color: c.textPrimary, fontWeight: "600" }}>Manage on yaver.io</Text>
+              <Text style={{ color: c.textPrimary, fontWeight: "600" }}>Manage on awakepc.com</Text>
             </Pressable>
           </View>
         </View>}
@@ -5561,7 +5561,7 @@ export default function SettingsScreen() {
                                 } catch (e: any) {
                                   Alert.alert(
                                     "Couldn't Change Password",
-                                    `Yaver couldn't change your password. Make sure your current password is correct, then check your connection and try again.${e?.message ? `\n\n${e.message}` : ""}`,
+                                    `AwakePC couldn't change your password. Make sure your current password is correct, then check your connection and try again.${e?.message ? `\n\n${e.message}` : ""}`,
                                   );
                                 }
                               },
@@ -5642,7 +5642,7 @@ export default function SettingsScreen() {
                         // Sign out
                         handleSignOut();
                       } catch {
-                        Alert.alert("Reset Didn't Finish", "Yaver couldn't fully reset. Check your connection and try again.");
+                        Alert.alert("Reset Didn't Finish", "AwakePC couldn't fully reset. Check your connection and try again.");
                       }
                     },
                   },
@@ -5659,7 +5659,7 @@ export default function SettingsScreen() {
           <Text style={[styles.sectionLabel, { color: c.error }]}>Danger Zone</Text>
           <View style={[styles.card, { backgroundColor: c.bgCard, borderColor: c.error + "30", marginBottom: 12 }]}>
             <Text style={[styles.dangerDescription, { color: c.textMuted }]}>
-              Permanently remove Yaver from the connected host machine. This unregisters the device, removes auto-start, wipes <Text style={{ color: c.textSecondary, fontFamily: "monospace" }}>~/.yaver</Text>, and stops the agent. Your source code repositories are not deleted.
+              Permanently remove AwakePC from the connected host machine. This unregisters the device, removes auto-start, wipes <Text style={{ color: c.textSecondary, fontFamily: "monospace" }}>~/.yaver</Text>, and stops the agent. Your source code repositories are not deleted.
             </Text>
             <Text style={[styles.dangerHint, { color: c.textMuted }]}>
               Type <Text style={{ color: c.textSecondary, fontFamily: "monospace" }}>delete my machine</Text> to confirm:
@@ -5686,7 +5686,7 @@ export default function SettingsScreen() {
               disabled={machineDeleteConfirm !== "delete my machine" || removingMachine || connectionStatus !== "connected" || !activeDevice}
             >
               <Text style={[styles.deleteAccountText, { color: c.error }]}>
-                {removingMachine ? "Removing..." : "Remove Yaver From This Host"}
+                {removingMachine ? "Removing..." : "Remove AwakePC From This Host"}
               </Text>
             </Pressable>
             {machineRemoveSteps.length > 0 ? (

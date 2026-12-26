@@ -46,9 +46,9 @@ import androidx.compose.ui.text.input.KeyboardType
 
 /**
  * SignInScreen — exactly two account choices: email/password, or a QR approved
- * by an already-signed-in Yaver phone. The QR path has short/match codes,
+ * by an already-signed-in AwakePC phone. The QR path has short/match codes,
  * event-first wait with a 5s poll fallback, LAN approval Allow/Deny window
- * (UDP beacon on 19837), elapsed/expiry clock, "Can't reach Yaver — retrying"
+ * (UDP beacon on 19837), elapsed/expiry clock, "Can't reach AwakePC — retrying"
  * narration. The phone's original OAuth provider is irrelevant. Mirrors
  * tvos/YaverTV/Views/SignInView.swift.
  */
@@ -208,8 +208,8 @@ fun SignInScreen(store: TvStore) {
         modifier = Modifier.fillMaxSize().background(TvColors.Bg).padding(48.dp),
         verticalArrangement = Arrangement.spacedBy(22.dp),
     ) {
-        Text("Yaver", color = TvColors.TextPrimary, fontSize = 48.sp, fontWeight = FontWeight.Black)
-        Text("Sign in to Yaver", color = TvColors.TextPrimary, fontSize = 34.sp, fontWeight = FontWeight.Bold)
+        Text("AwakePC", color = TvColors.TextPrimary, fontSize = 48.sp, fontWeight = FontWeight.Black)
+        Text("Sign in to AwakePC", color = TvColors.TextPrimary, fontSize = 34.sp, fontWeight = FontWeight.Bold)
         Row(horizontalArrangement = Arrangement.spacedBy(16.dp)) {
             TvTextButton(label = "1 · Email & password", onClick = { showEmail = true })
             TvTextButton(label = "2 · Scan QR from phone", onClick = { showEmail = false })
@@ -240,8 +240,8 @@ fun SignInScreen(store: TvStore) {
                     modifier = Modifier.weight(1f).verticalScroll(rememberScrollState()),
                     verticalArrangement = Arrangement.spacedBy(16.dp),
                 ) {
-                    Text("2 · Scan with the Yaver app", color = TvColors.TextPrimary, fontSize = 22.sp, fontWeight = FontWeight.Bold)
-                    Text("1. Open Yaver on a phone that is already signed in", color = TvColors.TextSecondary, fontSize = 20.sp)
+                    Text("2 · Scan with the AwakePC app", color = TvColors.TextPrimary, fontSize = 22.sp, fontWeight = FontWeight.Bold)
+                    Text("1. Open AwakePC on a phone that is already signed in", color = TvColors.TextSecondary, fontSize = 20.sp)
                     Text("2. Settings → Scan TV QR, then scan this code", color = TvColors.TextSecondary, fontSize = 20.sp)
                     Text("3. Confirm the code and tap Approve", color = TvColors.TextSecondary, fontSize = 20.sp)
 

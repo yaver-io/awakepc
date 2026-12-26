@@ -1,5 +1,5 @@
 // Robot Cell — drive a robot device over the YAVER MESH (not a hardcoded IP).
-// Pick which Yaver device is the robot (multi-robot fleet); the app shows only
+// Pick which AwakePC device is the robot (multi-robot fleet); the app shows only
 // the controls its PROFILE enables (cartesian / +screwdriver / screwdriver-only).
 // Jog / home / screwdriver-rotate / teach-and-repeat, each camera+encoder
 // verified, all over the mesh through any gateway. If the device loses auth the
@@ -459,8 +459,8 @@ export default function RobotScreen() {
           </View>
           <Text style={{ color: c.tabInactive, fontSize: 13 }}>
             {state === "needs-auth"
-              ? "The device's agent lost its sign-in (token rotated or signed out). Re-authorize it as your account, then recheck. On the device run: yaver auth — or open Yaver there and sign in."
-              : "Can't reach the device over your mesh. Make sure it's powered on, connected, and running the Yaver agent."}
+              ? "The device's agent lost its sign-in (token rotated or signed out). Re-authorize it as your account, then recheck. On the device run: yaver auth — or open AwakePC there and sign in."
+              : "Can't reach the device over your mesh. Make sure it's powered on, connected, and running the AwakePC agent."}
           </Text>
           <View style={{ flexDirection: "row", gap: 8 }}>
             <Pressable onPress={() => refresh(deviceId)} style={{ backgroundColor: c.accent, borderRadius: 10, paddingHorizontal: 16, paddingVertical: 10 }}>

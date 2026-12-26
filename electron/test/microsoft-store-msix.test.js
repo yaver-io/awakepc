@@ -30,8 +30,8 @@ test("Microsoft Store package is x64 full-node AppX with bounded capabilities", 
     assert.deepEqual(config.appx.capabilities, ["internetClient", "privateNetworkClientServer", "runFullTrust"]);
     assert.equal(config.appx.identityName, "Yaver.Validation");
     assert.equal(config.appx.publisherDisplayName, "SIMKAB");
-    assert.equal(config.appx.applicationId, "Yaver");
-    assert.equal(config.appx.displayName, "Yaver");
+    assert.equal(config.appx.applicationId, "Yaver"); // the Store entry keeps its id
+    assert.equal(config.appx.displayName, "AwakePC");
     assert.equal(config.extraResources.some((entry) => entry.from === "resources/bin/yaver.exe"), true);
     assert.equal(config.extraResources.some((entry) => entry.to === "LICENSE.txt"), true);
   } finally {

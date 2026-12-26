@@ -9,7 +9,7 @@
     "No approved synthetic Store screenshots exist",
     "Privacy policy and terms need a current Microsoft Store and managed-workspace legal review"
   ],
-  "product": "Yaver",
+  "product": "AwakePC",
   "submissionType": "EXE",
   "version": "0.1.11",
   "installerFile": "yaver-gui-0.1.11-win-x64-setup.exe",
@@ -19,7 +19,7 @@
   "architectures": ["X64"],
   "languages": ["en-us"],
   "installerParameters": "/S",
-  "installerReturnCodeDocumentationUrl": "https://yaver.io/support/windows-installer-exit-codes",
+  "installerReturnCodeDocumentationUrl": "https://awakepc.com/support/windows-installer-exit-codes",
   "installerReturnCodes": {
     "installationSuccessful": 0,
     "installationCancelledByUser": 1,

@@ -15,8 +15,8 @@ function statusLabel(status: string): string {
 
 /**
  * Provider-authoritative status for the one locally pinned Hetzner server.
- * This is deliberately separate from Yaver agent reachability: a VPS may be
- * running while its Yaver agent is stopped. Web never receives the credential.
+ * This is deliberately separate from AwakePC agent reachability: a VPS may be
+ * running while its AwakePC agent is stopped. Web never receives the credential.
  */
 export function HetznerManagedDeviceCard({ c }: { c: any }) {
   const { devices } = useDevice();
@@ -46,7 +46,7 @@ export function HetznerManagedDeviceCard({ c }: { c: any }) {
 
   const setPower = async (action: "power_on" | "shutdown") => {
     if (!server || !bindingValid) {
-      Alert.alert("Power control blocked", "This Hetzner server does not match a current Yaver device by public IP or alias.");
+      Alert.alert("Power control blocked", "This Hetzner server does not match a current AwakePC device by public IP or alias.");
       return;
     }
     setBusy(true);
@@ -78,7 +78,7 @@ export function HetznerManagedDeviceCard({ c }: { c: any }) {
       <View style={{ flexDirection: "row", alignItems: "center", justifyContent: "space-between", gap: 8 }}>
         <View style={{ flex: 1 }}>
           <Text style={{ color: c.textPrimary, fontSize: 13, fontWeight: "800" }}>Hetzner managed VPS</Text>
-          <Text style={{ color: c.textMuted, fontSize: 10, marginTop: 2 }}>Direct from this device · not Yaver Cloud</Text>
+          <Text style={{ color: c.textMuted, fontSize: 10, marginTop: 2 }}>Direct from this device · not AwakePC Cloud</Text>
         </View>
         <Pressable disabled={busy} onPress={() => { void refresh().catch((error: any) => Alert.alert("Couldn't refresh Hetzner", error?.message || "Try again.")); }}>
           {busy ? <ActivityIndicator size="small" color={c.textMuted} /> : <Text style={{ color: c.accent, fontSize: 11, fontWeight: "700" }}>Refresh</Text>}
@@ -90,11 +90,11 @@ export function HetznerManagedDeviceCard({ c }: { c: any }) {
           <Text style={{ color: server.status === "running" ? c.success : c.warn, fontSize: 11, marginTop: 2 }}>
             Provider status: {statusLabel(server.status)} · {server.ip || "no public IPv4"}
           </Text>
-          <Text style={{ color: c.textMuted, fontSize: 10, marginTop: 3 }}>Provider power state is separate from Yaver agent connectivity.</Text>
+          <Text style={{ color: c.textMuted, fontSize: 10, marginTop: 3 }}>Provider power state is separate from AwakePC agent connectivity.</Text>
           {!bindingValid ? (
             <View style={{ marginTop: 8, gap: 7 }}>
               <Text style={{ color: c.warn, fontSize: 11, fontWeight: "700" }}>
-                Power control blocked — this server is not a current Yaver device.
+                Power control blocked — this server is not a current AwakePC device.
               </Text>
               <Pressable
                 onPress={() => { void hetznerClientCloud.clearManagedServer().then(refresh); }}

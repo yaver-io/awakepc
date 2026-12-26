@@ -1,7 +1,7 @@
 import SwiftUI
 
 /// The same account-independent native screen is embedded by TV, Watch and
-/// Vision. Closing it detaches only the viewer; Yaver auth never gates it.
+/// Vision. Closing it detaches only the viewer; AwakePC auth never gates it.
 public struct PlainSSHView:View {
  @StateObject private var model=PaneModel()
  @Environment(\.dismiss) private var dismiss
@@ -38,7 +38,7 @@ public struct PlainSSHView:View {
      } else if model.connected {
       ForEach(model.panes){pane in Button(pane.label){Task{await model.attach(pane)}}.disabled(model.busy)}
      } else {
-      Text("SSH over your network or Tailscale. No Yaver account required.").font(.caption).foregroundStyle(.secondary)
+      Text("SSH over your network or Tailscale. No AwakePC account required.").font(.caption).foregroundStyle(.secondary)
       ForEach(model.hosts){saved in HStack{Button("\(saved.user)@\(saved.host)"){Task{await model.connect(saved)}};Button("Forget"){model.forget(saved)}}.disabled(model.busy)}
       TextField("Hostname or Tailscale address",text:$host)
       TextField("SSH port",text:$port)
@@ -53,15 +53,15 @@ public struct PlainSSHView:View {
       } else {Button(probing ? "Checking host key…" : "Check host key"){Task{await probe()}}.disabled(probing || model.busy || host.isEmpty || user.isEmpty)}
      }
      if !model.connected, let approvalBackend, !approvalToken.isEmpty {
-      Button(showApproval ? "Hide device approval" : "Approve a Yaver device"){showApproval.toggle()}
+      Button(showApproval ? "Hide device approval" : "Approve an AwakePC device"){showApproval.toggle()}
       if showApproval { DeviceApprovalView(backend:approvalBackend,token:approvalToken) }
      }
      if model.connected {
-      Button(account ? "Hide Yaver setup" : "Connect remote to Yaver"){account.toggle()}
+      Button(account ? "Hide AwakePC setup" : "Connect remote to AwakePC"){account.toggle()}
       if account {
        Text("Optional setup in a separate SSH channel. Your pane stays running.").font(.caption)
-       Button("Sign this remote into Yaver"){Task{await model.enroll()}}.disabled(model.busy)
-       if model.enrollment.contains("Yaver is not installed"){Button("Install Yaver on remote"){Task{await model.enroll(install:true)}}.disabled(model.busy)}
+       Button("Sign this remote into AwakePC"){Task{await model.enroll()}}.disabled(model.busy)
+       if model.enrollment.contains("AwakePC is not installed"){Button("Install AwakePC on remote"){Task{await model.enroll(install:true)}}.disabled(model.busy)}
        RemoteApprovalView(output:model.enrollment)
        if let approvalBackend { DeviceApprovalView(backend:approvalBackend,token:approvalToken,code:remoteApprovalCode).id(remoteApprovalCode) }
        if !model.enrollment.isEmpty{Text(model.enrollment).font(.system(size:11,design:.monospaced))}

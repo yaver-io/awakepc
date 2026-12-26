@@ -1,4 +1,4 @@
-// Handing a finished sign-in to Yaver on this computer (`yaver auth`, opened
+// Handing a finished sign-in to AwakePC on this computer (`yaver auth`, opened
 // with /auth?client=desktop&dstate=<one-time code>).
 //
 // Pure decisions, no imports: tested by lib/desktopHandoff.test.ts.
@@ -27,8 +27,8 @@ export const DESKTOP_LISTENER = "http://127.0.0.1:19836/callback";
 export const DESKTOP_STATE_PARAM = "dstate";
 
 export const DESKTOP_OLD_PROGRAM =
-  "This sign-in was started by an older Yaver on this computer. Update Yaver, then start the sign-in again.";
-export const DESKTOP_NO_SIGN_IN = "The sign-in did not finish. Start it again from Yaver on this computer.";
+  "This sign-in was started by an older AwakePC on this computer. Update AwakePC, then start the sign-in again.";
+export const DESKTOP_NO_SIGN_IN = "The sign-in did not finish. Start it again from AwakePC on this computer.";
 
 /** A one-time code as the waiting program makes it: 32 to 128 URL-safe characters. */
 export function desktopState(raw: unknown): string {

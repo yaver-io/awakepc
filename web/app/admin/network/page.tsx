@@ -1,4 +1,4 @@
-// Org admin — Yaver Mesh fleet. Read-only org-wide view of every mesh node
+// Org admin — AwakePC Mesh fleet. Read-only org-wide view of every mesh node
 // across all users: overlay IP, owner, online, exit-node / advertised routes,
 // last handshake. Per-user node controls live in the dashboard NetworkView;
 // this is the operator's bird's-eye view.

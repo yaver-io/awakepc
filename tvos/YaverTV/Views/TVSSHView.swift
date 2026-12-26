@@ -547,7 +547,7 @@ struct TVDirectPaneScreen: View {
                 Picker("Pane view", selection: $chat) { Text("Raw").tag(false); Text("Pane chat").tag(true) }.frame(width: 300)
                 Button("Read pane") { Speech.speakSummary(of: model.output) }
                 Button(rawKeyboard ? "Keyboard: raw" : "Keyboard: compose") { rawKeyboard.toggle() }
-                Button("Yaver") { rawKeyboard = false; account.toggle() }
+                Button("AwakePC") { rawKeyboard = false; account.toggle() }
                 Button("Detach") { model.detach() }
             }
             if chat && !model.lastInput.isEmpty {
@@ -574,7 +574,7 @@ struct TVDirectPaneScreen: View {
         .padding(30).background(Color.black)
         .sheet(isPresented: $account) {
             ScrollView { VStack(spacing: 16) {
-                Button("Sign this remote into Yaver") { Task { await model.enroll() } }.disabled(model.busy)
+                Button("Sign this remote into AwakePC") { Task { await model.enroll() } }.disabled(model.busy)
                 Text(model.enrollment).font(.system(size: 14, design: .monospaced))
                 DeviceApprovalView(backend: Backend.convexSiteURL, token: store.token)
                 Button("Back to pane") { account = false }

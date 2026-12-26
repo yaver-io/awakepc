@@ -567,7 +567,7 @@ function UptimePane() {
         <TextInput
           value={newUrl}
           onChangeText={setNewUrl}
-          placeholder="https://yaver.io"
+          placeholder="https://awakepc.com"
           placeholderTextColor={c.textSecondary}
           autoCapitalize="none"
           autoCorrect={false}
@@ -587,7 +587,7 @@ function UptimePane() {
         <View style={styles.empty}>
           <Text style={[styles.emptyBody, { color: c.textSecondary }]}>
             No monitors yet. Drop a URL above, or run{"\n\n"}
-            <Text style={styles.mono}>yaver monitor add https://yaver.io</Text>
+            <Text style={styles.mono}>yaver monitor add https://awakepc.com</Text>
             {"\n\n"}
             from the agent shell.
           </Text>

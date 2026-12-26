@@ -66,7 +66,7 @@ export default function PhonesPanel({ askRaw, onClose }: { askRaw: AskRaw; onClo
           ))}
         </ul>
       ) : phones ? (
-        <p className="mt-2 text-[15px]">No phone yet. A phone is added by itself when it opens this PC in the Yaver app while both have internet.</p>
+        <p className="mt-2 text-[15px]">No phone yet. A phone is added by itself when it opens this PC in the AwakePC app while both have internet.</p>
       ) : null}
     </div>
   );

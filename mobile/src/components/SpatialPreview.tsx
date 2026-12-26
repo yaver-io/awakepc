@@ -3,7 +3,7 @@
  * so kivanc (and every user) can see what their glasses / VR / HUD
  * surface looks like without owning the hardware.
  *
- * Renders an inline WebView pointing at https://yaver.io/spatial with
+ * Renders an inline WebView pointing at https://awakepc.com/spatial with
  * the current device's agent URL + a fresh SDK token in the query
  * string. Tap-to-expand pushes it fullscreen.
  *
@@ -20,13 +20,13 @@ import { quicClient } from "../lib/quic";
 import { YaverGlass } from "./YaverGlass";
 
 interface Props {
-  /** Override the web base. Defaults to https://yaver.io. */
+  /** Override the web base. Defaults to https://awakepc.com. */
   webBase?: string;
   /** Inline height. Defaults to 220. Expanded view is always fullscreen. */
   inlineHeight?: number;
 }
 
-const DEFAULT_WEB_BASE = "https://yaver.io";
+const DEFAULT_WEB_BASE = "https://awakepc.com";
 
 export function SpatialPreview({ webBase = DEFAULT_WEB_BASE, inlineHeight = 220 }: Props): React.JSX.Element {
   const c = useColors();

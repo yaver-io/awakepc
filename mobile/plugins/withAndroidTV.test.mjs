@@ -43,7 +43,7 @@ function freshManifest() {
 
 // Run the registered withAndroidManifest mod against a synthetic manifest.
 async function runManifestMod(modResults) {
-  const config = withTVManifest({ name: "Yaver", slug: "yaver" });
+  const config = withTVManifest({ name: "AwakePC", slug: "yaver" });
   const mod = config.mods?.android?.manifest;
   assert.ok(typeof mod === "function", "withTVManifest should register an android.manifest mod");
   const out = await mod({

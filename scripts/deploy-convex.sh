@@ -77,8 +77,3 @@ echo "Restoring pinned backend dependencies..."
 npm ci --no-audit --no-fund
 npx convex deploy --yes
 
-# A schema/function deploy does not mutate existing catalog rows. Keep the
-# release atomic from the product's point of view: when clients start reading
-# the new model/reasoning shape, production data must already contain it.
-echo "Synchronizing the production model catalog..."
-npx convex run aiModels:seed --prod

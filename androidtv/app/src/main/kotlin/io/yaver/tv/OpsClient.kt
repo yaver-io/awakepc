@@ -39,7 +39,7 @@ class OpsClient(
     val currentBox: BoxTarget get() = box
 
     private fun clientSessionSettings(): JSONObject = JSONObject()
-        .put("appName", "Yaver Android TV")
+        .put("appName", "AwakePC Android TV")
         .put("appVersion", BuildConfig.VERSION_NAME)
         .put("buildNumber", BuildConfig.VERSION_CODE.toString())
         .put("surface", "android-tv")
@@ -572,7 +572,7 @@ class OpsClient(
         if (result.status in 200..299 && result.body.isNotEmpty()) result.body else null
     }
 
-    /** One request to a Yaver box's own routes (/kvm/..., desktop/agent/box_routes.go).
+    /** One request to an AwakePC box's own routes (/kvm/..., desktop/agent/box_routes.go).
      *  Throws AgentError whose text carries the box's KVM_ code on a refusal. */
     suspend fun box(method: String, path: String, body: JSONObject? = null): JSONObject = withContext(Dispatchers.IO) {
         val result = request(method, path, if (method == "GET") null else (body ?: JSONObject()))

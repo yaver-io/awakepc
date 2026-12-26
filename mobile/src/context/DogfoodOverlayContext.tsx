@@ -61,7 +61,7 @@ function previewRoute(request: DogfoodOverlayRequest, result: DogfoodResult) {
     router.navigate({
       pathname: "/remote-runtime" as any,
       params: {
-        project: "Yaver",
+        project: "AwakePC",
         path: workDir.replace(/\/+$/, "") + "/mobile",
         framework: "expo",
         usageMode: request.usageMode,
@@ -145,7 +145,7 @@ export function DogfoodOverlayProvider({ children }: { children: React.ReactNode
     setIssue(null);
 
     const controller = new DogfoodController({
-      name: "Yaver",
+      name: "AwakePC",
       workDir: next.workDir,
       framework: "expo",
       lane: next.lane,
@@ -165,7 +165,7 @@ export function DogfoodOverlayProvider({ children }: { children: React.ReactNode
             code: prepared.code, error: prepared.error, remedy: prepared.remedy,
             retryable: true, fixPrompt: prepared.fixPrompt,
           });
-          context.setPhase("compiling", "Compiling Yaver for the installed Hermes host…");
+          context.setPhase("compiling", "Compiling AwakePC for the installed Hermes host…");
           const delivered = await startDogfoodHermesLane(next.deviceId, prepared.workDir, context.signal);
           if (!delivered.ok) throw new DogfoodRuntimeError({
             code: delivered.code, error: delivered.error, remedy: delivered.remedy, retryable: true,
@@ -183,7 +183,7 @@ export function DogfoodOverlayProvider({ children }: { children: React.ReactNode
             code: prepared.code, error: prepared.error, remedy: prepared.remedy,
             retryable: true, fixPrompt: prepared.fixPrompt,
           });
-          context.setPhase("starting", "Opening Yaver's native WebRTC runtime…");
+          context.setPhase("starting", "Opening AwakePC's native WebRTC runtime…");
           return { lane: "webrtc", metadata: { workDir: prepared.workDir, branch: prepared.branch, pushPolicy: prepared.pushPolicy } };
         }
         // The attach session can be minted before Expo finishes. Broad revoke
@@ -323,7 +323,7 @@ export function DogfoodOverlayProvider({ children }: { children: React.ReactNode
       {request && snapshot?.phase === "ready" && !previewOwnsOverlay && !nativeDogfoodOwnsControls ? (
         <BrowserVibeBubble
           projectPath={overlayWorkDir}
-          projectName="Yaver"
+          projectName="AwakePC"
           deviceId={request.deviceId}
           deviceName={request.deviceName}
           runner={request.runner}

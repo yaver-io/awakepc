@@ -24,7 +24,7 @@ export function explainRelayDeny(cause: string | null | undefined): string | nul
   const lower = String(cause || "").toLowerCase();
   if (lower.includes("reason=device_mismatch") || lower.includes("does not own this deviceid")) {
     return (
-      "The relay refused this device: it is signed in as a different Yaver account " +
+      "The relay refused this device: it is signed in as a different AwakePC account " +
       "than this one (reason=device_mismatch). Retrying can't help — run `yaver auth` " +
       "on the box to sign it into this account, or switch here to the account the box uses."
     );

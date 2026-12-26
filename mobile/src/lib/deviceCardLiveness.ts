@@ -27,7 +27,7 @@ export function describeDeviceCardPing(input: DeviceCardPingOutcomeInput): Devic
     return {
       ok: true,
       headline: `Live · ${input.path || "agent"} · ${elapsed}`,
-      guidance: "The agent answered. Connecting to Yaver…",
+      guidance: "The agent answered. Connecting to AwakePC…",
     };
   }
 
@@ -50,6 +50,6 @@ export function describeDeviceCardPing(input: DeviceCardPingOutcomeInput): Devic
   return {
     ok: false,
     headline: `Not live · no response after ${elapsed}`,
-    guidance: "Make sure the machine is powered on and Yaver is running, then ping again.",
+    guidance: "Make sure the machine is powered on and AwakePC is running, then ping again.",
   };
 }

@@ -23,7 +23,7 @@ final class YaverStore: ObservableObject {
     @Published private(set) var appearanceTheme = "dark"
     private var appearanceSurface = "tvos"
     /// Explicitly stay in boxless mode. This is a user choice, not an
-    /// inferred transport failure: Tasks can use Yaver Code while Vibing and
+    /// inferred transport failure: Tasks can use AwakePC Code while Vibing and
     /// rendering correctly remain unavailable without a render machine.
     @Published private(set) var remotelessMode = false
     /// Server-computed owner-preview bit. A cached mode never grants access.

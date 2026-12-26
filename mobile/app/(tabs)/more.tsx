@@ -145,7 +145,7 @@ function QualityGatesSection({ c }: { c: ReturnType<typeof useColors> }) {
         next.delete(type);
         return next;
       });
-      Alert.alert("Couldn't Run Check", `Yaver couldn't run this quality check. Check your connection and try again.\n\n${e instanceof Error ? e.message : "Failed to run check"}`);
+      Alert.alert("Couldn't Run Check", `AwakePC couldn't run this quality check. Check your connection and try again.\n\n${e instanceof Error ? e.message : "Failed to run check"}`);
     }
   }, []);
 
@@ -156,7 +156,7 @@ function QualityGatesSection({ c }: { c: ReturnType<typeof useColors> }) {
       await quicClient.runAllQualityChecks();
     } catch (e) {
       setRunningTypes(new Set());
-      Alert.alert("Couldn't Run Checks", `Yaver couldn't run the quality checks. Check your connection and try again.\n\n${e instanceof Error ? e.message : "Failed to run checks"}`);
+      Alert.alert("Couldn't Run Checks", `AwakePC couldn't run the quality checks. Check your connection and try again.\n\n${e instanceof Error ? e.message : "Failed to run checks"}`);
     }
   }, [checks]);
 
@@ -315,7 +315,7 @@ function HealthMonitorSection({ c }: { c: ReturnType<typeof useColors> }) {
       setAddingUrl(false);
       loadTargets();
     } catch (e) {
-      Alert.alert("Couldn't Add Target", `Yaver couldn't add this health target. Check your connection and try again.\n\n${e instanceof Error ? e.message : "Failed to add target"}`);
+      Alert.alert("Couldn't Add Target", `AwakePC couldn't add this health target. Check your connection and try again.\n\n${e instanceof Error ? e.message : "Failed to add target"}`);
     }
   }, [newUrl, newLabel, loadTargets]);
 
@@ -671,7 +671,7 @@ function GitSection({ c }: { c: ReturnType<typeof useColors> }) {
       await action();
       await loadGitData();
     } catch (e) {
-      Alert.alert(`${label} Failed`, `Yaver couldn't ${label.toLowerCase()} on your dev machine. Check your connection and try again.\n\n${e instanceof Error ? e.message : `Failed: ${label}`}`);
+      Alert.alert(`${label} Failed`, `AwakePC couldn't ${label.toLowerCase()} on your dev machine. Check your connection and try again.\n\n${e instanceof Error ? e.message : `Failed: ${label}`}`);
     } finally {
       setActionLoading(null);
     }
@@ -1015,7 +1015,7 @@ function RepoSyncSection({ c }: { c: ReturnType<typeof useColors> }) {
       setShowAddCred(false);
       await loadData();
     } catch (e) {
-      Alert.alert("Couldn't Save Credential", `Yaver couldn't save the credential to your dev machine. Check your connection and try again.\n\n${e instanceof Error ? e.message : "Failed to save credential"}`);
+      Alert.alert("Couldn't Save Credential", `AwakePC couldn't save the credential to your dev machine. Check your connection and try again.\n\n${e instanceof Error ? e.message : "Failed to save credential"}`);
     } finally {
       setActionLoading(null);
     }
@@ -1032,7 +1032,7 @@ function RepoSyncSection({ c }: { c: ReturnType<typeof useColors> }) {
             await quicClient.removeRepoCredential(host);
             await loadData();
           } catch (e) {
-            Alert.alert("Couldn't Remove Credential", `Yaver couldn't remove the credential. Check your connection and try again.\n\n${e instanceof Error ? e.message : "Failed to remove"}`);
+            Alert.alert("Couldn't Remove Credential", `AwakePC couldn't remove the credential. Check your connection and try again.\n\n${e instanceof Error ? e.message : "Failed to remove"}`);
           }
         },
       },
@@ -1395,7 +1395,7 @@ export function GitProviderSection({ c }: { c: ReturnType<typeof useColors> }) {
         );
       }
     } catch (e) {
-      Alert.alert("Detection Failed", `Yaver couldn't detect Git credentials on ${targetLabel}. Check your connection and try again.\n\n${e instanceof Error ? e.message : "Detection failed"}`);
+      Alert.alert("Detection Failed", `AwakePC couldn't detect Git credentials on ${targetLabel}. Check your connection and try again.\n\n${e instanceof Error ? e.message : "Detection failed"}`);
     } finally {
       setDetecting(false);
     }
@@ -1418,10 +1418,10 @@ export function GitProviderSection({ c }: { c: ReturnType<typeof useColors> }) {
         setShowManualSetup(null);
         await loadProviders();
       } else {
-        Alert.alert("Couldn't Connect", `Yaver couldn't sign in with that token. Double-check the token and try again.\n\n${data.error || "Setup failed"}`);
+        Alert.alert("Couldn't Connect", `AwakePC couldn't sign in with that token. Double-check the token and try again.\n\n${data.error || "Setup failed"}`);
       }
     } catch (e) {
-      Alert.alert("Couldn't Connect", `Yaver couldn't complete sign-in on ${targetLabel}. Check your connection and try again.\n\n${e instanceof Error ? e.message : "Setup failed"}`);
+      Alert.alert("Couldn't Connect", `AwakePC couldn't complete sign-in on ${targetLabel}. Check your connection and try again.\n\n${e instanceof Error ? e.message : "Setup failed"}`);
     } finally {
       setDetecting(false);
     }
@@ -1458,7 +1458,7 @@ export function GitProviderSection({ c }: { c: ReturnType<typeof useColors> }) {
       const data = await res.json();
       if (data.ok) setRepos(data.repos || []);
     } catch {
-      Alert.alert("Couldn't Load Repos", "Yaver couldn't load your repositories. Check your connection and try again.");
+      Alert.alert("Couldn't Load Repos", "AwakePC couldn't load your repositories. Check your connection and try again.");
     } finally {
       setReposLoading(false);
     }
@@ -1488,7 +1488,7 @@ export function GitProviderSection({ c }: { c: ReturnType<typeof useColors> }) {
             : "";
         const backend =
           Array.isArray(meta?.topology?.backendRunsOn) && meta.topology.backendRunsOn.includes("phone")
-            ? `\nBackend: Yaver continuum (phone → your hardware)`
+            ? `\nBackend: AwakePC continuum (phone → your hardware)`
             : "";
         const autoinit = data.autoinit?.started
           ? `\nAutoinit: started`
@@ -1503,7 +1503,7 @@ export function GitProviderSection({ c }: { c: ReturnType<typeof useColors> }) {
         Alert.alert("Clone Failed", data.error || "Unknown error");
       }
     } catch (e) {
-      Alert.alert("Clone Failed", `Yaver couldn't clone ${repo.fullName}. Check your connection and try again.\n\n${e instanceof Error ? e.message : "Clone failed"}`);
+      Alert.alert("Clone Failed", `AwakePC couldn't clone ${repo.fullName}. Check your connection and try again.\n\n${e instanceof Error ? e.message : "Clone failed"}`);
     } finally {
       setCloning(null);
     }
@@ -1555,7 +1555,7 @@ export function GitProviderSection({ c }: { c: ReturnType<typeof useColors> }) {
         byoClient: !!data.byo_client,
       });
     } catch (e) {
-      Alert.alert("Couldn't Start Sign-In", `Yaver couldn't start the sign-in flow. Check your connection and try again.\n\n${e instanceof Error ? e.message : "Failed to start"}`);
+      Alert.alert("Couldn't Start Sign-In", `AwakePC couldn't start the sign-in flow. Check your connection and try again.\n\n${e instanceof Error ? e.message : "Failed to start"}`);
     } finally {
       setDeviceFlowStarting(null);
     }
@@ -1666,7 +1666,7 @@ export function GitProviderSection({ c }: { c: ReturnType<typeof useColors> }) {
       {/* Privacy notice */}
       <View style={{ backgroundColor: c.accent + "11", borderRadius: 8, padding: 10, marginBottom: 12, borderWidth: 1, borderColor: c.accent + "22" }}>
         <Text style={{ color: c.textSecondary, fontSize: 12, lineHeight: 17 }}>
-          Tokens stay on {targetLabel}'s vault and {targetDeviceId ? "are sent over QUIC/relay" : "never leave this device"}. Yaver servers never see your credentials or repo contents.
+          Tokens stay on {targetLabel}'s vault and {targetDeviceId ? "are sent over QUIC/relay" : "never leave this device"}. AwakePC servers never see your credentials or repo contents.
         </Text>
       </View>
 
@@ -1949,7 +1949,7 @@ export function GitProviderSection({ c }: { c: ReturnType<typeof useColors> }) {
             </Pressable>
           </View>
           <Text style={{ color: c.textMuted, fontSize: 10, textAlign: "center" }}>
-            Stored on {targetLabel}'s vault. Never sent to Yaver servers.
+            Stored on {targetLabel}'s vault. Never sent to AwakePC servers.
           </Text>
         </View>
         );
@@ -2114,7 +2114,7 @@ export default function MoreScreen() {
   }, []);
 
   // applyPairUrl handles a pasted canonical pair URL
-  // (https://yaver.io/pair?sid=…&target=…&code=…). Splits it into the
+  // (https://awakepc.com/pair?sid=…&target=…&code=…). Splits it into the
   // existing passkey + target fields so the user still hits the same
   // explicit "Pair" button — never auto-submits a token from a paste.
   // Returns true when the input was recognised, so the input handler
@@ -2151,7 +2151,7 @@ export default function MoreScreen() {
   const handlePairQrScanned = useCallback((raw: string) => {
     const payload = parsePairUrl(raw);
     if (!payload || !applyPairUrl(raw)) {
-      setPairError("That QR is not a Yaver pairing link.");
+      setPairError("That QR is not an AwakePC pairing link.");
       return;
     }
     setPairScannerOpen(false);
@@ -2173,7 +2173,7 @@ export default function MoreScreen() {
     }
   }, [pairParam, applyPairUrl, router]);
 
-  // Focused setup routes (including Develop Yaver) reuse the canonical pair
+  // Focused setup routes (including Develop AwakePC) reuse the canonical pair
   // sheet instead of growing another device-enrollment implementation.
   useEffect(() => {
     if (!openPairParam) return;
@@ -2255,7 +2255,7 @@ export default function MoreScreen() {
             <Text style={[s.eyebrow, { color: c.accent }]}>Start here</Text>
             <Text style={[s.heroLabel, { color: c.textPrimary }]}>Start Project</Text>
             <Text style={[s.heroDesc, { color: c.textMuted }]} numberOfLines={2}>
-              Describe it; Yaver creates the RN/TS app, Serverless backend, git, and runner task.
+              Describe it; AwakePC creates the RN/TS app, Serverless backend, git, and runner task.
             </Text>
           </View>
           <Text style={{ color: c.accent, fontSize: 20, fontWeight: "700" }}>{"\u203A"}</Text>
@@ -2300,7 +2300,7 @@ export default function MoreScreen() {
           style={[s.card, { backgroundColor: c.bgCard, borderColor: c.border }]}
           onPress={() => router.navigate("/(tabs)/dogfood" as any)}
           accessibilityRole="button"
-          accessibilityLabel="Develop Yaver with Yaver"
+          accessibilityLabel="Develop AwakePC with AwakePC"
         >
           <Text style={[s.icon, { color: c.textMuted }]}>{"🐕"}</Text>
           <View style={{ flex: 1 }}>
@@ -2346,7 +2346,7 @@ export default function MoreScreen() {
           <View style={{ flex: 1 }}>
             <Text style={[s.label, { color: c.textPrimary }]}>MCP Servers</Text>
             <Text style={[s.desc, { color: c.textMuted }]} numberOfLines={1}>
-              Add your own or others' MCP servers {"·"} use their tools from Yaver
+              Add your own or others' MCP servers {"·"} use their tools from AwakePC
             </Text>
           </View>
           <Text style={{ color: c.textMuted, fontSize: 16 }}>{"›"}</Text>
@@ -2484,7 +2484,7 @@ export default function MoreScreen() {
               <View style={{ flex: 1 }}>
                 <Text style={[s.label, { color: c.textPrimary }]}>Mobile Vibe</Text>
                 <Text style={[s.desc, { color: c.textMuted }]} numberOfLines={1}>
-                  {"See and drive your Android phone through the selected Yaver machine"}
+                  {"See and drive your Android phone through the selected AwakePC machine"}
                 </Text>
               </View>
               <Text style={{ color: c.textMuted, fontSize: 16 }}>{"›"}</Text>
@@ -3102,7 +3102,7 @@ export default function MoreScreen() {
                   {pairReady && !pairManualOpen && (
                     <View style={[s.pairReadyCard, { backgroundColor: c.bgCard, borderColor: c.border }]}>
                       <Text style={{ color: c.textMuted, fontSize: 11, fontWeight: "700", textTransform: "uppercase", letterSpacing: 0.6 }}>Ready to pair</Text>
-                      <Text style={{ color: c.textPrimary, fontSize: 16, fontWeight: "700", marginTop: 4 }}>{pairHost || "Yaver machine"}</Text>
+                      <Text style={{ color: c.textPrimary, fontSize: 16, fontWeight: "700", marginTop: 4 }}>{pairHost || "AwakePC machine"}</Text>
                       <Text style={{ color: c.textMuted, fontSize: 12, marginTop: 2 }} numberOfLines={1}>{pairUrl}</Text>
                       <Pressable
                         testID="pair-confirm"
@@ -3166,7 +3166,7 @@ export default function MoreScreen() {
                         accessibilityLabel="Six-character machine pairing code"
                       />
 
-                      <Text style={{ color: c.textMuted, fontSize: 12, marginBottom: 6, marginTop: 14 }}>Machine URL or full yaver.io/pair link</Text>
+                      <Text style={{ color: c.textMuted, fontSize: 12, marginBottom: 6, marginTop: 14 }}>Machine URL or full awakepc.com/pair link</Text>
                       <TextInput
                         value={pairUrl}
                         onChangeText={(t) => {

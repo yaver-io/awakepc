@@ -1,4 +1,4 @@
-// mesh-access.tsx — Yaver Mesh access rules (ACLs). Kept in-app (unlike
+// mesh-access.tsx — AwakePC Mesh access rules (ACLs). Kept in-app (unlike
 // Tailscale, which is web-only) for the solo-founder audience, but demoted
 // behind a tap from the mesh home. Same wire format the agent compiles into the
 // port-level packet filter.

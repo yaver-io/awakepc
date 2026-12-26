@@ -85,7 +85,7 @@ export function LivePreviewPane({
         } else {
           setError(targetUrl
             ? "The box did not start a live preview session. Retry after the browser preview is serving."
-            : "Start the browser preview first so Yaver has a render target.");
+            : "Start the browser preview first so AwakePC has a render target.");
         }
         setLoading(false);
       } catch (e) {

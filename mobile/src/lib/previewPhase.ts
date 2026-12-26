@@ -74,7 +74,7 @@ export function previewTimeoutExplanation(reason: string | undefined | null, fra
     case "agent_starting_response":
       return "The agent kept serving its 'still starting' placeholder — the underlying dev server never finished compiling. Check the output above for the compile error.";
     case "http_error_document":
-      return "The phone reached the machine, but the running Yaver agent does not serve the preview's logical refresh route. Update the agent, then retry.";
+      return "The phone reached the machine, but the running AwakePC agent does not serve the preview's logical refresh route. Update the agent, then retry.";
     default:
       return "The preview never confirmed a rendered frame. Check the output above for errors, then retry.";
   }

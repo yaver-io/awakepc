@@ -1,8 +1,8 @@
 /**
- * goalSlashCommand.ts — Yaver goal-mode composer recognition, shared by
+ * goalSlashCommand.ts — AwakePC goal-mode composer recognition, shared by
  * every mobile surface (tasks, tv-coding, car-voice-coding, watch bridge).
  *
- * Yaver goal-mode is the opencode goal plugin: a persistent objective the
+ * AwakePC goal-mode is the opencode goal plugin: a persistent objective the
  * runner keeps working toward across turns (create_goal + idle
  * auto-continue) until complete with evidence, blocked, or a safety limit.
  *

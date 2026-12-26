@@ -100,7 +100,7 @@ object BoxLifecycle {
         object PhoneNeeded : WakeStatus()
 
         /**
-         * The box came back but its Yaver session expired, so it cannot finish
+         * The box came back but its AwakePC session expired, so it cannot finish
          * connecting on its own. A task for the user, not a step to wait on.
          *
          * This gap was a real bug, not a cosmetic one. [probeHealth] used to

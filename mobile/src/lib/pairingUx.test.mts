@@ -32,7 +32,7 @@ test("manual pairing remains usable while the software keyboard is open", () => 
   assert.match(modal, /testID="pair-manual-confirm"/);
 });
 
-test("scanning validates a Yaver pair URL but never authorizes by itself", () => {
+test("scanning validates an AwakePC pair URL but never authorizes by itself", () => {
   const scanner = source("../components/PairQrScanner.tsx");
   assert.match(scanner, /parsePairUrl\(raw\)/);
   assert.match(scanner, /onScanned\(raw\)/);

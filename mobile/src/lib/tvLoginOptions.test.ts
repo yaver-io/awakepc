@@ -15,7 +15,7 @@ test("every TV account screen exposes the same two choices", () => {
   ];
   for (const screen of screens) {
     assert.match(screen, /Email.{0,20}password/is);
-    assert.match(screen, /Scan.{0,40}(Yaver app|QR|phone)/is);
+    assert.match(screen, /Scan.{0,40}(AwakePC app|QR|phone)/is);
     assert.doesNotMatch(screen, /Sign in with (Apple|Google|Microsoft|GitHub|GitLab)/i);
   }
 });
@@ -44,7 +44,7 @@ test("Settings uses an Apple-style category level with a dedicated Coding Agent 
   assert.match(settings, /settingsPane === "coding-agent"[\s\S]*<CodingAgentsSection device=\{activeDevice\}/);
   assert.match(settings, /onBack=\{\(\) => settingsPane \? setSettingsPane\(null\) : router\.navigate/);
 
-  const version = settings.indexOf("Yaver mobile v{APP_VERSION}");
+  const version = settings.indexOf("AwakePC mobile v{APP_VERSION}");
   const tv = settings.indexOf("Sign in a TV");
   const categories = settings.indexOf('accessibilityLabel="Settings categories"');
   assert.ok(version >= 0 && tv > version && categories > tv, "version and TV sign-in must stay above categories");
@@ -74,7 +74,7 @@ test("Settings keeps dense utility rows concise and separates Docker status card
 
 test("native and generated iOS camera disclosures name TV QR sign-in", () => {
   const expected =
-    "Yaver uses your camera for private Silent Input lip reading, machine pairing and TV sign-in QR codes, secure handoff, task photos, and apps you run for testing. Silent Input records no audio and sends only mouth crops to your selected machine.";
+    "AwakePC uses your camera for private Silent Input lip reading, machine pairing and TV sign-in QR codes, secure handoff, task photos, and apps you run for testing. Silent Input records no audio and sends only mouth crops to your selected machine.";
   const appJson = JSON.parse(source("../../app.json"));
   assert.equal(appJson.expo.ios.infoPlist.NSCameraUsageDescription, expected);
 

@@ -194,12 +194,12 @@ async function imageToAttachment(path: string, index: number): Promise<ImageAtta
 
 function modePreamble(mode: DogfoodMode, repoDir: string): string {
   const common =
-    "You are improving Yaver itself in one continuing Dogfood session. The attached " +
-    "screenshot(s) show the running Yaver UI. Make the change(s) the user describes. " +
+    "You are improving AwakePC itself in one continuing Dogfood session. The attached " +
+    "screenshot(s) show the running AwakePC UI. Make the change(s) the user describes. " +
     "Trace and fix every affected layer: mobile/client surface, Go agent, relay/backend " +
     "and their wiring may all belong to the same issue. Prefer JS/TS-only changes when " +
     "the defect is client-only so Hermes hot-reload can apply them instantly; keep the " +
-    "mobile app loadable in the Yaver container (no WebView for third-party RN); match " +
+    "mobile app loadable in the AwakePC container (no WebView for third-party RN); match " +
     "surrounding code style and keep the diff small.";
   if (mode === "pr") {
     return (
@@ -280,7 +280,7 @@ export async function dispatchDogfoodItems(opts: {
           : "screenshot");
     // Dogfood is one continuing vibe, not one task per screenshot. Reuse the
     // newest compatible task on this device/runner; the agent's /continue
-    // contract pins the same task, runner session, Yaver session and tmux
+    // contract pins the same task, runner session, AwakePC session and tmux
     // session across Codex, Claude Code and OpenCode. A runner change is an
     // explicit new session because runner-native conversations are not
     // interchangeable.

@@ -3,7 +3,7 @@
 <plist version="1.0">
 <dict>
 	<key>CFBundleDisplayName</key>
-	<string>Yaver</string>
+	<string>AwakePC</string>
 	<key>CFBundleExecutable</key>
 	<string>$(EXECUTABLE_NAME)</string>
 	<key>CFBundleIdentifier</key>
@@ -31,7 +31,7 @@
 		     NSAllowsLocalNetworking (which is all this plist had) exempts
 		     RFC1918 + link-local + .local. It does NOT exempt 100.64.0.0/10 —
 		     RFC 6598 shared address space, where Tailscale (100.64/10) and
-		     Yaver Mesh (100.96/12) both live. So the TV could never reach a box
+		     AwakePC Mesh (100.96/12) both live. So the TV could never reach a box
 		     over either overlay.
 
 		     And DO NOT re-add NSAllowsLocalNetworking alongside: Apple IGNORES
@@ -47,12 +47,12 @@
 		<true/>
 	</dict>
 	<key>NSLocalNetworkUsageDescription</key>
-	<string>Yaver connects to a machine on your network running the Yaver agent to control your Apple TV and view its now-playing card.</string>
+	<string>AwakePC connects to a machine on your network running the AwakePC agent to control your Apple TV and view its now-playing card.</string>
 	<key>NSCameraUsageDescription</key>
-	<string>Yaver uses a connected iPhone or iPad camera to scan encrypted secure-handoff QR codes that you choose to share with this Apple TV.</string>
+	<string>AwakePC uses a connected iPhone or iPad camera to scan encrypted secure-handoff QR codes that you choose to share with this Apple TV.</string>
 	<!-- Per-user token isolation: without RunsAsCurrentUser, @AppStorage
 	     ("yaver.tv.token") lands in one container shared by every user on
-	     the Apple TV. On a family TV, another user opening Yaver would be
+	     the Apple TV. On a family TV, another user opening AwakePC would be
 	     signed in as you — their machines, sessions, Hot Reload. With
 	     RunsAsCurrentUser=true, each tvOS user gets their own container.
 	     See docs/yaver-tvos-surface.md §6. -->

@@ -1,0 +1,112 @@
+package main
+
+import (
+	"context"
+	"crypto/ed25519"
+	"encoding/json"
+	"io"
+	"net/http"
+	"net/http/httptest"
+	"sync"
+	"testing"
+	"time"
+)
+
+func TestBoxWaitEndsClosedSharesAtOnce(t *testing.T) {
+	t.Setenv("YAVER_CONFIG_DIR", t.TempDir())
+	_, priv, _ := ed25519.GenerateKey(nil)
+	const boxID = "box-wait-00001"
+	fc := &fakeCoord{signKey: priv.Public().(ed25519.PublicKey), boxID: boxID, now: time.Now, nonces: map[string]bool{}}
+
+	answers := []any{
+		map[string]any{"closed": false, "epoch": "e1", "since": 0, "reset": true, "closedShares": []string{}},
+		map[string]any{"closed": false, "epoch": "e1", "since": 1, "reset": false, "closedShares": []string{"share-one"}},
+		http.StatusInternalServerError,
+		map[string]any{"closed": false, "epoch": "e1", "since": 1, "reset": false, "closedShares": []string{}},
+		map[string]any{"closed": true},
+	}
+	var mu sync.Mutex
+	var asked []map[string]any
+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		body, _ := io.ReadAll(r.Body)
+		if r.Method+" "+r.URL.Path != "POST /box/self/wait" {
+			w.WriteHeader(http.StatusNotFound)
+			return
+		}
+		mu.Lock()
+		defer mu.Unlock()
+		if !fc.boxCaller(w, r, body) {
+			return
+		}
+		var in map[string]any
+		json.Unmarshal(body, &in)
+		asked = append(asked, in)
+		next := answers[0]
+		answers = answers[1:]
+		if code, ok := next.(int); ok {
+			w.WriteHeader(code)
+			io.WriteString(w, `{"error":"down"}`)
+			return
+		}
+		json.NewEncoder(w).Encode(next)
+	}))
+	defer srv.Close()
+
+	coord, err := newBoxCoord(srv.URL, func() string { return boxID })
+	if err != nil {
+		t.Fatal(err)
+	}
+	coord.signer = func() (*DeviceSigningKey, error) { return &DeviceSigningKey{Private: priv}, nil }
+
+	var ended []string
+	rm := &boxRemote{
+		now:             time.Now,
+		endShareViewers: func(id string) { ended = append(ended, id) },
+		sessions: map[string]*boxRemoteSession{
+			"s1": {share: "share-one", role: "guest"},
+			"s2": {share: "share-two", role: "guest"},
+			"s3": {role: "owner"},
+		},
+		shares: map[string]*boxShareSeen{"share-one": {lastYes: time.Now()}, "share-two": {lastYes: time.Now()}},
+	}
+	var slept []time.Duration
+	sleep := func(_ context.Context, d time.Duration) bool { slept = append(slept, d); return true }
+
+	done := make(chan struct{})
+	go func() { runBoxWait(context.Background(), coord, rm, sleep); close(done) }()
+	select {
+	case <-done:
+	case <-time.After(5 * time.Second):
+		t.Fatal("the wait loop did not stop when the box was removed")
+	}
+
+	// Where each wait started: nothing, then from the service's epoch and
+	// sequence; after a failure from the same place again.
+	want := [][2]any{{"", 0.0}, {"e1", 0.0}, {"e1", 1.0}, {"e1", 1.0}, {"e1", 1.0}}
+	if len(asked) != len(want) {
+		t.Fatalf("asked %d times: %v", len(asked), asked)
+	}
+	for i, w := range want {
+		if asked[i]["epoch"] != w[0] || asked[i]["since"] != w[1] {
+			t.Fatalf("wait %d asked %v, want epoch %v since %v", i, asked[i], w[0], w[1])
+		}
+	}
+	if len(slept) != 1 || slept[0] != boxWaitBackoffStep {
+		t.Fatalf("after one failure the loop waited %v", slept)
+	}
+	// The closed share ended at once, the other one stayed until the box was removed.
+	if len(ended) < 2 || ended[0] != "share-one" || ended[len(ended)-1] != "" {
+		t.Fatalf("pictures ended: %v", ended)
+	}
+	if _, refused := rm.closedShares["share-one"]; !refused || !rm.boxClosed || rm.sessions != nil {
+		t.Fatalf("after the close: closedShares=%v boxClosed=%v sessions=%v", rm.closedShares, rm.boxClosed, rm.sessions)
+	}
+}
+
+func TestBoxWaitResetForgetsShareAnswers(t *testing.T) {
+	rm := &boxRemote{now: time.Now, shares: map[string]*boxShareSeen{"share-one": {lastYes: time.Now()}}}
+	rm.forgetShares()
+	if len(rm.shares) != 0 {
+		t.Fatal("a reset left a remembered yes")
+	}
+}

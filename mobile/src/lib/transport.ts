@@ -76,7 +76,7 @@ export function classifyTransport(d: TransportInput): TransportInfo {
   if (d.activeRelayUrl && d.isActiveDevice !== false) {
     if (isYaverPublicRelay(d.activeRelayUrl)) {
       return {
-        primary: "yaver-public-relay", label: "Yaver public relay",
+        primary: "yaver-public-relay", label: "AwakePC public relay",
         detail: `via ${cleanHostFromUrl(d.activeRelayUrl)}`,
         tone: "emerald", url: d.activeRelayUrl,
       };
@@ -101,7 +101,7 @@ export function classifyTransport(d: TransportInput): TransportInfo {
   const meshIp = ips.find(isYaverMeshIP);
   if (meshIp) {
     return {
-      primary: "yaver-mesh", label: "Yaver Mesh",
+      primary: "yaver-mesh", label: "AwakePC Mesh",
       detail: `via ${meshIp}`,
       tone: "emerald", url: `http://${urlHost(meshIp)}:${d.port ?? 18080}`,
     };

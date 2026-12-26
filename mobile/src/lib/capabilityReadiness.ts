@@ -56,7 +56,7 @@ export function classifyReadiness(
       return { kind: "platform-constraint", title: "Xcode is not available on this machine", retryable: false };
 
     case DEPLOY_PLAY_ANDROID_SDK_MISSING:
-      // The Android SDK IS installable on every platform Yaver runs on, so this
+      // The Android SDK IS installable on every platform AwakePC runs on, so this
       // is a missing thing rather than a settled limit.
       return { kind: "fixable", title: "The Android SDK is not installed", retryable: false };
   }

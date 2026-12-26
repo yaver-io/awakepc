@@ -1,7 +1,7 @@
 "use client";
 
 // /add-device — claim a Yaver-powered device by its label QR (zero-touch /
-// DPP-style). The buyer scans the QR printed on a box (Yaver edge node,
+// DPP-style). The buyer scans the QR printed on a box (AwakePC edge node,
 // blackbox Pi, any third-party hardware) and becomes the owner; the box
 // self-credentials to this account on its next boot.
 //
@@ -24,7 +24,7 @@ interface ProvisionClaim {
 }
 
 // parseProvisionQR — pure decoder for `yaver://provision/v1?...`. Returns
-// null for anything that isn't a Yaver provision QR.
+// null for anything that isn't an AwakePC provision QR.
 function parseProvisionQR(raw: string): ProvisionClaim | null {
   const s = (raw || "").trim();
   const m = s.match(/^yaver:\/\/provision(?:\/v\d+)?\?(.*)$/i);

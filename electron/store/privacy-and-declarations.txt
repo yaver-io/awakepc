@@ -6,7 +6,7 @@ Does the app access, collect, or transmit personal information?
 YES
 
 Privacy policy URL
-https://yaver.io/privacy
+https://awakepc.com/privacy
 
 Data handled
 - Account identity, authentication/session identifiers, linked providers, and
@@ -26,13 +26,13 @@ Suggested Store properties
 - Acquisition price: Free
 - Account required: Yes for cross-device/cloud-backed surfaces
 - Separate paid service may be required: Yes, for optional third-party AI or
-  managed Yaver services; disclose this in the description
+  managed AwakePC services; disclose this in the description
 - Personal information: Yes
 - Accessibility declaration: Do not claim until a dedicated audit passes
 - Target device: PC only
 - Future device families: No; do not enable automatic availability
 - Architecture: x64
-- Incorporates generative AI: Yes; Yaver invokes user-selected coding agents
+- Incorporates generative AI: Yes; AwakePC invokes user-selected coding agents
 
 Installer/dependency declarations
 - Microsoft-hosted x64 AppX/MSIX-family package for Windows.Desktop

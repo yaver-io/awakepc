@@ -27,7 +27,7 @@ let browserHosts: SSHHost[] = [];
 const browserCredentials = new Map<string, SSHCredentials>();
 export const plainSSHUnavailable = Platform.OS === "web"
   ? bridgeURL ? null : "Direct SSH needs the native iOS or Android app. Browsers cannot open an SSH connection."
-  : !bridge ? "This build does not include direct SSH. Install a Yaver build with Plain SSH support." : null;
+  : !bridge ? "This build does not include direct SSH. Install an AwakePC build with Plain SSH support." : null;
 
 export async function sshCall<T>(request: Record<string, unknown>): Promise<T> {
   if (plainSSHUnavailable) throw new Error(plainSSHUnavailable);

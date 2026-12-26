@@ -59,7 +59,7 @@ export function passwordResetHtml(resetUrl: string): string {
 <body style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;max-width:480px;margin:0 auto;padding:32px 16px;color:#1a1a1a;">
   <h2 style="margin:0 0 8px;">Reset your password</h2>
   <p style="margin:0 0 24px;color:#666;font-size:14px;">
-    We received a request to reset your Yaver account password.
+    We received a request to reset your AwakePC account password.
   </p>
 
   <div style="text-align:center;margin:0 0 24px;">
@@ -91,7 +91,7 @@ export function welcomeHtml(name: string): string {
   <p style="font-size:15px;line-height:1.7;margin:0 0 20px;">Hi ${firstName},</p>
 
   <p style="font-size:15px;line-height:1.7;margin:0 0 20px;">
-    Welcome to Yaver. Your account is now active. Yaver gives you:
+    Welcome to AwakePC. Your account is now active. AwakePC gives you:
   </p>
 
   <ul style="font-size:14px;line-height:2;color:#333;padding-left:20px;margin:0 0 20px;">
@@ -106,20 +106,20 @@ export function welcomeHtml(name: string): string {
   <p style="font-size:15px;line-height:1.7;margin:0 0 20px;">
     <strong>Get started:</strong> Install the desktop agent with <code style="background:#f0f0f0;padding:2px 6px;border-radius:4px;font-size:13px;">npm install -g yaver-cli</code>,
     run <code style="background:#f0f0f0;padding:2px 6px;border-radius:4px;font-size:13px;">yaver auth</code>, and connect from the mobile app.
-    Add the <a href="https://yaver.io/docs/feedback-sdk" style="color:#1a1a1a;">Feedback SDK</a> to your app for visual bug reports.
+    Add the <a href="https://awakepc.com/docs/feedback-sdk" style="color:#1a1a1a;">Feedback SDK</a> to your app for visual bug reports.
   </p>
 
   <p style="font-size:15px;line-height:1.7;margin:0 0 8px;">
-    Please don't hesitate to reach out if there's anything we can do to improve Yaver for you.
+    Please don't hesitate to reach out if there's anything we can do to improve AwakePC for you.
   </p>
 
   <p style="font-size:15px;line-height:1.7;margin:24px 0 0;">
     Best,<br>
-    Kivanc from Yaver
+    Kivanc from AwakePC
   </p>
 
   <p style="font-size:12px;color:#999;margin:24px 0 0;">
-    <a href="https://yaver.io" style="color:#666;">yaver.io</a> &middot;
+    <a href="https://awakepc.com" style="color:#666;">awakepc.com</a> &middot;
     <a href="https://github.com/kivanccakmak/yaver.io" style="color:#666;">GitHub</a>
   </p>
 </body>
@@ -147,7 +147,7 @@ function htmlEscape(input: string): string {
 }
 
 export function verifyEmailHtml(name: string, token: string): string {
-  const url = `https://yaver.io/auth/verify-email?token=${encodeURIComponent(token)}`;
+  const url = `https://awakepc.com/auth/verify-email?token=${encodeURIComponent(token)}`;
   const firstName = htmlEscape((name || "").split(" ")[0] || name || "there");
   return `
 <!DOCTYPE html>
@@ -157,7 +157,7 @@ export function verifyEmailHtml(name: string, token: string): string {
   <h2 style="margin:0 0 8px;">Verify your email</h2>
   <p style="font-size:15px;line-height:1.6;margin:0 0 16px;color:#444;">Hi ${firstName},</p>
   <p style="font-size:15px;line-height:1.6;margin:0 0 16px;color:#444;">
-    Confirm this email address so you can link other sign-in methods (Apple, Google, etc.) to your Yaver account later.
+    Confirm this email address so you can link other sign-in methods (Apple, Google, etc.) to your AwakePC account later.
   </p>
   <p style="margin:24px 0;">
     <a href="${url}" style="display:inline-block;background:#1a1a1a;color:#fff;padding:12px 20px;border-radius:8px;text-decoration:none;font-weight:600;">Verify email</a>
@@ -165,7 +165,7 @@ export function verifyEmailHtml(name: string, token: string): string {
   <p style="font-size:13px;line-height:1.6;color:#666;margin:0 0 4px;">Or copy &amp; paste this URL into your browser:</p>
   <p style="font-size:12px;color:#666;margin:0 0 16px;word-break:break-all;"><a href="${url}" style="color:#666;">${url}</a></p>
   <p style="font-size:12px;color:#999;margin:24px 0 0;">
-    This link expires in 24 hours. If you didn't sign up for Yaver, you can safely ignore this email.
+    This link expires in 24 hours. If you didn't sign up for AwakePC, you can safely ignore this email.
   </p>
 </body>
 </html>`.trim();
@@ -189,7 +189,7 @@ function securityShell(title: string, body: string): string {
     If this wasn't you, reply to this email or contact <a href="mailto:kivanc@yaver.io" style="color:#666;">kivanc@yaver.io</a> right away.
   </p>
   <p style="font-size:12px;color:#999;margin:8px 0 0;">
-    <a href="https://yaver.io" style="color:#666;">yaver.io</a>
+    <a href="https://awakepc.com" style="color:#666;">awakepc.com</a>
   </p>
 </body>
 </html>`.trim();
@@ -201,11 +201,11 @@ export function providerLinkedHtml(name: string, provider: string): string {
     `
   <p style="margin:0 0 16px;color:#444;font-size:15px;">Hi ${name || "there"},</p>
   <p style="margin:0 0 16px;color:#444;font-size:15px;">
-    We linked <strong>${provider}</strong> to your Yaver account. You can now
+    We linked <strong>${provider}</strong> to your AwakePC account. You can now
     sign in to the same account using any of your linked providers.
   </p>
   <p style="margin:0 0 16px;color:#444;font-size:15px;">
-    Manage your sign-in methods from the Yaver dashboard → Settings.
+    Manage your sign-in methods from the AwakePC dashboard → Settings.
   </p>`
   );
 }
@@ -216,11 +216,11 @@ export function providerUnlinkedHtml(name: string, provider: string): string {
     `
   <p style="margin:0 0 16px;color:#444;font-size:15px;">Hi ${name || "there"},</p>
   <p style="margin:0 0 16px;color:#444;font-size:15px;">
-    We removed <strong>${provider}</strong> from your Yaver account. You
+    We removed <strong>${provider}</strong> from your AwakePC account. You
     won't be able to sign in with that provider anymore.
   </p>
   <p style="margin:0 0 16px;color:#444;font-size:15px;">
-    Add it back any time from the Yaver dashboard → Settings.
+    Add it back any time from the AwakePC dashboard → Settings.
   </p>`
   );
 }
@@ -249,11 +249,11 @@ export function mergeStartedHtml(name: string, targetEmail: string): string {
   <p style="margin:0 0 16px;color:#444;font-size:15px;">Hi ${name || "there"},</p>
   <p style="margin:0 0 16px;color:#444;font-size:15px;">
     A merge request was started on <strong>${targetEmail}</strong>. If
-    approved from the other Yaver account, that other account will be
+    approved from the other AwakePC account, that other account will be
     deleted and its data will move onto ${targetEmail}.
   </p>
   <p style="margin:0 0 16px;color:#444;font-size:15px;">
-    If you didn't do this, sign into the Yaver dashboard → Settings →
+    If you didn't do this, sign into the AwakePC dashboard → Settings →
     "Merge another account" → Cancel.
   </p>`
   );

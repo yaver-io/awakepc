@@ -1,4 +1,4 @@
-// Talks to a Yaver Box over Bluetooth during setup (hardware/yaver-box/README.md).
+// Talks to an AwakePC Box over Bluetooth during setup (hardware/yaver-box/README.md).
 // No Bluetooth library in here: a BoxLink carries the frames, so tests can run
 // this against the real box program.
 import util from "tweetnacl-util";
@@ -73,7 +73,7 @@ export class BoxSetup {
   static async open(link: BoxLink, options: { key?: string; labelKey?: string; labelDeviceId?: string } = {}): Promise<BoxSetup> {
     const box = new BoxSetup(link, { v: 0, name: "", state: "new", pk: "" }, options.key);
     const hello = await box.exchange({ t: "hello" }, 10000) as BoxHello;
-    if (hello.v !== 1 || !hello.pk) throw new BoxError("VERSION", "Update the Yaver app to set up this box.");
+    if (hello.v !== 1 || !hello.pk) throw new BoxError("VERSION", "Update the AwakePC app to set up this box.");
     if (options.labelKey) {
       const text = new TextEncoder().encode(`yaver-box-setup|${hello.deviceId}|${hello.pk}`);
       const labelKey = decodeBase64(options.labelKey.replace(/-/g, "+").replace(/_/g, "/").padEnd(44, "="));

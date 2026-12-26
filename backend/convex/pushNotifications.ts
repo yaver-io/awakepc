@@ -233,10 +233,10 @@ export const sendTaskLifecyclePush = internalAction({
     if (fcm.length === 0) return { sent: 0, dormant: true };
 
     const copy = args.status === "failed"
-      ? { title: "Task needs attention", body: "Open Yaver to review what happened." }
+      ? { title: "Task needs attention", body: "Open AwakePC to review what happened." }
       : args.status === "review"
-        ? { title: "Task ready for review", body: "Open Yaver to review the result." }
-        : { title: "Task completed", body: "Open Yaver to view the result." };
+        ? { title: "Task ready for review", body: "Open AwakePC to review the result." }
+        : { title: "Task completed", body: "Open AwakePC to view the result." };
     let sent = 0;
     for (const pushToken of fcm) {
       try {

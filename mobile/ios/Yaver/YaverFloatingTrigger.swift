@@ -1,7 +1,7 @@
 import Foundation
 import UIKit
 
-/// Yaver's default floating draggable Dogfood trigger.
+/// AwakePC's default floating draggable Dogfood trigger.
 /// A small ~56pt circle with a "Y" glyph mounted in the key window's
 /// top-most position. Tapping fires the same path as a shake (the
 /// AppDelegate's bridge-safe menu), so the user gets the same Chat / Reload /
@@ -18,7 +18,7 @@ import UIKit
 ///   - Tap to fire the configured action.
 ///   - Position remembered in UserDefaults so it stays where the user
 ///     dropped it across launches.
-///   - Auto-dismounts when the host routes back to the Yaver shell
+///   - Auto-dismounts when the host routes back to the AwakePC shell
 ///     (AppDelegate calls dismount() when isGuestAppRunning flips).
 final class YaverFloatingTrigger: NSObject {
 

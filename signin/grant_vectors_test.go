@@ -68,7 +68,7 @@ func makeVectors(t *testing.T) grantVectors {
 	payload, _ := json.Marshal(owner)
 	bare := "v1." + b64.EncodeToString(payload) + "." + b64.EncodeToString(ed25519.Sign(priv, []byte(b64.EncodeToString(payload))))
 	return grantVectors{
-		Comment:  "Shared test vectors for the Yaver Box grant. Public keys and signed examples only; the signing keys were discarded. Made by signin/grant_vectors_test.go.",
+		Comment:  "Shared test vectors for the AwakePC Box grant. Public keys and signed examples only; the signing keys were discarded. Made by signin/grant_vectors_test.go.",
 		Encoding: `token = "v1." + b64url(payloadJSON) + "." + b64url(Ed25519(sign over ASCII "yaver-box-grant-v1." + b64url(payloadJSON))); b64url has no padding; times are unix seconds; valid when issuedAt - skewSeconds <= now < expiresAt and expiresAt - issuedAt <= maxLifetimeSeconds`,
 		Header:   GrantHeader, SkewSecs: grantSkewSeconds, MaxLife: int64(grantLifetime / time.Second),
 		PublicKeys: []string{b64.EncodeToString(oldPub), b64.EncodeToString(pub)},

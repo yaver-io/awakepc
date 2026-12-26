@@ -23,7 +23,7 @@ export function extractUserCode(input: string): string {
   return normalizeUserCode(raw);
 }
 
-/** Strict camera boundary. Only Yaver's canonical web/app verification links
+/** Strict camera boundary. Only AwakePC's canonical web/app verification links
  * may turn a QR into an approvable TV code. */
 export function extractScannedDeviceCode(input: string): string {
   const raw = (input || "").trim();
@@ -31,7 +31,7 @@ export function extractScannedDeviceCode(input: string): string {
   try {
     const u = new URL(raw);
     const path = (u.pathname || "").replace(/\/+$/, "");
-    const isWeb = u.protocol === "https:" && u.hostname.toLowerCase() === "yaver.io" && path === "/auth/device";
+    const isWeb = u.protocol === "https:" && ["awakepc.com", "yaver.io"].includes(u.hostname.toLowerCase()) && path === "/auth/device";
     const isApp = u.protocol === "yaver:" && u.hostname.toLowerCase() === "auth" && path === "/device";
     if (!isWeb && !isApp) return "";
     const code = normalizeUserCode(u.searchParams.get("code") || "");

@@ -32,8 +32,11 @@ function getBaseUrl(): string {
   return "http://localhost:3000";
 }
 
+// Where a provider sends the person back. OAUTH_CALLBACK_BASE_URL is the address registered at the
+// providers; while that is still yaver.io, the callback route passes the answer on to this site.
 export function getCallbackUrl(provider: OAuthProvider): string {
-  return `${getBaseUrl()}/api/auth/oauth/${provider}/callback`;
+  const base = (process.env.OAUTH_CALLBACK_BASE_URL || getBaseUrl()).replace(/\/$/, "");
+  return `${base}/api/auth/oauth/${provider}/callback`;
 }
 
 function getProviderConfig(provider: OAuthProvider): ProviderConfig {
@@ -113,8 +116,10 @@ type OAuthState = {
   intent?: "signin" | "link";
   linkToken?: string;
   openerOrigin?: string;
-  /** One-time code of Yaver waiting on this computer (lib/desktopHandoff.ts). */
+  /** One-time code of AwakePC waiting on this computer (lib/desktopHandoff.ts). */
   desktopState?: string;
+  /** Started in a desktop app that only knows yaver.io (lib/oldName.ts). */
+  oldSite?: boolean;
   iat?: number;
 };
 
@@ -371,7 +376,7 @@ export async function getUserInfo(
     headers: {
       Authorization: `Bearer ${tokens.access_token}`,
       Accept: "application/json",
-      "User-Agent": "Yaver OAuth",
+      "User-Agent": "AwakePC OAuth",
     },
     signal: AbortSignal.timeout(PROVIDER_TIMEOUT_MS),
   });
@@ -398,7 +403,7 @@ export async function getUserInfo(
       headers: {
         Authorization: `Bearer ${tokens.access_token}`,
         Accept: "application/json",
-        "User-Agent": "Yaver OAuth",
+        "User-Agent": "AwakePC OAuth",
       },
       signal: AbortSignal.timeout(PROVIDER_TIMEOUT_MS),
     });

@@ -1,4 +1,4 @@
-// YaverModeBadge.tsx — the small, polite "you are inside Yaver" mark.
+// YaverModeBadge.tsx — the small, polite "you are inside AwakePC" mark.
 //
 // A single low-contrast Y in the header. No text, no colour shouting, no
 // banner. Tapping it opens a sheet that says which mode you're in and offers
@@ -10,7 +10,7 @@
 // pixels and no more — a chip spelling out "ATTACHED · DEV BUILD" in every
 // header is exactly the accretion the LESS IS MORE rule exists to stop, and
 // wallpaper is what people stop reading. One Y the user already recognises
-// carries the whole message: Yaver is between you and this app.
+// carries the whole message: AwakePC is between you and this app.
 //
 // ── Why it must never be the escape ─────────────────────────────────────────
 //
@@ -112,7 +112,7 @@ export function YaverModeBadge(props: YaverModeBadgeProps) {
       <Pressable
         onPress={() => setOpen(true)}
         accessibilityRole="button"
-        accessibilityLabel={`Running in Yaver: ${badge.label}`}
+        accessibilityLabel={`Running in AwakePC: ${badge.label}`}
         hitSlop={8}
         style={({ pressed }) => [
           {

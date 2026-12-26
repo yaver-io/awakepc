@@ -7,7 +7,7 @@ import (
 )
 
 // Enrollment is a separate SSH exec channel. Never type account setup into
-// the user's runner pane, and never copy the phone's Yaver bearer to the box.
+// the user's runner pane, and never copy the phone's AwakePC bearer to the box.
 type enrollment struct {
 	mu     sync.Mutex
 	output []byte
@@ -32,7 +32,7 @@ func (c *connection) enroll(install bool) error {
 		done := c.enrollment.done
 		c.enrollment.mu.Unlock()
 		if !done {
-			return fail("SSH_ENROLLMENT_BUSY", "Remote Yaver setup is already running.")
+			return fail("SSH_ENROLLMENT_BUSY", "Remote AwakePC setup is already running.")
 		}
 	}
 	s, err := c.client.NewSession()
@@ -42,7 +42,7 @@ func (c *connection) enroll(install bool) error {
 	e := &enrollment{}
 	s.Stdout = e
 	s.Stderr = e
-	command := tmuxPath + `command -v yaver >/dev/null || { printf 'Yaver is not installed. Choose Install Yaver to continue.\n'; exit 127; }; YAVER_NO_QR=1 yaver auth --headless`
+	command := tmuxPath + `command -v yaver >/dev/null || { printf 'AwakePC is not installed. Choose Install AwakePC to continue.\n'; exit 127; }; YAVER_NO_QR=1 yaver auth --headless`
 	if install {
 		command = tmuxPath + `command -v npm >/dev/null || { printf 'Node.js/npm is missing. Install Node.js on this host, then retry.\n'; exit 127; }; npm install -g yaver-cli`
 	}
@@ -70,7 +70,7 @@ func (c *connection) enrollmentRead() (any, error) {
 	e := c.enrollment
 	c.mu.Unlock()
 	if e == nil {
-		return nil, fail("SSH_ENROLLMENT_IDLE", "Start remote Yaver sign-in first.")
+		return nil, fail("SSH_ENROLLMENT_IDLE", "Start remote AwakePC sign-in first.")
 	}
 	e.mu.Lock()
 	defer e.mu.Unlock()

@@ -267,7 +267,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   const login = useCallback(async (newToken: string) => {
     await hydrateBackendConfigFromCache();
     // Don't AWAIT the remote config refresh — its fetch (to
-    // yaver.io/api/mobile-config) currently 404s, and forcing it to
+    // awakepc.com/api/mobile-config) currently 404s, and forcing it to
     // run in series before validateToken adds a 5-second AbortController
     // wait AND parks RN-Android's OkHttp pool with a stale socket that
     // breaks the next call. Fire it as background work so it can update

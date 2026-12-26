@@ -31,7 +31,7 @@ assert.match(tasks, /const taskRunnerClient = useCallback\([\s\S]{0,260}connecti
   "task discovery must target the machine visible in Tasks");
 assert.match(tasks, /const runnerClient = taskRunnerClient\(\);[\s\S]{0,180}runnerClient\.reconcileTasks\(\)/,
   "pull-to-refresh must ask the explicitly scoped agent to discover local coding tasks");
-assert.doesNotMatch(tasks, /adoptTmuxSession|Yaver Sessions|Adopt Session|Attach Session/,
+assert.doesNotMatch(tasks, /adoptTmuxSession|AwakePC Sessions|Adopt Session|Attach Session/,
   "Tasks must not expose a separate terminal-session adoption product");
 assert.match(tasks, /client\.getTaskRunnerControls\(selectedTask\.id\)/,
   "a task runner chip must read its typed model catalogue from the owning agent");

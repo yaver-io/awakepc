@@ -132,7 +132,7 @@ let tvOSRenderLaneVerdicts: [TVRenderLaneVerdict] = [
         id: "frames",
         label: "TV frames",
         usable: true,
-        reason: "Runs on the box and reaches this TV directly when possible, otherwise through the free Yaver relay. Tailscale is optional."
+        reason: "Runs on the box and reaches this TV directly when possible, otherwise through the free AwakePC relay. Tailscale is optional."
     ),
     TVRenderLaneVerdict(
         id: "webrtc",
@@ -195,7 +195,7 @@ func tvPreviewChoices(project: ProjectSummary, capabilities: ProjectPreviewCapab
             return TVPreviewChoice(
                 id: option.id,
                 title: option.label,
-                detail: backendReason ?? "This option is available on another Yaver surface, not this TV.",
+                detail: backendReason ?? "This option is available on another AwakePC surface, not this TV.",
                 available: false,
                 primary: option.primary == true,
                 destination: nil

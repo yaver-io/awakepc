@@ -5,7 +5,7 @@
 // agent to handle the Convex backend, which lives in convex/ beside src/.
 //
 // sandboxBinding.ts's sandboxForSlug is src/-only (right for in-app SQLite
-// projects authored inside Yaver). For git-cloned projects we root the file
+// projects authored inside AwakePC). For git-cloned projects we root the file
 // tools at the SAME directory the git tools + checkpoints use (gitDirForSlug),
 // so file edits and git see one identical tree. Both run over the gitFsExpo
 // adapter, so there is exactly one on-device filesystem abstraction.

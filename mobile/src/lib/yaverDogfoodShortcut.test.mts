@@ -5,7 +5,7 @@ import test from "node:test";
 const read = (relativePath: string) =>
   readFileSync(new URL(relativePath, import.meta.url), "utf8");
 
-test("Yaver long-press Dogfood shortcut reaches the same route on iOS and Android", () => {
+test("AwakePC long-press Dogfood shortcut reaches the same route on iOS and Android", () => {
   const appConfig = read("../../app.json");
   const infoPlist = read("../../ios/Yaver/Info.plist");
   const appDelegate = read("../../ios/Yaver/AppDelegate.swift");

@@ -82,7 +82,7 @@ export function dogfoodProjectRootPath(
   return project || checkout || "";
 }
 
-/** Human/project identity for a guest launched inside the Yaver Dogfood
+/** Human/project identity for a guest launched inside the AwakePC Dogfood
  * container. Discovery may label a checkout `root (sfmg) / mobile` because
  * `root` is the remote account/container directory; that is not the app the
  * user is vibing. The absolute path remains the authoritative task scope. */

@@ -7,7 +7,7 @@
 //                     This is the Path B in BEAM_PRO_DEV.md — full Claude-
 //                     Code-like experience running natively on the phone.
 //
-//   • "shell" mode  — connects to the connected Yaver agent's /ws/terminal
+//   • "shell" mode  — connects to the connected AwakePC agent's /ws/terminal
 //                     PTY endpoint (Path A in BEAM_PRO_DEV.md when the
 //                     agent is on a remote dev box you SSH'd into; works
 //                     the same whether the agent is local or remote).

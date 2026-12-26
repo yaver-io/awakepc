@@ -97,7 +97,7 @@ export function StudioChatPane({
   const theme = useColors();
   // Browser-preview Vibing is the React-Native twin of the standalone feedback
   // card. It deliberately uses the same calm white surface regardless of the
-  // guest theme; the overlay belongs to Yaver, not to the rendered app.
+  // guest theme; the overlay belongs to AwakePC, not to the rendered app.
   const c = feedbackStyle ? {
     ...theme,
     bg: "#f8f8fb",

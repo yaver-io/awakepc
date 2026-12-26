@@ -1,6 +1,6 @@
 // VisionDashboardView.swift — spatial runtime control room.
 //
-// This is not a code editor. It is the headset control surface for a Yaver
+// This is not a code editor. It is the headset control surface for an AwakePC
 // machine: machine health, active project, connected preview devices, tasks,
 // and deliberate reload controls with honest delivery feedback.
 
@@ -62,7 +62,7 @@ struct VisionDashboardView: View {
                     dashboard
                 }
             }
-            .navigationTitle("Yaver")
+            .navigationTitle("AwakePC")
             .toolbar { toolbar }
             // Programmatic route from `yaver.tv.startAt` — see the property.
             // Guarded so it fires once and only with a box selected: routing
@@ -86,11 +86,11 @@ struct VisionDashboardView: View {
                     VisionVerificationVideoPlayer(clipID: clipID, box: box, token: store.token)
                 }
             }
-            .confirmationDialog("Remove this machine from Yaver?", isPresented: $confirmRemoval) {
+            .confirmationDialog("Remove this machine from AwakePC?", isPresented: $confirmRemoval) {
                 Button("Remove", role: .destructive) { Task { await removeSelectedMachine() } }
                 Button("Cancel", role: .cancel) {}
             } message: {
-                Text("This removes the machine from every Yaver surface. Its repositories and operating system are not touched.")
+                Text("This removes the machine from every AwakePC surface. Its repositories and operating system are not touched.")
             }
         }
         .task(id: store.selectedBox?.id) { await refresh() }
@@ -135,7 +135,7 @@ struct VisionDashboardView: View {
             .frame(width: 70, height: 70)
 
             VStack(alignment: .leading, spacing: 4) {
-                Text(store.selectedBox?.name ?? "Yaver")
+                Text(store.selectedBox?.name ?? "AwakePC")
                     .font(.extraLargeTitle2)
                     .lineLimit(1)
                 Text(store.selectedBox.map { "\($0.host):\($0.port)" } ?? "No machine selected")
@@ -166,7 +166,7 @@ struct VisionDashboardView: View {
             Button(role: .destructive) {
                 confirmRemoval = true
             } label: {
-                Label("Remove from Yaver", systemImage: "trash")
+                Label("Remove from AwakePC", systemImage: "trash")
             }
             .disabled(removing || info?.deviceId == nil)
         }
@@ -332,7 +332,7 @@ struct VisionDashboardView: View {
                 NavigationLink {
                     BoxlessCodeView()
                 } label: {
-                    Label("Use boxless Yaver Code", systemImage: "sparkles")
+                    Label("Use boxless AwakePC Code", systemImage: "sparkles")
                 }
                 .buttonStyle(.bordered)
             }
@@ -505,7 +505,7 @@ struct VisionDashboardView: View {
         do {
             let devices = try await MachineRegistry.fetch(token: store.token)
             guard let device = devices.first(where: { $0.deviceId == deviceId }) else {
-                throw AgentError(message: "This machine is no longer in your Yaver account.")
+                throw AgentError(message: "This machine is no longer in your AwakePC account.")
             }
             // A vision-scoped token may remove the account row, but not
             // destroy the local agent through the companion API. Hosted rows
@@ -563,7 +563,7 @@ struct VisionDashboardView: View {
             let workDir = status?.devServer?.workDir
             let result = try await client.reload(mode: mode, workDir: mode == "bundle" ? workDir : nil)
             if let delivered = result.deliveredTo, delivered == 0 {
-                notice = .warning("Reload accepted, but no connected phone, simulator, or preview worker received it. Open Yaver on the target device and select this machine.")
+                notice = .warning("Reload accepted, but no connected phone, simulator, or preview worker received it. Open AwakePC on the target device and select this machine.")
             } else if mode == "bundle" {
                 notice = .success("Hermes bundle built and push command sent.")
             } else {

@@ -235,7 +235,7 @@ export default function BoxScreen() {
           setEmail("");
           await loadPeople();
         }); }} />
-        <Note>They sign in to the Yaver app with this address and accept there.</Note>
+        <Note>They sign in to the AwakePC app with this address and accept there.</Note>
       </Page>
     );
   }

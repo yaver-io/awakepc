@@ -67,7 +67,7 @@ struct SignInView: View {
 
                     // Two facts a waiting user needs — that time is passing, and
                     // how long this code lives — plus the one they can act on: we
-                    // can't reach Yaver. The screen used to show none of them for
+                    // can't reach AwakePC. The screen used to show none of them for
                     // the code's full 15-minute life. Ported from the tvOS fix.
                     if let s = start, token == nil {
                         Text(waitDetail(s))
@@ -76,7 +76,7 @@ struct SignInView: View {
                             .multilineTextAlignment(.center)
                     }
                     if let unreachable {
-                        Text("Can't reach Yaver — retrying every 5s\n\(unreachable)")
+                        Text("Can't reach AwakePC — retrying every 5s\n\(unreachable)")
                             .font(.system(size: 11))
                             .foregroundStyle(.orange)
                             .multilineTextAlignment(.center)

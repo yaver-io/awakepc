@@ -120,7 +120,7 @@ test("runtime turn ready_to_test becomes a watch summary", async () => {
     async (request) => ({
       ok: true,
       state: "ready_to_test",
-      spoken: "Done. You can test it in Yaver mobile.",
+      spoken: "Done. You can test it in AwakePC mobile.",
       turnId: "rq-2",
       queue: { itemId: "rq-2", taskId: "task-2", state: "ready_to_test", utterance: request.utterance },
     }),
@@ -128,7 +128,7 @@ test("runtime turn ready_to_test becomes a watch summary", async () => {
   assert.equal(final.kind, "summary");
   assert.equal(final.taskId, "task-2");
   assert.equal(final.status, "ready_to_test");
-  assert.match(final.spoken!, /test it in Yaver mobile/i);
+  assert.match(final.spoken!, /test it in AwakePC mobile/i);
 });
 
 // ── risky write: confirm round-trip ──────────────────────────────────

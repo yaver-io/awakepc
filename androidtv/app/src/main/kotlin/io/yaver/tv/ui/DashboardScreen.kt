@@ -77,7 +77,7 @@ fun DashboardScreen(store: TvStore, nav: NavHostController) {
     ) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                Text("Yaver", color = TvColors.TextPrimary, fontSize = 48.sp, fontWeight = FontWeight.Black)
+                Text("AwakePC", color = TvColors.TextPrimary, fontSize = 48.sp, fontWeight = FontWeight.Black)
                 Text(
                     selectedBox?.let { "PC: ${it.name}" } ?: "Finding your PC",
                     color = TvColors.TextSecondary,

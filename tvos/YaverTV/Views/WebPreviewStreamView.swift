@@ -489,7 +489,7 @@ struct WebPreviewStreamView: View {
             } else {
                 // No route. Say why, and do NOT offer a button that cannot
                 // work — an install we know will fail teaches the user that
-                // Yaver lies.
+                // AwakePC lies.
                 Text(gap.constraint ?? "This machine cannot install it automatically.")
                     .font(.callout)
                     .foregroundStyle(.orange)
@@ -941,7 +941,7 @@ struct WebPreviewStreamView: View {
         // The agent's /dev/ proxy is the canonical browser lane for Vite,
         // Next, Flutter web, etc. Besides surviving substituted framework
         // ports, it supplies a loopback Host header; hitting Next's raw port
-        // made Yaver's HTTPS middleware redirect the headless browser to TLS
+        // made AwakePC's HTTPS middleware redirect the headless browser to TLS
         // on a plain-HTTP dev port.
         if let bundleUrl = dev.bundleUrl, bundleUrl.hasPrefix("/") {
             return "http://127.0.0.1:\(Backend.agentPort)\(bundleUrl)"

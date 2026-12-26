@@ -1,4 +1,4 @@
-// Glass-workspace — i3-style tiling for the Yaver mobile app.
+// Glass-workspace — i3-style tiling for the AwakePC mobile app.
 //
 // Sibling to glass-terminal.tsx (the single-pane deep-focus terminal).
 // Use this screen when you want to SEE multiple yaver outputs at once

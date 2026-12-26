@@ -1,5 +1,5 @@
 // Home Control — the "single kumanda" universal remote + activities, driven over
-// the Yaver mesh (LAN-first, relay fallback) via homeClient → home_* ops verbs
+// the AwakePC mesh (LAN-first, relay fallback) via homeClient → home_* ops verbs
 // (desktop/agent/ops_home.go). This lives under the separate "Home" hub
 // (tv-home.tsx), NOT the coding-agent tabs — the remote/appliance/camera
 // features never pollute the dev UI.

@@ -15,11 +15,11 @@ export async function GET(
   const target = DOWNLOAD_SLUGS[slug as keyof typeof DOWNLOAD_SLUGS];
 
   if (!target) {
-    return NextResponse.redirect("https://yaver.io/download", { status: 307 });
+    return NextResponse.redirect("https://awakepc.com/download", { status: 307 });
   }
 
   if (!VERIFIED_DOWNLOAD_SLUGS.has(slug as keyof typeof DOWNLOAD_SLUGS)) {
-    return NextResponse.redirect("https://yaver.io/download", { status: 307 });
+    return NextResponse.redirect("https://awakepc.com/download", { status: 307 });
   }
 
   try {
@@ -40,5 +40,5 @@ export async function GET(
     // Fall back to GitHub when storage lookup is unavailable.
   }
 
-  return NextResponse.redirect("https://yaver.io/download", { status: 307 });
+  return NextResponse.redirect("https://awakepc.com/download", { status: 307 });
 }

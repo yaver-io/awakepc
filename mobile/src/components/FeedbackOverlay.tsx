@@ -297,7 +297,7 @@ export function FeedbackOverlay() {
         if (perm.canAskAgain === false) {
           Alert.alert(
             "Microphone Access Off",
-            "Yaver needs microphone access for voice input. Turn it on in Settings, then try again.",
+            "AwakePC needs microphone access for voice input. Turn it on in Settings, then try again.",
             [
               { text: "Not Now", style: "cancel" },
               { text: "Open Settings", onPress: () => { Linking.openSettings().catch(() => {}); } },
@@ -327,7 +327,7 @@ export function FeedbackOverlay() {
 
   // Send message → create task → poll for output. When the chat was
   // launched from `native-guest-shake` (user shook while a guest
-  // bundle was loaded inside Yaver host), route to /vibing/execute
+  // bundle was loaded inside AwakePC host), route to /vibing/execute
   // directly with bundleId / projectName context. /vibing/execute
   // wraps the prompt with project info, picks a ready runner, and
   // OnTaskDone auto-fires reload_bundle when the fix commits — none

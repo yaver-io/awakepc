@@ -148,7 +148,7 @@ export const lightTokens = {
 } as const;
 
 export const darkTokens = {
-  // Dark gray with blue, the same as yaver.io. `background` is the app's largest
+  // Dark gray with blue, the same as awakepc.com. `background` is the app's largest
   // painted area (every screen, list and the tab bar), so a wrong value here
   // repaints everything; `tokens.test.mts` checks it. A debug orange once shipped.
   background: "#202226",

@@ -26,7 +26,7 @@ export interface SandboxGitOptions {
 }
 
 /** Commit author — the agent acts as itself; overridable for tests / the user. */
-export const DEFAULT_GIT_AUTHOR = { name: "Yaver Agent", email: "agent@yaver.io" } as const;
+export const DEFAULT_GIT_AUTHOR = { name: "AwakePC Agent", email: "agent@yaver.io" } as const;
 
 export type FileStatus = "added" | "modified" | "deleted" | "unmodified";
 

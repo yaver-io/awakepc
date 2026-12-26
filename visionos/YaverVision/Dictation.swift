@@ -30,7 +30,7 @@ enum SpeechError: LocalizedError {
         case .onDeviceUnavailable:
             // Name the remedy, not the symptom.
             return "On-device speech recognition is not available for this language on this headset. "
-                + "Yaver will not dictate through Apple's servers, because a spoken prompt is a task "
+                + "AwakePC will not dictate through Apple's servers, because a spoken prompt is a task "
                 + "prompt and those never leave your devices. Download the offline language in "
                 + "Settings › General › Keyboard › Dictation, or type the prompt instead."
         }
@@ -111,7 +111,7 @@ final class DictationSession: ObservableObject {
         }
         guard await Self.requestAuthorization() else {
             error = SpeechError.notPermitted(
-                "Yaver needs Speech Recognition and Microphone permission to dictate. Enable them in Settings › Privacy."
+                "AwakePC needs Speech Recognition and Microphone permission to dictate. Enable them in Settings › Privacy."
             ).localizedDescription
             return
         }

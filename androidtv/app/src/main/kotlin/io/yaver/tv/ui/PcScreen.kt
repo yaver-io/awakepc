@@ -60,7 +60,7 @@ import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
 import org.json.JSONObject
 
-// The PC behind a Yaver box, on the TV: its screen, its keys, its power.
+// The PC behind an AwakePC box, on the TV: its screen, its keys, its power.
 // Same box routes as the phone (mobile/app/pc-rescue.tsx) and the Apple TV
 // (tvos/YaverTV/Views/PCLiveView.swift); a box answers only the routes in
 // desktop/agent/box_routes.go.

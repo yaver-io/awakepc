@@ -17,14 +17,14 @@ const filename = `yaver-gui-${version}-win-x64-setup.exe`;
 const packageUrl = `https://download.yaver.io/windows/${version}/${filename}`;
 
 const metadata = {
-  productName: "Yaver",
+  productName: "AwakePC",
   productType: "EXE",
   packageUrl,
   filename,
   architecture: "x64",
   languages: ["en-us"],
   installerParameters: "/S",
-  installerReturnCodeDocumentationUrl: "https://yaver.io/support/windows-installer-exit-codes",
+  installerReturnCodeDocumentationUrl: "https://awakepc.com/support/windows-installer-exit-codes",
   installerReturnCodes: {
     success: 0,
     cancelledByUser: 1,
@@ -33,8 +33,8 @@ const metadata = {
   installerMode: "offline",
   scope: "per-user",
   requiresElevation: false,
-  privacyPolicyUrl: "https://yaver.io/privacy",
-  supportUrl: "https://yaver.io/terms#contact",
+  privacyPolicyUrl: "https://awakepc.com/privacy",
+  supportUrl: "https://awakepc.com/terms#contact",
   notesForCertificationFile: "electron/store/microsoft-store-certification-notes.md",
 };
 

@@ -129,7 +129,7 @@ struct TasksView: View {
             NavigationLink("Choose or add a machine", destination: MachinePickerView())
                 .buttonStyle(.borderedProminent)
             if store.remotelessAllowed {
-                NavigationLink("Use boxless Yaver Code", destination: BoxlessCodeView())
+                NavigationLink("Use boxless AwakePC Code", destination: BoxlessCodeView())
                     .buttonStyle(.bordered)
             }
         }

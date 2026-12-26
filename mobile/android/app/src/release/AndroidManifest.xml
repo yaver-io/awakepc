@@ -6,7 +6,7 @@
        shared FOREGROUND_SERVICE permission while retaining either service. -->
 
   <application>
-    <!-- These library services are not Yaver's declared FGS features. Keep
+    <!-- These library services are not AwakePC's declared FGS features. Keep
          them out of the merged release manifest unless a product flow starts
          using and declaring them deliberately. -->
     <service android:name="expo.modules.location.services.LocationTaskService" tools:node="remove"/>

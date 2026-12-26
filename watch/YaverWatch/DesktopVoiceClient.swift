@@ -76,7 +76,7 @@ struct DesktopVoiceClient {
     func listHetznerServers() async throws -> [HetznerPowerServer] {
         guard hasPrivatePeerRoute else {
             throw NSError(domain: "TalosHetzner", code: 2, userInfo: [
-                NSLocalizedDescriptionKey: "Use the same LAN, Tailscale, or Yaver Mesh for Hetzner control."
+                NSLocalizedDescriptionKey: "Use the same LAN, Tailscale, or AwakePC Mesh for Hetzner control."
             ])
         }
         let data = try await opsData("hetzner_power", payload: ["action": "list"])
@@ -92,7 +92,7 @@ struct DesktopVoiceClient {
 
     func setHetznerServerPower(serverId: String, powerOn: Bool) async -> WatchReply {
         guard hasPrivatePeerRoute else {
-            return WatchReply(kind: .error, spoken: "Connect over your private network or Yaver Mesh first.")
+            return WatchReply(kind: .error, spoken: "Connect over your private network or AwakePC Mesh first.")
         }
         guard serverId.range(of: "^[1-9][0-9]*$", options: .regularExpression) != nil else {
             return WatchReply(kind: .error, spoken: "An exact server number is required.")

@@ -89,10 +89,10 @@ export function nativeBuildFailureMessage(buildResult: any): string {
  *
  * Measured on a real phone, TestFlight build 500, 2026-08-03: the agent
  * refused a Yaver-in-Yaver build with "refusing to build a Hermes bundle of
- * Yaver for the Yaver container… Use the browser/WebRTC preview instead" — a
+ * AwakePC for the AwakePC container… Use the browser/WebRTC preview instead" — a
  * deliberate, correct guard. The substring matched, and the phone appended
  * "Hermes bytecode version mismatch between the guest app and the selected
- * Yaver host family." The user was shown two causes that cannot both be true:
+ * AwakePC host family." The user was shown two causes that cannot both be true:
  * the build was REFUSED, so there is no bundle whose bytecode could mismatch.
  *
  * The agent had already sent `code` on that response and it was ignored in
@@ -113,27 +113,27 @@ export function buildFailureHint(buildResult: any, rawMessage: string): string {
 
   if (code === "RUNTIME_FAMILY_MISMATCH" || code === "FRAMEWORK_VERSION_MISMATCH") {
     return "\n\nYaver picked the nearest supported runtime family, but the project app still does not match it exactly. "
-      + "Align the project app to one of Yaver's supported families or switch to a native build fallback.";
+      + "Align the project app to one of AwakePC's supported families or switch to a native build fallback.";
   }
   if (code === "BC_VERSION_MISMATCH") {
-    return "\n\nHermes bytecode version mismatch between the project app and the selected Yaver host family. "
+    return "\n\nHermes bytecode version mismatch between the project app and the selected AwakePC host family. "
       + "Align the project runtime to a supported family and retry.";
   }
   if (lower.includes("did not become ready") || lower.includes("dev server")) {
     return "\n\nMetro didn't start on the dev machine. Check Node.js is installed and the project has a valid package.json.";
   }
   if (lower.includes("yaverbundleloader")) {
-    return "\n\nYaver's native bundle loader is missing from this build — update Yaver to the latest version, "
+    return "\n\nYaver's native bundle loader is missing from this build — update AwakePC to the latest version, "
       + "or run the app directly on the dev machine.";
   }
   return "";
 }
 
 export function nativeBuildFailureTitle(buildResult: any): string {
-  // NOT a failure. Yaver declining to load Yaver into Yaver is the guard
+  // NOT a failure. AwakePC declining to load AwakePC into AwakePC is the guard
   // working exactly as designed, and titling it "Load Failed" tells the user
   // something broke when nothing did.
-  if (buildResult?.code === "YAVER_SELF_DEVELOPMENT_RECURSION") return "Preview Yaver a Different Way";
+  if (buildResult?.code === "YAVER_SELF_DEVELOPMENT_RECURSION") return "Preview AwakePC a Different Way";
   if (buildResult?.code === "NATIVE_MODULE_INCOMPATIBLE") return "Some Features Unavailable";
   if (buildResult?.code === "NATIVE_MODULE_VERSION_MISMATCH") return "Compatibility Blocked";
   if (buildResult?.code === "REACT_VERSION_MISMATCH") return "Compatibility Blocked";
@@ -150,19 +150,19 @@ function compatibilitySummary(buildResult: any): string | null {
     // a guarded require() loads fine. This code only reaches a phone talking to an
     // OLDER agent; keep the copy honest either way — it may be unavailable, not
     // "would crash".
-    return "Some native modules this project declares are not in Yaver's mobile host. The app still loads; those features may be unavailable if it calls them.";
+    return "Some native modules this project declares are not in AwakePC's mobile host. The app still loads; those features may be unavailable if it calls them.";
   }
   if (buildResult?.code === "NATIVE_MODULE_VERSION_MISMATCH") {
-    return "Yaver blocked restart because the project's native runtime contract does not match the mobile host.";
+    return "AwakePC blocked restart because the project's native runtime contract does not match the mobile host.";
   }
   if (buildResult?.code === "REACT_VERSION_MISMATCH") {
-    return "Yaver blocked restart because the project's React runtime does not match the mobile host.";
+    return "AwakePC blocked restart because the project's React runtime does not match the mobile host.";
   }
   if (buildResult?.code === "FRAMEWORK_VERSION_MISMATCH") {
-    return "Yaver blocked restart because the project app does not match the selected mobile host runtime family.";
+    return "AwakePC blocked restart because the project app does not match the selected mobile host runtime family.";
   }
   if (buildResult?.code === "RUNTIME_FAMILY_MISMATCH") {
-    return "Yaver blocked restart because the project app does not match the selected mobile host runtime family.";
+    return "AwakePC blocked restart because the project app does not match the selected mobile host runtime family.";
   }
   if (buildResult?.code === "BC_VERSION_MISMATCH") {
     return buildResult?.error || "Hermes bytecode version mismatch.";
@@ -172,7 +172,7 @@ function compatibilitySummary(buildResult: any): string | null {
 
 function compatibilityDetails(buildResult: any): string | null {
   if (Array.isArray(buildResult?.incompatibleNativeModules) && buildResult.incompatibleNativeModules.length > 0) {
-    return `Missing in Yaver: ${buildResult.incompatibleNativeModules.join(", ")}`;
+    return `Missing in AwakePC: ${buildResult.incompatibleNativeModules.join(", ")}`;
   }
   if (Array.isArray(buildResult?.nativeModuleVersionMismatches) && buildResult.nativeModuleVersionMismatches.length > 0) {
     return buildResult.nativeModuleVersionMismatches

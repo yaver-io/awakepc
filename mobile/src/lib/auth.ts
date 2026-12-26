@@ -60,7 +60,7 @@ export async function getToken(): Promise<string | null> {
 
 export async function saveToken(token: string): Promise<void> {
   await SecureStore.setItemAsync(TOKEN_KEY, token);
-  // Mirror into UserDefaults so guest bundles loaded inside Yaver can
+  // Mirror into UserDefaults so guest bundles loaded inside AwakePC can
   // read the user's bearer via NativeModules.YaverInfo and skip their
   // own login. Best-effort — module is iOS-only, no-ops elsewhere.
   try {

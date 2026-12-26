@@ -93,7 +93,7 @@ function installMissingCodingRunners() {
   try {
     installGlobalNpmPackages(packages);
     addNpmGlobalBinToProcessPath();
-    log(`Installed missing native coding runner CLIs: ${labels}. Sign in with each CLI in a Yaver PTY.`);
+    log(`Installed missing native coding runner CLIs: ${labels}. Sign in with each CLI in an AwakePC PTY.`);
   } catch (error) {
     log(`Skipping coding runner bootstrap: ${error.message}`);
   }
@@ -111,7 +111,7 @@ async function installDesktopCompanion() {
   if (!desktopBootstrapEligible()) return;
   try {
     await desktop(["install", "--no-open"]);
-    log("Installed the verified Yaver Desktop companion (set YAVER_SKIP_POSTINSTALL_DESKTOP=1 to opt out).");
+    log("Installed the verified AwakePC Desktop companion (set YAVER_SKIP_POSTINSTALL_DESKTOP=1 to opt out).");
   } catch (error) {
     log(`Skipping desktop companion bootstrap: ${error.message}`);
   }
@@ -151,7 +151,7 @@ function ensureLinuxRunnerSandboxPackages() {
     const missing = [];
     if (!commandExists("bwrap")) missing.push("bubblewrap");
     if (!commandExists("newuidmap")) missing.push("uidmap");
-    // tmux is a core Yaver dependency — /spatial 3-pane terminal layout
+    // tmux is a core AwakePC dependency — /spatial 3-pane terminal layout
     // attaches to it via /ws/terminal, and the mobile Terminal tab uses
     // it the same way. Without tmux, the trio user (Cagri-style: Linux
     // remote dev + phone + glasses + keyboard) sees empty panes until
@@ -209,7 +209,7 @@ function reportLinuxRunnerSandboxStatus() {
       if (apparmor === "1") issues.push("kernel.apparmor_restrict_unprivileged_userns=1");
     } catch (_) {}
     if (issues.length > 0) {
-      log(`Linux runner sandbox still has blockers: ${issues.join(", ")}. Yaver will mark Codex blocked until the host allows it.`);
+      log(`Linux runner sandbox still has blockers: ${issues.join(", ")}. AwakePC will mark Codex blocked until the host allows it.`);
     }
   } catch (_) {
     // Best-effort only.
@@ -253,7 +253,7 @@ async function prepareHeadlessChromiumDogfood() {
   const http = require("http");
   const server = http.createServer((_request, response) => {
     response.writeHead(200, { "Content-Type": "text/html" });
-    response.end("<!doctype html><title>Yaver CI Chromium readiness</title><main>ready</main>");
+    response.end("<!doctype html><title>AwakePC CI Chromium readiness</title><main>ready</main>");
   });
   await new Promise((resolve, reject) => {
     server.once("error", reject);
@@ -283,7 +283,7 @@ async function prepareHeadlessChromiumDogfood() {
       });
     });
     if (status !== 0 || !fs.existsSync(screenshot)) {
-      log("Headless Chromium readiness check did not complete. Run the Yaver CI install once from an interactive session to grant any OS browser permission.");
+      log("Headless Chromium readiness check did not complete. Run the AwakePC CI install once from an interactive session to grant any OS browser permission.");
       return;
     }
     fs.mkdirSync(stateDir, { recursive: true, mode: 0o700 });
@@ -511,7 +511,7 @@ async function main() {
     return;
   }
 
-  // Explicit full-lab mode for dedicated Yaver cloud/CI machines. Do not key
+  // Explicit full-lab mode for dedicated AwakePC cloud/CI machines. Do not key
   // this off generic CI=1: package installs in unrelated CI jobs must stay
   // small. YAVER_CI=1 means this host is intentionally the automation lab.
   const completeAutomationHost =
@@ -585,7 +585,7 @@ async function main() {
   }
 
   if (process.platform === "win32") {
-    // Windows is a first-class Yaver node. The mobile/remote-runtime bootstrap
+    // Windows is a first-class AwakePC node. The mobile/remote-runtime bootstrap
     // below still has Unix-only recipes, but the three supported coding
     // runners are ordinary npm globals and must not disappear merely because
     // the install came from PowerShell.
@@ -608,7 +608,7 @@ async function main() {
 
   try {
     await runAgentCommand(["install", "mobile"], { quiet: true });
-    log("Provisioned Hermes reload stack for Yaver mobile.");
+    log("Provisioned Hermes reload stack for AwakePC mobile.");
   } catch (error) {
     log(`Skipping mobile bootstrap: ${error.message}`);
   }
@@ -683,7 +683,7 @@ async function main() {
   }
 
   log(completeAutomationHost
-    ? "Complete Yaver automation host is ready (native runtime, browser tests, Redroid-capable testkit, Hermes, and runner CLIs). Platform SDK limits still apply: Apple simulators require macOS."
+    ? "Complete AwakePC automation host is ready (native runtime, browser tests, Redroid-capable testkit, Hermes, and runner CLIs). Platform SDK limits still apply: Apple simulators require macOS."
     : "React Native / Expo core is ready. Native runtime, Vibe Preview, browser-test, voice, and VSR labs install on demand when selected.");
 }
 

@@ -1,7 +1,7 @@
 // parkedMachines — mobile infra client + staged-wake model for the
 // "wakeable parked machine" feature on the Infra tab.
 //
-// A parked managed box (Yaver snapshotted + deleted its Hetzner server so it
+// A parked managed box (AwakePC snapshotted + deleted its Hetzner server so it
 // accrues no hourly cost) shows up in /subscription with status
 // "paused"/"stopped"/"suspended". This module:
 //   • classifies which machines are parked / waking / awake,
@@ -218,7 +218,7 @@ export function useParkedMachines(token: string | null | undefined): UseParkedMa
         wakeIntentRef.current.delete(machineId);
         const message =
           e?.message ||
-          "Yaver couldn't wake this box right now. Check your balance and connection, then try again.";
+          "AwakePC couldn't wake this box right now. Check your balance and connection, then try again.";
         setErrors((prev) => ({ ...prev, [machineId]: message }));
         setLastFailure({ machineId, message });
       } finally {
@@ -242,7 +242,7 @@ export function useParkedMachines(token: string | null | undefined): UseParkedMa
         await refresh();
       } catch (e: any) {
         const message =
-          e?.message || "Yaver couldn't park this box right now. Try again in a moment.";
+          e?.message || "AwakePC couldn't park this box right now. Try again in a moment.";
         setErrors((prev) => ({ ...prev, [machineId]: message }));
         setLastFailure({ machineId, message });
       } finally {

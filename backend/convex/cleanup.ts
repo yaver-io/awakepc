@@ -37,36 +37,6 @@ export const pruneAuthLogs = internalMutation({
   },
 });
 
-export const pruneMobileStreamLogs = internalMutation({
-  args: {},
-  handler: async (ctx) => {
-    const cutoff = Date.now() - (await retentionMs(ctx));
-    const old = await ctx.db
-      .query("mobileStreamLogs")
-      .withIndex("by_createdAt", (q) => q.lt("createdAt", cutoff))
-      .take(500);
-    for (const row of old) {
-      await ctx.db.delete(row._id);
-    }
-    return old.length;
-  },
-});
-
-export const pruneDeveloperLogs = internalMutation({
-  args: {},
-  handler: async (ctx) => {
-    const cutoff = Date.now() - (await retentionMs(ctx));
-    const old = await ctx.db
-      .query("developerLogs")
-      .withIndex("by_createdAt", (q) => q.lt("createdAt", cutoff))
-      .take(500);
-    for (const row of old) {
-      await ctx.db.delete(row._id);
-    }
-    return old.length;
-  },
-});
-
 /** Prune dead session rows. A session is refreshable until 1 year PAST
  *  its expiry (refreshSession's grace window — auth.ts), so we only
  *  delete rows whose expiresAt is older than now minus that grace: those

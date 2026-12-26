@@ -43,12 +43,12 @@ public static class YaverStoreCapture {
 }
 "@
 
-$process = Get-Process Yaver |
-  Where-Object { $_.MainWindowHandle -ne 0 -and $_.MainWindowTitle -eq "Yaver" } |
+$process = Get-Process AwakePC |
+  Where-Object { $_.MainWindowHandle -ne 0 -and $_.MainWindowTitle -eq "AwakePC" } |
   Select-Object -First 1
 
 if (-not $process) {
-  throw "No visible Yaver desktop window was found."
+  throw "No visible AwakePC desktop window was found."
 }
 
 $handle = $process.MainWindowHandle
@@ -61,13 +61,13 @@ if ($SettleSeconds -gt 0) {
 
 $rect = New-Object YaverStoreCapture+RECT
 if (-not [YaverStoreCapture]::GetWindowRect($handle, [ref]$rect)) {
-  throw "Could not read the Yaver window bounds."
+  throw "Could not read the AwakePC window bounds."
 }
 
 $captureWidth = $rect.Right - $rect.Left
 $captureHeight = $rect.Bottom - $rect.Top
 if ($captureWidth -lt 1366 -or $captureHeight -lt 768) {
-  throw "Yaver window is only ${captureWidth}x${captureHeight}; Store capture requires at least 1366x768."
+  throw "AwakePC window is only ${captureWidth}x${captureHeight}; Store capture requires at least 1366x768."
 }
 
 $parent = Split-Path -Parent $OutputPath

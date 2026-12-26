@@ -1,5 +1,5 @@
 // Connection / Network — one screen for the phone's connectivity AND the
-// connected Yaver runner's network. Phone-side (WiFi/IP/LAN/internet) is read
+// connected AwakePC runner's network. Phone-side (WiFi/IP/LAN/internet) is read
 // locally via netinfo + fetch probes; the runner's network is pulled over the
 // live MCP transport (network_interfaces / ip_route / ping / dns_lookup) via
 // callMcpDirect, so you can see both ends of the link from your phone.
@@ -53,7 +53,7 @@ function toText(r: { ok: boolean; result?: unknown; error?: string }): string {
   return String(v);
 }
 
-// ---- Yaver Connectivity (Doctor) ----------------------------------------
+// ---- AwakePC Connectivity (Doctor) ----------------------------------------
 // Phone-DIRECT probes that work even when no device is connected (the exact
 // broken state where the MCP-based runner diagnostics above are useless).
 // Answers: is the backend reachable? is my token valid? can I reach the
@@ -147,7 +147,7 @@ async function runYaverDoctor(
     auth,
     relay,
     devices: { total: devices.length, online, offline: devices.length - online },
-    relayHint: "For remote access, keep Yaver Relay enabled. Direct local-network routes are used automatically when they are available.",
+    relayHint: "For remote access, keep AwakePC Relay enabled. Direct local-network routes are used automatically when they are available.",
   };
 }
 
@@ -227,7 +227,7 @@ export default function ConnectionScreen() {
     setInternet(net);
     setDoctor(doc);
 
-    // Yaver connectivity doctor — phone-direct, works with no device connected.
+    // AwakePC connectivity doctor — phone-direct, works with no device connected.
     // Read devices from a ref so this callback stays stable (devicesPool is a
     // fresh array each render; depending on it would re-run the effect forever).
     runYaverDoctor(token, devicesRef.current, quicClient.relayServersSnapshot ?? [])
@@ -417,7 +417,7 @@ export default function ConnectionScreen() {
           </View>
         )}
 
-        {/* Yaver connectivity doctor — phone-direct, works with no device connected */}
+        {/* AwakePC connectivity doctor — phone-direct, works with no device connected */}
         <Text style={[s.section, { color: c.textMuted }]}>YAVER CONNECTIVITY</Text>
         <View style={[s.card, { backgroundColor: c.bgCard, borderColor: c.border }]}>
           {yaverDoc ? (
@@ -501,7 +501,7 @@ export default function ConnectionScreen() {
           )}
         </View>
 
-        {/* Yaver runner connection */}
+        {/* AwakePC runner connection */}
         <Text style={[s.section, { color: c.textMuted }]}>YAVER RUNNER</Text>
         <View style={[s.card, { backgroundColor: c.bgCard, borderColor: c.border }]}>
           <View style={s.row}>

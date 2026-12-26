@@ -123,7 +123,7 @@ fun WearApp(
                 }
 
                 confirmRemoval -> ConfirmScreen(
-                    prompt = "Remove this box from every Yaver device list?",
+                    prompt = "Remove this box from every AwakePC device list?",
                     onConfirm = {
                         confirmRemoval = false
                         onRemoveDevice()
@@ -313,7 +313,7 @@ private fun PrivateVpsSettingsScreen(
             Button(onClick = onClose) { Text("Back") }
         }
         if (initial.isNotEmpty()) {
-            Chip(label = { Text("Use Yaver hosted") }, onClick = { onSave(null) })
+            Chip(label = { Text("Use AwakePC hosted") }, onClick = { onSave(null) })
         }
         Text("Read the QR on your phone, then dictate the URL", style = MaterialTheme.typography.caption2, textAlign = TextAlign.Center)
     }

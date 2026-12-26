@@ -89,7 +89,7 @@ function surfaceCapabilities(deviceClass: ClientDeviceClass) {
   }
 }
 
-/** Installed/native versus an attached Dogfood copy. The attached Yaver app
+/** Installed/native versus an attached Dogfood copy. The attached AwakePC app
  * runs as RN-web and receives this sentinel from the native host. */
 export function mobileRuntimeMode(scope: any = globalThis): MobileRuntimeMode {
   if (Platform.OS !== "web") return "native";
@@ -103,7 +103,7 @@ export function mobileRuntimeMode(scope: any = globalThis): MobileRuntimeMode {
 
 export function mobileRuntimeIdentity(scope: any = globalThis) {
   return {
-    appName: "Yaver mobile",
+    appName: "AwakePC mobile",
     appVersion: VERSION,
     buildNumber: BUILD,
     runtimeMode: mobileRuntimeMode(scope),
@@ -172,5 +172,5 @@ export const APP_BUILD = BUILD;
 // payloads. Keeps "1.18.36 (b304)" short so it doesn't dominate the modal.
 export function appTag(): string {
   const mode = mobileRuntimeMode() === "dogfood" ? "Dogfood" : "Native";
-  return BUILD ? `Yaver mobile ${VERSION} (b${BUILD}) · ${mode}` : `Yaver mobile ${VERSION} · ${mode}`;
+  return BUILD ? `AwakePC mobile ${VERSION} (b${BUILD}) · ${mode}` : `AwakePC mobile ${VERSION} · ${mode}`;
 }

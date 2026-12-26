@@ -14,13 +14,13 @@ import { AppScreenHeader } from "../../src/components/AppScreenHeader";
 import { useColors } from "../../src/context/ThemeContext";
 
 const TUTORIALS = [
-  { label: "Always-on Setup", icon: "↗", desc: "Auto-boot, systemd, run forever", url: "https://yaver.io/manuals/auto-boot?embed=mobile" },
-  { label: "Self-host Relay", icon: "⊕", desc: "Your own relay server with Docker", url: "https://yaver.io/manuals/relay-setup?embed=mobile" },
-  { label: "Local LLM", icon: "◇", desc: "Ollama, Qwen, zero API keys", url: "https://yaver.io/manuals/local-llm?embed=mobile" },
-  { label: "Voice AI", icon: "•", desc: "PersonaPlex, Whisper, speech-to-code", url: "https://yaver.io/manuals/voice-ai?embed=mobile" },
-  { label: "Feedback SDK", icon: "○", desc: "Visual bug reports from your app", url: "https://yaver.io/manuals/feedback-loop?embed=mobile" },
-  { label: "CLI Setup", icon: "⚙", desc: "Install, auth, configure agents", url: "https://yaver.io/manuals/cli-setup?embed=mobile" },
-  { label: "Integrations", icon: "←", desc: "MCP, Claude Desktop, Cursor", url: "https://yaver.io/manuals/integrations?embed=mobile" },
+  { label: "Always-on Setup", icon: "↗", desc: "Auto-boot, systemd, run forever", url: "https://awakepc.com/manuals/auto-boot?embed=mobile" },
+  { label: "Self-host Relay", icon: "⊕", desc: "Your own relay server with Docker", url: "https://awakepc.com/manuals/relay-setup?embed=mobile" },
+  { label: "Local LLM", icon: "◇", desc: "Ollama, Qwen, zero API keys", url: "https://awakepc.com/manuals/local-llm?embed=mobile" },
+  { label: "Voice AI", icon: "•", desc: "PersonaPlex, Whisper, speech-to-code", url: "https://awakepc.com/manuals/voice-ai?embed=mobile" },
+  { label: "Feedback SDK", icon: "○", desc: "Visual bug reports from your app", url: "https://awakepc.com/manuals/feedback-loop?embed=mobile" },
+  { label: "CLI Setup", icon: "⚙", desc: "Install, auth, configure agents", url: "https://awakepc.com/manuals/cli-setup?embed=mobile" },
+  { label: "Integrations", icon: "←", desc: "MCP, Claude Desktop, Cursor", url: "https://awakepc.com/manuals/integrations?embed=mobile" },
 ];
 
 export default function TutorialsScreen() {

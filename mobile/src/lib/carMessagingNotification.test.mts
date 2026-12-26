@@ -15,7 +15,7 @@ import {
 
 const conv: CarConversation = {
   conversationId: "magara#42",
-  contactName: "Yaver · magara",
+  contactName: "AwakePC · magara",
   messages: [
     { from: "you", text: "fix the build", timestamp: 100 },
     { from: "agent", text: "On it.", timestamp: 200 },
@@ -36,7 +36,7 @@ test("buildAndroidAutoExtras orders messages and picks the last agent reply to r
 
 test("buildCarNotificationContent surfaces the unread agent text as the body", () => {
   const c = buildCarNotificationContent(conv);
-  assert.equal(c.title, "Yaver · magara");
+  assert.equal(c.title, "AwakePC · magara");
   assert.equal(c.body, "Done. Tests pass.");
   assert.equal(c.data.kind, "car-agent-message");
   assert.equal(c.data.conversationId, "magara#42");

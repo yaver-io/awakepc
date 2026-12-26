@@ -42,7 +42,7 @@ module.exports = {
     publisher: identity("YAVER_STORE_PUBLISHER", "CN=Yaver Validation"),
     publisherDisplayName: identity("YAVER_STORE_PUBLISHER_DISPLAY_NAME", "SIMKAB"),
     applicationId: "Yaver",
-    displayName: identity("YAVER_STORE_DISPLAY_NAME", "Yaver"),
+    displayName: identity("YAVER_STORE_DISPLAY_NAME", "AwakePC"),
     languages: ["en-US"],
     minVersion: "10.0.17763.0",
     maxVersionTested: "10.0.26100.0",

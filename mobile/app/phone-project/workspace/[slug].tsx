@@ -45,14 +45,14 @@ export default function PhoneProjectWorkspaceScreen() {
     if (!project?.dir) return "";
     const location =
       access?.kind === "current-agent"
-        ? "on the currently connected Yaver agent"
+        ? "on the currently connected AwakePC agent"
         : access?.kind === "dev-hw"
-          ? "on the user's remote dev machine through Yaver"
+          ? "on the user's remote dev machine through AwakePC"
           : access?.kind === "yaver-cloud"
             ? "on a private-preview managed machine"
             : "in the mobile sandbox";
     return [
-      `You are coding for the Yaver mobile sandbox project "${project.name}".`,
+      `You are coding for the AwakePC mobile sandbox project "${project.name}".`,
       `Primary entity: ${primaryEntity}.`,
       `The sandbox runtime is SQLite-based and should stay exportable to remote Linux/macOS hardware or cloud later.`,
       `Coding is happening ${location}.`,
@@ -65,7 +65,7 @@ export default function PhoneProjectWorkspaceScreen() {
     if (!project?.dir) {
       Alert.alert(
         "Coding loop unavailable",
-        "Phone-local projects run in-app first. Export or bind this project to a Yaver agent before opening the coding loop.",
+        "Phone-local projects run in-app first. Export or bind this project to an AwakePC agent before opening the coding loop.",
       );
       return;
     }
@@ -171,7 +171,7 @@ export default function PhoneProjectWorkspaceScreen() {
             Active backend: {access?.label ?? "This phone"}
           </Text>
           <Text style={{ color: c.textMuted, fontSize: 12, marginTop: 2 }}>
-            Export path: phone → Yaver agent
+            Export path: phone → AwakePC agent
           </Text>
         </View>
         <View style={styles.tabRow}>

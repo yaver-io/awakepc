@@ -12,8 +12,8 @@ enum BoxlessCredentialSource: Equatable {
         switch self {
         case .localKeychain: return "Saved on this Apple TV"
         case .mobileHandoff: return "Provided by your iPhone (temporary)"
-        case .remoteVault: return "Provided by the selected Yaver machine"
-        case .managedGateway: return "Yaver managed gateway"
+        case .remoteVault: return "Provided by the selected AwakePC machine"
+        case .managedGateway: return "AwakePC managed gateway"
         }
     }
 }

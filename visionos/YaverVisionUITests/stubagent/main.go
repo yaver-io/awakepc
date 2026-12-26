@@ -1,4 +1,4 @@
-// stubagent — a stand-in Yaver agent that speaks the real /ops wire protocol,
+// stubagent — a stand-in AwakePC agent that speaks the real /ops wire protocol,
 // so the visionOS app can be driven end-to-end in the simulator without a
 // signed-in daemon (the real agent refuses every call without Convex auth, and
 // authing here would raise a keychain prompt).

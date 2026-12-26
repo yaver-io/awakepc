@@ -184,7 +184,7 @@ export function SandboxAiPanel({ slug, openPath, onApplied }: Props) {
     setTrace([]);
     setTurnSnapshot(null);
 
-    // Managed mode (Premium) routes through the Yaver Gateway authed by the
+    // Managed mode (Premium) routes through the AwakePC Gateway authed by the
     // session token; otherwise the BYO GLM key (one key powers this and the
     // quick-edit GLM backend).
     const config = await loadCodingConfig();

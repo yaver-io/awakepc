@@ -280,7 +280,7 @@ struct VibeTurnPanel: View {
                     }
                 }
                 if taskControlCatalog?.isAdopted == true {
-                    Text("This terminal was adopted. Change its model in Runner details so Yaver never guesses at menu positions.")
+                    Text("This terminal was adopted. Change its model in Runner details so AwakePC never guesses at menu positions.")
                         .foregroundStyle(.orange)
                 }
             }
@@ -306,7 +306,7 @@ struct VibeTurnPanel: View {
             Button("Cancel", role: .cancel) {}
             Button("Exit and verify", role: .destructive) { Task { await exitActiveTask() } }
         } message: {
-            Text("Stops this task's real runner seat. Yaver verifies it is gone before reporting success.")
+            Text("Stops this task's real runner seat. AwakePC verifies it is gone before reporting success.")
         }
         .sheet(isPresented: $showRunnerPicker) {
             VStack(alignment: .leading, spacing: 18) {
@@ -458,7 +458,7 @@ struct VibeTurnPanel: View {
         } label: {
             HStack(spacing: 6) {
                 Image(systemName: "platter.2.filled.ipad")
-                Text(yaverMcpOn ? "Yaver" : (pickedMCPServers.isEmpty ? "No MCP" : "MCP"))
+                Text(yaverMcpOn ? "AwakePC" : (pickedMCPServers.isEmpty ? "No MCP" : "MCP"))
                 if yaverMcpOn && !pickedMCPServers.isEmpty {
                     Text("· \(pickedMCPServers.count) MCP")
                 } else if !yaverMcpOn && !pickedMCPServers.isEmpty {
@@ -624,8 +624,8 @@ struct VibeTurnPanel: View {
     }
 
     private var currentMCPLabel: String {
-        if yaverMcpOn && !pickedMCPServers.isEmpty { return "Yaver + \(pickedMCPServers.count)" }
-        if yaverMcpOn { return "Yaver" }
+        if yaverMcpOn && !pickedMCPServers.isEmpty { return "AwakePC + \(pickedMCPServers.count)" }
+        if yaverMcpOn { return "AwakePC" }
         if !pickedMCPServers.isEmpty { return "\(pickedMCPServers.count) selected" }
         return "None"
     }
@@ -834,7 +834,7 @@ struct VibeTurnPanel: View {
             }
             // tvOS does not enter a plain ScrollView in the focus system by
             // default. Make the conversation itself a Siri Remote target so
-            // the user's prompts and Yaver replies can be scrolled, not only
+            // the user's prompts and AwakePC replies can be scrolled, not only
             // the technical log panes.
             .focusable()
             .focusEffectDisabled()
@@ -864,7 +864,7 @@ struct VibeTurnPanel: View {
                 VStack(alignment: .leading, spacing: 6) {
                     Button { showFullTaskLog = false } label: {
                         HStack {
-                            Text(activeTask.map { tvTaskIsRunnerCoding($0.status) ? "Yaver · working" : "Yaver · logs" } ?? "Yaver · logs")
+                            Text(activeTask.map { tvTaskIsRunnerCoding($0.status) ? "AwakePC · working" : "AwakePC · logs" } ?? "AwakePC · logs")
                             Spacer()
                             Text("Show latest")
                                 .foregroundStyle(.secondary)
@@ -907,7 +907,7 @@ struct VibeTurnPanel: View {
                     VStack(alignment: .leading, spacing: 6) {
                         HStack(spacing: 7) {
                             if coding { ProgressView() }
-                                Text(activeTask.map { tvTaskIsRunnerCoding($0.status) ? "Yaver · working" : "Yaver · logs" } ?? "Yaver · logs")
+                                Text(activeTask.map { tvTaskIsRunnerCoding($0.status) ? "AwakePC · working" : "AwakePC · logs" } ?? "AwakePC · logs")
                                 .font(.system(size: 12, weight: .bold))
                                 .foregroundStyle(.secondary)
                             Spacer()
@@ -951,7 +951,7 @@ struct VibeTurnPanel: View {
         return HStack {
             if user { Spacer(minLength: 70) }
             VStack(alignment: .leading, spacing: 4) {
-                Text(user ? "You" : "Yaver")
+                Text(user ? "You" : "AwakePC")
                     .font(.system(size: 12, weight: .bold))
                     .foregroundStyle(user ? .blue : .secondary)
                 Text(redactHomePaths(turn.content))

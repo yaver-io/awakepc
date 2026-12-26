@@ -13,7 +13,7 @@ import ActivityKit
 /// produced by carVoiceCoding.ts / carSurfaceIntent.ts, which are the modules
 /// that guarantee no code or diffs ever reach a driving surface). This module
 /// only carries those strings to ActivityKit. It holds exactly one activity at
-/// a time — a car dashboard with three competing Yaver cards would be worse
+/// a time — a car dashboard with three competing AwakePC cards would be worse
 /// than none.
 @objc(YaverLiveActivity)
 class YaverLiveActivity: NSObject {
@@ -50,9 +50,9 @@ class YaverLiveActivity: NSObject {
             return
         }
         guard ActivityAuthorizationInfo().areActivitiesEnabled else {
-            // The user has switched Live Activities off for Yaver. Not an error
+            // The user has switched Live Activities off for AwakePC. Not an error
             // worth shouting about — report it and let the caller move on.
-            reject("disabled", "Live Activities are disabled for Yaver in Settings", nil)
+            reject("disabled", "Live Activities are disabled for AwakePC in Settings", nil)
             return
         }
 

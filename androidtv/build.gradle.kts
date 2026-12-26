@@ -1,4 +1,4 @@
-// Top-level build file for the standalone Yaver Android TV app.
+// Top-level build file for the standalone AwakePC Android TV app.
 //
 // Plugin versions are declared here with `apply false` and applied per-module
 // (see app/build.gradle.kts). Pinned to the toolchain installed on the build

@@ -35,9 +35,9 @@ type Step = "name" | "device" | "git" | "palette" | "initializing";
 const WIZARD_STEPS = ["name", "device", "git", "palette"] as const;
 
 const INITIALIZATION_STEPS = [
-  "Creating the Yaver workspace",
+  "Creating the AwakePC workspace",
   "Adding the iOS and Android app",
-  "Initializing Yaver Serverless",
+  "Initializing AwakePC Serverless",
   "Preparing chat and live rendering",
 ];
 
@@ -111,7 +111,7 @@ export default function NewProjectScreen() {
 
   const probeGitIntegrations = async () => {
     if (!selectedDevice) {
-      setGitGates([{ id: "yaver-git", code: "mobile_workspace.git.ready", label: "Yaver Git", ready: true, configured: true, detail: "Built in on this phone" }]);
+      setGitGates([{ id: "yaver-git", code: "mobile_workspace.git.ready", label: "AwakePC Git", ready: true, configured: true, detail: "Built in on this phone" }]);
       setGitProbeError(null);
       return;
     }
@@ -121,7 +121,7 @@ export default function NewProjectScreen() {
       const target = selectedDevice.id === activeDevice?.id ? undefined : selectedDevice.id;
       const probe = await quicClient.mobileWorkspaceStatusProbe(target);
       if (!probe.status) {
-        throw new Error(probe.reason === "agent-upgrade-required" ? "Update the Yaver agent on this box to test Git integrations." : "The selected box did not answer the Git integration probe.");
+        throw new Error(probe.reason === "agent-upgrade-required" ? "Update the AwakePC agent on this box to test Git integrations." : "The selected box did not answer the Git integration probe.");
       }
       setGitGates(probe.status.gitProviders);
     } catch (cause) {

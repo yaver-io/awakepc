@@ -1,4 +1,4 @@
-# Yaver desktop app (Electron)
+# AwakePC desktop app (Electron)
 
 The first window is the **launcher**: Claude, Codex, Terminal and Claude in Terminal, one press each, on Windows, macOS
 and Linux. It is a local page and works without internet or an account. `src/launcher.js` decides what runs; the window
@@ -6,13 +6,13 @@ only sends one of four names. The same programs are in the tray menu. **My PCs**
 
 ## My PCs
 
-A hardened desktop shell around **Yaver Studio**. It signs in through the web
+A hardened desktop shell around **AwakePC Studio**. It signs in through the web
 app, then opens the configuration-first Studio: runner PC, project, runner and
 lane, followed by a strict 30% mobile preview / 70% raw SSH console. The native
 window also provides tray, notifications, and deep links. Built from the findings in
 [`docs/audits/webui-chat-vibing-gui-2026-08-12.md`](../docs/audits/webui-chat-vibing-gui-2026-08-12.md).
 
-**The desktop app IS a Yaver node, not just a client shell.** It embeds and
+**The desktop app IS an AwakePC node, not just a client shell.** It embeds and
 supervises the real Go agent (`src/agent-manager.js` → `yaver serve`), so the
 machine it runs on is both:
 - a **remote box** — vibed from any other surface (phone, TV, watch, web,
@@ -28,7 +28,7 @@ bounced to the auth gate by `src/navigation-policy.js` (unit-tested).
 
 The in-app auth journey supports account creation as well as sign-in: passkeys,
 Google, Microsoft, Apple, GitHub, and GitLab OAuth, plus email/password when the
-backend enables that capability. Yaver account auth does not silently grant
+backend enables that capability. AwakePC account auth does not silently grant
 runner, Git-provider, cloud-provider, or Office access; those remain separate
 user-authorized connections.
 
@@ -94,7 +94,7 @@ A global `yaver-cli` install bootstraps all three official npm packages on
 macOS, Linux, WSL, and Windows; a standalone direct GUI exposes the same
 deterministic Doctor install actions. Runner OAuth/API credentials are never
 bundled. Mac App Store/TestFlight is a client-only sandbox and runs runners on
-a connected Yaver node instead of executing downloaded CLIs inside the app.
+a connected AwakePC node instead of executing downloaded CLIs inside the app.
 Doctor/diagnose is served at `/diagnose`, `/agent/doctor`, `/net/doctor`,
 `/mobile/hermes/doctor` — rendered by the dashboard's HealthView tab (tray →
 "Diagnose"). The spawned agent runs with `YAVER_VAULT_SKIP_KEYCHAIN=1`, which
@@ -102,14 +102,14 @@ the agent honors as a global keychain gate (`vault_keychain.go::keychainAccessDi
 for the vault mirror AND the runner-auth probe — so the desktop app never
 triggers a macOS "security wants to use your confidential information" prompt.
 Chromium secure storage is a separate layer: production uses macOS Keychain
-under Yaver's stable signed identity, so the OS may ask once on first access.
+under AwakePC's stable signed identity, so the OS may ask once on first access.
 Unpackaged browser automation uses an isolated mock keychain so the generic
 Electron development identity cannot create an unanswerable repeated prompt;
 the switch is structurally disabled when `app.isPackaged` is true.
 
 The window deliberately keeps the native OS frame (`frame`, shadow, rounded
 corners and macOS title bar) instead of drawing a square frameless web shell.
-On macOS the Dock icon is also set from the canonical Yaver artwork during
+On macOS the Dock icon is also set from the canonical AwakePC artwork during
 unpackaged development; packaged builds use `assets/icon.icns`. The canonical
 artwork has a transparent squircle silhouette, and the icon build regenerates
 the macOS ICNS and Windows ICO from that same source.
@@ -126,7 +126,7 @@ Access** section before the development toolchain checks. It remains available
 when the local agent is down and operation-probes localhost health, current
 LAN/Tailscale candidates, Tailscale daemon state, and OS firewall posture. The
 agent-backed half reads back its owner-scoped Convex device row, probes relays,
-and checks the real Yaver screen-capture policy/engine.
+and checks the real AwakePC screen-capture policy/engine.
 
 Named findings expose fixed-ID repairs only; the renderer never supplies a
 command or executable path. Windows firewall repair requests UAC and installs
@@ -137,7 +137,7 @@ a separate explicit Windows setting. For a Windows device with a published
 Tailscale address, **Open RDP** first operation-probes TCP 3389 and only then
 launches the OS RDP client; an IP row alone is never called usable.
 
-**Enable local view** grants the first Yaver Remote Desktop consent through an
+**Enable local view** grants the first AwakePC Remote Desktop consent through an
 authenticated loopback request. This is intentionally unavailable remotely.
 macOS Screen Recording/Accessibility and Windows RDP consent stay in their OS
 settings. **Fix with AI** starts an OpenCode task through the connected agent
@@ -173,12 +173,12 @@ other's release metadata.
 
 ## macOS TestFlight / Mac App Store
 
-Yaver has two honest macOS distributions:
+AwakePC has two honest macOS distributions:
 
 - **Developer ID DMG** — full local node: embedded Go agent, runners,
   repositories, rendering/capture and cross-device remote access.
 - **Mac App Store / TestFlight** — App Sandbox client: account/OAuth, tasks,
-  devices and remote previews, connecting to a Yaver node elsewhere. It does
+  devices and remote previews, connecting to an AwakePC node elsewhere. It does
   not bundle or start the Go agent because arbitrary repo/process/capture
   access is incompatible with a least-privilege Store sandbox.
 
@@ -197,7 +197,7 @@ with App Store Connect, then uploads it to the macOS TestFlight train. Required
 credentials and profiles are listed by
 `scripts/deploy-macos-testflight.sh --help`; private material stays outside the
 repository. The Store build uses `io.yaver.mobile`, matching the existing
-Yaver IO app record: Apple requires all platforms in one universal-purchase
+AwakePC IO app record: Apple requires all platforms in one universal-purchase
 record to share a bundle ID. Add the macOS platform to that record once in App
 Store Connect before the first desktop upload; later builds use the scripted
 deploy path. The Developer ID DMG remains the separately signed

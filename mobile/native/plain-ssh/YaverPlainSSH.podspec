@@ -4,7 +4,7 @@ Pod::Spec.new do |s|
   s.summary = 'Account-independent SSH and exact tmux pane transport'
   s.homepage = 'https://github.com/yaver-io/yaver.io'
   s.license = { :type => 'FSL-1.1-Apache-2.0' }
-  s.author = 'Yaver'
+  s.author = 'AwakePC'
   s.source = { :git => 'https://github.com/yaver-io/yaver.io.git' }
   s.platform = :ios, '15.1'
   s.source_files = 'ios/*.{h,m}'

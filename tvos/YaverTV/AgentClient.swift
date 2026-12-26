@@ -1,4 +1,4 @@
-// AgentClient.swift — calls a Yaver agent's /ops endpoint over LAN HTTP.
+// AgentClient.swift — calls an AwakePC agent's /ops endpoint over LAN HTTP.
 //
 // Mirrors mobile/src/lib/appletvClient.ts::atvOps: POST http://<host>:<port>/ops
 // with body { verb, payload, machine:"local" } + Authorization: Bearer <token>.
@@ -79,7 +79,7 @@ actor AgentClient {
         let deviceClass = "phone"
         #endif
         return [
-            "appName": "Yaver",
+            "appName": "AwakePC",
             "appVersion": Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "",
             "buildNumber": Bundle.main.object(forInfoDictionaryKey: "CFBundleVersion") as? String ?? "",
             "surface": surface,
@@ -184,7 +184,7 @@ actor AgentClient {
 
     /// Uses the credential held by the selected user-owned endpoint. The TV or
     /// headset never receives the provider token. Inspectable relay fallback is
-    /// rejected by the endpoint; LAN/TLS or Yaver Mesh is required.
+    /// rejected by the endpoint; LAN/TLS or AwakePC Mesh is required.
     func listHetznerServers() async throws -> [HetznerPowerServer] {
         let result: HetznerPowerList = try await ops(
             "hetzner_power", ["action": "list"], as: HetznerPowerList.self
@@ -1591,7 +1591,7 @@ actor AgentClient {
     /// runner already looks signed in — the only path allowed to reap a healthy
     /// session. Everything else is answered by the agent, not obeyed.
     func startRunnerAuth(_ runner: String, confirm: Bool = false) async throws -> RunnerAuthStartResult {
-        throw NSError(domain: "Yaver", code: 410, userInfo: [NSLocalizedDescriptionKey: "Remote runner OAuth is disabled. Sign in with the runner's command over SSH."])
+        throw NSError(domain: "AwakePC", code: 410, userInfo: [NSLocalizedDescriptionKey: "Remote runner OAuth is disabled. Sign in with the runner's command over SSH."])
     }
 
     func runnerAuthStatus(sessionId: String) async throws -> RunnerAuthStartResult {
@@ -1632,7 +1632,7 @@ actor AgentClient {
         try await request("GET", path: "/capture/frame.jpg", failure: "capture frame unavailable")
     }
 
-    /// The PC routes of a Yaver Box (see BoxLiveClient.swift) use the same
+    /// The PC routes of an AwakePC Box (see BoxLiveClient.swift) use the same
     /// authenticated request path as everything else here.
     func boxRequest(_ method: String, path: String, jsonBody: [String: Any]? = nil) async throws -> Data {
         try await request(method, path: path, jsonBody: jsonBody, failure: "The box didn't answer. Check its power and Wi-Fi.")

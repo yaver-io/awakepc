@@ -2,9 +2,9 @@ import Foundation
 import React
 import UIKit
 
-/// Yaver's native feedback pane — presented over a loaded guest bundle when
+/// AwakePC's native feedback pane — presented over a loaded guest bundle when
 /// the user taps "Chat" on the compact Dogfood menu (AppDelegate.swift::
-/// handleFeedbackTap). Lives in the Yaver host so it works for ANY guest
+/// handleFeedbackTap). Lives in the AwakePC host so it works for ANY guest
 /// app regardless of which version of yaver-feedback-react-native it ships
 /// with — even apps that bundle no SDK at all.
 ///
@@ -58,7 +58,7 @@ final class YaverFeedbackPane: NSObject, UIGestureRecognizerDelegate {
     // appears (constant = -keyboardHeight) and back down when it
     // dismisses (constant = 0). This keeps the WHOLE card visible
     // above the keyboard — same KeyboardAvoidingView behaviour the
-    // Yaver Tasks composer uses on the React-Native side.
+    // AwakePC Tasks composer uses on the React-Native side.
     let bottom = pane.bottomAnchor.constraint(equalTo: window.bottomAnchor)
     NSLayoutConstraint.activate([
       pane.leadingAnchor.constraint(equalTo: window.leadingAnchor),
@@ -165,7 +165,7 @@ final class YaverFeedbackPane: NSObject, UIGestureRecognizerDelegate {
     bg.layer.maskedCorners = [.layerMinXMinYCorner, .layerMaxXMinYCorner]
     bg.clipsToBounds = true
     // Tint the blur with a deep purple-black so the card feels rooted
-    // in Yaver's accent palette rather than the system's neutral dark
+    // in AwakePC's accent palette rather than the system's neutral dark
     // material. ~RGB(14,12,28) at 60% opacity layered onto the blur.
     bg.contentView.backgroundColor = UIColor(red: 0.055, green: 0.047, blue: 0.110, alpha: 0.62)
 
@@ -231,7 +231,7 @@ final class YaverFeedbackPane: NSObject, UIGestureRecognizerDelegate {
     // when the keyboard appears (handleKeyboardChange animates the
     // promptHeightConstraint + cardHeightConstraint constants), so the
     // existing on-screen Reload + Send buttons sit right above the
-    // keyboard. Same pattern as the Yaver Tasks "New Task" composer.
+    // keyboard. Same pattern as the AwakePC Tasks "New Task" composer.
     promptField = prompt
 
     let placeholder = UILabel()
@@ -510,7 +510,7 @@ final class YaverFeedbackPane: NSObject, UIGestureRecognizerDelegate {
   ///
   /// Inputs may all be empty: when neither projectName nor projectPath
   /// is set we still emit a useful preface ("user is providing
-  /// feedback while testing an app inside Yaver mobile, screenshot
+  /// feedback while testing an app inside AwakePC mobile, screenshot
   /// included if attached, please act on this") instead of an empty
   /// string, because feedback without project context still benefits
   /// from the "screenshot is the current screen" hint.
@@ -518,8 +518,8 @@ final class YaverFeedbackPane: NSObject, UIGestureRecognizerDelegate {
                                    projectName: String,
                                    projectPath: String,
                                    hasScreenshot: Bool) -> String {
-    var sb = "[Mobile feedback from inside Yaver]\n"
-    sb += "The user is providing this feedback while running a mobile app inside the Yaver mobile container "
+    var sb = "[Mobile feedback from inside AwakePC]\n"
+    sb += "The user is providing this feedback while running a mobile app inside the AwakePC mobile container "
     sb += "and is currently looking at a specific screen of that app.\n\n"
     if !projectName.isEmpty || !projectPath.isEmpty {
       sb += "App being tested:\n"
@@ -1322,7 +1322,7 @@ final class YaverFeedbackPane: NSObject, UIGestureRecognizerDelegate {
       // Pull the agent-supplied bundleUrl out of the event so the
       // overlay can swap the running guest bridge directly. We can't
       // rely on the JS-side BlackBox listener for reload_bundle: when
-      // the user has a guest loaded (todo-rn etc.), Yaver's host
+      // the user has a guest loaded (todo-rn etc.), AwakePC's host
       // bridge has been invalidated (the listener died with it) and
       // the guest's yaver-feedback-react-native SDK suppresses its
       // own listener via IS_HOST_MODE. Without this direct native
@@ -1383,7 +1383,7 @@ final class YaverFeedbackPane: NSObject, UIGestureRecognizerDelegate {
   /// re-registered in EVERY bridge instance, including the guest's
   /// post-swap bridge. Calling .loadBundle on it triggers the same
   /// download + reloadNotification + AppDelegate swap path as the JS
-  /// route would, but bypasses the dead JS listeners (Yaver's host
+  /// route would, but bypasses the dead JS listeners (AwakePC's host
   /// listener died with the original bridge; the guest's
   /// yaver-feedback-react-native SDK suppresses its own listener
   /// under IS_HOST_MODE).
@@ -1399,8 +1399,8 @@ final class YaverFeedbackPane: NSObject, UIGestureRecognizerDelegate {
     // YaverBundleLoader.swap instead of looking up an instance via
     // the RN bridge:
     //
-    // Yaver's host (and the guest bundle Yaver loads via "Open in
-    // Yaver") use Expo's ReactAppDependencyProvider, which runs
+    // AwakePC's host (and the guest bundle AwakePC loads via "Open in
+    // AwakePC") use Expo's ReactAppDependencyProvider, which runs
     // React Native in BRIDGELESS / RCTHost mode. In that mode there
     // is NO `RCTBridge` object — the root view is
     // `RCTSurfaceHostingProxyRootView`, `as? RCTRootView` always
@@ -1410,7 +1410,7 @@ final class YaverFeedbackPane: NSObject, UIGestureRecognizerDelegate {
     // The fix: extract the entire download → validate → save →
     // post-reloadNotification pipeline into a static class func
     // (YaverBundleLoader.swap). The instance method `loadBundle`
-    // that JS callers go through (initial "Open in Yaver" via
+    // that JS callers go through (initial "Open in AwakePC" via
     // NativeModules.YaverBundleLoader.loadBundle) is untouched —
     // it still runs end-to-end. Native panes invoke the static
     // counterpart, which hits the same NotificationCenter-driven

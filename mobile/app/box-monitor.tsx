@@ -133,7 +133,7 @@ export default function BoxMonitorScreen() {
     if (p.protected) {
       Alert.alert(
         "Protected process",
-        `${p.name} (pid ${p.pid}) is the Yaver agent, its parent, or init. Killing it from here would cut the connection you're using to kill it.`
+        `${p.name} (pid ${p.pid}) is the AwakePC agent, its parent, or init. Killing it from here would cut the connection you're using to kill it.`
       );
       return;
     }

@@ -80,7 +80,7 @@ export function surfaceIntentInterceptor(
 
 /**
  * "load me the app with Hermes" — the vibing loop's phone interceptor. Loads a
- * guest app into the Yaver container (with the feedback overlay) WITHOUT hitting
+ * guest app into the AwakePC container (with the feedback overlay) WITHOUT hitting
  * the runner, so you can keep talking to code while the running thing is right
  * there. The side-effect (publish to openAppBus + open Hot Reload) is injected
  * by the screen; this adapter never imports the container/router. Runs after

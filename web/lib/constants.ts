@@ -1,7 +1,7 @@
 /**
  * Convex site URL — the public HTTP endpoint for auth, device registry, etc.
  *
- * Defaults to the hosted Yaver Convex instance.
+ * Defaults to the hosted AwakePC Convex instance.
  * Override at build time by setting NEXT_PUBLIC_CONVEX_SITE_URL in .env or runtime env vars.
  */
 import { storedPrivateVpsUrl } from "./privateVps";

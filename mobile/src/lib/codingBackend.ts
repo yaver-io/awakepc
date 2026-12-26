@@ -77,7 +77,7 @@ export const CODING_BACKENDS: readonly CodingBackendMeta[] = [
     id: "deepseek",
     label: "DeepSeek V4 Flash (BYO)",
     kind: "cloud",
-    note: "Boxless Yaver coding on this device using your DeepSeek API key.",
+    note: "Boxless AwakePC coding on this device using your DeepSeek API key.",
     requiresKey: "deepseek",
   },
   {

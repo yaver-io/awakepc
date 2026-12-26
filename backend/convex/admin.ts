@@ -237,27 +237,16 @@ export const deleteAllUserData = internalMutation({
       "devices",
       "userSettings",
       "developerSurveys",
-      "runnerUsage",
-      "dailyTaskCounts",
       "deviceMetrics",
       "deviceEvents",
       "passwordResets",
       "pendingAuth",
       "authLogs",
-      "developerLogs",
       "deviceCodes",
       "downloads",
-      "guestInvitations",
-      "guestAccess",
-      "guestUsage",
-      "sdkTokens",
       "securityEvents",
-      "mobileStreamLogs",
       "teams",
       "teamMembers",
-      "subscriptions",
-      "managedRelays",
-      "cloudMachines",
     ] as const;
 
     const counts: Record<string, number> = {};
@@ -295,7 +284,7 @@ export const deleteUserData = internalMutation({
     const counts: Record<string, number> = {};
 
     // Delete from all user-scoped tables
-    const tables = ["sessions", "devices", "userSettings", "developerSurveys", "runnerUsage", "dailyTaskCounts", "deviceMetrics", "deviceEvents"] as const;
+    const tables = ["sessions", "devices", "userSettings", "developerSurveys", "deviceMetrics", "deviceEvents"] as const;
     for (const table of tables) {
       const docs = await ctx.db.query(table).collect();
       const userDocs = docs.filter((d: any) => d.userId === args.userId);
@@ -344,10 +333,7 @@ export const dashboardCounts = internalQuery({
 
     // 30-day activity sparkline — day-bucketed userActivity counts.
     const since = now - THIRTY_DAYS;
-    const recentActivity = await ctx.db
-      .query("userActivity")
-      .filter((q) => q.gte(q.field("timestamp"), since))
-      .collect();
+    const recentActivity: any[] = []; // activity log removed with the coding product
     const buckets: number[] = new Array(30).fill(0);
     for (const row of recentActivity) {
       const dayIdx = Math.floor((row.timestamp - since) / (24 * 60 * 60 * 1000));
@@ -377,10 +363,7 @@ export const recentAuditEvents = internalQuery({
   args: { limit: v.optional(v.number()) },
   handler: async (ctx, args) => {
     const limit = Math.min(Math.max(args.limit ?? 5, 1), 50);
-    const activity = await ctx.db
-      .query("userActivity")
-      .order("desc")
-      .take(limit);
+    const activity: any[] = []; // activity log removed with the coding product
     const security = await ctx.db
       .query("securityEvents")
       .order("desc")
@@ -452,16 +435,7 @@ export const mergedAuditFeed = internalQuery({
     // For the data scales this admin console will see in practice
     // (a few thousand rows/day), in-memory merge is cheap and
     // avoids a custom index.
-    const activity = await ctx.db
-      .query("userActivity")
-      .filter((q) =>
-        q.and(
-          q.gte(q.field("timestamp"), since),
-          q.lte(q.field("timestamp"), until),
-        ),
-      )
-      .order("desc")
-      .take(limit * 2);
+    const activity: any[] = []; // activity log removed with the coding product
 
     const security = await ctx.db
       .query("securityEvents")
@@ -563,47 +537,6 @@ export const fleetDevices = internalQuery({
         tunnelUrl: d.tunnelUrl ?? null,
       }))
       .sort((a, b) => b.lastHeartbeat - a.lastHeartbeat);
-  },
-});
-
-/** Org-wide Yaver Mesh fleet view: every meshNode with owner email + device
- *  alias + advertised routes/exit-node + liveness. Powers /admin/network. */
-export const fleetMesh = internalQuery({
-  args: {},
-  handler: async (ctx) => {
-    const nodes = await ctx.db.query("meshNodes").collect();
-    const now = Date.now();
-    const emailById = new Map<string, string>();
-    const aliasByDevice = new Map<string, string>();
-    for (const n of nodes) {
-      const id = String(n.userId);
-      if (!emailById.has(id)) {
-        const u = await ctx.db.get(n.userId as any);
-        if (u && (u as any).email) emailById.set(id, (u as any).email);
-      }
-      const dev = await ctx.db
-        .query("devices")
-        .withIndex("by_deviceId", (q) => q.eq("deviceId", n.deviceId))
-        .first();
-      if (dev) aliasByDevice.set(n.deviceId, dev.alias ?? dev.name);
-    }
-    const aclCount = (await ctx.db.query("meshAcls").collect()).length;
-    return {
-      aclCount,
-      nodes: nodes
-        .map((n: any) => ({
-          deviceId: n.deviceId,
-          alias: aliasByDevice.get(n.deviceId) ?? null,
-          ownerEmail: emailById.get(String(n.userId)) ?? "(unknown)",
-          meshIPv4: n.meshIPv4,
-          online: n.online === true && (n.updatedAt ?? 0) > now - 5 * 60 * 1000,
-          isExitNode: n.isExitNode === true,
-          advertisedRoutes: n.advertisedRoutes ?? [],
-          lastHandshake: n.lastHandshake ?? 0,
-          updatedAt: n.updatedAt ?? 0,
-        }))
-        .sort((a, b) => (a.ownerEmail + a.meshIPv4).localeCompare(b.ownerEmail + b.meshIPv4)),
-    };
   },
 });
 
@@ -993,14 +926,11 @@ export const deleteUserCascade = internalMutation({
       "devices",
       "userSettings",
       "developerSurveys",
-      "runnerUsage",
-      "dailyTaskCounts",
       "deviceMetrics",
       "deviceEvents",
       "authIdentities",
       "passkeys",
       "securityEvents",
-      "userActivity",
       "agentRescueCommands",
     ] as const;
     const counts: Record<string, number> = {};
@@ -1048,10 +978,7 @@ export const exportUserBundleById = internalQuery({
       .query("authIdentities")
       .withIndex("by_userId", (q) => q.eq("userId", user._id))
       .collect();
-    const activity = await ctx.db
-      .query("userActivity")
-      .withIndex("by_user", (q) => q.eq("userId", user._id))
-      .take(1000);
+    const activity: any[] = []; // activity log removed with the coding product
     return {
       exportedAt: new Date().toISOString(),
       // No field that signs in or opens a box leaves in an export: recovery

@@ -21,7 +21,7 @@ export interface ProvisionClaim {
 }
 
 // parseProvisionQR decodes a scanned `yaver://provision/v1?...` string.
-// Returns null for anything that isn't a Yaver provision QR (so the camera
+// Returns null for anything that isn't an AwakePC provision QR (so the camera
 // scanner can ignore unrelated codes). RN's URL parsing is unreliable for
 // custom schemes, so we parse the query by hand.
 export function parseProvisionQR(raw: string): ProvisionClaim | null {

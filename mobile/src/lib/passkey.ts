@@ -23,8 +23,8 @@
 
 import { Passkey } from "react-native-passkey";
 
-const RP_ID = "yaver.io";
-const PASSKEY_BASE_URL = "https://yaver.io";
+const RP_ID = "awakepc.com";
+const PASSKEY_BASE_URL = "https://awakepc.com";
 
 export type PasskeyAuthResult = {
   token: string;
@@ -48,7 +48,7 @@ export class PasskeyCancelled extends Error {
 
 /**
  * Thrown when the platform dismissed the passkey sheet without showing
- * it — usually because no matching credential exists for rpId="yaver.io"
+ * it — usually because no matching credential exists for rpId="awakepc.com"
  * in the platform keychain. iOS folds this into the same error code as
  * "user cancelled" (ASAuthorizationError.canceled = 1001); we distinguish
  * by elapsed time inside `passkeySignin` (a fast dismiss with no UI is
@@ -95,7 +95,7 @@ export function isPasskeySupported(): boolean {
 
 /**
  * Sign-in with an existing passkey. The platform shows whichever
- * credential is associated with rpId="yaver.io" — discoverable
+ * credential is associated with rpId="awakepc.com" — discoverable
  * credentials make this a username-less flow.
  */
 export async function passkeySignin(convexBaseUrl: string): Promise<PasskeyAuthResult> {
@@ -261,7 +261,7 @@ function classifyPasskeyError(err: any, sheetStartedAt: number, op: string): Err
 
   if (looksLikeCancel) {
     // Fast dismiss with no user interaction → there were no credentials
-    // for rpId="yaver.io" to show. Slow dismiss → genuine cancel.
+    // for rpId="awakepc.com" to show. Slow dismiss → genuine cancel.
     if (elapsed < NO_CREDENTIAL_CANCEL_THRESHOLD_MS) {
       return new PasskeyNoCredential();
     }

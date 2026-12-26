@@ -9,7 +9,7 @@
 	<key>CFBundleDevelopmentRegion</key>
 	<string>$(DEVELOPMENT_LANGUAGE)</string>
 	<key>CFBundleDisplayName</key>
-	<string>Yaver</string>
+	<string>AwakePC</string>
 	<key>CFBundleExecutable</key>
 	<string>$(EXECUTABLE_NAME)</string>
 	<key>CFBundleIdentifier</key>
@@ -72,9 +72,9 @@
 		<true/>
 	</dict>
 	<key>NSBluetoothAlwaysUsageDescription</key>
-	<string>Yaver uses Bluetooth to find your Yaver Box next to you and to set up its Wi-Fi.</string>
+	<string>AwakePC uses Bluetooth to find your AwakePC Box next to you and to set up its Wi-Fi.</string>
 	<key>NSBluetoothPeripheralUsageDescription</key>
-	<string>Yaver uses Bluetooth to find your Yaver Box next to you and to set up its Wi-Fi.</string>
+	<string>AwakePC uses Bluetooth to find your AwakePC Box next to you and to set up its Wi-Fi.</string>
 	<key>NSBonjourServices</key>
 	<array>
 		<string>_yaver._udp</string>
@@ -85,33 +85,33 @@
 	<key>NSCalendarsUsageDescription</key>
 	<string>Allow $(PRODUCT_NAME) to access your calendars</string>
 	<key>NSCameraUsageDescription</key>
-	<string>Yaver uses the camera to scan the code on your Yaver Box when you add it, and to scan a sign-in code shown on another screen.</string>
+	<string>AwakePC uses the camera to scan the code on your AwakePC Box when you add it, and to scan a sign-in code shown on another screen.</string>
 	<key>NSContactsUsageDescription</key>
 	<string>Allow $(PRODUCT_NAME) to access your contacts</string>
 	<key>NSFaceIDUsageDescription</key>
-	<string>Yaver uses Face ID to confirm sensitive actions such as approving a TV sign-in.</string>
+	<string>AwakePC uses Face ID to confirm sensitive actions such as approving a TV sign-in.</string>
 	<key>NSLocalNetworkUsageDescription</key>
-	<string>Yaver connects directly to your Yaver Box on the same Wi-Fi, or on the box's own Wi-Fi, to show your PC's screen and send keys without internet.</string>
+	<string>AwakePC connects directly to your AwakePC Box on the same Wi-Fi, or on the box's own Wi-Fi, to show your PC's screen and send keys without internet.</string>
 	<key>NSLocationAlwaysAndWhenInUseUsageDescription</key>
-	<string>Yaver does not need your location to see or control your PC.</string>
+	<string>AwakePC does not need your location to see or control your PC.</string>
 	<key>NSLocationAlwaysUsageDescription</key>
 	<string>Allow $(PRODUCT_NAME) to access your location</string>
 	<key>NSLocationWhenInUseUsageDescription</key>
-	<string>Yaver does not need your location to see or control your PC.</string>
+	<string>AwakePC does not need your location to see or control your PC.</string>
 	<key>NSMicrophoneUsageDescription</key>
-	<string>Yaver does not record sound. The microphone is not needed to see or control your PC.</string>
+	<string>AwakePC does not record sound. The microphone is not needed to see or control your PC.</string>
 	<key>NSMotionUsageDescription</key>
-	<string>Yaver does not need motion data to see or control your PC.</string>
+	<string>AwakePC does not need motion data to see or control your PC.</string>
 	<key>NSPhotoLibraryAddUsageDescription</key>
 	<string>Allow $(PRODUCT_NAME) to save photos</string>
 	<key>NSPhotoLibraryUsageDescription</key>
-	<string>Yaver does not need your photos to see or control your PC.</string>
+	<string>AwakePC does not need your photos to see or control your PC.</string>
 	<key>NSRemindersFullAccessUsageDescription</key>
 	<string>Allow $(PRODUCT_NAME) to access your reminders</string>
 	<key>NSRemindersUsageDescription</key>
 	<string>Allow $(PRODUCT_NAME) to access your reminders</string>
 	<key>NSSpeechRecognitionUsageDescription</key>
-	<string>Yaver does not listen to speech. Speech recognition is not needed to see or control your PC.</string>
+	<string>AwakePC does not listen to speech. Speech recognition is not needed to see or control your PC.</string>
 	<key>NSSupportsLiveActivities</key>
 	<true/>
 	<key>NSUserActivityTypes</key>
@@ -130,7 +130,7 @@
 					<key>UISceneClassName</key>
 					<string>CPTemplateApplicationScene</string>
 					<key>UISceneConfigurationName</key>
-					<string>Yaver CarPlay</string>
+					<string>AwakePC CarPlay</string>
 					<key>UISceneDelegateClassName</key>
 					<string>$(PRODUCT_MODULE_NAME).YaverCarPlaySceneDelegate</string>
 				</dict>
@@ -139,7 +139,7 @@
 			<array>
 				<dict>
 					<key>UISceneConfigurationName</key>
-					<string>Yaver App</string>
+					<string>AwakePC App</string>
 					<key>UISceneDelegateClassName</key>
 					<string>$(PRODUCT_MODULE_NAME).YaverSceneDelegate</string>
 				</dict>
@@ -152,7 +152,7 @@
 			<key>UIApplicationShortcutItemIconType</key>
 			<string>UIApplicationShortcutIconTypeCompose</string>
 			<key>UIApplicationShortcutItemSubtitle</key>
-			<string>Open Yaver Dogfood</string>
+			<string>Open AwakePC Dogfood</string>
 			<key>UIApplicationShortcutItemTitle</key>
 			<string>Dogfood</string>
 			<key>UIApplicationShortcutItemType</key>
@@ -162,7 +162,7 @@
 			<key>UIApplicationShortcutItemIconType</key>
 			<string>UIApplicationShortcutIconTypeAudio</string>
 			<key>UIApplicationShortcutItemSubtitle</key>
-			<string>Start a hands-free Yaver task</string>
+			<string>Start a hands-free AwakePC task</string>
 			<key>UIApplicationShortcutItemTitle</key>
 			<string>Car Voice Runtime</string>
 			<key>UIApplicationShortcutItemType</key>

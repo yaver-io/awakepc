@@ -1,6 +1,6 @@
 /**
  * Voice provider picker — the first-class Settings screen for the
- * Yaver trio that wants voice enabled.
+ * AwakePC trio that wants voice enabled.
  *
  * Deep-link from anywhere: router.push("/voice-config")
  *
@@ -225,7 +225,7 @@ export default function VoiceConfigScreen(): React.JSX.Element {
               Subscription OAuth only · never API keys for the runners
             </Text>
             <Text style={{ color: c.textMuted, fontSize: 12, lineHeight: 17 }}>
-              Pick STT + TTS providers. Yaver doesn't ship default keys — you own
+              Pick STT + TTS providers. AwakePC doesn't ship default keys — you own
               the billing relationship. Keys are saved to the <Text style={{ fontFamily: "Menlo" }}>voice</Text> vault
               on your agent — encrypted at rest, P2P-synced to your own devices, never on Convex.
             </Text>
@@ -390,7 +390,7 @@ export default function VoiceConfigScreen(): React.JSX.Element {
         )}
 
         <Text style={{ color: c.textMuted, fontSize: 11, textAlign: "center", marginTop: 8, lineHeight: 16 }}>
-          Voice is optional. The Yaver trio (phone + glasses + BT keyboard) works
+          Voice is optional. The AwakePC trio (phone + glasses + BT keyboard) works
           fully without voice keys — just skip this screen and use the keyboard.
         </Text>
       </ScrollView>

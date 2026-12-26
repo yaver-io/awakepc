@@ -1,6 +1,6 @@
 export type RemoteRuntimeTransportMode = "direct-webrtc" | "relay-jpeg-poll";
 
-// HTTP signaling may travel through Yaver's relay while WebRTC media still
+// HTTP signaling may travel through AwakePC's relay while WebRTC media still
 // connects directly or through TURN. Coupling those two decisions forced every
 // cellular user onto ~1 fps HTTP snapshots before ICE was even attempted.
 export function initialRemoteRuntimeTransport(): RemoteRuntimeTransportMode {

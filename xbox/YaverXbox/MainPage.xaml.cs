@@ -339,7 +339,7 @@ namespace YaverXbox
                 SignedOutPanel.Visibility = Visibility.Collapsed;
                 SignedInPanel.Visibility = Visibility.Visible;
                 SetStatus(MachineList.Items.Count == 0
-                    ? "No box on your account yet. Add one with the Yaver app on your phone."
+                    ? "No box on your account yet. Add one with the AwakePC app on your phone."
                     : MachineList.Items.Count + " PC(s) on your account.");
                 MachineList.Focus(FocusState.Programmatic);
             }

@@ -4,7 +4,7 @@ import type { Device } from "../context/DeviceContext";
  * positive integer when `current` is older, -1 when we can't decide
  * (different major series, malformed strings, etc.).
  *
- * Yaver versions today are 1.99.<patch> on every channel, so the diff is
+ * AwakePC versions today are 1.99.<patch> on every channel, so the diff is
  * almost always patch-only. Major + minor must match exactly; patch
  * difference is the count returned. */
 export function versionPatchDistance(current: string, latest: string): number {

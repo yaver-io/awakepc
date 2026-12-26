@@ -1,4 +1,4 @@
-// Home: every PC with a Yaver Box. One PC gets a big card, several get a grid.
+// Home: every PC with an AwakePC Box. One PC gets a big card, several get a grid.
 // With no internet it shows the boxes this phone remembers, and opens the one
 // the phone can reach directly (for example on the box's own Wi-Fi).
 import React, { useCallback, useEffect, useMemo, useState } from "react";

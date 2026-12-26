@@ -1,4 +1,4 @@
-# signin: the Yaver Box coordination service (stage 1)
+# signin: the AwakePC Box coordination service (stage 1)
 
 Code and tests only. **Not deployed, and it has never called the real Cloudflare API.**
 Design: `docs/BOX_REMOTE_PATH.md` section 0 (the owner's decision) and 5.1 to 5.5.

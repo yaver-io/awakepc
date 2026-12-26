@@ -66,7 +66,7 @@ export function diagnoseConnectivity(i: ConnDiagnosisInput): ConnDiagnosis {
   if (!i.hasAnyDevice) {
     return {
       code: "no-devices",
-      say: "You haven't paired a computer yet. Install Yaver on your machine and sign in, then I'll find it.",
+      say: "You haven't paired a computer yet. Install AwakePC on your machine and sign in, then I'll find it.",
       shellHint: "npm install -g yaver-cli && yaver auth",
     };
   }
@@ -77,7 +77,7 @@ export function diagnoseConnectivity(i: ConnDiagnosisInput): ConnDiagnosis {
     case "yaver-auth-expired":
       return {
         code: "auth-expired",
-        say: "That machine is up but its Yaver session expired. I can reconnect it now.",
+        say: "That machine is up but its AwakePC session expired. I can reconnect it now.",
         action: "device.recoverAuth",
       };
     case "bootstrap":
@@ -89,7 +89,7 @@ export function diagnoseConnectivity(i: ConnDiagnosisInput): ConnDiagnosis {
     case "offline":
       return {
         code: "device-offline",
-        say: "That machine has no recent heartbeat. I can run a deeper transport check, then tell you whether it is powered off, only on a private route, or missing its Yaver relay.",
+        say: "That machine has no recent heartbeat. I can run a deeper transport check, then tell you whether it is powered off, only on a private route, or missing its AwakePC relay.",
         action: "device.doctor",
         shellHint: "yaver serve",
       };

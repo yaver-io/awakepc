@@ -38,7 +38,7 @@ export default function BootDemo() {
 
       <div aria-hidden className="hidden items-center pb-10 sm:flex">
         <span className="h-1 w-6 bg-[#1e1c19]" />
-        <span className="flex h-12 w-24 items-center justify-center rounded-2xl border-b-4 border-[#c9bfae] bg-white text-xs font-semibold text-[#b8431a]">Yaver Box</span>
+        <span className="flex h-12 w-24 items-center justify-center rounded-2xl border-b-4 border-[#c9bfae] bg-white text-xs font-semibold text-[#b8431a]">AwakePC Box</span>
         <span className="h-0 w-6 border-t-4 border-dotted border-[#1e1c19]/50" />
       </div>
 

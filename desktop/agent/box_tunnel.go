@@ -709,7 +709,7 @@ func (s *HTTPServer) startBoxTunnelListener(ctx context.Context, handler http.Ha
 		_ = srv.Shutdown(shutdownCtx)
 	}()
 	go func() {
-		if err := srv.Serve(ln); err != nil && err != http.ErrServerClosed {
+		if err := srv.Serve(countingListener{ln}); err != nil && err != http.ErrServerClosed {
 			log.Printf("[box-tunnel] the tunnel's listener stopped: %v", err)
 		}
 	}()

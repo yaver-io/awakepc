@@ -1,5 +1,5 @@
 /**
- * VisionSettingsSection — configure the Yaver vision stack from the phone.
+ * VisionSettingsSection — configure the AwakePC vision stack from the phone.
  *
  * Reads GET /vision/status and writes PUT /vision/key on the connected
  * agent (desktop/agent/mcp_vision.go). Keys are stored in
@@ -128,7 +128,7 @@ export default function VisionSettingsSection({ connected }: Props) {
         Vision · screenshots → text
       </Text>
       <Text style={{ color: c.textMuted, fontSize: 12, marginTop: 4, lineHeight: 16 }}>
-        Yaver MCP gives text-only coding models (like DeepSeek V4 Flash in opencode) eyes:
+        AwakePC MCP gives text-only coding models (like DeepSeek V4 Flash in opencode) eyes:
         pasted screenshots, crash logs and UI failures are OCR'd on-device for free, with an
         optional semantic verdict when a vision provider is configured.
       </Text>

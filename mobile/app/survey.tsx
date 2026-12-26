@@ -265,7 +265,7 @@ export default function SurveyScreen() {
       <Text style={[styles.pageSubtitle, { color: c.textSecondary }]}>
         {runnerPresetFromCli
           ? "Previously set from CLI. You can change it here."
-          : "Yaver runs any terminal AI tool on your machine"}
+          : "AwakePC runs any terminal AI tool on your machine"}
       </Text>
 
       <View style={styles.identityGrid}>
@@ -638,7 +638,7 @@ export default function SurveyScreen() {
       showsVerticalScrollIndicator={false}
     >
       <Text style={[styles.pageTitle, { color: c.textPrimary }]}>
-        How will you use Yaver?
+        How will you use AwakePC?
       </Text>
       <Text style={[styles.pageSubtitle, { color: c.textSecondary }]}>
         Almost done

@@ -30,7 +30,7 @@ data class DevicePollResult(
     val claimRequired: Boolean? = null,
     val lanPending: LanPendingInfo? = null,
     /** Set when the poll never got an answer — the TV must say "Can't reach
-     *  Yaver", NOT "Waiting for approval…". */
+     *  AwakePC", NOT "Waiting for approval…". */
     val unreachableReason: String? = null,
 )
 
@@ -162,7 +162,7 @@ object Backend {
     }
 
     /** Single poll tick. Any transport failure returns Pending WITH
-     *  unreachableReason so the screen says "Can't reach Yaver", not
+     *  unreachableReason so the screen says "Can't reach AwakePC", not
      *  "Waiting for approval…". */
     suspend fun pollDeviceCode(deviceCode: String): DevicePollResult = withContext(Dispatchers.IO) {
         try {
@@ -322,7 +322,7 @@ object Backend {
             }
             if (o?.optBoolean("requires2fa") == true) throw EmailAuthError.RequiresTwoFactor()
             val token = o?.optString("token").orEmpty()
-            if (token.isEmpty()) throw EmailAuthError.Server("Yaver didn't return a session token.")
+            if (token.isEmpty()) throw EmailAuthError.Server("AwakePC didn't return a session token.")
             token
         }
     }
@@ -342,7 +342,7 @@ object Backend {
     private fun parsePollBody(text: String): DevicePollResult {
         val o = runCatching { JSONObject(text) }.getOrNull() ?: return DevicePollResult(
             "pending",
-            unreachableReason = "bad JSON from Yaver",
+            unreachableReason = "bad JSON from AwakePC",
         )
         val status = o.optString("status")
         if (status.isEmpty()) return DevicePollResult("pending", unreachableReason = "unexpected poll response")

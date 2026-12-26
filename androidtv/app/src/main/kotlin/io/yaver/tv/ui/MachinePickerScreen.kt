@@ -34,7 +34,7 @@ import io.yaver.tv.TvStore
 import kotlinx.coroutines.launch
 
 /**
- * MachinePickerScreen — the account's PCs (one Yaver box each), as a grid:
+ * MachinePickerScreen — the account's PCs (one AwakePC box each), as a grid:
  * Chosen (blue), Online (green), Same network only (orange), Offline (gray).
  * With no PC chosen yet it is the home screen (isHome: no Back, Sign out
  * here). Choosing a PC opens its screen. Mirrors
@@ -104,7 +104,7 @@ fun MachinePickerScreen(store: TvStore, nav: NavHostController, isHome: Boolean 
 
         if (!loading && rows.isEmpty()) {
             Text(
-                "No box on your account yet. Add a box with the Yaver app on your phone. It shows up here.",
+                "No box on your account yet. Add a box with the AwakePC app on your phone. It shows up here.",
                 color = TvColors.TextSecondary,
                 fontSize = 19.sp,
             )
@@ -186,7 +186,7 @@ private fun MachineCard(
         StatusChip(badge.first, badge.second)
         // The box's platform is the box's, not the PC's, so it is not shown.
         Text(
-            device.agentVersion?.let { "Box $it" } ?: "Yaver box",
+            device.agentVersion?.let { "Box $it" } ?: "AwakePC box",
             color = TvColors.TextSecondary,
             fontSize = 15.sp,
             maxLines = 1,

@@ -985,6 +985,14 @@ func SendHeartbeat(baseURL, token, deviceID string, runners []RunnerInfo, instal
 		"hardwareId":         HardwareID(),
 		"agentVersion":       version,
 	}
+	// A box says it is a box, and what its PC is doing (box_status.go).
+	if isYaverBox() {
+		payload["deviceClass"] = "box"
+		if state, since := boxPCStateForHeartbeat(); state != "" {
+			payload["pcState"] = state
+			payload["pcStateSince"] = since
+		}
+	}
 	// Discovery metadata only. The raw ADB serial/address is stripped by
 	// realDevicesForHeartbeat; screen pixels and input never enter Convex.
 	if realDevices := realDevicesForHeartbeat(); realDevices != nil {

@@ -2,7 +2,7 @@
  * connectionFanout.ts — decide WHICH machines a surface opens connections to,
  * and in what order.
  *
- * Yaver's clients used to hold exactly one connection: web kept a single
+ * AwakePC's clients used to hold exactly one connection: web kept a single
  * `connectedDevice`, mobile a single connectionManager. Everything you were not
  * looking at showed a Convex heartbeat rather than a verified path, which is
  * why a device card could truthfully read "Alive · last agent signal 55s ago"
@@ -120,7 +120,7 @@ export const METERED_FANOUT_LIMIT = 4;
  * Pure: same inputs, same plan, no clock and no network. Every surface (web,
  * mobile, tvOS, watch, Wear, car, AR/VR) calls this so the answer cannot differ
  * by screen — a user who sees three machines connected in the browser and one
- * on their phone learns that Yaver's behaviour depends on which device they
+ * on their phone learns that AwakePC's behaviour depends on which device they
  * picked up.
  */
 export function planConnectionFanout(input: {

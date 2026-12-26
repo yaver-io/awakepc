@@ -1,7 +1,7 @@
 import AsyncStorage from "@react-native-async-storage/async-storage";
 
 /**
- * Medici-style AI provider config for the Yaver app.
+ * Medici-style AI provider config for the AwakePC app.
  * Mirrors medici.ai's config.json shape:
  *   { llm_providers: { <id>: { api_key, base_url, enabled, models } },
  *     default_provider, default_model, transcription, tts }

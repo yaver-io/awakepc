@@ -1,4 +1,4 @@
-// attach.tsx — the ATTACHED surface. Yaver rendering Yaver, full-screen.
+// attach.tsx — the ATTACHED surface. AwakePC rendering AwakePC, full-screen.
 //
 // ── The escape lives out here, and that is the whole safety argument ────────
 //
@@ -12,7 +12,7 @@
 // ── What the user sees ─────────────────────────────────────────────────────
 //
 // The attached app, full-screen. A quiet Y exits after confirmation; a quiet ↻
-// re-renders Yaver. Status only appears while it is useful. Not a diagnostics
+// re-renders AwakePC. Status only appears while it is useful. Not a diagnostics
 // wall: an advisory that squeezes the action lane to zero height is a worse bug
 // than missing information (build 482).
 
@@ -75,14 +75,14 @@ function loadingPhaseForProbe(state: { reason?: string; mountChildren?: number }
   switch (state?.reason) {
     case "document_not_ready":
     case "empty_body":
-      return "Receiving the Yaver page";
+      return "Receiving the AwakePC page";
     case "empty_mount":
     case "mount_without_visible_content":
-      return "Starting the Yaver interface";
+      return "Starting the AwakePC interface";
     case "agent_starting_response":
-      return "Waiting for the Yaver web build";
+      return "Waiting for the AwakePC web build";
     default:
-      return "Opening Yaver";
+      return "Opening AwakePC";
   }
 }
 
@@ -107,7 +107,7 @@ export default function AttachScreen() {
   const [webViewKey, setWebViewKey] = useState(0);
   const [loading, setLoading] = useState(true);
   const [loadingSince, setLoadingSince] = useState(() => Date.now());
-  const [loadingPhase, setLoadingPhase] = useState("Opening Yaver");
+  const [loadingPhase, setLoadingPhase] = useState("Opening AwakePC");
   const [loadingLogs, setLoadingLogs] = useState<string[]>(["Preparing the phone WebView…"]);
   const [, forceTick] = useState(0);
   const [lastEvent, setLastEvent] = useState<{ label: string; at: number } | null>(null);
@@ -148,10 +148,10 @@ export default function AttachScreen() {
       setFixTaskId(null);
       setLoading(true);
       setLoadingSince(Date.now());
-      setLoadingPhase("Opening the refreshed Yaver");
+      setLoadingPhase("Opening the refreshed AwakePC");
       setLoadingLogs(["Reload accepted by the selected machine…"]);
       setLastEvent({
-        label: source === "manual" ? (mode === "full" ? "Restarting Yaver" : "Re-rendering Yaver") : "Refreshing after task completion",
+        label: source === "manual" ? (mode === "full" ? "Restarting AwakePC" : "Re-rendering AwakePC") : "Refreshing after task completion",
         at: Date.now(),
       });
       setWebViewKey((k) => k + 1);
@@ -206,7 +206,7 @@ export default function AttachScreen() {
     if (attachedUrl) return;
     setFatal({
       code: "DOGFOOD_NO_RENDER_URL",
-      message: "The primary device did not provide a browser-lane URL for Yaver.",
+      message: "The primary device did not provide a browser-lane URL for AwakePC.",
       remedy: "Return to Production and enter Dogfood mode again. Entry will re-run the Expo and browser probes.",
     });
   }, [attachedUrl]);
@@ -306,7 +306,7 @@ export default function AttachScreen() {
   const confirmDetach = useCallback(() => {
     Alert.alert(
       "Switch to Production mode",
-      "Stop rendering the development build and return to the Yaver you installed. " +
+      "Stop rendering the development build and return to the AwakePC you installed. " +
         "Your work on the box is untouched — only this preview ends.",
       [
         { text: "Cancel", style: "cancel" },
@@ -323,14 +323,14 @@ export default function AttachScreen() {
       reloadInFlight.current = false;
       setFatal({
         code: "DOGFOOD_WEBVIEW_RENDER_TIMEOUT",
-        message: "The phone reached Yaver, but its WebView did not paint the interface within 45 seconds.",
+        message: "The phone reached AwakePC, but its WebView did not paint the interface within 45 seconds.",
         remedy: "Retry the attached surface. If it repeats, keep this named failure visible and use Fix with AI.",
       });
     }, remaining);
     return () => clearTimeout(timeout);
   }, [attachedUrl, loading, loadingSince]);
 
-  // The sentinel tells the INNER Yaver what it is, so it refuses to offer
+  // The sentinel tells the INNER AwakePC what it is, so it refuses to offer
   // Attach Mode again (an infinite mirror). It carries no authority — the real
   // capability is an HttpOnly cookie this JS cannot read, which is the point.
   const injectedBeforeLoad = `${DOGFOOD_EXCEPTION_CAPTURE_SCRIPT}
@@ -372,15 +372,15 @@ export default function AttachScreen() {
             onLoadStart={() => {
               setLoading(true);
               setLoadingSince(Date.now());
-              setLoadingPhase("Receiving the Yaver page");
+              setLoadingPhase("Receiving the AwakePC page");
               setLoadingLogs(["Requesting the verified Dogfood route…"]);
             }}
             onLoadEnd={() => {
               // Expo can finish the document load before React paints, or keep
               // HMR requests alive after it paints. First-paint messages below
               // own the verdict; onLoadEnd is not operational proof.
-              setLoadingPhase("Starting the Yaver interface");
-              pushLoadingLog("Document received; waiting for Yaver to paint…");
+              setLoadingPhase("Starting the AwakePC interface");
+              pushLoadingLog("Document received; waiting for AwakePC to paint…");
             }}
             onMessage={(event) => {
               try {
@@ -391,8 +391,8 @@ export default function AttachScreen() {
                     reloadInFlight.current = false;
                     setFatal({
                       code: "DOGFOOD_WEBVIEW_HTTP_DOCUMENT",
-                      message: "The phone received the agent's 404 page instead of Yaver.",
-                      remedy: "Update the Yaver agent on this machine, return to Production, and retry Dogfood.",
+                      message: "The phone received the agent's 404 page instead of AwakePC.",
+                      remedy: "Update the AwakePC agent on this machine, return to Production, and retry Dogfood.",
                     });
                     return;
                   }
@@ -404,7 +404,7 @@ export default function AttachScreen() {
                 if (readiness?.t === "yaver-rendered") {
                   setLoading(false);
                   reloadInFlight.current = false;
-                  setLastEvent((current) => current ? { label: "Yaver rendered", at: Date.now() } : null);
+                  setLastEvent((current) => current ? { label: "AwakePC rendered", at: Date.now() } : null);
                   return;
                 }
                 if (readiness?.t === "yaver-preview-timeout") {
@@ -412,7 +412,7 @@ export default function AttachScreen() {
                   reloadInFlight.current = false;
                   setFatal({
                     code: "DOGFOOD_WEBVIEW_RENDER_TIMEOUT",
-                    message: "Yaver loaded on the phone, but the interface never painted.",
+                    message: "AwakePC loaded on the phone, but the interface never painted.",
                     remedy: "Retry the attached surface. If it repeats, use Fix with AI with this named failure visible.",
                   });
                   return;
@@ -463,7 +463,7 @@ export default function AttachScreen() {
                 code: "DOGFOOD_WEBVIEW_HTTP_FAILED",
                 message: `The attached surface returned HTTP ${status}.`,
                 remedy: status === 404
-                  ? "The selected machine is serving Yaver, but this device received the wrong preview route. Return to Production and retry after updating Yaver."
+                  ? "The selected machine is serving AwakePC, but this device received the wrong preview route. Return to Production and retry after updating AwakePC."
                   : "Return to Production and retry. If it repeats, keep the named HTTP status visible and use Fix with AI.",
               });
             }}
@@ -485,7 +485,7 @@ export default function AttachScreen() {
               <Text style={[styles.loadingDetail, { color: c.textMuted }]}>
                 {`${deviceName} · ${elapsedLabel(loadingSince)}`}
               </Text>
-              <Text style={[styles.loadingHint, { color: c.textMuted }]}>Yaver will show a named failure if first paint does not arrive.</Text>
+              <Text style={[styles.loadingHint, { color: c.textMuted }]}>AwakePC will show a named failure if first paint does not arrive.</Text>
               <ScrollView
                 style={[styles.loadingLog, { borderColor: c.border }]}
                 contentContainerStyle={styles.loadingLogContent}
@@ -504,7 +504,7 @@ export default function AttachScreen() {
       {/* Native sibling: Vibing, Fast Reload, two-level routing, and escape. */}
       {pathname === "/attach" ? <BrowserVibeBubble
         projectPath={params.workDir}
-        projectName="Yaver"
+        projectName="AwakePC"
         usageMode={params.usageMode === "chat-only" || params.usageMode === "reload-and-chat" ? params.usageMode : "reload-only"}
         renderBehavior={params.renderBehavior === "auto-on-request" ? "auto-on-request" : "manual"}
         sessionBehavior={params.sessionBehavior === "new-session" ? "new-session" : "resume-last"}
@@ -562,7 +562,7 @@ export default function AttachScreen() {
                 onPress={() => {
                   if (fixing) return;
                   setFixing(true);
-                  const prompt = `Fix Yaver Dogfood mode in ${params.workDir || "the active Yaver checkout"}. The live browser surface failed with ${fatal.code}: ${fatal.message}. ${fatal.remedy || "Restore the Expo browser lane."} Preserve local work, never force-push, run focused tests, and leave the app ready to re-render.`;
+                  const prompt = `Fix AwakePC Dogfood mode in ${params.workDir || "the active AwakePC checkout"}. The live browser surface failed with ${fatal.code}: ${fatal.message}. ${fatal.remedy || "Restore the Expo browser lane."} Preserve local work, never force-push, run focused tests, and leave the app ready to re-render.`;
                   void requestDogfoodFixWithAI(deviceId, params.workDir || "", params.runner || "", prompt)
                     .then(({ taskId }) => setFixTaskId(taskId))
                     .catch((err) => setFatal({

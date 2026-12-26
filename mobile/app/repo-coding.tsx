@@ -1,5 +1,5 @@
 // app/repo-coding.tsx — code a real GitHub repo FULLY ON THIS PHONE, no remote
-// box. The honest on-iOS engine is "Yaver Agent · DeepSeek V4 Flash": Yaver's
+// box. The honest on-iOS engine is "AwakePC Agent · DeepSeek V4 Flash": AwakePC's
 // own agentic loop (read→grep→edit→git) running in Hermes, driving the
 // DeepSeek OpenAI-compatible API. The real
 // claude/codex/opencode CLIs can't run on iOS (no Node/exec/JIT) — those need a
@@ -205,7 +205,7 @@ export default function RepoCodingScreen() {
     if (!config) {
       Alert.alert(
         "Add a DeepSeek API key",
-        "The Yaver Agent needs a DeepSeek API key — or turn on Yaver-managed mode (uses your credit balance, no key needed).",
+        "The AwakePC Agent needs a DeepSeek API key — or turn on Yaver-managed mode (uses your credit balance, no key needed).",
       );
       return;
     }
@@ -289,7 +289,7 @@ export default function RepoCodingScreen() {
           <View style={{ marginLeft: 8, flex: 1 }}>
             <Text style={[styles.h1, { color: c.textPrimary }]}>Code on this phone</Text>
             <Text style={{ color: c.textMuted, fontSize: 12 }}>
-              Yaver Agent · DeepSeek V4 Flash — runs on this device, no remote box
+              AwakePC Agent · DeepSeek V4 Flash — runs on this device, no remote box
             </Text>
           </View>
         </View>
@@ -461,7 +461,7 @@ export default function RepoCodingScreen() {
 
         <Text style={{ color: c.textMuted, fontSize: 11, marginTop: 18, lineHeight: 16 }}>
           The real claude / codex / opencode CLIs can't run on iOS — they need a machine. This agent is
-          Yaver's own DeepSeek V4 Flash loop, doing the safe subset fully on-device. Building/running the app and
+          AwakePC's own DeepSeek V4 Flash loop, doing the safe subset fully on-device. Building/running the app and
           deploying Convex still need a machine.
         </Text>
       </ScrollView>

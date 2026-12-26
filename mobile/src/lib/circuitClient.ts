@@ -1,5 +1,5 @@
 import { urlHost } from "./urlHost";
-// circuitClient — drives Yaver's electrical-circuit cell over the YAVER MESH,
+// circuitClient — drives AwakePC's electrical-circuit cell over the YAVER MESH,
 // addressed by device, with YOUR bearer + machine:"local" (LAN-first, relay
 // fallback). Mirrors printerClient/armClient transport. Import a SPICE netlist,
 // a KiCad export, or an EPLAN/harness connection list; simulate with the

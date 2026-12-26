@@ -293,7 +293,7 @@ enum MachineRegistry {
         req.setValue(Backend.surface, forHTTPHeaderField: "X-Yaver-Surface")
         req.timeoutInterval = 12
         let (data, resp) = try await URLSession.shared.data(for: req)
-        guard let http = resp as? HTTPURLResponse else { throw AgentError(message: "no response from Yaver") }
+        guard let http = resp as? HTTPURLResponse else { throw AgentError(message: "no response from AwakePC") }
         if http.statusCode == 401 || http.statusCode == 403 {
             throw AgentError(message: "Your TV session expired — sign in again.")
         }
@@ -320,7 +320,7 @@ enum MachineRegistry {
         req.httpBody = try JSONSerialization.data(withJSONObject: body)
         let (data, response) = try await URLSession.shared.data(for: req)
         guard let http = response as? HTTPURLResponse else {
-            throw AgentError(message: "No response from Yaver.")
+            throw AgentError(message: "No response from AwakePC.")
         }
         guard (200..<300).contains(http.statusCode) else {
             let message = (try? JSONSerialization.jsonObject(with: data) as? [String: Any])?["error"] as? String
@@ -339,7 +339,7 @@ enum MachineRegistry {
         req.setValue(Backend.surface, forHTTPHeaderField: "X-Yaver-Surface")
         req.timeoutInterval = 12
         let (data, resp) = try await URLSession.shared.data(for: req)
-        guard let http = resp as? HTTPURLResponse else { throw AgentError(message: "no response from Yaver") }
+        guard let http = resp as? HTTPURLResponse else { throw AgentError(message: "no response from AwakePC") }
         if http.statusCode == 401 || http.statusCode == 403 {
             throw AgentError(message: "Your TV session expired — sign in again.")
         }
@@ -375,7 +375,7 @@ enum MachineRegistry {
         req.timeoutInterval = 12
         let (data, resp) = try await URLSession.shared.data(for: req)
         guard let http = resp as? HTTPURLResponse else {
-            throw AgentError(message: "No response from Yaver while repairing the relay.")
+            throw AgentError(message: "No response from AwakePC while repairing the relay.")
         }
         if http.statusCode == 401 || http.statusCode == 403 {
             throw AgentError(message: "Your TV session expired — sign in again to repair the relay.")
@@ -527,7 +527,7 @@ enum MachineRegistry {
         if let version, !version.isEmpty { body["version"] = version }
         req.httpBody = try JSONSerialization.data(withJSONObject: body)
         let (data, resp) = try await URLSession.shared.data(for: req)
-        guard let http = resp as? HTTPURLResponse else { throw AgentError(message: "no response from Yaver") }
+        guard let http = resp as? HTTPURLResponse else { throw AgentError(message: "no response from AwakePC") }
         if http.statusCode == 401 || http.statusCode == 403 {
             throw AgentError(message: "Your TV session expired — sign in again.")
         }

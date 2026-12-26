@@ -274,7 +274,7 @@ final class WatchStore: ObservableObject {
     private func run(_ op: @escaping (Transport) async throws -> WatchReply) async {
         guard let transport = resolveTransport() else {
             reduce(WatchReply(kind: .error,
-                              spoken: "Open the Yaver app on your phone, or turn on use-without-phone."))
+                              spoken: "Open the AwakePC app on your phone, or turn on use-without-phone."))
             return
         }
         phase = .dispatching

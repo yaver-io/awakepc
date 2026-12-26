@@ -26,7 +26,7 @@ nacl.setPRNG((target, length) => {
     }
     target.set(random);
   } catch {
-    throw new Error("Secure encryption is unavailable in this Yaver build. Update the app and try again.");
+    throw new Error("Secure encryption is unavailable in this AwakePC build. Update the app and try again.");
   } finally {
     random.fill(0);
   }

@@ -47,7 +47,7 @@ export default function ProvisionScanner({ onScanned, onClose }: Props) {
       <View style={[styles.fill, styles.center, { backgroundColor: c.bg, padding: 32 }]}>
         <Text style={[styles.title, { color: c.textPrimary }]}>Scan your device's QR</Text>
         <Text style={[styles.body, { color: c.textSecondary }]}>
-          Allow camera access to scan the QR on your Yaver device's label and take ownership.
+          Allow camera access to scan the QR on your AwakePC device's label and take ownership.
         </Text>
         <Pressable
           onPress={() => void requestPermission()}

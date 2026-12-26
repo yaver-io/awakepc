@@ -1,6 +1,6 @@
 /**
  * Canonical client-side constants shared between:
- *   - Yaver mobile (`mobile/`)
+ *   - AwakePC mobile (`mobile/`)
  *   - yaver-feedback-react-native (`sdk/feedback/react-native/`)
  *   - yaver-feedback-web           (`sdk/feedback/web/`)
  *   - web dashboard                (`web/`)

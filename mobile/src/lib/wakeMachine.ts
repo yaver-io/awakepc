@@ -201,7 +201,7 @@ export interface MachineLifecycleState {
   /**
    * Why the box is stuck, straight from whoever knows. The control plane
    * already writes an exact sentence into `machine.errorMessage` ("The box is
-   * awake but its Yaver agent session expired. Sign this machine in from your
+   * awake but its AwakePC agent session expired. Sign this machine in from your
    * phone to finish wake.") and every surface used to throw it away, leaving
    * the user staring at a bar that said "Connecting…" forever.
    */
@@ -475,7 +475,7 @@ export function useMachineLifecycle(opts: UseMachineLifecycleOpts): MachineLifec
     phase === "needs-auth" || phase === "error"
       ? (machine?.errorMessage ??
         (probe?.authExpired
-          ? "This machine's Yaver session expired, so it can't finish connecting on its own. Sign it in to finish waking."
+          ? "This machine's AwakePC session expired, so it can't finish connecting on its own. Sign it in to finish waking."
           : null))
       : null;
 

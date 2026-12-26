@@ -401,8 +401,8 @@ function RemoteRunnerAuthModal({
               <View>
                 <Text style={styles.help}>
                   {needsPasteCode
-                    ? `Yaver started the remote ${runnerLabel(runner)} login flow on this machine. Tap the link below to authorize, then paste the resulting code back here.`
-                    : `Yaver started the remote ${runnerLabel(runner)} device-auth flow on this machine. Tap the link below, enter the code if prompted, and this dialog will turn green automatically.`}
+                    ? `AwakePC started the remote ${runnerLabel(runner)} login flow on this machine. Tap the link below to authorize, then paste the resulting code back here.`
+                    : `AwakePC started the remote ${runnerLabel(runner)} device-auth flow on this machine. Tap the link below, enter the code if prompted, and this dialog will turn green automatically.`}
                 </Text>
                 {session.openUrl ? (
                   <View style={styles.urlButton}>

@@ -1,5 +1,5 @@
 // ShareComposeModal — the WhatsApp-style sheet that opens when the user
-// shares a screenshot into Yaver from another app's share sheet.
+// shares a screenshot into AwakePC from another app's share sheet.
 //
 // Flow: shareReceiver decodes the shared image(s) → shareIntentEmitter →
 // this modal opens with thumbnails + a caption box + a multi-select list
@@ -148,7 +148,7 @@ export function ShareComposeModal() {
         <View style={[styles.sheet, { backgroundColor: colors.surface }]}>
           <View style={styles.headerRow}>
             <Text style={[styles.title, { color: colors.textPrimary }]}>
-              Send to Yaver
+              Send to AwakePC
             </Text>
             <Pressable onPress={close} hitSlop={10}>
               <Text style={[styles.close, { color: colors.textTertiary }]}>✕</Text>

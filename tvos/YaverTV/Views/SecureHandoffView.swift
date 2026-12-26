@@ -14,13 +14,13 @@ struct SecureHandoffView: View {
         ScrollView {
             VStack(alignment: .leading, spacing: 24) {
                 Text("Secure handoff").font(.largeTitle.bold())
-                Text("Receive one approved credential directly. Yaver servers receive only this TV’s public key—not the QR response or credential.").foregroundStyle(.secondary)
+                Text("Receive one approved credential directly. AwakePC servers receive only this TV’s public key—not the QR response or credential.").foregroundStyle(.secondary)
                 Label("Non-secret preferences already follow this signed-in account automatically; only keys and tokens need this handoff.", systemImage: "checkmark.icloud")
                     .foregroundStyle(.secondary)
                 if let image = requestQR {
                     Image(decorative: image, scale: 1).interpolation(.none).resizable().scaledToFit()
                         .frame(width: 420, height: 420).background(.white).clipShape(RoundedRectangle(cornerRadius: 16))
-                    Text("1. Scan this request with Yaver on your phone.  2. Choose one credential.  3. Show the encrypted response QR to the connected iPhone/iPad camera.")
+                    Text("1. Scan this request with AwakePC on your phone.  2. Choose one credential.  3. Show the encrypted response QR to the connected iPhone/iPad camera.")
                 }
                 if let envelope, let request {
                     Text("Verification code: \(CredentialHandoff.verificationCode(request: request, envelope: envelope))")
@@ -36,7 +36,7 @@ struct SecureHandoffView: View {
         .fullScreenCover(isPresented: $scanning) {
             ContinuityQRScannerView { value in
                 do { envelope = try CredentialHandoff.parseEnvelope(value); message = nil }
-                catch { message = "That QR is not a valid encrypted Yaver handoff response." }
+                catch { message = "That QR is not a valid encrypted AwakePC handoff response." }
             }
         }
     }

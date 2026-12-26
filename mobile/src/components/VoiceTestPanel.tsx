@@ -57,7 +57,7 @@ export default function VoiceTestPanel() {
   // ── TTS state ──────────────────────────────────────────────────────
   const [ttsProvider, setTtsProvider] = useState<TtsProvider>("device");
   const [ttsKey, setTtsKey] = useState<string>("");
-  const [ttsText, setTtsText] = useState<string>("Hello from Yaver. Voice is working.");
+  const [ttsText, setTtsText] = useState<string>("Hello from AwakePC. Voice is working.");
   const [ttsVoice, setTtsVoice] = useState<string>(DEFAULT_TTS_VOICE);
   const [ttsStatus, setTtsStatus] = useState<Status>({ kind: "idle" });
 

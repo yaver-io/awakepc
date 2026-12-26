@@ -90,7 +90,7 @@ export function ScrewCellScreen() {
     <SafeAreaView style={{ flex: 1, backgroundColor: c.bg }} edges={["bottom"]}>
       <ScrollView contentContainerStyle={{ padding: 16 }}>
         <Text style={{ color: c.textSecondary, fontSize: 13, marginBottom: 14 }}>
-          Screw-cell shop-floor analytics — pick the device whose Yaver agent receives the runs.
+          Screw-cell shop-floor analytics — pick the device whose AwakePC agent receives the runs.
         </Text>
 
         {/* Device picker */}

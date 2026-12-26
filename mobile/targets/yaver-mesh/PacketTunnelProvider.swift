@@ -1,4 +1,4 @@
-// PacketTunnelProvider.swift — Yaver Mesh on-device WireGuard tunnel (iOS).
+// PacketTunnelProvider.swift — AwakePC Mesh on-device WireGuard tunnel (iOS).
 //
 // REFERENCE IMPLEMENTATION. This is the NEPacketTunnelProvider that runs in the
 // Network Extension target. It is NOT yet wired into the Xcode project — see

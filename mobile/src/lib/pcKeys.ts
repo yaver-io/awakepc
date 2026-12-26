@@ -1,6 +1,6 @@
 // What to press on the PC: typing in the PC's own keyboard layout, and the
 // short key sequences that open a program or work tmux. Pure data and
-// functions without React Native, so every Yaver app can share them.
+// functions without React Native, so every AwakePC app can share them.
 
 /** One press: [USB usage, modifiers]. Modifiers in USB bit order. */
 export type Stroke = [number, number];
@@ -128,15 +128,15 @@ export const CHECK_LIST: readonly { id: CheckId; label: string }[] = [
 ];
 const CHECKS: Record<PcOs, Record<CheckId, string>> = {
   windows: {
-    address: "cmd /k ipconfig /all", internet: "cmd /k ping -n 4 1.1.1.1 & ping -n 4 yaver.io",
+    address: "cmd /k ipconfig /all", internet: "cmd /k ping -n 4 1.1.1.1 & ping -n 4 awakepc.com",
     renew: "cmd /k ipconfig /release & ipconfig /renew & ipconfig /flushdns", tasks: "taskmgr",
   },
   mac: {
-    address: "ifconfig; netstat -rn -f inet", internet: "ping -c 4 1.1.1.1; ping -c 4 yaver.io",
+    address: "ifconfig; netstat -rn -f inet", internet: "ping -c 4 1.1.1.1; ping -c 4 awakepc.com",
     renew: "sudo ipconfig set en0 DHCP; sudo dscacheutil -flushcache", tasks: "top",
   },
   linux: {
-    address: "ip addr; ip route; resolvectl status", internet: "ping -c 4 1.1.1.1; ping -c 4 yaver.io",
+    address: "ip addr; ip route; resolvectl status", internet: "ping -c 4 1.1.1.1; ping -c 4 awakepc.com",
     renew: "sudo systemctl restart NetworkManager", tasks: "top",
   },
 };

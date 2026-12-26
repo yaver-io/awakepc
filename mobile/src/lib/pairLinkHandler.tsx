@@ -1,7 +1,7 @@
 // pairLinkHandler.tsx — global deep-link handler for pair URLs.
 //
 // Listens for two URL shapes:
-//   - https://yaver.io/pair?...   (Universal Link / system-camera scan)
+//   - https://awakepc.com/pair?...   (Universal Link / system-camera scan)
 //   - yaver://pair?...            (custom-scheme deep link)
 //
 // On a recognised URL it routes the user to the More tab with the
@@ -22,7 +22,7 @@ import { extractScannedDeviceCode } from "./deviceCodeQr";
 
 // A remote/off-LAN box that can't be silently adopted over the LAN
 // beacon prints a device-code URL after `yaver auth`:
-//   https://yaver.io/auth/device?code=ABCD-1234   (universal link / system-camera scan)
+//   https://awakepc.com/auth/device?code=ABCD-1234   (universal link / system-camera scan)
 //   yaver://auth/device?code=ABCD-1234            (custom scheme)
 // Scanning that QR used to open the browser and force a second sign-in.
 // Route it into the in-app one-tap approver instead — the phone is

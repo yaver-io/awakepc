@@ -267,13 +267,13 @@ html.yaver-mobile-embed main > div.px-6.py-20 h1 + p {
   @apply rounded-full bg-surface-700;
 }
 
-/* Yaver SDK button glow animation */
+/* AwakePC SDK button glow animation */
 @keyframes yaver-btn-glow {
   0%, 100% { background-position: 0% 50%; }
   50% { background-position: 100% 50%; }
 }
 
-/* Indeterminate progress slide — used when Yaver Protocol progress
+/* Indeterminate progress slide — used when AwakePC Protocol progress
    src is "unknown" (we know SOMETHING is happening but no real
    pct). Slides a thin gradient back and forth so the bar feels
    alive without lying about progress. */

@@ -58,7 +58,7 @@ function sanitize(s: string): string {
  */
 export function assembleTrace(ctx: TraceContext): string {
   const out: string[] = [];
-  out.push("--- Yaver trace ---");
+  out.push("--- AwakePC trace ---");
   out.push(`surface: ${sanitize(ctx.surface)}`);
   if (ctx.surfaceVersion) out.push(`surface.version: ${sanitize(ctx.surfaceVersion)}`);
   if (ctx.agentVersion) out.push(`agent.version: ${sanitize(ctx.agentVersion)}`);

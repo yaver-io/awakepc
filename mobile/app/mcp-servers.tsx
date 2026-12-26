@@ -1,5 +1,5 @@
 // Custom MCP Servers — add your own private MCPs (e.g. a yaver-bet on Hetzner) or
-// anyone's public MCP, and use their tools from Yaver. CRUD against the agent's
+// anyone's public MCP, and use their tools from AwakePC. CRUD against the agent's
 // /mcp/servers registry (see src/lib/mcpServers.ts). Routed at /mcp-servers.
 import React, { useCallback, useEffect, useState } from "react";
 import {
@@ -190,13 +190,13 @@ export default function McpServersScreen() {
           refreshControl={<RefreshControl refreshing={loading} onRefresh={load} tintColor={c.accent} />}
         >
           <Text style={{ color: c.textMuted, fontSize: 13, lineHeight: 18 }}>
-            Register external MCP servers on the connected Yaver machine. The agent stores the registry, connects to
+            Register external MCP servers on the connected AwakePC machine. The agent stores the registry, connects to
             those servers, and exposes their tools as <Text style={{ color: c.textPrimary }}>name__tool</Text>.
           </Text>
 
           {!agentReady ? (
             <View style={{ backgroundColor: c.bgCard, borderColor: c.border, borderWidth: 1, padding: 14, borderRadius: 12, gap: 6 }}>
-              <Text style={{ color: c.textPrimary, fontSize: 15, fontWeight: "600" }}>Connect a Yaver machine first</Text>
+              <Text style={{ color: c.textPrimary, fontSize: 15, fontWeight: "600" }}>Connect an AwakePC machine first</Text>
               <Text style={{ color: c.textMuted, fontSize: 13, lineHeight: 18 }}>
                 MCP servers are not stored on this phone. Pick or wake a remote box, then come back here to add servers to that agent.
               </Text>

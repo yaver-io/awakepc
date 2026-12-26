@@ -34,7 +34,7 @@ export async function runIsolatedCredentialP2P<T>(args: {
   operation: (client: CredentialP2PClient) => Promise<T>;
 }): Promise<T> {
   const { endpoint, authToken, createClient, operation } = args;
-  if (!authToken.trim()) throw new Error("Your Yaver session expired. Sign in again before transferring credentials.");
+  if (!authToken.trim()) throw new Error("Your AwakePC session expired. Sign in again before transferring credentials.");
   const client = createClient();
   try {
     try {
@@ -49,7 +49,7 @@ export async function runIsolatedCredentialP2P<T>(args: {
       );
     } catch {
       throw new Error(
-        `Couldn't open a separate secure P2P channel to ${endpoint.name || "the selected device"}. Keep the normal Yaver connection open and put both devices on the same LAN, Tailscale, Headscale, or private VPN.`,
+        `Couldn't open a separate secure P2P channel to ${endpoint.name || "the selected device"}. Keep the normal AwakePC connection open and put both devices on the same LAN, Tailscale, Headscale, or private VPN.`,
       );
     }
     if (client.connectionMode !== "direct") {

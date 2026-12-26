@@ -83,7 +83,7 @@ struct ContinuityQRScannerView: View {
                     Spacer()
                 }
                 Spacer()
-                Text(scanner.error ?? "Point the connected iPhone or iPad camera at the encrypted Yaver QR code.")
+                Text(scanner.error ?? "Point the connected iPhone or iPad camera at the encrypted AwakePC QR code.")
                     .font(.title3.weight(.semibold)).padding(20).background(.black.opacity(0.72), in: RoundedRectangle(cornerRadius: 16))
             }.padding(44)
         }

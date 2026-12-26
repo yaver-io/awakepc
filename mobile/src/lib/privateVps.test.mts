@@ -29,7 +29,7 @@ test("reads the cross-surface QR formats", () => {
 
 test("login chooses the persisted server before OAuth controls", () => {
   const source = readFileSync(new URL("../../app/login.tsx", import.meta.url), "utf8");
-  const chooser = source.indexOf('accessibilityLabel="Choose Yaver server before sign in"');
+  const chooser = source.indexOf('accessibilityLabel="Choose AwakePC server before sign in"');
   const google = source.indexOf("Continue with Google");
   assert.ok(chooser >= 0 && google > chooser);
   assert.match(source, /await setPrivateVpsUrl\(normalized\)/);

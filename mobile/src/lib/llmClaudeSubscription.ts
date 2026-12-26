@@ -22,7 +22,7 @@ import { assertRequestSize, type EditFilesRequest, type EditPlan, type LlmProvid
 import { sendClaudeSubscriptionMessage } from "./subscriptionStore";
 
 export interface ClaudeSubscriptionProviderOptions {
-  /** Override the model. Default: claude-opus-4-8 (matches the Yaver default). */
+  /** Override the model. Default: claude-opus-4-8 (matches the AwakePC default). */
   model?: string;
   maxTokens?: number;
 }

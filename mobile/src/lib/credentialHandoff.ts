@@ -181,7 +181,7 @@ export function sealCredentialForHandoff(args: {
   const now = args.now ?? Date.now();
   const recipientPublicKey = validateRequest(args.request, now);
   if (args.request.accountFingerprint !== args.expectedAccountFingerprint) {
-    fail("HANDOFF_WRONG_ACCOUNT", "The receiving device is signed in to a different Yaver account.");
+    fail("HANDOFF_WRONG_ACCOUNT", "The receiving device is signed in to a different AwakePC account.");
   }
   if (!isCredentialKind(args.kind)) {
     fail("HANDOFF_UNSUPPORTED_CREDENTIAL", "This credential type cannot be handed off.");
@@ -234,7 +234,7 @@ export function openCredentialHandoff(
     fail("HANDOFF_WRONG_DEVICE", "This credential was encrypted for a different device.");
   }
   if (envelope.accountFingerprint !== options.expectedAccountFingerprint) {
-    fail("HANDOFF_WRONG_ACCOUNT", "This credential belongs to a different Yaver account.");
+    fail("HANDOFF_WRONG_ACCOUNT", "This credential belongs to a different AwakePC account.");
   }
   if (options.consumedHandoffIds?.has(envelope.handoffId)) {
     fail("HANDOFF_REPLAYED", "This one-time credential handoff was already used.");

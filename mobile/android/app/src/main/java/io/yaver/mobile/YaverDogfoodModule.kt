@@ -1,9 +1,9 @@
 package io.yaver.mobile
 
 // Android counterpart of mobile/ios/Yaver/YaverDogfood.swift — host-side
-// screenshot auto-catch for the "improve Yaver with Yaver" dogfood loop. When
+// screenshot auto-catch for the "improve AwakePC with AwakePC" dogfood loop. When
 // dogfood mode is on, JS calls start(); from then on, every time the user takes
-// a screenshot anywhere in Yaver we re-render the activity's decorView to a JPEG
+// a screenshot anywhere in AwakePC we re-render the activity's decorView to a JPEG
 // and emit `onDogfoodScreenshot` so the Dogfood thread can stage it for
 // annotation + prompt + dispatch.
 //

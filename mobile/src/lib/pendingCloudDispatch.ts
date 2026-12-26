@@ -29,10 +29,10 @@ export type PendingCloudTaskParams = {
   video?: { enabled?: boolean; source?: "browser" | "sim-ios" | "sim-android" | "phone" };
   codeMode?: boolean;
   allowLocalFallback?: boolean;
-  /** Yaver goal-mode objective (opencode goal plugin) — carried through the
+  /** AwakePC goal-mode objective (opencode goal plugin) — carried through the
    *  pending-cloud placeholder so a deferred dispatch still arms goal-mode. */
   goal?: string;
-  /** Whether the runner sees Yaver's own `yaver mcp` doorway. New tasks
+  /** Whether the runner sees AwakePC's own `yaver mcp` doorway. New tasks
    *  default false; deferred dispatches preserve the explicit user choice. */
   includeYaverMcp?: boolean;
 };
@@ -333,14 +333,14 @@ export function pendingCloudTaskPlaceholder(row: PendingCloudDispatch): Task {
     description: "",
     status: pendingCloudDispatchTaskStatus(normalized.dispatchStatus),
     output: [
-      "Remote machine is preparing. Yaver has not sent this prompt to the currently connected machine.",
+      "Remote machine is preparing. AwakePC has not sent this prompt to the currently connected machine.",
       normalized.targetDeviceId
-        ? "Yaver will dispatch it from this phone after the target machine connects."
-        : "Yaver will dispatch it from this phone after the target machine is assigned and connects.",
+        ? "AwakePC will dispatch it from this phone after the target machine connects."
+        : "AwakePC will dispatch it from this phone after the target machine is assigned and connects.",
       normalized.placementCreditLabel ? `Estimate: ${normalized.placementCreditLabel}` : "",
       normalized.wakePhase ? `Wake phase: ${normalized.wakePhase}${typeof normalized.wakeProgress === "number" ? ` (${Math.round(normalized.wakeProgress)}%)` : ""}` : "",
       normalized.dispatchStatus ? `Dispatch status: ${normalized.dispatchStatus}` : "",
-      pendingCloudDispatchNeedsUserAction(normalized) ? "Needs your action before Yaver can dispatch this task." : "",
+      pendingCloudDispatchNeedsUserAction(normalized) ? "Needs your action before AwakePC can dispatch this task." : "",
       normalized.blockedReason ? `Blocked: ${normalized.blockedReason}` : "",
       normalized.lastError ? `Last dispatch attempt: ${normalized.lastError}` : "",
     ].filter(Boolean),

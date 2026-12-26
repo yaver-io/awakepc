@@ -316,9 +316,9 @@ export const createPasskeyUser = internalMutation({
       createdAt: Date.now(),
     });
     await ctx.scheduler.runAfter(0, internal.email.send, {
-      from: "Yaver <kivanc@yaver.io>",
+      from: "AwakePC <kivanc@yaver.io>",
       to: email,
-      subject: "Verify your email for Yaver",
+      subject: "Verify your email for AwakePC",
       html: verifyEmailHtml(args.fullName || email, verificationToken),
       replyTo: "kivanc@yaver.io",
     });

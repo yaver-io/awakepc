@@ -4,7 +4,7 @@ import { Image, type ImageStyle, StyleSheet, View, type ViewStyle } from "react-
 const APP_ICON = require("../../assets/icon.png");
 
 /**
- * The one canonical Yaver mark used before authentication and during startup.
+ * The one canonical AwakePC mark used before authentication and during startup.
  * Keeping the asset reference here prevents individual entry points from
  * drawing their own version. The icon itself comes from brand/make_icons.py.
  */
@@ -20,7 +20,7 @@ export function YaverAppIcon({
   return (
     <View
       accessibilityRole="image"
-      accessibilityLabel="Yaver Y"
+      accessibilityLabel="AwakePC Y"
       style={[styles.tile, { width: size, height: size, borderRadius: Math.round(size * 0.23) }, style]}
     >
       <Image source={APP_ICON} resizeMode="cover" style={[styles.image, imageStyle]} />

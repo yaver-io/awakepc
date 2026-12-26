@@ -182,7 +182,7 @@ export default function ProjectDetailScreen() {
     setRendering("phone");
     try {
       await quicClient.startDevServer({ framework, workDir: dir });
-      Alert.alert("Phone render started", "Yaver is loading the app into this phone when the bundle is ready.");
+      Alert.alert("Phone render started", "AwakePC is loading the app into this phone when the bundle is ready.");
       void loadAll();
     } catch (e) {
       Alert.alert("Could not render on phone", e instanceof Error ? e.message : String(e));

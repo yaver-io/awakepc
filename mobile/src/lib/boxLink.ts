@@ -1,4 +1,4 @@
-// Bluetooth side of the box setup: finds Yaver Boxes and carries the frames.
+// Bluetooth side of the box setup: finds AwakePC Boxes and carries the frames.
 import { BleManager, State, type Device } from "react-native-ble-plx";
 import { PermissionsAndroid, Platform } from "react-native";
 import util from "tweetnacl-util";
@@ -27,17 +27,17 @@ export function findBoxes(onFound: (box: FoundBox) => void, onProblem: (e: BoxEr
   let watching: { remove(): void } | undefined;
   void (async () => {
     if (!(await allowed().catch(() => false))) {
-      onProblem(new BoxError("NO_PERMISSION", "Allow Bluetooth for Yaver in the phone's settings."));
+      onProblem(new BoxError("NO_PERMISSION", "Allow Bluetooth for AwakePC in the phone's settings."));
       return;
     }
     if (stopped) return;
     watching = ble().onStateChange((state) => {
       if (state === State.PoweredOff) onProblem(new BoxError("BLUETOOTH_OFF", "Turn on Bluetooth."));
-      if (state === State.Unauthorized) onProblem(new BoxError("NO_PERMISSION", "Allow Bluetooth for Yaver in the phone's settings."));
+      if (state === State.Unauthorized) onProblem(new BoxError("NO_PERMISSION", "Allow Bluetooth for AwakePC in the phone's settings."));
       if (state !== State.PoweredOn) return;
       void ble().startDeviceScan([SERVICE], null, (error, device) => {
         if (error) onProblem(new BoxError("SCAN", "The phone could not search. Turn Bluetooth off and on."));
-        else if (device) onFound({ id: device.id, name: device.localName || device.name || "Yaver Box", near: (device.rssi ?? -100) > -75 });
+        else if (device) onFound({ id: device.id, name: device.localName || device.name || "AwakePC Box", near: (device.rssi ?? -100) > -75 });
       });
     }, true);
   })();

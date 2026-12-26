@@ -24,7 +24,7 @@ import java.util.regex.Pattern
  *
  * Every sentence below is copied from its Swift/TypeScript twin on purpose. A
  * user who reads one wording on their phone and a different wording on the TV
- * learns that Yaver's diagnosis depends on which screen they picked up. When
+ * learns that AwakePC's diagnosis depends on which screen they picked up. When
  * you change a sentence in tvos/YaverTV/FailureSignals.swift or the TS twins,
  * change it here.
  *
@@ -234,7 +234,7 @@ object FailureSignals {
                 "Pick a model the runner lists. OpenCode ids look like <providerId>/<modelId>."
         RunnerFailureKind.ProviderKey ->
             "The provider API key for that model is missing or was rejected." to
-                "Set the key on that machine. This is separate from Yaver sign-in and from the runner's OAuth."
+                "Set the key on that machine. This is separate from AwakePC sign-in and from the runner's OAuth."
         RunnerFailureKind.Unknown -> null
     }
 
@@ -482,7 +482,7 @@ object FailureSignals {
     fun explainRelayDeny(cause: String?): String? {
         val lower = (cause ?: "").lowercase()
         if (lower.contains("reason=device_mismatch") || lower.contains("does not own this deviceid")) {
-            return "The relay refused this device: it is signed in as a different Yaver account " +
+            return "The relay refused this device: it is signed in as a different AwakePC account " +
                 "than this one (reason=device_mismatch). Retrying can't help — run `yaver auth` " +
                 "on the box to sign it into this account, or switch here to the account the box uses."
         }
@@ -599,7 +599,7 @@ object FailureSignals {
         return when {
             name.contains("UnknownService") ->
                 "This device's network security policy refused the cleartext connection before it left the " +
-                    "device — the box was never contacted. Overlay addresses (Tailscale 100.64/10, Yaver Mesh " +
+                    "device — the box was never contacted. Overlay addresses (Tailscale 100.64/10, AwakePC Mesh " +
                     "100.96/12) are HTTP on the LAN; the app allows cleartext so this usually means the host " +
                     "is not a LAN box."
             name.contains("SSL") ->

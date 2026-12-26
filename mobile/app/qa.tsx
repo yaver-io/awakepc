@@ -1,6 +1,6 @@
 // App-Test Agent — run the in-repo flow corpus on a redroid surface and see the
 // bugs the agent caught (and, in fix mode, fixed). Catch-only or fix; cold boot
-// or a warm Yaver Base Image. Pick a device holding your app's repo, run, watch
+// or a warm AwakePC Base Image. Pick a device holding your app's repo, run, watch
 // the live log, then read the report card.
 import React, { useEffect, useState } from "react";
 import { ActivityIndicator, Pressable, ScrollView, Text, TextInput, View } from "react-native";

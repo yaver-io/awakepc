@@ -11,9 +11,9 @@ module.exports = function withTvSpeech(config) {
   // iOS / tvOS: mic + speech usage descriptions
   config = withInfoPlist(config, (config) => {
     config.modResults.NSMicrophoneUsageDescription =
-      "Yaver uses the microphone so you can speak tasks and instructions to your AI agent on Apple TV.";
+      "AwakePC uses the microphone so you can speak tasks and instructions to your AI agent on Apple TV.";
     config.modResults.NSSpeechRecognitionUsageDescription =
-      "Yaver uses speech recognition to transcribe what you say into tasks for your AI agent.";
+      "AwakePC uses speech recognition to transcribe what you say into tasks for your AI agent.";
     return config;
   });
 

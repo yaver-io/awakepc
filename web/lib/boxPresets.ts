@@ -1,7 +1,7 @@
 // Saved ways to start a tool on the PC ("Keep it running"): the editor's rules.
 // Same rules as the phone screen mobile/app/pc-keep.tsx and
 // mobile/src/lib/boxRecipes.ts, and as the box itself checks them
-// (desktop/agent/box_ai.go). Yaver starts the owner's own tools; it has none.
+// (desktop/agent/box_ai.go). AwakePC starts the owner's own tools; it has none.
 //
 // Pure, no imports besides types: tested by lib/boxPresets.test.ts.
 //

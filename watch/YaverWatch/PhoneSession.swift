@@ -1,5 +1,5 @@
 // PhoneSession.swift — DEFAULT-mode transport: a WCSession delegate wrapper that
-// ships a WatchRequest to the paired iPhone Yaver app and decodes the WatchReply.
+// ships a WatchRequest to the paired iPhone AwakePC app and decodes the WatchReply.
 //
 // This is the PRIMARY topology (docs/yaver-smartwatch-voice-terminal.md §3 A):
 // the watch never talks to the runner directly. It sends the transcript /
@@ -22,7 +22,7 @@ import WatchConnectivity
 final class PhoneSession: NSObject, ObservableObject {
     static let shared = PhoneSession()
 
-    /// True when the iPhone Yaver app is reachable right now for an interactive
+    /// True when the iPhone AwakePC app is reachable right now for an interactive
     /// sendMessage. Drives the UI's "paired" vs "fall back to standalone" choice.
     @Published private(set) var isReachable = false
     @Published private(set) var isActivated = false
@@ -97,7 +97,7 @@ final class PhoneSession: NSObject, ObservableObject {
     /// replying with a normal WatchReply (`working` on accept, `error` on
     /// failure). The box then boots + re-registers over the relay asynchronously;
     /// the watch drives the rest by polling /health. An unreachable phone throws
-    /// (→ `phoneUnreachable`, the "open Yaver" hint).
+    /// (→ `phoneUnreachable`, the "open AwakePC" hint).
     /// ─────────────────────────────────────────────────────────────────────────
     func requestWakeBox(machineId: String?, deviceId: String) async -> WakeDispatch {
         do {
@@ -124,7 +124,7 @@ final class PhoneSession: NSObject, ObservableObject {
         }
         guard session.isReachable else {
             // Caller should fall back to standalone (SessionClient) or surface
-            // "open the Yaver app on your phone".
+            // "open the AwakePC app on your phone".
             throw PhoneSessionError.notReachable
         }
         let envelope = try WatchCodec.envelope(req)
@@ -149,7 +149,7 @@ enum PhoneSessionError: Error, LocalizedError {
     var errorDescription: String? {
         switch self {
         case .notReachable:
-            return "Your phone isn't reachable. Open the Yaver app on your phone, or use the watch without your phone."
+            return "Your phone isn't reachable. Open the AwakePC app on your phone, or use the watch without your phone."
         case .appearanceSyncFailed(let message):
             return message ?? "Couldn't sync appearance through your phone."
         }

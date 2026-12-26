@@ -15,7 +15,7 @@ export function SilentInputModal({ visible, colors: c, onCancel, onConfigure }: 
     <Modal visible={visible} animationType="fade" transparent onRequestClose={onCancel}>
       <View style={styles.backdrop}>
         <View style={[styles.panel, { backgroundColor: c.bgCard, borderColor: c.border }]} accessibilityLabel="Silent Input browser limitation">
-          <Text style={[styles.title, { color: c.textPrimary }]}>Camera capture needs the native Yaver app</Text>
+          <Text style={[styles.title, { color: c.textPrimary }]}>Camera capture needs the native AwakePC app</Text>
           <Text accessibilityRole="alert" style={[styles.body, { color: c.textSecondary }]}>Silent Input cannot use a camera in RN-web or browser automation. Tasks, Dogfood, and every non-camera feature remain available here. Test lip reading on a physical iPhone.</Text>
           <View style={styles.actions}>
             {onConfigure ? (

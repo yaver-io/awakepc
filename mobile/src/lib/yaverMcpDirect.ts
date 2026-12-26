@@ -1,6 +1,6 @@
 // Direct-MCP client — bypasses the on-phone runYaverAgent tool-use
 // loop and POSTs a JSON-RPC tools/call straight at the currently-
-// selected Yaver agent's `/mcp` endpoint. Used by glass-terminal's
+// selected AwakePC agent's `/mcp` endpoint. Used by glass-terminal's
 // vibe-bar chips (⟳ reload, 📦 push, 📊 status, 🩺 doctor) where the
 // action is deterministic, the args are fixed, and an LLM round-trip
 // is wasted latency + budget.

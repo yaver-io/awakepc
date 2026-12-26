@@ -56,7 +56,7 @@ function stunPing(host, port, timeoutMs = 1500) {
 }
 
 // reportWebRTCReadiness prints a one-block summary of WebRTC bootstrap
-// state: ffmpeg (mobile container frame encoding), Yaver agent binary
+// state: ffmpeg (mobile container frame encoding), AwakePC agent binary
 // (Pion server-side), and STUN reachability for ICE. Each line is
 // independently actionable.
 async function reportWebRTCReadiness() {
@@ -78,7 +78,7 @@ async function reportWebRTCReadiness() {
   process.stdout.write('\r');
   console.log(`  ${stunOk ? '✅' : '⚠️ '} STUN ${stunOk ? 'reachable' : 'unreachable — ICE may fail; configure TURN on your relay (relay/deploy/coturn.conf, when added)'} (${stunHost}:${stunPort})`);
 
-  // Note about TURN. Yaver doesn't ship coturn yet (planned in the
+  // Note about TURN. AwakePC doesn't ship coturn yet (planned in the
   // Phase 2 WebRTC plan). When the user has a managed relay running
   // coturn, `yaver relay test` will surface its TURN port.
   console.log('  ℹ️  TURN: configured per-relay. `yaver relay test` to verify your relay\'s TURN port.');
@@ -95,8 +95,8 @@ async function doctor(options = {}) {
   const sdkManifest = loadSDKManifest();
   const analysis = analyzeProject(pkg, sdkManifest);
 
-  console.log('\n📋 Yaver Compatibility Report\n');
-  console.log(`  Yaver SDK:     v${sdkManifest.sdkVersion}`);
+  console.log('\n📋 AwakePC Compatibility Report\n');
+  console.log(`  AwakePC SDK:     v${sdkManifest.sdkVersion}`);
   console.log(`  SDK RN:        ${sdkManifest.reactNative}`);
   console.log(`  SDK Hermes BC: ${sdkManifest.hermes.bytecodeVersion}`);
   console.log(`  Your RN:       ${analysis.reactNativeVersion || 'not found'}`);
@@ -153,7 +153,7 @@ async function doctor(options = {}) {
   }
 
   // All SDK modules
-  console.log('─── All Yaver SDK Modules ──────────────────────\n');
+  console.log('─── All AwakePC SDK Modules ──────────────────────\n');
   for (const [name, version] of Object.entries(sdkManifest.nativeModules)) {
     const inProject = analysis.availableModules.find(m => m.name === name);
     console.log(`  ${name}@${version}${inProject ? ' ← used in your project' : ''}`);

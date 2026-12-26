@@ -250,7 +250,7 @@ export function YaverAgentSettings({ connected }: Props) {
 
   return (
     <View style={[styles.card, { backgroundColor: c.bgCard, borderColor: c.border }]}>
-      <Text style={[styles.title, { color: c.textPrimary }]}>Yaver Agent</Text>
+      <Text style={[styles.title, { color: c.textPrimary }]}>AwakePC Agent</Text>
       <Text style={[styles.subtitle, { color: c.textMuted }]}>
         Tiny LLM that runs inside this app for control-plane tasks only —
         device auth, status checks, primary management. It never handles

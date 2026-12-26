@@ -12,9 +12,9 @@ import javax.crypto.SecretKey
 import javax.crypto.spec.GCMParameterSpec
 
 /**
- * TokenStore — Keystore-backed storage for the TV's Yaver bearer token.
+ * TokenStore — Keystore-backed storage for the TV's AwakePC bearer token.
  *
- * The token is a one-year Yaver session. SharedPreferences is acceptable for
+ * The token is a one-year AwakePC session. SharedPreferences is acceptable for
  * the selected box and UI preferences, but not for a bearer credential, so the
  * token is AES-GCM encrypted with a key that lives in the Android Keystore
  * (hardware-backed where available) and never leaves the device. Mirror of

@@ -11,7 +11,7 @@ $target = $targets |
   Where-Object { $_.type -eq "page" -and $_.url -match "/dashboard" } |
   Select-Object -First 1
 if (-not $target) {
-  throw "No Yaver dashboard DevTools target was found."
+  throw "No AwakePC dashboard DevTools target was found."
 }
 
 $socket = [Net.WebSockets.ClientWebSocket]::new()

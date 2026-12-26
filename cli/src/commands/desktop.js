@@ -23,7 +23,7 @@ const DEFAULT_REPO = "yaver-io/yaver.io";
 const WINDOWS_PUBLISHER_PATTERN = "Simkab";
 
 const DESKTOP_HELP = `
-yaver desktop — optional native Yaver GUI (the console remains available as \`yaver\`)
+yaver desktop — optional native AwakePC GUI (the console remains available as \`yaver\`)
 
 Commands:
   yaver desktop                     Open the installed desktop app
@@ -51,14 +51,14 @@ with YAVER_SKIP_POSTINSTALL_RUNNERS=1.
 function normalizedArch(arch = process.arch) {
   if (arch === "x64" || arch === "amd64") return "x64";
   if (arch === "arm64" || arch === "aarch64") return "arm64";
-  throw new Error(`Yaver Desktop is not published for architecture ${arch}.`);
+  throw new Error(`AwakePC Desktop is not published for architecture ${arch}.`);
 }
 
 function defaultFormat(platform = process.platform) {
   if (platform === "darwin") return "dmg";
   if (platform === "linux") return "appimage";
   if (platform === "win32") return "exe";
-  throw new Error(`Yaver Desktop is not published for platform ${platform}.`);
+  throw new Error(`AwakePC Desktop is not published for platform ${platform}.`);
 }
 
 function assetName(version, platform = process.platform, arch = process.arch, format = defaultFormat(platform)) {
@@ -95,11 +95,16 @@ function checksumFor(text, filename) {
 
 function installedDesktopCandidates(platform = process.platform, env = process.env, home = os.homedir()) {
   if (platform === "darwin") {
-    return [path.join(home, "Applications", "Yaver.app"), "/Applications/Yaver.app"];
+    return [
+      path.join(home, "Applications", "AwakePC.app"), "/Applications/AwakePC.app",
+      // Installed before the new name.
+      path.join(home, "Applications", "Yaver.app"), "/Applications/Yaver.app",
+    ];
   }
   if (platform === "linux") {
     return [
       path.join(home, ".local", "opt", "yaver", "Yaver.AppImage"),
+      "/opt/AwakePC/yaver-desktop",
       "/opt/Yaver/yaver-desktop",
       "/usr/bin/yaver-desktop",
       "/usr/local/bin/yaver-desktop",
@@ -108,6 +113,8 @@ function installedDesktopCandidates(platform = process.platform, env = process.e
   if (platform === "win32") {
     const local = env.LOCALAPPDATA || path.join(home, "AppData", "Local");
     return [
+      path.join(local, "Programs", "AwakePC", "Yaver.exe"),
+      path.join(local, "AwakePC", "Yaver.exe"),
       path.join(local, "Programs", "Yaver", "Yaver.exe"),
       path.join(local, "Yaver", "Yaver.exe"),
     ];
@@ -207,23 +214,24 @@ function verifyMacApp(appPath) {
   runChecked("codesign", ["--verify", "--deep", "--strict", "--verbose=2", appPath], "macOS code-sign verification failed");
   const details = runChecked("codesign", ["-dv", "--verbose=4", appPath], "Could not inspect the macOS signature");
   if (!details.includes("Identifier=io.yaver.gui")) throw new Error("The signed macOS app has an unexpected bundle identifier.");
-  runChecked("spctl", ["--assess", "--type", "exec", "--verbose=2", appPath], "macOS Gatekeeper rejected Yaver");
+  runChecked("spctl", ["--assess", "--type", "exec", "--verbose=2", appPath], "macOS Gatekeeper rejected AwakePC");
   runChecked("xcrun", ["stapler", "validate", appPath], "The macOS notarization ticket is missing or invalid");
 }
 
 function installMac(downloaded) {
   const mount = path.join(downloaded.tempDir, "mount");
   fs.mkdirSync(mount);
-  runChecked("hdiutil", ["attach", "-nobrowse", "-readonly", "-mountpoint", mount, downloaded.artifactPath], "Could not mount the Yaver DMG");
+  runChecked("hdiutil", ["attach", "-nobrowse", "-readonly", "-mountpoint", mount, downloaded.artifactPath], "Could not mount the AwakePC DMG");
   try {
-    const source = path.join(mount, "Yaver.app");
-    if (!fs.existsSync(source)) throw new Error("The verified DMG does not contain Yaver.app.");
+    const bundle = ["AwakePC.app", "Yaver.app"].find((name) => fs.existsSync(path.join(mount, name)));
+    if (!bundle) throw new Error("The verified DMG does not contain AwakePC.app.");
+    const source = path.join(mount, bundle);
     verifyMacApp(source);
     const applications = path.join(os.homedir(), "Applications");
     fs.mkdirSync(applications, { recursive: true });
-    const target = path.join(applications, "Yaver.app");
-    const staging = path.join(applications, `.Yaver.app.install-${process.pid}`);
-    const backup = path.join(applications, `.Yaver.app.backup-${process.pid}`);
+    const target = path.join(applications, bundle);
+    const staging = path.join(applications, `.${bundle}.install-${process.pid}`);
+    const backup = path.join(applications, `.${bundle}.backup-${process.pid}`);
     fs.rmSync(staging, { recursive: true, force: true });
     fs.cpSync(source, staging, { recursive: true, force: false, preserveTimestamps: true });
     verifyMacApp(staging);
@@ -257,9 +265,9 @@ function installLinuxAppImage(downloaded) {
   fs.mkdirSync(applications, { recursive: true });
   const execPath = `"${target.replace(/\\/g, "\\\\").replace(/"/g, '\\"').replace(/%/g, "%%")}"`;
   fs.writeFileSync(path.join(applications, "io.yaver.gui.desktop"), [
-    "[Desktop Entry]", "Name=Yaver", "Comment=AI development workspace and remote node",
+    "[Desktop Entry]", "Name=AwakePC", "Comment=AI development workspace and remote node",
     `Exec=${execPath} %U`, "Terminal=false", "Type=Application", "Categories=Development;Utility;",
-    "StartupWMClass=Yaver", "MimeType=x-scheme-handler/yaver;", "",
+    "StartupWMClass=AwakePC", "MimeType=x-scheme-handler/yaver;", "",
   ].join("\n"));
 
   const binDir = path.join(os.homedir(), ".local", "bin");
@@ -270,7 +278,7 @@ function installLinuxAppImage(downloaded) {
     if (!stat.isSymbolicLink()) throw new Error(`${link} already exists and is not a Yaver-managed symlink.`);
     const priorTarget = path.resolve(path.dirname(link), fs.readlinkSync(link));
     if (!priorTarget.startsWith(root + path.sep) && priorTarget !== target) {
-      throw new Error(`${link} points outside the Yaver install directory; refusing to replace it.`);
+      throw new Error(`${link} points outside the AwakePC install directory; refusing to replace it.`);
     }
     fs.unlinkSync(link);
   } catch (error) {
@@ -292,7 +300,7 @@ function openDesktop(appPath, platform = process.platform) {
   if (platform === "darwin") { command = "open"; args = [appPath]; }
   else { command = appPath; args = []; }
   const child = spawn(command, args, { detached: true, stdio: "ignore", env: process.env });
-  child.once("error", (error) => console.error(`Could not open Yaver Desktop: ${error.message}`));
+  child.once("error", (error) => console.error(`Could not open AwakePC Desktop: ${error.message}`));
   child.unref();
 }
 
@@ -321,12 +329,12 @@ async function desktop(args = []) {
     return;
   }
   if (options.command === "path") {
-    if (!existing) throw new Error("Yaver Desktop is not installed. Run `yaver desktop install`.");
+    if (!existing) throw new Error("AwakePC Desktop is not installed. Run `yaver desktop install`.");
     console.log(existing);
     return;
   }
   if (options.command === "open") {
-    if (!existing) throw new Error("Yaver Desktop is not installed. Run `yaver desktop install` (the console remains available as `yaver`).");
+    if (!existing) throw new Error("AwakePC Desktop is not installed. Run `yaver desktop install` (the console remains available as `yaver`).");
     openDesktop(existing);
     return;
   }
@@ -350,17 +358,17 @@ async function desktop(args = []) {
     else if (process.platform === "win32") {
       verifyWindowsInstaller(downloaded.artifactPath);
       const child = spawn(downloaded.artifactPath, options.noOpen ? ["/S"] : [], { detached: true, stdio: "ignore" });
-      child.once("error", (error) => console.error(`Could not open the verified Yaver installer: ${error.message}`));
+      child.once("error", (error) => console.error(`Could not open the verified AwakePC installer: ${error.message}`));
       child.unref();
       console.log(options.noOpen
         ? "Verified installer started in per-user silent mode."
-        : "Verified installer opened. Complete the per-user installation in the Yaver setup window.");
+        : "Verified installer opened. Complete the per-user installation in the AwakePC setup window.");
       return;
     }
   } finally {
     if (process.platform !== "win32") fs.rmSync(downloaded.tempDir, { recursive: true, force: true });
   }
-  console.log(`Yaver Desktop ${downloaded.release.version} installed at ${installed}`);
+  console.log(`AwakePC Desktop ${downloaded.release.version} installed at ${installed}`);
   if (!options.noOpen) openDesktop(installed);
 }
 

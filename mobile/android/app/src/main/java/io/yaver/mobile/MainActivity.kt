@@ -27,7 +27,7 @@ class MainActivity : ReactActivity() {
   // (or after unload clears the saved file). We translate that into
   // recreate() — RN's host re-asks getJSBundleFile() on rebuild, so
   // the new activity loads the freshly-saved guest bytecode (or
-  // falls back to Yaver's embedded bundle on unload).
+  // falls back to AwakePC's embedded bundle on unload).
   //
   // Strategy A (MVP). iOS invalidates the RCTBridge in place; porting
   // that to Android needs ReactHostImpl.loadBundle() (Kotlin-internal,
@@ -55,7 +55,7 @@ class MainActivity : ReactActivity() {
   }
 
   /** Home-screen long-press entry. This is dynamic so a future account policy
-   * can remove it without shipping a new manifest; Yaver itself always exposes
+   * can remove it without shipping a new manifest; AwakePC itself always exposes
    * Dogfood after the first launch. Third-party SDK shortcuts remain ACL-bound. */
   private fun installDogfoodShortcut() {
     if (Build.VERSION.SDK_INT < Build.VERSION_CODES.N_MR1) return
@@ -64,7 +64,7 @@ class MainActivity : ReactActivity() {
       .addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP)
     val shortcut = ShortcutInfo.Builder(this, DOGFOOD_SHORTCUT_ID)
       .setShortLabel("Dogfood")
-      .setLongLabel("Open Yaver Dogfood")
+      .setLongLabel("Open AwakePC Dogfood")
       .setIcon(Icon.createWithResource(this, R.mipmap.ic_launcher))
       .setIntent(intent)
       .build()

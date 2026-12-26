@@ -2,7 +2,7 @@
  * promptFraming.ts — the client-side half of "the user never sees our prompt
  * header".
  *
- * THE RULE, and where it is actually enforced. Yaver wraps a user's message in
+ * THE RULE, and where it is actually enforced. AwakePC wraps a user's message in
  * a preamble before handing it to a runner (source contract, decision policy,
  * wrapper capabilities, dev-server rules, boundary sentinel). That frame is a
  * TRANSPORT artifact — like a packet header. The agent now keeps it entirely
@@ -51,7 +51,7 @@ export const YAVER_PROMPT_BOUNDARY = "⟦YAVER_PROMPT_BOUNDARY_9F3A⟧";
 export const SYSTEM_CONTEXT_END_MARKERS = [
   YAVER_PROMPT_BOUNDARY,
   "Kill any stale expo/metro processes before retrying.",
-  "or related Yaver preview tools instead of asking them to guess.",
+  "or related AwakePC preview tools instead of asking them to guess.",
   "pick up where you left off.",
 ];
 
@@ -74,18 +74,18 @@ export function sliceAfterFrameBoundary(content: string): string {
 }
 
 /**
- * True when a string still carries visible Yaver framing.
+ * True when a string still carries visible AwakePC framing.
  *
- * Used by the voice/readback paths: speaking "[Yaver wrapper capabilities] You
- * are running inside Yaver, not a generic terminal…" to someone driving is the
+ * Used by the voice/readback paths: speaking "[AwakePC wrapper capabilities] You
+ * are running inside AwakePC, not a generic terminal…" to someone driving is the
  * worst shape of this bug, and a silent skip is better than that.
  */
 export function containsYaverFraming(text: string): boolean {
   if (!text) return false;
   return (
     text.includes(YAVER_PROMPT_BOUNDARY) ||
-    text.includes("[Yaver wrapper capabilities]") ||
-    text.includes("[Yaver — decision policy]") ||
-    text.includes("[Yaver Agent Context]")
+    text.includes("[AwakePC wrapper capabilities]") ||
+    text.includes("[AwakePC — decision policy]") ||
+    text.includes("[AwakePC Agent Context]")
   );
 }

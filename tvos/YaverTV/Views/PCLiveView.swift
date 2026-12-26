@@ -1,4 +1,4 @@
-// PCLiveView.swift — watch and control the PC behind a Yaver Box from the TV.
+// PCLiveView.swift — watch and control the PC behind an AwakePC Box from the TV.
 //
 // The picture is live video straight from the box (POST /kvm/live). Until it
 // runs, and whenever it stops, the screen shows single pictures instead

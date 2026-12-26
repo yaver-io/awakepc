@@ -312,7 +312,7 @@ export default function VaultScreen() {
             onPress={() => {
               setDraftName("OPENAI_API_KEY");
               setDraftCategory("api-key");
-              setDraftNotes("OpenAI API key for Yaver mobile-first scaffolding and speech");
+              setDraftNotes("OpenAI API key for AwakePC mobile-first scaffolding and speech");
               setShowForm(true);
             }}
           >

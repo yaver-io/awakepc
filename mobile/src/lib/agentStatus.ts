@@ -29,7 +29,7 @@ import type { Task, TaskStatus } from "./quic";
  *
  * Six, not four. The Codex Micro ships white/blue/green/red because a macropad
  * is wired to a local app: it is never degraded-but-alive, and it always knows.
- * Yaver is neither. `healing` and `unknown` are the two states our own code
+ * AwakePC is neither. `healing` and `unknown` are the two states our own code
  * forced, and the list stops there on purpose — every extra colour costs the
  * user a lookup, which is the one thing this is meant to eliminate.
  */
@@ -188,7 +188,7 @@ const AUTORUN_STALE_MS = 45 * 60 * 1000;
  * The `unknown` branch is the one that earns its place. A run that goes quiet
  * without recording a final commit has NOT converged — the agent's own contract
  * is that an empty finalCommit means the run did not finish, however quiet it
- * looks, and Yaver is distributed over relay/QUIC/LAN where online != reachable.
+ * looks, and AwakePC is distributed over relay/QUIC/LAN where online != reachable.
  * Showing green there would be a light that lies, which is worse than no light.
  */
 export function agentSignalFromAutorun(session: AutorunSession, nowMs: number, lastSeenMs?: number): AgentSignal {

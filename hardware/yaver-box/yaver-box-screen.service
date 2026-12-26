@@ -1,5 +1,5 @@
 [Unit]
-Description=Yaver Box screen and lock button
+Description=AwakePC Box screen and lock button
 After=NetworkManager.service yaver-box-setup.service
 
 [Service]

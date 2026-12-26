@@ -6,7 +6,7 @@
  *
  * Incident 2026-07-28 (build-482 regression, measured live on the real app as
  * RN-web): /dev/compatibility returned an 8,212-char `guidance` string (~90 ×
- * "<dep> requires native code but is not present in the Yaver app."), the
+ * "<dep> requires native code but is not present in the AwakePC app."), the
  * sheet rendered it in a <Text> with NO numberOfLines above the lanes, and
  * "WebRTC Reload"/"Browser Reload" landed 280–340px below a fold the user
  * could not scroll past (body.scrollHeight === viewport). The 482 fix had

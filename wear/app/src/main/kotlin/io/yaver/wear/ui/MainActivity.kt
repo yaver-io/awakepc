@@ -202,7 +202,7 @@ class MainActivity : ComponentActivity() {
     private fun startDictation() {
         haptics.click()
         WatchState.listening()
-        Dictation.launch(dictationLauncher, prompt = "What should Yaver do?")
+        Dictation.launch(dictationLauncher, prompt = "What should AwakePC do?")
     }
 
     private fun removeStandaloneDevice() {
@@ -222,7 +222,7 @@ class MainActivity : ComponentActivity() {
                 sessionClient = null
                 pcConfig.value = null
                 WatchState.setPhase(WatchState.Phase.Idle)
-                WatchState.setLine("Box removed from Yaver")
+                WatchState.setLine("Box removed from AwakePC")
                 haptics.success()
             } catch (error: Throwable) {
                 WatchState.setPhase(WatchState.Phase.Idle)
@@ -368,7 +368,7 @@ class MainActivity : ComponentActivity() {
      * routes the intent to the paired phone (a wake turn on Data Layer PATH_TURN); the phone
      * runs the real resume. We then drive the wrist progress ladder by polling
      * the box's /health (see [BoxLifecycle]). If no phone is reachable, tell the
-     * user to open Yaver on their phone.
+     * user to open AwakePC on their phone.
      */
     private fun onWake() {
         haptics.click()

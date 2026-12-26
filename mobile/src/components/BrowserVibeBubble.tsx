@@ -129,7 +129,7 @@ export function BrowserVibeBubble({
           <View style={[styles.header, { paddingTop: Math.max(insets.top, 12) }]}>
             <View style={styles.headerCopy}>
               <Text style={styles.title}>Dogfood</Text>
-              <Text style={styles.subtitle} numberOfLines={1}>{projectName || "Yaver"}{deviceName ? ` · ${deviceName}` : ""}</Text>
+              <Text style={styles.subtitle} numberOfLines={1}>{projectName || "AwakePC"}{deviceName ? ` · ${deviceName}` : ""}</Text>
             </View>
             <Pressable accessibilityRole="button" accessibilityLabel="Close Dogfood message composer" onPress={() => setChatOpen(false)} style={styles.closeButton}>
               <Ionicons name="close" size={22} color="#666673" />

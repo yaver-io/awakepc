@@ -19,7 +19,7 @@ let remoteRuntimeRenderInFlight = false;
 
 // The active preview lane. Set by DevPreview (browser) / remote-runtime (webrtc)
 // so a shake routes to the RIGHT place. In the Hermes lane the native container
-// owns the shake; in the browser lane the app lives in a WebView INSIDE Yaver,
+// owns the shake; in the browser lane the app lives in a WebView INSIDE AwakePC,
 // so a shake must be forwarded INTO that WebView to open the guest's own web /
 // Flutter feedback SDK — the container overlay would be the wrong thing.
 type PreviewLane = "browser" | "webrtc" | null;
@@ -168,7 +168,7 @@ export async function rerenderActivePreviewSurface(opts: {
     webrtcTargetLabel: session?.targetLabel || session?.targetId,
     inFlight: remoteRuntimeRenderInFlight,
     // Entering Dogfood mode is the explicit consent to keep
-    // refreshing Yaver after completed UI turns; production remains outside
+    // refreshing AwakePC after completed UI turns; production remains outside
     // this WebView and is always reachable from native chrome.
     autoRenderEnabled: dogfoodBridge || opts.autoRenderEnabled,
   });
@@ -251,18 +251,18 @@ async function maybeLaunchFeedbackFromShake(source: FeedbackLaunchSource, userId
   if (nowMs() < cooldownUntil) return;
   // `native-guest-shake` and `remote-runtime` are unconditional: the user
   // explicitly entered guest-runtime mode (Hermes-pushed bundle inside the
-  // Yaver host, or a remote-runtime session bridging an external app), so
+  // AwakePC host, or a remote-runtime session bridging an external app), so
   // a shake there IS the opt-in signal. Don't gate it on the user's
   // settings.feedback.enabled toggle — that toggle is for the standalone
-  // Yaver app's own draggable mic/icon. If we honored it here, every
+  // AwakePC app's own draggable mic/icon. If we honored it here, every
   // first-time guest-app shake would silently no-op and the user would
   // think the SDK is broken.
   //
-  // For non-guest sources (a shake while standing on Yaver's own surfaces
+  // For non-guest sources (a shake while standing on AwakePC's own surfaces
   // with no guest active) we keep the toggle gate so the floating button
   // stays opt-in.
   // A shake while ANY preview lane is active (browser WebView or webrtc stream)
-  // is the opt-in signal — the user is looking at their app inside Yaver and
+  // is the opt-in signal — the user is looking at their app inside AwakePC and
   // shook to report on it. Don't gate those on the standalone-app toggle, same
   // reasoning as native-guest-shake / remote-runtime.
   const isImplicitOptIn =
@@ -273,9 +273,9 @@ async function maybeLaunchFeedbackFromShake(source: FeedbackLaunchSource, userId
   }
   cooldownUntil = nowMs() + 2500;
 
-  // BROWSER LANE: the app runs in a WebView inside Yaver. Forward the shake INTO
+  // BROWSER LANE: the app runs in a WebView inside AwakePC. Forward the shake INTO
   // the WebView (a guest web app that embeds yaver-feedback-web opens its own
-  // overlay) AND fall through to Yaver's own container overlay below — because a
+  // overlay) AND fall through to AwakePC's own container overlay below — because a
   // flutter-web app can't run the Flutter SDK (dart:io) on web, so the container
   // overlay (which captures the visible WebView) is the reliable, universal
   // path. Either way a shake now opens feedback, matching the Hermes lane.
@@ -344,7 +344,7 @@ export function startFeedbackShakeBridge(userId?: string | null): () => void {
   // Android: subscribe to YaverShakeDetector's native event. The
   // native side does TWO things on shake (see YaverShakeDetectorModule.kt):
   //   - guest bundle loaded → persist a pending-feedback flag, unload
-  //     the guest natively, and recreate into Yaver's own bundle.
+  //     the guest natively, and recreate into AwakePC's own bundle.
   //     The startup/app-active consumePendingFeedbackLaunch() path
   //     above then re-enters maybeLaunchFeedbackFromShake with
   //     source = "native-guest-shake", bypassing the Settings gate
@@ -354,7 +354,7 @@ export function startFeedbackShakeBridge(userId?: string | null): () => void {
   //     source = "shake" so the SETTINGS GATE applies. The user has
   //     to have explicitly enabled feedback + trigger:"shake" in
   //     Settings → Feedback SDK for the overlay to open. Otherwise
-  //     shaking the standalone Yaver app silently no-ops — matching
+  //     shaking the standalone AwakePC app silently no-ops — matching
   //     the user's product intent (feedback overlay is opt-in, not
   //     surprise-on-every-shake).
   let nativeShakeSub: { remove: () => void } | null = null;

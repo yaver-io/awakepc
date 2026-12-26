@@ -16,7 +16,7 @@
 //      private key or the raw claimSecret.
 //
 //   2. CLAIM (end user, device still off) — the buyer scans the QR with
-//      the Yaver app, which calls claimProvisionedDevice with the raw
+//      the AwakePC app, which calls claimProvisionedDevice with the raw
 //      claimSecret. We verify sha256(claimSecret) === stored hash and bind
 //      ownerUserId. First-claim-wins (TOFU); re-flash resets via revoke.
 //      The user OWNS the box at this moment, before it has booted.

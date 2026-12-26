@@ -170,7 +170,7 @@ function KanbanBoard({
   );
 }
 
-// run-app — generic READ-ONLY renderer for a Yaver Serverless app on mobile.
+// run-app — generic READ-ONLY renderer for an AwakePC Serverless app on mobile.
 // Reads the project's app.yaml screens + table
 // schema and renders an interactive list view backed by the live /data API.
 // This is the "USE the app" runtime for serverless-lite projects on mobile
@@ -439,12 +439,12 @@ export default function RunAppScreen() {
           <Text style={[styles.title, { color: c.textPrimary }]}>{project?.name || slugStr}</Text>
           <Text style={[styles.sub, { color: c.textMuted }]}>
             {boardGroups
-              ? "Running on Yaver Serverless · drag cards between columns"
+              ? "Running on AwakePC Serverless · drag cards between columns"
               : reorderOn
-                ? "Running on Yaver Serverless · long-press to reorder"
+                ? "Running on AwakePC Serverless · long-press to reorder"
                 : swipeOn
-                  ? "Running on Yaver Serverless · swipe a card to delete"
-                  : "Running on Yaver Serverless · read-only"}
+                  ? "Running on AwakePC Serverless · swipe a card to delete"
+                  : "Running on AwakePC Serverless · read-only"}
           </Text>
         </View>
       </View>

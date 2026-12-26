@@ -99,7 +99,7 @@ export function buildImportedConversationBrief(raw: string): ImportedConversatio
   const title = detectTitle(body);
   const suggestedName = suggestName(title);
   const prompt = [
-    "Use this imported AI conversation as the original product brief for a Yaver project.",
+    "Use this imported AI conversation as the original product brief for an AwakePC project.",
     "Assume the user may be non-technical, imprecise, or unfamiliar with software architecture words.",
     "Your first job is to understand what they are trying to achieve in plain product terms before deciding the implementation.",
     `Source: ${source.label}${source.url ? ` (${source.url})` : ""}.`,

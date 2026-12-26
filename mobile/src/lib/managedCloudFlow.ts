@@ -1,4 +1,4 @@
-// managedCloudFlow — finish setup for an already-purchased Yaver managed-cloud
+// managedCloudFlow — finish setup for an already-purchased AwakePC managed-cloud
 // box from the mobile app.
 //
 // Store-policy boundary: mobile must not create, display, or open a checkout
@@ -40,7 +40,7 @@ export interface FlowProgress {
 }
 
 export interface ManagedCloudBox {
-  /** Convex device id (also Yaver's deviceId). */
+  /** Convex device id (also AwakePC's deviceId). */
   deviceId: string;
   /** Display label — alias or hostname. */
   label: string;

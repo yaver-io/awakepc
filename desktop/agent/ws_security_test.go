@@ -14,6 +14,8 @@ func TestWSOriginAllowed(t *testing.T) {
 	}{
 		{name: "no origin", host: "127.0.0.1:18080", origin: "", want: true},
 		{name: "same host", host: "agent.local:18080", origin: "http://agent.local:18080", want: true},
+		{name: "trusted awakepc origin", host: "192.168.1.9:18080", origin: "https://awakepc.com", want: true},
+		{name: "look-alike origin", host: "192.168.1.9:18080", origin: "https://awakepc.com.evil.example", want: false},
 		{name: "trusted yaver origin", host: "192.168.1.9:18080", origin: "https://yaver.io", want: true},
 		{name: "trusted localhost origin", host: "192.168.1.9:18080", origin: "http://localhost:3000", want: true},
 		{name: "untrusted origin", host: "192.168.1.9:18080", origin: "https://evil.example", want: false},

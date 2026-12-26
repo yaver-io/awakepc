@@ -2,7 +2,7 @@ import { v } from "convex/values";
 import { internalQuery, internalMutation } from "./_generated/server";
 
 /**
- * Platform-level configuration managed by Yaver (not by customers).
+ * Platform-level configuration managed by AwakePC (not by customers).
  * Stores relay server list and other infrastructure config.
  *
  * Key configs:

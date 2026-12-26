@@ -6,7 +6,7 @@ const source = readFileSync(new URL("./page.tsx", import.meta.url), "utf8");
 
 test("the homepage is about the box and leads to the downloads", () => {
   assert.match(source, /href="\/download"/);
-  assert.match(source, /Yaver Box/);
+  assert.match(source, /AwakePC Box/);
   assert.doesNotMatch(source, /vibe|coding agent|Claude Code|Codex|OpenCode/i);
 });
 

@@ -143,7 +143,7 @@ export function remoteAgentConversationView(
       title: assistantText ? 'The agent replied' : 'The runner finished without a readable reply',
       detail: assistantText
         ? 'Continue in the same runner conversation.'
-        : 'Yaver received terminal output but no safe assistant answer. Open Runner details to inspect it, then retry or send a follow-up.',
+        : 'AwakePC received terminal output but no safe assistant answer. Open Runner details to inspect it, then retry or send a follow-up.',
       activity: semanticActivity || undefined, assistantText,
       nextAction: assistantText ? 'Send a follow-up whenever you are ready.' : 'Do not treat this turn as a successful answer.',
       isCoding: false, canCompose: true, closesTurnStream: true,

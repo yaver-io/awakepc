@@ -20,7 +20,7 @@ import { AppBackButton } from "../src/components/AppBackButton";
 import { quicClient } from "../src/lib/quic";
 
 // deploy-tokens.tsx — first-class onboarding screen for the secrets a
-// user needs in their Yaver vault to export / deploy a mobile sandbox
+// user needs in their AwakePC vault to export / deploy a mobile sandbox
 // project. Pairs with desktop/agent/deploy_tokens.go's catalogue +
 // /deploy/tokens/* endpoints. Reachable from the phone-project detail
 // screen ("Set up deploy tokens") and from the wizard's post-create
@@ -261,9 +261,9 @@ export default function DeployTokensScreen() {
         >
           {!connected ? (
             <View style={[styles.card, { backgroundColor: c.bgCard, borderColor: c.border }]}>
-              <Text style={[styles.title, { color: c.textPrimary }]}>Yaver agent not connected</Text>
+              <Text style={[styles.title, { color: c.textPrimary }]}>AwakePC agent not connected</Text>
               <Text style={[styles.muted, { color: c.textMuted, marginTop: 6 }]}>
-                Connect a Yaver machine first. Deploy tokens live in that machine's local vault — they never sync to Convex or anywhere else.
+                Connect an AwakePC machine first. Deploy tokens live in that machine's local vault — they never sync to Convex or anywhere else.
               </Text>
             </View>
           ) : loading ? (

@@ -1,4 +1,4 @@
-// Settings for the standalone Yaver Android TV app.
+// Settings for the standalone AwakePC Android TV app.
 //
 // This is a SELF-CONTAINED Gradle build that lives OUTSIDE mobile/android on
 // purpose: Android TV is plain Jetpack Compose (no React Native), and an

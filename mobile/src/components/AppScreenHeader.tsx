@@ -48,7 +48,7 @@ export function AppScreenHeader({
       </Text>
       {/* The polite Y. Renders NOTHING in the plain installed app, so this is
           free for the 99% case; it only appears when the user is looking at
-          something Yaver is standing in front of. Placed before `right` so a
+          something AwakePC is standing in front of. Placed before `right` so a
           screen's own actions keep their position. */}
       <View style={styles.rightSlot}>
         <YaverModeBadge />

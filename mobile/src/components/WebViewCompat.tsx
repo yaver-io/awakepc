@@ -6,7 +6,7 @@
  *
  *   React Native WebView does not support this platform.
  *
- * observed 2026-07-25 when Yaver's own app was served as RN-web: every screen
+ * observed 2026-07-25 when AwakePC's own app was served as RN-web: every screen
  * rendered except the preview, which is the one screen the browser lane exists
  * to show.
  *

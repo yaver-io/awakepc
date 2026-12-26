@@ -128,7 +128,7 @@ export const setupTotp = mutation({
     // Store secret (not yet enabled)
     await ctx.db.patch(result.user._id, { totpSecret: secret });
 
-    const otpAuthUrl = `otpauth://totp/Yaver:${encodeURIComponent(result.user.email)}?secret=${secret}&issuer=Yaver&digits=${TOTP_DIGITS}&period=${TOTP_PERIOD}`;
+    const otpAuthUrl = `otpauth://totp/AwakePC:${encodeURIComponent(result.user.email)}?secret=${secret}&issuer=AwakePC&digits=${TOTP_DIGITS}&period=${TOTP_PERIOD}`;
 
     return { secret, otpAuthUrl };
   },

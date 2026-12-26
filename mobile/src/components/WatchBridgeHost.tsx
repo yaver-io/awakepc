@@ -52,7 +52,7 @@ function makeWatchDeps(
   const deps = makeRealCarVoiceDeps({
     config,
     dispatchTask: async (title, prompt) => {
-      if (!deviceId) throw new Error("No Yaver device selected");
+      if (!deviceId) throw new Error("No AwakePC device selected");
       const client = connectionManager.clientFor(deviceId);
       // Convex-first: telefon/web'te seçilen son proje bilekte de geri gelir
       // (defaultRuntimeProjectByDevice); AsyncStorage offline fallback.
@@ -99,7 +99,7 @@ function makeWatchDeps(
       return { id: t.id };
     },
     getTask: async (taskId): Promise<CarVoiceTaskRef> => {
-      if (!deviceId) throw new Error("No Yaver device selected");
+      if (!deviceId) throw new Error("No AwakePC device selected");
       const t = await connectionManager.clientFor(deviceId).getTask(taskId);
       return { id: t.id, status: t.status, resultText: t.resultText, presentation: t.presentation, output: t.output };
     },
@@ -152,7 +152,7 @@ export function WatchBridgeHost() {
         throw new Error(`unsupported watch ops verb ${verb}`);
       },
       appearance: async (theme) => {
-        if (!token) return { ok: false, error: "Sign in to Yaver on your phone first." };
+        if (!token) return { ok: false, error: "Sign in to AwakePC on your phone first." };
         const surface = Platform.OS === "ios" ? "watchos" : "wearos";
         if (theme) {
           await saveUserSettings(token, { appearanceThemeForSurface: { surface, theme } });

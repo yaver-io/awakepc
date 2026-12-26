@@ -1,0 +1,343 @@
+diff --git a/boxwait.go b/boxwait.go
+new file mode 100644
+index 0000000..cf4ebf9
+--- /dev/null
++++ b/boxwait.go
+@@ -0,0 +1,176 @@
++package main
++
++// The close message from this service to a box (docs/BOX_REMOTE_PATH.md 5.3).
++//
++// The box keeps one signed waiting request open: POST /box/self/wait. When the
++// owner stops a share or removes the box, the answer goes out at once, so the
++// box ends that share's sessions and live picture within a second instead of
++// at its next 30-second check. With nothing to say the request ends after
++// boxWaitHold and the box asks again.
++//
++// Events live in memory with a sequence number per box, so a close that lands
++// between two waits is not lost. After a restart of this service the epoch
++// changes; the box is told "reset" and forgets every share answer it had, so
++// it asks again before letting a guest in. The 30-second check stays as the
++// floor: this only makes it faster.
++
++import (
++	"crypto/rand"
++	"encoding/hex"
++	"net/http"
++	"sync"
++	"time"
++)
++
++const (
++	boxWaitHold = 25 * time.Second // under every proxy's idle limit
++	boxWaitKeep = 64               // events kept per box
++)
++
++type boxEvent struct {
++	seq   int64
++	share string // a closed share; "" with box = true
++	box   bool   // the box itself was removed
++}
++
++type boxEvents struct {
++	seq    int64
++	events []boxEvent
++	wake   chan struct{}
++}
++
++type waitBook struct {
++	mu    sync.Mutex
++	epoch string
++	boxes map[string]*boxEvents
++}
++
++func (b *waitBook) lockedInit() {
++	if b.epoch == "" {
++		var raw [8]byte
++		_, _ = rand.Read(raw[:])
++		b.epoch = hex.EncodeToString(raw[:])
++	}
++	if b.boxes == nil {
++		b.boxes = map[string]*boxEvents{}
++	}
++}
++
++func (b *waitBook) lockedFor(boxID string) *boxEvents {
++	b.lockedInit()
++	e := b.boxes[boxID]
++	if e == nil {
++		e = &boxEvents{wake: make(chan struct{})}
++		b.boxes[boxID] = e
++	}
++	return e
++}
++
++// post records one event and wakes every waiting request of that box.
++func (b *waitBook) post(boxID, share string, box bool) {
++	b.mu.Lock()
++	defer b.mu.Unlock()
++	e := b.lockedFor(boxID)
++	e.seq++
++	e.events = append(e.events, boxEvent{seq: e.seq, share: share, box: box})
++	if len(e.events) > boxWaitKeep {
++		e.events = append([]boxEvent(nil), e.events[len(e.events)-boxWaitKeep:]...)
++	}
++	close(e.wake)
++	e.wake = make(chan struct{})
++}
++
++// forget drops what was said to a box id; a waiting box is told "reset".
++func (b *waitBook) forget(boxID string) {
++	b.mu.Lock()
++	defer b.mu.Unlock()
++	b.lockedInit()
++	if e := b.boxes[boxID]; e != nil {
++		close(e.wake)
++		delete(b.boxes, boxID)
++	}
++}
++
++// since gives the events after seq. lost: seq is older than what is kept (or
++// from another epoch), so the box must forget what it knew.
++func (b *waitBook) since(boxID, epoch string, seq int64) (out []boxEvent, cur int64, now string, lost bool, wake <-chan struct{}) {
++	b.mu.Lock()
++	defer b.mu.Unlock()
++	e := b.lockedFor(boxID)
++	now, cur, wake = b.epoch, e.seq, e.wake
++	if epoch != b.epoch || seq > e.seq {
++		return nil, cur, now, true, wake
++	}
++	if seq < e.seq && (len(e.events) == 0 || e.events[0].seq > seq+1) {
++		lost = true
++	}
++	for _, ev := range e.events {
++		if ev.seq > seq {
++			out = append(out, ev)
++		}
++	}
++	return out, cur, now, lost, wake
++}
++
++func (s *server) handleBoxWait(w http.ResponseWriter, r *http.Request) {
++	body, ok := readBody(w, r)
++	if !ok {
++		return
++	}
++	box, ok := s.boxCaller(w, r, body)
++	if !ok {
++		return
++	}
++	var in struct {
++		Epoch string `json:"epoch"`
++		Since int64  `json:"since"`
++	}
++	if !decode(w, body, &in) {
++		return
++	}
++	if in.Since < 0 || len(in.Epoch) > 32 {
++		fail(w, http.StatusBadRequest, "bad_request")
++		return
++	}
++	hold := s.waitHold
++	if hold <= 0 {
++		hold = boxWaitHold
++	}
++	timer := time.NewTimer(hold)
++	defer timer.Stop()
++	for {
++		if box.Closed {
++			writeJSON(w, http.StatusOK, map[string]any{"closed": true})
++			return
++		}
++		events, cur, epoch, lost, wake := s.waits.since(box.BoxID, in.Epoch, in.Since)
++		shares := []string{}
++		closed := false
++		for _, ev := range events {
++			if ev.box {
++				closed = true
++			} else {
++				shares = append(shares, ev.share)
++			}
++		}
++		if closed {
++			writeJSON(w, http.StatusOK, map[string]any{"closed": true})
++			return
++		}
++		if lost || len(shares) > 0 {
++			writeJSON(w, http.StatusOK, map[string]any{
++				"closed": false, "epoch": epoch, "since": cur, "reset": lost, "closedShares": shares,
++			})
++			return
++		}
++		select {
++		case <-wake:
++			continue
++		case <-timer.C:
++			writeJSON(w, http.StatusOK, map[string]any{"closed": false, "epoch": epoch, "since": cur, "reset": false, "closedShares": shares})
++			return
++		case <-r.Context().Done():
++			return
++		}
++	}
++}
+diff --git a/boxwait_test.go b/boxwait_test.go
+new file mode 100644
+index 0000000..9c83d0b
+--- /dev/null
++++ b/boxwait_test.go
+@@ -0,0 +1,107 @@
++package main
++
++import (
++	"net/http"
++	"testing"
++	"time"
++)
++
++func TestBoxWaitTellsTheBoxAtOnce(t *testing.T) {
++	h := newHarness(t)
++	h.srv.waitHold = 400 * time.Millisecond
++	box := h.pair("token-alice", "box-alice-0001")
++	other := h.pair("token-bob", "box-bob-00001")
++	s1 := h.share("token-alice", box.id, "user-carol", 0)
++	s2 := h.share("token-alice", box.id, "user-carol", 0)
++
++	wait := func(b *testBox, epoch string, since float64) map[string]any {
++		t.Helper()
++		return h.want(h.boxDo(b, "POST", "/box/self/wait", map[string]any{"epoch": epoch, "since": since}), http.StatusOK).json(t)
++	}
++
++	// A box that knows nothing is told to forget, at once, and where to start.
++	start := time.Now()
++	first := wait(box, "", 0)
++	if first["reset"] != true || first["epoch"] == "" || time.Since(start) > 200*time.Millisecond {
++		t.Fatalf("first wait: %v after %v", first, time.Since(start))
++	}
++	epoch := first["epoch"].(string)
++	since := first["since"].(float64)
++
++	// Nothing to say: the request is held, then ends empty.
++	start = time.Now()
++	idle := wait(box, epoch, since)
++	if d := time.Since(start); d < 300*time.Millisecond || idle["reset"] != false || len(idle["closedShares"].([]any)) != 0 {
++		t.Fatalf("idle wait: %v after %v", idle, d)
++	}
++
++	// The owner stops a share while the box waits: the box hears it at once.
++	got := make(chan map[string]any, 1)
++	go func() { got <- wait(box, epoch, since) }()
++	time.Sleep(80 * time.Millisecond)
++	start = time.Now()
++	h.want(h.do("DELETE", "/boxes/"+box.id+"/shares/"+s1, "token-alice", nil, nil), http.StatusOK)
++	select {
++	case ans := <-got:
++		shares := ans["closedShares"].([]any)
++		if len(shares) != 1 || shares[0] != s1 || ans["reset"] != false {
++			t.Fatalf("told: %v", ans)
++		}
++		if d := time.Since(start); d > 200*time.Millisecond {
++			t.Fatalf("the box heard it after %v", d)
++		}
++		since = ans["since"].(float64)
++	case <-time.After(2 * time.Second):
++		t.Fatal("the waiting box was never told")
++	}
++
++	// A close between two waits is not lost.
++	h.want(h.do("DELETE", "/boxes/"+box.id+"/shares/"+s2, "token-alice", nil, nil), http.StatusOK)
++	if ans := wait(box, epoch, since); len(ans["closedShares"].([]any)) != 1 || ans["closedShares"].([]any)[0] != s2 {
++		t.Fatalf("missed between waits: %v", ans)
++	}
++
++	// Another owner's box hears nothing of it.
++	ob := wait(other, "", 0)
++	if ans := wait(other, ob["epoch"].(string), ob["since"].(float64)); len(ans["closedShares"].([]any)) != 0 || ans["closed"] != false {
++		t.Fatalf("bob's box was told about alice's share: %v", ans)
++	}
++
++	// Only the box itself may wait: a user's token, an unsigned call, the wrong key.
++	h.want(h.do("POST", "/box/self/wait", "token-alice", map[string]any{"epoch": epoch, "since": since}, nil), http.StatusNotFound)
++	h.want(h.do("POST", "/box/self/wait", "", map[string]any{"epoch": epoch, "since": since}, nil), http.StatusNotFound)
++	impostor := newTestBox(t, box.id)
++	h.want(h.boxDo(impostor, "POST", "/box/self/wait", map[string]any{"epoch": epoch, "since": since}), http.StatusNotFound)
++	h.want(h.boxDo(box, "POST", "/box/self/wait", map[string]any{"epoch": epoch, "since": -1}), http.StatusBadRequest)
++
++	// The owner removes the box while it waits: it hears "closed" at once.
++	go func() { got <- wait(box, epoch, since+1) }()
++	time.Sleep(80 * time.Millisecond)
++	h.want(h.do("DELETE", "/boxes/"+box.id, "token-alice", nil, nil), http.StatusOK)
++	select {
++	case ans := <-got:
++		if ans["closed"] != true {
++			t.Fatalf("removed box told: %v", ans)
++		}
++	case <-time.After(2 * time.Second):
++		t.Fatal("the removed box was never told")
++	}
++
++	// Paired again later: the old "removed" is not said to the new pairing.
++	h.clock.add(pairQuiet + time.Second)
++	again := h.pair("token-alice", "box-alice-0001")
++	if ans := wait(again, epoch, since+1); ans["closed"] != false || ans["reset"] != true {
++		t.Fatalf("re-paired box: %v", ans)
++	}
++}
++
++func TestBoxWaitAfterAServiceRestartSaysReset(t *testing.T) {
++	h := newHarness(t)
++	box := h.pair("token-alice", "box-alice-0001")
++	first := h.want(h.boxDo(box, "POST", "/box/self/wait", map[string]any{"epoch": "", "since": 0}), http.StatusOK).json(t)
++	// What a box of the earlier run would send.
++	ans := h.want(h.boxDo(box, "POST", "/box/self/wait", map[string]any{"epoch": "an-older-epoch", "since": 7}), http.StatusOK).json(t)
++	if ans["reset"] != true || ans["epoch"] != first["epoch"] {
++		t.Fatalf("after restart: %v", ans)
++	}
++}
+diff --git a/server.go b/server.go
+index 719da6c..f5c6319 100644
+--- a/server.go
++++ b/server.go
+@@ -52,6 +52,8 @@ type server struct {
+ 	startedAt  time.Time
+ 	nonces     *nonceCache
+ 	status     statusBook
++	waits      waitBook
++	waitHold   time.Duration // 0: boxWaitHold
+ 	locks      keyedLock
+ }
+ 
+@@ -74,6 +76,7 @@ func (s *server) routes() http.Handler {
+ 	mux.HandleFunc("POST /box/self/tunnel-token/confirm", s.handleBoxTokenConfirm)
+ 	mux.HandleFunc("POST /box/self/share-active", s.handleBoxShareActive)
+ 	mux.HandleFunc("POST /box/self/status", s.handleBoxStatus)
++	mux.HandleFunc("POST /box/self/wait", s.handleBoxWait)
+ 	return mux
+ }
+ 
+@@ -405,6 +408,7 @@ func (s *server) handlePair(w http.ResponseWriter, r *http.Request) {
+ 		s.storeFailed(w, err)
+ 		return
+ 	}
++	s.waits.forget(box.BoxID) // a box id paired again starts with no old "removed"
+ 	writeJSON(w, http.StatusCreated, map[string]any{
+ 		"boxId": box.BoxID, "name": host, "sealedTunnelToken": sealed, "rotationId": rotationID,
+ 	})
+@@ -536,8 +540,8 @@ func (s *server) handleRemoveShare(w http.ResponseWriter, r *http.Request) {
+ 	if !synced {
+ 		status = http.StatusAccepted // removed here; the Worker's list is retried
+ 	}
+-	// NOT YET: the signed "close share" message to the box (5.3 step 3).
+-	// Until the box side exists, the box's own 30 second check ends it.
++	// And the box itself, at once, through its waiting request (boxwait.go).
++	s.waits.post(r.PathValue("boxId"), shareID, false)
+ 	writeJSON(w, status, map[string]any{"removed": true, "closedListSynced": synced})
+ }
+ 
+@@ -580,6 +584,7 @@ func (s *server) handleRemoveBox(w http.ResponseWriter, r *http.Request) {
+ 		return
+ 	}
+ 	s.status.drop(box.BoxID)
++	s.waits.post(box.BoxID, "", true)
+ 	synced, deleted := s.cleanupBox(r.Context(), box)
+ 	status := http.StatusOK
+ 	if !synced || !deleted {

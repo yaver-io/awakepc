@@ -1,8 +1,8 @@
-# Yaver Wear OS — thin native Compose app
+# AwakePC Wear OS — thin native Compose app
 
 > Status: **scaffold** (2026-06-17). Design: `docs/yaver-smartwatch-voice-terminal.md`
 > (§3 transport, §4 interaction, §6 platform). This is the Android-watch
-> counterpart of "Yaver on the wrist" — a voice-first I/O membrane. The
+> counterpart of "AwakePC on the wrist" — a voice-first I/O membrane. The
 > directory is **source-only**: it is **not** wired into any build pipeline or CI
 > yet (mirrors `tvos/` and the unregistered `mobile/plugins/withAndroidTV.js`).
 > It *does* compile locally, though — see "Creating / Building" below for the
@@ -29,7 +29,7 @@ watch adds no new backend.
 
 | Mode | Path | When |
 |---|---|---|
-| **A — phone-paired (DEFAULT)** | Wear Data Layer `MessageClient` → paired Android Yaver app → runner | Normal case. Watch holds no token; phone is brain-of-record. |
+| **A — phone-paired (DEFAULT)** | Wear Data Layer `MessageClient` → paired Android AwakePC app → runner | Normal case. Watch holds no token; phone is brain-of-record. |
 | B — standalone direct/relay (secondary) | Direct box URL first, then relay proxy `/d/<deviceId>/runner/session/turn`, `Authorization: Bearer <session-token>` | Phone absent; explicit "use without phone" opt-in. |
 
 Standalone auth is the **RFC 8628 device-code flow** against Convex
@@ -104,7 +104,7 @@ JAVA_HOME=$(/usr/libexec/java_home -v 17) ../mobile/android/gradlew -p . :app:as
 adb install app/build/outputs/apk/debug/app-debug.apk
 ```
 
-Pairing for mode A: install the Yaver phone app, install this watch app, ensure
+Pairing for mode A: install the AwakePC phone app, install this watch app, ensure
 both are signed into the same account. The phone app must advertise the
 `yaver_phone` Data Layer capability (`PhoneBridge.resolvePhoneNode()` looks for
 it) and listen on `/yaver/watch/turn`. Versions in the `build.gradle.kts` files

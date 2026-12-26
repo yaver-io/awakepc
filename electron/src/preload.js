@@ -1,7 +1,7 @@
 "use strict";
 
 /**
- * Yaver GUI — preload bridge (sandboxed).
+ * AwakePC GUI — preload bridge (sandboxed).
  *
  * Exposes a minimal, frozen API on window.yaver and runs a DOM observer that
  * detects task-completion states in the dashboard and asks the main process
@@ -166,7 +166,7 @@ if (trustedRenderer) contextBridge.exposeInMainWorld("yaver", Object.freeze({
     return ipcRenderer.invoke("yaver:open-diagnostic-logs");
   },
   /**
-   * Ask the main process to uninstall Yaver from this computer. The renderer
+   * Ask the main process to uninstall AwakePC from this computer. The renderer
    * never supplies a path; the plan is derived from the running process and
    * the user confirms in a native dialog. Store/package-manager builds return
    * { requiresUserAction: true, detail } instead of pretending to act.

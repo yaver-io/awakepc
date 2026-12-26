@@ -194,7 +194,7 @@ export default function TVCodingScreen() {
     if (!deviceId || !prompt.trim()) return;
     const client = connectionManager.clientFor(deviceId);
     const projectName = selectedProject?.name || (selectedProjectPath ? projectNameFromPath(selectedProjectPath) : "");
-    // Yaver goal-mode: `/goal <objective>` arms a persistent goal on the
+    // AwakePC goal-mode: `/goal <objective>` arms a persistent goal on the
     // opencode runner via the structured `goal` field (see goalSlashCommand).
     const goalIntent = goalFromSlashCommand(prompt, selectedRunner);
     const goalText = goalIntent?.goal ?? "";

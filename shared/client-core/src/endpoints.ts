@@ -1,5 +1,5 @@
 /**
- * Endpoint paths for every service the Yaver clients talk to.
+ * Endpoint paths for every service the AwakePC clients talk to.
  *
  * Kept here so a typo in one consumer doesn't cause a subtle 404 that
  * only shows up in one client. Any new agent endpoint added to

@@ -52,7 +52,7 @@ struct VisionSignInView: View {
         ScrollView {
             VStack(alignment: .leading, spacing: 24) {
                 VStack(alignment: .leading, spacing: 8) {
-                    Text("Sign in to Yaver")
+                    Text("Sign in to AwakePC")
                         .font(.extraLargeTitle2)
                     Text("You can do this without taking the headset off.")
                         .font(.title3)
@@ -101,7 +101,7 @@ struct VisionSignInView: View {
                 HStack {
                     Label("Server", systemImage: "server.rack")
                     Spacer()
-                    Text(Backend.privateVPSURL?.absoluteString ?? "Yaver hosted")
+                    Text(Backend.privateVPSURL?.absoluteString ?? "AwakePC hosted")
                         .foregroundStyle(.secondary).lineLimit(1)
                     Image(systemName: showServerSetup ? "chevron.up" : "chevron.down")
                 }
@@ -109,7 +109,7 @@ struct VisionSignInView: View {
             .buttonStyle(.plain)
 
             if showServerSetup {
-                Text("Choose this before Apple, OAuth, passkey, or email sign-in. The URL stays in local UserDefaults; passwords and session tokens are not stored with it or sent through Yaver's Cloudflare worker.")
+                Text("Choose this before Apple, OAuth, passkey, or email sign-in. The URL stays in local UserDefaults; passwords and session tokens are not stored with it or sent through AwakePC's Cloudflare worker.")
                     .font(.callout).foregroundStyle(.secondary)
                 TextField("https://vps.example.com", text: $privateVPSDraft)
                     .textContentType(.URL)
@@ -117,7 +117,7 @@ struct VisionSignInView: View {
                     Button("Use this VPS") { Task { await selectPrivateVPS() } }
                         .disabled(privateVPSDraft.isEmpty)
                     if Backend.privateVPSURL != nil {
-                        Button("Use Yaver hosted", role: .destructive) {
+                        Button("Use AwakePC hosted", role: .destructive) {
                             Backend.setPrivateVPSURL(nil)
                             privateVPSDraft = ""
                             pollTask?.cancel()
@@ -185,12 +185,12 @@ struct VisionSignInView: View {
             Label("Or use another account", systemImage: "person.badge.key.fill")
                 .font(.title3.bold())
 
-            Text("The same providers as the phone, signed in right here. Use one of these if your Yaver account doesn't use Apple — or if it has two-factor turned on.")
+            Text("The same providers as the phone, signed in right here. Use one of these if your AwakePC account doesn't use Apple — or if it has two-factor turned on.")
                 .foregroundStyle(.secondary)
                 .fixedSize(horizontal: false, vertical: true)
 
             // Real provider buttons, running the SAME OAuth endpoints the phone
-            // uses — so every provider Yaver supports, and the account-linking
+            // uses — so every provider AwakePC supports, and the account-linking
             // behind them, works here with no backend change. A headset has a
             // browser; it does not need to borrow a phone to run a consent screen.
             ForEach(OAuthProvider.allCases) { provider in
@@ -241,7 +241,7 @@ struct VisionSignInView: View {
             Label("Or approve from your phone", systemImage: "iphone")
                 .font(.title3.bold())
 
-            Text("Open Yaver on your phone (you can see it through passthrough), go to Approve Device, and enter this code.")
+            Text("Open AwakePC on your phone (you can see it through passthrough), go to Approve Device, and enter this code.")
                 .foregroundStyle(.secondary)
                 .fixedSize(horizontal: false, vertical: true)
 

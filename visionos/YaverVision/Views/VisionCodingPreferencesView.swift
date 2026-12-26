@@ -78,7 +78,7 @@ struct VisionCodingPreferencesView: View {
                     HStack {
                         Button("Use this VPS") { savePrivateVPS() }.disabled(privateVPSDraft.isEmpty)
                         if Backend.privateVPSURL != nil {
-                            Button("Use Yaver hosted", role: .destructive) {
+                            Button("Use AwakePC hosted", role: .destructive) {
                                 store.signOutForServerSwitch()
                                 Backend.setPrivateVPSURL(nil)
                                 privateVPSDraft = ""

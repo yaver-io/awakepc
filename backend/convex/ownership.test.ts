@@ -114,7 +114,7 @@ test("a provider server id is written only on the caller's own, self-brought, em
   assert.equal(mayCompleteOwnMachine(mine, A), true);
   assert.equal(mayCompleteOwnMachine(mine, B), false);
   assert.equal(mayCompleteOwnMachine(null, A), false);
-  assert.equal(mayCompleteOwnMachine({ ...mine, origin: "managed" }, A), false, "a managed row is deleted with Yaver's own provider key");
+  assert.equal(mayCompleteOwnMachine({ ...mine, origin: "managed" }, A), false, "a managed row is deleted with AwakePC's own provider key");
   assert.equal(mayCompleteOwnMachine({ ...mine, origin: undefined }, A), false);
   assert.equal(mayCompleteOwnMachine({ ...mine, hetznerServerId: "12345" }, A), false, "never re-point a row that already names a server");
 });
@@ -197,7 +197,7 @@ test("a removed box comes back only through a sign-in made after the removal", (
 
 test("pause never deletes a server of a machine the user brought", () => {
   assert.equal(isYaverManagedMachine({ origin: "managed" }), true);
-  assert.equal(isYaverManagedMachine({}), true, "old rows have no origin and are Yaver's");
+  assert.equal(isYaverManagedMachine({}), true, "old rows have no origin and are AwakePC's");
   assert.equal(isYaverManagedMachine({ origin: "self-hosted" }), false);
   assert.equal(isYaverManagedMachine(null), false);
 });

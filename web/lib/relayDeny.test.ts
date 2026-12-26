@@ -25,7 +25,7 @@ test("device_mismatch: named, terminal, remedy carries `yaver auth`", () => {
 
   const msg = explainRelayDeny("relay password owner does not own this deviceId (reason=device_mismatch)");
   assert.ok(msg, "device_mismatch must be explained");
-  assert.match(msg!, /different Yaver account/);
+  assert.match(msg!, /different AwakePC account/);
   assert.match(msg!, /yaver auth/);
   assert.match(msg!, /can't help/i);
 });

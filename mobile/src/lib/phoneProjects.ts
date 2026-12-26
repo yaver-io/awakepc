@@ -438,7 +438,7 @@ function localTemplateSeed(name?: string): PhoneSeed | undefined {
       return {
         todos: [
           { id: "t1", title: "Buy milk", done: false, owner_id: "alice" },
-          { id: "t2", title: "Learn Yaver", done: true, owner_id: "alice" },
+          { id: "t2", title: "Learn AwakePC", done: true, owner_id: "alice" },
           { id: "t3", title: "Ship mini-backend", done: false, owner_id: "bob" },
         ],
       };
@@ -687,7 +687,7 @@ export async function generatePhoneProjectDraftFromPrompt(args: {
   name: string;
   prompt: string;
   template?: string;
-  // Managed inference: route generation through the Yaver gateway (keyless GLM
+  // Managed inference: route generation through the AwakePC gateway (keyless GLM
   // via the owner's key). baseUrl is a runtime-config value (never hardcoded
   // — infra hostnames stay out of the repo), apiKey is the user's scoped ygw_
   // token, model overrides the default. Gateway is OpenAI-compatible.
@@ -866,7 +866,7 @@ export async function getPhoneProjectAccess(sourceSlug: string): Promise<PhonePr
 export async function bindPhoneProjectToCurrentAgent(
   sourceSlug: string,
   slug = sourceSlug,
-  label = "Current Yaver Agent",
+  label = "Current AwakePC Agent",
 ): Promise<void> {
   const url = baseUrl();
   if (!url) throw new Error("no agent connected");
@@ -970,7 +970,7 @@ export async function createLocalPhoneProject(spec: PhoneCreateSpec): Promise<Ph
 /** Create a new phone-backend project on a *different* agent than the one
  *  we're currently connected to. Used by the "Create project" flow in
  *  mobile/app/phone-projects.tsx when the user picks [Your Dev Machine] or
- *  [Yaver Cloud] as the start-point (roadmap §Wedge Demo). Goes through the
+ *  [AwakePC Cloud] as the start-point (roadmap §Wedge Demo). Goes through the
  *  same auth headers as the local agent, with an optional override token for
  *  managed-cloud or custom targets that need a different bearer.
  *
@@ -1777,12 +1777,12 @@ export async function deployPhoneProjectRuntime(req: PhoneRuntimeDeployRequest):
   return out;
 }
 
-// ---- Push (export-and-receive) to a dev machine or Yaver cloud ----
+// ---- Push (export-and-receive) to a dev machine or AwakePC cloud ----
 
 export type PhonePushTarget =
   | { kind: "dev-hw"; deviceId: string; relayHttpUrl: string }
   // Optional auth override for legacy/shared-tenant cloud paths. Dedicated
-  // managed machines should usually accept the caller's normal Yaver session.
+  // managed machines should usually accept the caller's normal AwakePC session.
   | { kind: "yaver-cloud"; cloudBaseUrl?: string; cloudAuthToken?: string }
   | { kind: "custom"; baseUrl: string; authToken?: string };
 
@@ -1828,7 +1828,7 @@ function resolveTargetBase(target: PhonePushTarget): string {
  *
  * - `dev-hw` — another of the user's machines running `yaver serve`. Goes
  *   through the same relay we're already talking to.
- * - `yaver-cloud` — Yaver's managed cloud tenant. Same endpoint, different
+ * - `yaver-cloud` — AwakePC's managed cloud tenant. Same endpoint, different
  *   base URL. Paid tier.
  */
 export async function pushPhoneProject(
@@ -1921,7 +1921,7 @@ export async function pushPhoneProject(
   }
   const json = (await receiveRes.json()) as PhonePushResult;
   if (!json.appUrl?.startsWith("/apps/")) {
-    throw new Error("The target accepted the project but did not prove a runnable Home Screen app. Update Yaver on that target, then retry.");
+    throw new Error("The target accepted the project but did not prove a runnable Home Screen app. Update AwakePC on that target, then retry.");
   }
   return json;
 }

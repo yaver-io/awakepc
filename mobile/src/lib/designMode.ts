@@ -68,7 +68,7 @@ export const DESIGN_PROVIDERS: DesignProviderSpec[] = [
     label: "Canva",
     placeholder: "https://www.canva.com/design/...",
     helper:
-      "Use a Canva share link or export a screen as an image. Yaver will treat it as a structured reference and carry provider hints into the implementation brief.",
+      "Use a Canva share link or export a screen as an image. AwakePC will treat it as a structured reference and carry provider hints into the implementation brief.",
   },
   {
     id: "framer",

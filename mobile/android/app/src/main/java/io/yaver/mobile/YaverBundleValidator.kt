@@ -30,7 +30,7 @@ data class BundleMetadata(
     val runtimeFamilyId: String?,
     val runtimeFamilyLabel: String?,
     val runtimeFamilyExactMatch: Boolean,
-    /** Names of host-native modules a guest expects but Yaver was
+    /** Names of host-native modules a guest expects but AwakePC was
      *  not compiled with — agent populates this when the project's
      *  package.json references a module not in the host SDK manifest. */
     val incompatibleNativeModules: List<String>,
@@ -100,13 +100,13 @@ object YaverBundleValidator {
       if (v != 1) {
         return BundleValidationError(
             "METADATA_VERSION_UNSUPPORTED",
-            "Bundle metadata version $v is not supported by this Yaver build.")
+            "Bundle metadata version $v is not supported by this AwakePC build.")
       }
     }
     if (metadata.size < 1024 || metadata.size > 100L * 1024 * 1024) {
       return BundleValidationError(
           "BUNDLE_SIZE_INVALID",
-          "Bundle size ${metadata.size} bytes is outside Yaver's expected range.")
+          "Bundle size ${metadata.size} bytes is outside AwakePC's expected range.")
     }
     if (metadata.format.isNotEmpty() && metadata.format.lowercase() != "hbc") {
       return BundleValidationError(
@@ -121,10 +121,10 @@ object YaverBundleValidator {
     if (expectedBC > 0 && metadata.hermesBCVersion > 0 && metadata.hermesBCVersion != expectedBC) {
       return BundleValidationError(
           "BC_VERSION_MISMATCH",
-          "Hermes BC${metadata.hermesBCVersion} does not match Yaver BC$expectedBC.")
+          "Hermes BC${metadata.hermesBCVersion} does not match AwakePC BC$expectedBC.")
     }
     // Host SDK mismatch — agent's runtime-families manifest disagrees
-    // with the SDK manifest baked into this Yaver build. iOS rejects
+    // with the SDK manifest baked into this AwakePC build. iOS rejects
     // ("SDK_MANIFEST_MISMATCH") because a guest built against a
     // different host SDK loads against a different native module
     // surface. Android did the same gap silently — now matches iOS.
@@ -136,19 +136,19 @@ object YaverBundleValidator {
           "Agent host SDK $hostSdk does not match phone SDK $localSdk.")
     }
     // RN version outside the host's supported range — e.g. project
-    // built against RN 0.79 trying to mount in a Yaver compiled for
+    // built against RN 0.79 trying to mount in an AwakePC compiled for
     // RN 0.81.x.
     val rnVersion = metadata.reactNativeVersion?.trim().orEmpty()
     val rnRange = metadata.supportedRNRange?.trim().orEmpty()
     if (rnVersion.isNotEmpty() && rnRange.isNotEmpty() && !rnVersionInRange(rnVersion, rnRange)) {
       return BundleValidationError(
           "RN_VERSION_UNSUPPORTED",
-          "Project React Native $rnVersion is outside Yaver's supported range $rnRange.")
+          "Project React Native $rnVersion is outside AwakePC's supported range $rnRange.")
     }
     if (metadata.incompatibleNativeModules.isNotEmpty()) {
       return BundleValidationError(
           "NATIVE_MODULE_INCOMPATIBLE",
-          "Blocked because this project needs native modules Yaver does not include: " +
+          "Blocked because this project needs native modules AwakePC does not include: " +
               metadata.incompatibleNativeModules.joinToString(", ") + ".")
     }
     metadata.nativeModuleVersionMismatchSummary?.let {
@@ -225,7 +225,7 @@ object YaverBundleValidator {
     if (expectedBC > 0 && bcVersion != expectedBC) {
       return BundleValidationError(
           "BC_VERSION_MISMATCH",
-          "Bundle BC$bcVersion does not match Yaver BC$expectedBC.")
+          "Bundle BC$bcVersion does not match AwakePC BC$expectedBC.")
     }
     return null
   }

@@ -1,4 +1,4 @@
-// RuntimeDashboardView.swift — Apple TV control room for the Yaver remote
+// RuntimeDashboardView.swift — Apple TV control room for the AwakePC remote
 // runtime. It shows the same machine/runner/voice/dev-server surfaces used by
 // CLI, MCP, phone, and web without trying to turn tvOS into a code editor.
 
@@ -253,7 +253,7 @@ struct RuntimeDashboardView: View {
         VStack(alignment: .leading, spacing: 8) {
             Text("Runtime Control")
                 .font(.system(size: 52, weight: .heavy))
-            Text("Develop mobile, watch, car, and TV from a remote Yaver machine while Apple TV stays on the wall.")
+            Text("Develop mobile, watch, car, and TV from a remote AwakePC machine while Apple TV stays on the wall.")
                 .font(.system(size: 22))
                 .foregroundStyle(.secondary)
         }

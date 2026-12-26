@@ -11,7 +11,7 @@ type TaskFailureFixLike = {
 /**
  * Convert the agent's structured task-failure fix into a mobile action.
  *
- * OpenCode is provider-key-only in Yaver. New agents emit
+ * OpenCode is provider-key-only in AwakePC. New agents emit
  * `runner_provider_config`; older agents may still emit the historical,
  * incorrect `runner_browser_auth`. Treat both as OpenCode settings so a stale
  * remote box can never make mobile start Claude/Codex OAuth for DeepSeek.

@@ -33,7 +33,7 @@ enum YaverGuestCrashReporter {
     let report = YaverGuestCrashReport(
       timestamp: isoNow(),
       phase: marker.phase,
-      message: "The guest app terminated unexpectedly while Yaver was in phase '\(marker.phase)'.",
+      message: "The guest app terminated unexpectedly while AwakePC was in phase '\(marker.phase)'.",
       moduleName: marker.moduleName,
       sourceURL: marker.sourceURL,
       bundlePath: marker.bundlePath,

@@ -85,7 +85,7 @@ export async function receiveLocalHetznerFromConnectedEndpoint(
     const offered = await client.callOps("credential_handoff_offer", request as unknown as Record<string, unknown>);
     if (!offered.ok || !offered.initial) {
       if (offered.code === "unknown_verb") {
-        throw new Error("The selected device's Yaver agent is too old for secure Hetzner retrieval. Update Yaver on that device and try again.");
+        throw new Error("The selected device's AwakePC agent is too old for secure Hetzner retrieval. Update AwakePC on that device and try again.");
       }
       throw new Error(offered.error || "The selected endpoint could not provide a Hetzner token.");
     }

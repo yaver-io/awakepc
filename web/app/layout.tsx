@@ -19,7 +19,7 @@ const fraunces = Fraunces({
 });
 
 export const metadata: Metadata = {
-  title: "Yaver \u2014 Your PC stays up",
+  title: "AwakePC \u2014 Your PC stays up",
   description:
     "See your PC\u2019s screen on your phone and use its keyboard and mouse, even in the BIOS or when it will not start.",
   keywords: ["KVM over phone", "control PC from phone", "BIOS from phone", "headless PC", "open source KVM", "boot menu remote"],
@@ -32,27 +32,27 @@ export const metadata: Metadata = {
     apple: [{ url: "/apple-touch-icon.png", sizes: "180x180" }],
   },
   openGraph: {
-    title: "Yaver \u2014 Your PC stays up",
+    title: "AwakePC \u2014 Your PC stays up",
     description:
       "See your PC\u2019s screen on your phone and use its keyboard and mouse, even in the BIOS or when it will not start.",
-    url: "https://yaver.io",
-    siteName: "Yaver",
+    url: "https://awakepc.com",
+    siteName: "AwakePC",
     type: "website",
     images: [{ url: "/og-image.png", width: 1200, height: 630 }],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Yaver \u2014 Your PC stays up",
+    title: "AwakePC \u2014 Your PC stays up",
     description:
       "See your PC\u2019s screen on your phone and use its keyboard and mouse, even in the BIOS or when it will not start.",
     images: ["/og-image.png"],
   },
-  metadataBase: new URL("https://yaver.io"),
+  metadataBase: new URL("https://awakepc.com"),
   manifest: "/manifest.webmanifest",
   alternates: {
-    canonical: "https://yaver.io",
+    canonical: "https://awakepc.com",
     types: {
-      "text/plain": [{ url: "/llms.txt", title: "About Yaver" }],
+      "text/plain": [{ url: "/llms.txt", title: "About AwakePC" }],
     },
   },
 };
@@ -67,15 +67,11 @@ export default function RootLayout({
       <head>
         {/*
           Apply the saved theme before React hydrates so the page doesn't
-          flash the default palette first. Light gray everywhere; a saved
-          "dark" counts only in the dashboard. Mirrors ThemeProvider's localStorage contract.
+          flash the default palette first. Light gray everywhere.
         */}
         <script
           dangerouslySetInnerHTML={{
             __html: `
-              try {
-                if (location.pathname.startsWith('/dashboard') && localStorage.getItem('yaver_theme') === 'dark') document.documentElement.classList.add('dark');
-              } catch (e) {}
               try {
                 if (new URLSearchParams(window.location.search).get('embed') === 'mobile') {
                   document.documentElement.classList.add('yaver-mobile-embed');
@@ -104,18 +100,18 @@ export default function RootLayout({
             __html: JSON.stringify({
               "@context": "https://schema.org",
               "@type": "SoftwareApplication",
-              name: "Yaver",
+              name: "AwakePC",
               applicationCategory: "UtilitiesApplication",
               operatingSystem: "iOS, Android",
               description:
                 "See your PC\u2019s screen on your phone and use its keyboard and mouse, even in the BIOS or when it will not start.",
-              url: "https://yaver.io",
-              downloadUrl: "https://yaver.io/download",
+              url: "https://awakepc.com",
+              downloadUrl: "https://awakepc.com/download",
               offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
               author: {
                 "@type": "Organization",
-                name: "Yaver",
-                url: "https://yaver.io",
+                name: "AwakePC",
+                url: "https://awakepc.com",
               },
             }),
           }}

@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// Native Yaver Code for Apple surfaces when no runner box is selected.
+/// Native AwakePC Code for Apple surfaces when no runner box is selected.
 ///
 /// This is intentionally a chat/audit surface. It never presents a fake
 /// terminal and never claims to edit Git or run a build without a runner.
@@ -43,7 +43,7 @@ struct BoxlessCodeView: View {
                 text: $prompt,
                 editingRequestID: editingRequest,
                 onSubmit: { send(mode: "deep-audit") },
-                placeholder: "Ask Yaver Code for a deep audit or explanation…",
+                placeholder: "Ask AwakePC Code for a deep audit or explanation…",
                 font: .systemFont(ofSize: 20),
                 accessibilityIdentifier: "boxless.prompt"
             )
@@ -61,7 +61,7 @@ struct BoxlessCodeView: View {
                 if let error { Text(error).foregroundStyle(.orange).lineLimit(2) }
             }
             ScrollView {
-                Text(answer.isEmpty ? "Your Yaver Code answer will appear here." : answer)
+                Text(answer.isEmpty ? "Your AwakePC Code answer will appear here." : answer)
                     .font(.system(size: 18))
                     .frame(maxWidth: .infinity, alignment: .leading)
             }
@@ -86,7 +86,7 @@ struct BoxlessCodeView: View {
         let text = prompt.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !text.isEmpty, !busy else { return }
         guard store.remotelessAllowed else {
-            error = "Remoteless is temporarily available only to the Yaver owner account."
+            error = "Remoteless is temporarily available only to the AwakePC owner account."
             return
         }
         busy = true; error = nil; answer = ""

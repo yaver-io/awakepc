@@ -482,7 +482,7 @@ export default function RemoteRuntimeScreen() {
               <View style={[styles.connectIconWrap, { width: isCompact ? 62 : 72, height: isCompact ? 62 : 72, borderRadius: isCompact ? 31 : 36, marginBottom: isCompact ? 14 : 18 }]}>
                 <Text style={[styles.connectIcon, { fontSize: isCompact ? 28 : 32 }]}>◌</Text>
               </View>
-              <Text style={[styles.connectTitle, { fontSize: isCompact ? 22 : 28, marginBottom: isCompact ? 6 : 8 }]}>Connecting to Yaver</Text>
+              <Text style={[styles.connectTitle, { fontSize: isCompact ? 22 : 28, marginBottom: isCompact ? 6 : 8 }]}>Connecting to AwakePC</Text>
               <Text style={[styles.connectTarget, { fontSize: isCompact ? 18 : 22, marginBottom: isCompact ? 10 : 12 }]} numberOfLines={2}>{connectingTargetLabel}</Text>
               <Text style={[styles.connectPhase, { fontSize: isCompact ? 17 : 20, lineHeight: isCompact ? 22 : 26 }]}>{connectionPhase}</Text>
               <Text style={[styles.connectElapsed, { fontSize: isCompact ? 13 : 15, marginTop: isCompact ? 6 : 8, marginBottom: isCompact ? 14 : 18 }]}>

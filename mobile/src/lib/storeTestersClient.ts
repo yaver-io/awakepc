@@ -1,5 +1,5 @@
 import { urlHost } from "./urlHost";
-// storeTestersClient — drives Yaver's app-store TESTER + BUILD management over
+// storeTestersClient — drives AwakePC's app-store TESTER + BUILD management over
 // the YAVER MESH (LAN-first, relay fallback, your bearer, machine:"local").
 // Backed by the store_* MCP ops verbs (desktop/agent/ops_store.go →
 // appstoreconnect.go / playpublish_api.go). apple = TestFlight beta testers/

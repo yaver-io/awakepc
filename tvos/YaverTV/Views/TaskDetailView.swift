@@ -268,7 +268,7 @@ struct TaskDetailView: View {
                     .buttonStyle(.borderedProminent)
             }
             if pendingQuestion?.isSecret == true {
-                Text("This answer may contain a credential. Answer it from Yaver Tasks on your phone or desktop.")
+                Text("This answer may contain a credential. Answer it from AwakePC Tasks on your phone or desktop.")
                     .font(.system(size: 15))
                     .foregroundStyle(.secondary)
             } else {
@@ -379,7 +379,7 @@ struct TaskDetailView: View {
             }
             if mode == .model, let catalog = runnerControlCatalog {
                 if catalog.isAdopted == true {
-                    Text("This is an adopted terminal. Change its model in the live Details view so Yaver never guesses at terminal menu positions.")
+                    Text("This is an adopted terminal. Change its model in the live Details view so AwakePC never guesses at terminal menu positions.")
                         .foregroundStyle(.orange)
                 }
                 ForEach(catalog.models) { model in
@@ -410,7 +410,7 @@ struct TaskDetailView: View {
                 }
             }
             if mode == .exit {
-                Text("Stops this task's real runner seat. Yaver verifies it is gone before reporting success.")
+                Text("Stops this task's real runner seat. AwakePC verifies it is gone before reporting success.")
                     .foregroundStyle(.secondary)
                 Button("Exit and verify", role: .destructive) { exitRunnerSession() }
                     .buttonStyle(.borderedProminent)
@@ -576,7 +576,7 @@ struct TaskDetailView: View {
                         }
                         Text("Optional. No MCP is selected unless you choose one or tap Use latest.")
                             .font(.system(size: 14)).foregroundStyle(.secondary)
-                        mcpToggle("Yaver MCP", selected: yaverMcpOn) {
+                        mcpToggle("AwakePC MCP", selected: yaverMcpOn) {
                             yaverMcpOn.toggle(); settingsChanged = true
                         }
                         ForEach(availableMCPServers, id: \.self) { name in
@@ -738,7 +738,7 @@ struct TaskDetailView: View {
         return HStack {
             if user { Spacer(minLength: 180) }
             VStack(alignment: .leading, spacing: 5) {
-                Text(user ? "You" : "Yaver")
+                Text(user ? "You" : "AwakePC")
                     .font(.system(size: 13, weight: .bold))
                     .foregroundStyle(user ? .blue : .secondary)
                 Text(redactHomePaths(turn.content))

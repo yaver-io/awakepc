@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-  Yaver Android TV app manifest.
+  AwakePC Android TV app manifest.
 
   This is a STANDALONE Android TV app (Jetpack Compose), the Android counterpart
   of the native tvOS app (tvos/YaverTV): same lean-back runtime-control surface,

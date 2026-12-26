@@ -1,5 +1,5 @@
 // MachineSetupPanel — configure a Fuju (or any external step/dir) 3-axis Cartesian
-// from the app: steps/mm per axis (Yaver pushes M92 on connect so the rails move
+// from the app: steps/mm per axis (AwakePC pushes M92 on connect so the rails move
 // in real mm) + the work envelope (soft limits sized to the rails' travel). The
 // Ender and a Fuju build are the same cell; only these numbers differ. Applies on
 // the next agent restart (hardware config).

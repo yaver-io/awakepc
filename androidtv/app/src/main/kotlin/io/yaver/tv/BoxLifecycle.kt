@@ -166,7 +166,7 @@ class BoxLifecycle(private val scope: CoroutineScope) {
             val probe = healthProbe(box)
             if (probe.authExpired) {
                 setPhase(BoxPhase.NeedsAuth)
-                finish(error = "This box is awake but signed out. Sign it in from Yaver on your phone.")
+                finish(error = "This box is awake but signed out. Sign it in from AwakePC on your phone.")
                 return
             }
             if (probe.answered) {

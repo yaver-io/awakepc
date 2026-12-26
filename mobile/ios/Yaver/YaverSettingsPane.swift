@@ -1,7 +1,7 @@
 import Foundation
 import UIKit
 
-/// Yaver's native settings pane — the compact Dogfood menu's Settings action.
+/// AwakePC's native settings pane — the compact Dogfood menu's Settings action.
 /// Bottom-sheet card mirroring YaverFeedbackPane's visual language so the
 /// three panes feel like one widget set: same purple-tinted blur, same
 /// rounded top corners, same drag handle, same close X.

@@ -32,7 +32,7 @@ type Tile = {
 const TV_CATALOG_SURFACE = Platform.OS === "android" ? "android-tv" : "tvos";
 
 const TILES: Tile[] = [
-  { key: "games", label: "Yaver Catalog", detail: yaverNativeSurfaceSummary(TV_CATALOG_SURFACE), icon: "game-controller-outline", route: `/yaver-catalog?surface=${TV_CATALOG_SURFACE}` },
+  { key: "games", label: "AwakePC Catalog", detail: yaverNativeSurfaceSummary(TV_CATALOG_SURFACE), icon: "game-controller-outline", route: `/yaver-catalog?surface=${TV_CATALOG_SURFACE}` },
   { key: "home", label: "Home Control", detail: "Universal remote · activities", icon: "home-outline", route: "/home-control" },
   { key: "appletv", label: "Apple TV", detail: "Remote · now playing", icon: "tv-outline", route: "/appletv-remote" },
   { key: "capture", label: "Capture & Stream", detail: "Capture card · scenes", icon: "videocam-outline", route: "/appletv-remote?surface=glass" },
@@ -40,7 +40,7 @@ const TILES: Tile[] = [
   { key: "coding", label: "Coding", detail: "Box · project · agent", icon: "code-slash-outline", route: "/tv-coding" },
   { key: "devices", label: "Devices", detail: "Status · reachability", icon: "hardware-chip-outline", route: "/connections" },
   { key: "camera", label: "Phone Camera", detail: "Push a camera source", icon: "camera-outline", route: "/stream-camera" },
-  { key: "assistant", label: "Assistant", detail: "Ask Yaver", icon: "chatbubbles-outline", route: "/assistant" },
+  { key: "assistant", label: "Assistant", detail: "Ask AwakePC", icon: "chatbubbles-outline", route: "/assistant" },
 ];
 
 export default function TVHomeScreen() {
@@ -53,7 +53,7 @@ export default function TVHomeScreen() {
     <SafeAreaView style={styles.safe}>
       <ScrollView contentContainerStyle={styles.scroll}>
         <View style={styles.header}>
-          <Text style={styles.brand}>Yaver</Text>
+          <Text style={styles.brand}>AwakePC</Text>
           <Text style={styles.sub}>Lean-back control for your devices</Text>
         </View>
 

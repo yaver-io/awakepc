@@ -231,7 +231,7 @@ export default function DesignModeScreen() {
           <Text style={[styles.eyebrow, { color: c.accent }]}>Figma + vibing</Text>
           <Text style={[styles.heroTitle, { color: c.textPrimary }]}>Import a frame, write a brief, send it to code</Text>
           <Text style={[styles.heroBody, { color: c.textMuted }]}>
-            This is the first real Design Mode path: pull a live Figma reference into Yaver mobile, optionally generate an implementation brief with your local OpenAI key, then hand it to the paired dev machine as a coding task.
+            This is the first real Design Mode path: pull a live Figma reference into AwakePC mobile, optionally generate an implementation brief with your local OpenAI key, then hand it to the paired dev machine as a coding task.
           </Text>
         </View>
 

@@ -1,6 +1,6 @@
-# Yaver Microsoft Store submission kit
+# AwakePC Microsoft Store submission kit
 
-Yaver is a self-hostable developer tool with publicly available source under
+AwakePC is a self-hostable developer tool with publicly available source under
 FSL-1.1-Apache-2.0 (and Apache-2.0 client SDKs). The Microsoft Store product is
 an x64 full-node AppX/MSIX-family desktop package. It supports client, local
 agent, and combined modes. Use the **MSIX or PWA app**
@@ -14,7 +14,7 @@ ARM64 `resources/bin/yaver` binary copied by the shared desktop resource rule.
 That build can also let the embedded agent register its own Windows Scheduled
 Task even while the desktop Start at login preference is off. The public URL
 cannot be replaced. Partner Center validation 58809486 also could not prove
-silent installation or identify Yaver's Installed apps name and publisher.
+silent installation or identify AwakePC's Installed apps name and publisher.
 Build, sign, publish, and validate a new version after the Windows-only
 resource, single-consent auto-start, and explicit NSIS publisher/display-name
 guards are in place. That candidate is superseded by the Store-managed AppX
@@ -22,9 +22,10 @@ architecture; the separately signed EXE remains a direct-download alternative.
 
 ## Release sequence
 
-1. Create/reserve **Yaver.io** as an **MSIX or PWA app** product. The existing
-   `Yaver` EXE/MSI draft cannot accept this package family; do not touch
-   talos.works and do not delete the old draft merely to free its name.
+1. Reserve the name **AwakePC** on the existing `Yaver.io` **MSIX or PWA app**
+   product (Partner Center, Manage app names). Same product, same package
+   identity; do not create a second product. The old `Yaver` EXE/MSI draft
+   cannot accept this package family; leave it and talos.works alone.
 2. Copy the exact case-sensitive Package/Identity/Name, Publisher, and
    Publisher display name from Partner Center Product identity into the
    protected GitHub environment variables documented below.
@@ -57,7 +58,7 @@ no SimplySign/PFX credential because Microsoft signs accepted AppX packages.
 
 Configure that environment with variables `YAVER_STORE_IDENTITY_NAME`,
 `YAVER_STORE_PUBLISHER`, `YAVER_STORE_PUBLISHER_DISPLAY_NAME`,
-`YAVER_STORE_DISPLAY_NAME` (the exact reserved product name, `Yaver.io`),
+`YAVER_STORE_DISPLAY_NAME` (the exact reserved product name, `AwakePC`),
 `YAVER_MS_STORE_APPLICATION_ID`, and `YAVER_MS_STORE_CERTIFICATION_NOTES`.
 Store `YAVER_MS_STORE_TENANT_ID`, `YAVER_MS_STORE_CLIENT_ID`, and
 `YAVER_MS_STORE_CLIENT_SECRET` as environment secrets. Require a human reviewer.
@@ -79,7 +80,7 @@ Center's private certification notes.
   managed-workspace, relay, generative-AI, Microsoft Store, and FSL behavior.
   The current public legal pages predate several of those features and must not
   be treated as complete merely because their URLs return HTTP 200.
-- A synthetic remote Yaver node remains available to certification reviewers.
+- A synthetic remote AwakePC node remains available to certification reviewers.
 - Device-family availability remains **PC/Desktop only**. Do not select Xbox,
   Mobile, Holographic, Team, or automatic future-device-family availability
   for this full-trust Electron package.
@@ -87,7 +88,7 @@ Center's private certification notes.
 ## Packaging decision
 
 Reuse Talos's Microsoft-managed AppX signing and hosting mechanism, but keep
-Yaver's native x64 agent because local development and rendering are core Yaver
+AwakePC's native x64 agent because local development and rendering are core AwakePC
 functions. The package does not bundle WSL and does not install a service or
 startup task. The Electron app supervises the child agent while it is open.
 Partner Center can therefore sign and host the package without exporting

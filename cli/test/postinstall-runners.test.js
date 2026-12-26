@@ -24,7 +24,7 @@ test("an existing OpenCode install is preserved while missing runner binaries ar
   assert.deepEqual(plan.installed.map((entry) => entry.command), ["opencode"]);
   assert.deepEqual(plan.toInstall.map((entry) => entry.command), ["claude", "codex"]);
   assert.doesNotMatch(source, /setupMCPForInstalledRunners/);
-  assert.match(source, /Sign in with each CLI in a Yaver PTY/);
+  assert.match(source, /Sign in with each CLI in an AwakePC PTY/);
 });
 
 test("a fresh machine still receives the supported runner bootstrap", () => {
@@ -70,7 +70,7 @@ test("Studio postinstall retains React Native tooling behind an explicit opt-in"
   assert.match(source, /React Native \/ Expo core is ready/);
 });
 
-test("dedicated Yaver CI installs the complete cross-platform automation lab", () => {
+test("dedicated AwakePC CI installs the complete cross-platform automation lab", () => {
   assert.match(source, /envEnabled\("YAVER_CI"\)/);
   assert.match(source, /completeAutomationHost \|\| envEnabled\("YAVER_POSTINSTALL_REMOTE_RUNTIME"\)/);
   assert.match(source, /completeAutomationHost \|\| envEnabled\("YAVER_POSTINSTALL_VIBE_PREVIEW"\)/);

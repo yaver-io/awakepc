@@ -206,7 +206,7 @@ export default function ShotsScreen() {
           <View>
             <Text style={styles.h1}>App Store Screenshots</Text>
             <Text style={styles.sub}>
-              Yaver boots a simulator on your Mac, walks your app, captures
+              AwakePC boots a simulator on your Mac, walks your app, captures
               every screen, and uploads them to App Store Connect. Turn on
               "Submit for review" to also set metadata and send it in. Tap and
               close the app — it runs on the Mac.
@@ -323,7 +323,7 @@ export default function ShotsScreen() {
             <EmptyState
               icon="phone-portrait-outline"
               title="No Mac connected"
-              body="Screenshots are captured on an iOS simulator. Run Yaver on a Mac, signed in as you, and it shows up here."
+              body="Screenshots are captured on an iOS simulator. Run AwakePC on a Mac, signed in as you, and it shows up here."
               action={{
                 label: "Set up a machine",
                 onPress: () => router.push("/(tabs)/devices" as any),

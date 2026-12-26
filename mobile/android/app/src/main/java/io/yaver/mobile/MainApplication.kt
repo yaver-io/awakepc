@@ -31,7 +31,7 @@ class MainApplication : Application(), ReactApplication {
               add(YaverInfoPackage())
               add(YaverBundleLoaderPackage())
               add(YaverShakeDetectorPackage())
-              // Dogfood "improve Yaver with Yaver": native screenshot
+              // Dogfood "improve AwakePC with AwakePC": native screenshot
               // auto-catch (ScreenCaptureCallback on API 34+, MediaStore
               // observer fallback). JS side: src/lib/dogfoodCapture.ts.
               add(YaverDogfoodPackage())
@@ -66,7 +66,7 @@ class MainApplication : Application(), ReactApplication {
           // (YaverBundleLoaderModule.saveBundle). When present, the next
           // time the React host boots — after MainActivity.recreate() fired
           // by the reload broadcast — RN loads the guest's bytecode
-          // instead of Yaver's own embedded bundle. When absent, returning
+          // instead of AwakePC's own embedded bundle. When absent, returning
           // null falls through to the default release path
           // (assets://index.android.bundle). Mirrors iOS AppDelegate's
           // bundle URL resolution in handleBundleReload.

@@ -14,7 +14,7 @@ class FakeBox:
         return self.mine
 
     def name(self):
-        return "Yaver Box A1B2"
+        return "AwakePC Box A1B2"
 
     def ports(self):
         self.asked += 1
@@ -71,7 +71,7 @@ class ScreenTest(unittest.TestCase):
         self.box.mine = False
         self.face.step(0, 1)
         self.face.step(5000, 1)
-        self.assertEqual((self.shown[-1][0]["title"], self.darkened), ("Yaver Box A1B2", 0))
+        self.assertEqual((self.shown[-1][0]["title"], self.darkened), ("AwakePC Box A1B2", 0))
 
     def test_sleeps_and_lights_up_when_somebody_connects(self):
         self.box.agent()
@@ -96,7 +96,7 @@ class ScreenTest(unittest.TestCase):
         self.assertEqual((self.shown[-1][0]["title"], self.shown[-1][1]), ("Locked", True))
         self.face.button("hold", 4)
         self.face.step(4, 1000)
-        self.assertEqual(self.shown[-1][0]["title"], "Yaver Box A1B2")
+        self.assertEqual(self.shown[-1][0]["title"], "AwakePC Box A1B2")
 
     def test_asks_for_the_network_rarely_while_dark(self):
         self.box.agent()

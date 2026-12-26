@@ -2,7 +2,7 @@ import { urlHost } from "./urlHost";
 // qaClient — drives the agentic app-test agent over the YAVER MESH (LAN-first,
 // relay fallback), mirroring studioClient's transport. Runs the in-repo flow
 // corpus on a redroid surface and returns the bug report ("K caught / J fixed").
-// Catch-only or fix mode; the surface is a cold redroid or a warm Yaver Base
+// Catch-only or fix mode; the surface is a cold redroid or a warm AwakePC Base
 // Image (base). Works against any device holding the app's repo — owner box or
 // managed-cloud farm.
 
@@ -58,7 +58,7 @@ export type QARunArgs = {
   apk?: string;
   flowsDir?: string;
   mode?: "catch" | "fix";
-  base?: string; // a Yaver Base Image version (warm restore) instead of cold boot
+  base?: string; // an AwakePC Base Image version (warm restore) instead of cold boot
   sshHost?: string;
   hostWorkDir?: string;
   container?: string;
@@ -117,6 +117,6 @@ export const qaClient = {
   /** Fetch the structured report card once the job completes. */
   report: (t: QATarget, jobId: string) => qaOps<QAReport>(t, "qa_report", { jobId } as any, 15000),
 
-  /** List Yaver Base Image snapshots on the device (for the base picker). */
+  /** List AwakePC Base Image snapshots on the device (for the base picker). */
   bases: (t: QATarget) => qaOps<{ bases?: { version: string; arch: string; yaverBaked?: boolean }[] }>(t, "qa_base_list", {}, 15000),
 };

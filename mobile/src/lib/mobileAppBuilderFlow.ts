@@ -7,7 +7,7 @@ export const MOBILE_APP_GIT_PROVIDERS: Array<{
   name: string;
   detail: string;
 }> = [
-  { id: "yaver-git", name: "Yaver Git", detail: "Private managed history on your Yaver box" },
+  { id: "yaver-git", name: "AwakePC Git", detail: "Private managed history on your AwakePC box" },
   { id: "github", name: "GitHub", detail: "Create a private repository in GitHub" },
   { id: "gitlab", name: "GitLab", detail: "Create a private project in GitLab" },
 ];
@@ -48,10 +48,10 @@ export function chooseBuilderRemote<T extends BuilderDevice>(
 export function buildMobileAppBuilderPrompt(palette: MobileAppPalette, remoteName?: string): string {
   const location = remoteName ? `Build and render on the connected remote box “${remoteName}”.` : "Build locally on this phone where supported.";
   return [
-    "I want to build a new mobile app in this initialized Yaver project. Start by asking me what it should do, then work with me in this chat and render as you build.",
+    "I want to build a new mobile app in this initialized AwakePC project. Start by asking me what it should do, then work with me in this chat and render as you build.",
     location,
     `Use the ${palette.name} palette as the initial visual direction: ${palette.colors.join(", ")}.`,
-    "Yaver Serverless is already initialized as the default backend. Infer the product structure, data model, auth, navigation, permissions, and implementation details from my intent. Do not turn this into a questionnaire or ask whether the app needs a backend. Ask only when a consequential choice genuinely cannot be inferred.",
+    "AwakePC Serverless is already initialized as the default backend. Infer the product structure, data model, auth, navigation, permissions, and implementation details from my intent. Do not turn this into a questionnaire or ask whether the app needs a backend. Ask only when a consequential choice genuinely cannot be inferred.",
   ].join("\n\n");
 }
 

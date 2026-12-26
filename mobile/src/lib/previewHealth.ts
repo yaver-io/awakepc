@@ -1,5 +1,5 @@
 // previewHealth.ts — the ONE decision function for "may this surface offer
-// Fix in Yaver?", shared by both browser-preview implementations
+// Fix in AwakePC?", shared by both browser-preview implementations
 // (app/(tabs)/apps.tsx and src/components/DevPreview.tsx). It was copy-pasted
 // into both once; per the parity rule (beaconParity model) the duplication is
 // hoisted here so drift is structurally impossible.

@@ -189,10 +189,10 @@ export default function APIKeysScreen() {
         </Pressable>
       </View>
 
-      {/* Clarify what these are: Yaver SDK tokens, not provider keys. */}
+      {/* Clarify what these are: AwakePC SDK tokens, not provider keys. */}
       <View style={[s.explainer, { backgroundColor: c.bgCard, borderColor: c.border }]}>
         <Text style={{ color: c.textPrimary, fontSize: 13, fontWeight: "600" }}>
-          Yaver SDK tokens
+          AwakePC SDK tokens
         </Text>
         <Text style={{ color: c.textMuted, fontSize: 12, marginTop: 4, lineHeight: 17 }}>
           Long-lived tokens that let your own third-party apps (Feedback SDK, CI, scripts) call

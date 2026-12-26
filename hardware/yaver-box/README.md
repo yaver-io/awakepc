@@ -1,4 +1,4 @@
-# Yaver Box setup
+# AwakePC Box setup
 
 `yaver_box_setup.py` lets the phone app set up a box over Bluetooth, and runs the box's optional own Wi-Fi.
 

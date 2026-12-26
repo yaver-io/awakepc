@@ -1,8 +1,8 @@
 // TaskComposerView.swift — keyboard-only New vibe handoff.
 //
-// New vibe is not a Yaver form. Selecting it opens the native tvOS keyboard,
+// New vibe is not an AwakePC form. Selecting it opens the native tvOS keyboard,
 // which is mirrored by iPhone Continuity Keyboard. The user types or dictates,
-// presses the blue tick once, and the next visible Yaver surface is the exact
+// presses the blue tick once, and the next visible AwakePC surface is the exact
 // task conversation returned by POST /tasks. Keep this view visually empty:
 // disabling or replacing its responder while the POST runs closes the system
 // keyboard and exposes an unwanted intermediate "Starting session" widget.
@@ -187,7 +187,7 @@ struct TaskComposerView: View {
 
                 // Navigation replaces this keyboard host atomically with the
                 // returned conversation. Its dismantle closes the system
-                // keyboard; there is no intermediate Yaver screen.
+                // keyboard; there is no intermediate AwakePC screen.
                 onCreated(task)
                 if dismissAfterCreate { dismiss() }
             } catch {

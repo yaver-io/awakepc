@@ -110,7 +110,7 @@ export default function NoMachineEmpty({ noun, onDeviceChange }: NoMachineEmptyP
       <EmptyState
         icon="desktop-outline"
         title="Connect a computer"
-        body={`Run Yaver on your dev machine and its ${noun} show up here.`}
+        body={`Run AwakePC on your dev machine and its ${noun} show up here.`}
         action={{ label: "Set up", onPress: () => router.push("/onboarding-pair" as any) }}
       />
     );

@@ -1,4 +1,4 @@
-# Yaver Android TV
+# AwakePC Android TV
 
 Standalone Jetpack Compose Android TV client. It is intentionally separate
 from `mobile/android`: Expo prebuild can regenerate the phone project, while
@@ -8,7 +8,7 @@ and TV-specific runtime screens.
 ## Current slice
 
 - Exactly two account choices: email/password on the TV, or a QR approved by
-  an already-signed-in Yaver phone. The phone may have authenticated through
+  an already-signed-in AwakePC phone. The phone may have authenticated through
   any supported OAuth/passkey/email provider; the TV receives the same
   installation-bound companion session through Convex.
 - LAN-first, relay-fallback agent transport with relay credential repair.

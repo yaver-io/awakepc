@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { addUse, bytesLeft, cleanEmail, GB, guestMayOpen, includedUntil, mayAcceptShare, mayEndShare, ownsBox, ticketOpens, usableIceServers } from "./boxPolicy.ts";
+import { addUse, BOX_PC_STATES, bytesLeft, cleanEmail, GB, guestMayOpen, includedUntil, isBoxPcState, mayAcceptShare, mayEndShare, ownsBox, ticketOpens, usableIceServers } from "./boxPolicy.ts";
 
 const now = Date.UTC(2027, 4, 10);
 const fresh = { startedAt: Date.UTC(2027, 0, 1), month: "2027-05", usedBytes: 0, packBytes: 0 };
@@ -99,4 +99,13 @@ test("only the owner, the guest or the invited person can end a share", () => {
   assert.equal(mayEndShare(active, B), false);
   assert.equal(mayEndShare(invited, B), false);
   assert.equal(mayEndShare(null, B), false);
+});
+test("a box may report only the PC states the box and the coordination service know", () => {
+  for (const state of ["off", "no_picture", "bios", "loading", "running", "stuck", "updating", "unknown"]) {
+    assert.equal(isBoxPcState(state), true, state);
+  }
+  assert.equal(BOX_PC_STATES.length, 8);
+  for (const bad of ["", "ON", "hacked", "running ", 1, null, undefined, {}]) {
+    assert.equal(isBoxPcState(bad), false, String(bad));
+  }
 });

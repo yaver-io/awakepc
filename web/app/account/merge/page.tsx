@@ -1,7 +1,7 @@
 "use client";
 
 // /account/merge — approval page for a manual account merge.
-// Reached from a URL like https://yaver.io/account/merge?token=<mergeToken>
+// Reached from a URL like https://awakepc.com/account/merge?token=<mergeToken>
 // that the TARGET account (the one that will be kept) generated from
 // Settings → "Merge another account". The user opens this URL on a browser
 // where the SOURCE account (the one that will be deleted) is signed in,
@@ -125,8 +125,8 @@ function MergePage() {
       <div className="mx-auto max-w-lg px-4 py-20 text-center">
         <h1 className="text-xl font-semibold text-surface-100">Merge request unavailable</h1>
         <p className="mt-3 text-sm text-red-400">{error || "Missing merge token."}</p>
-        <Link className="mt-6 inline-block text-sm text-surface-300 underline" href="/dashboard">
-          Back to dashboard
+        <Link className="mt-6 inline-block text-sm text-surface-300 underline" href="/pcs">
+          Back to My PCs
         </Link>
       </div>
     );
@@ -223,7 +223,7 @@ function MergePage() {
             {confirming ? "Merging…" : `Merge ${sourceEmail} into ${status.targetEmail}`}
           </button>
           <button
-            onClick={() => router.push("/dashboard")}
+            onClick={() => router.push("/pcs")}
             className="mt-3 w-full rounded-lg border border-surface-700 px-4 py-2 text-sm text-surface-300 hover:bg-surface-800/50"
           >
             Cancel

@@ -104,7 +104,7 @@ test("the server's answer becomes shared PCs and invitations; broken rows are dr
   const now = 1_000_000_000;
   const got = sharedFromReply({
     boxes: [
-      { shareId: "s1", deviceId: "d1", name: "office", owner: "Ada", isOnline: true, lastHeartbeat: now },
+      { shareId: "s1", deviceId: "d1", name: "office", owner: "Ada", isOnline: true, lastHeartbeat: now, pcState: "bios" },
       { shareId: "s2", deviceId: "", name: "no id" },
       { shareId: "s3", deviceId: "d3" },
       "x",
@@ -112,8 +112,8 @@ test("the server's answer becomes shared PCs and invitations; broken rows are dr
     invitations: [{ id: "i1", name: "lab", owner: "Bo" }, { name: "no id" }],
   }, now);
   assert.deepEqual(got.boxes, [
-    { shareId: "s1", deviceId: "d1", name: "office", owner: "Ada", online: true },
-    { shareId: "s3", deviceId: "d3", name: "PC", owner: "the owner", online: false },
+    { shareId: "s1", deviceId: "d1", name: "office", owner: "Ada", online: true, pcState: "bios", lastHeard: now },
+    { shareId: "s3", deviceId: "d3", name: "PC", owner: "the owner", online: false, pcState: undefined, lastHeard: 0 },
   ]);
   assert.deepEqual(got.invitations, [{ id: "i1", name: "lab", owner: "Bo" }]);
   assert.deepEqual(sharedFromReply(null, now), { boxes: [], invitations: [] });

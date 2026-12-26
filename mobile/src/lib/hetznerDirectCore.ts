@@ -1,9 +1,9 @@
 /**
- * Minimal typed Hetzner Cloud client for native Yaver surfaces.
+ * Minimal typed Hetzner Cloud client for native AwakePC surfaces.
  *
  * The caller supplies the credential for the duration of one request. This
  * module never persists it, logs it, places it in a URL, or returns it. Native
- * storage is handled by hetznerDirect.ts; Convex and the Yaver relay are not in
+ * storage is handled by hetznerDirect.ts; Convex and the AwakePC relay are not in
  * this data path.
  */
 

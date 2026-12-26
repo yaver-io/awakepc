@@ -3,7 +3,7 @@
 // it snapshots + deletes its server, so a direct POST to /runner/session/turn
 // just times out. Instead of a bare error, the watch surfaces "Box asleep —
 // Wake" and, once a wake is requested, drives the SAME phase ladder every other
-// Yaver surface shows (mobile `wakeMachine.ts`, web, car-voice, TV, CLI):
+// AwakePC surface shows (mobile `wakeMachine.ts`, web, car-voice, TV, CLI):
 //
 //   Asleep → Waking → Restoring → Booting → Connecting → Online → Ready
 //
@@ -34,7 +34,7 @@ import SwiftUI
 ///
 /// Copied verbatim from web/lib/relayAuth.ts::RELAY_TUNNEL_DOWN_REMEDY and its
 /// mobile and tvOS twins. A user who reads one diagnosis on their phone and a
-/// different one on their wrist learns that Yaver's answer depends on which
+/// different one on their wrist learns that AwakePC's answer depends on which
 /// screen they picked up. It deliberately does not offer re-auth from another
 /// surface: that flow rides the very tunnel that is missing.
 enum RelayFailureCopy {
@@ -217,7 +217,7 @@ final class BoxLifecycle: ObservableObject {
             // No phone in reach → we can't start the box. Fall back to the hint.
             isWaking = false
             phase = .asleep
-            message = "Open Yaver on your iPhone to wake the box."
+            message = "Open AwakePC on your iPhone to wake the box."
             return
         case .failed(let err):
             isWaking = false
@@ -239,7 +239,7 @@ final class BoxLifecycle: ObservableObject {
 
             let probe = await healthProbe(box: box)
 
-            // The box is up but its Yaver session expired: it cannot register
+            // The box is up but its AwakePC session expired: it cannot register
             // and will never reach Ready on its own, then parks itself again
             // for "not authorized in time". Say so and stop — marching on to
             // Ready would promise a box that can't run a single turn, and the
@@ -247,13 +247,13 @@ final class BoxLifecycle: ObservableObject {
             if probe.authExpired {
                 if Task.isCancelled { return }
                 setPhase(.needsAuth)
-                // Name the ACTUAL action. "Open Yaver on your phone" was a
+                // Name the ACTUAL action. "Open AwakePC on your phone" was a
                 // dead end dressed as a step: the phone cannot sign a box in
                 // by itself — the box has to run `yaver auth`, and the phone's
                 // job is to approve the code it prints. A wrist cannot do
                 // either, and pretending otherwise wastes the one glance the
                 // user gives this screen.
-                message = "Awake but signed out. Run `yaver auth` on the box, then approve it in Yaver on your phone."
+                message = "Awake but signed out. Run `yaver auth` on the box, then approve it in AwakePC on your phone."
                 isWaking = false
                 return
             }
@@ -272,7 +272,7 @@ final class BoxLifecycle: ObservableObject {
             if elapsed > maxWaitSeconds {
                 isWaking = false
                 phase = .asleep
-                message = "Still waking — this is taking longer than usual. Check Yaver on your phone."
+                message = "Still waking — this is taking longer than usual. Check AwakePC on your phone."
                 return
             }
 
@@ -309,7 +309,7 @@ final class BoxLifecycle: ObservableObject {
     /// What a /health poll actually told us.
     ///
     /// `ok` is NOT "the box is usable" — it only means the agent process
-    /// answered. A box whose Yaver session expired replies 200 with
+    /// answered. A box whose AwakePC session expired replies 200 with
     /// `{"ok":true,"authExpired":true,"lifecycle":{"state":"yaver-auth-expired",
     /// "usable":false,"recoveryMode":"reauth"}}`. Reading only `ok` marched the
     /// ladder to Ready for a box that could not run a single turn, and the

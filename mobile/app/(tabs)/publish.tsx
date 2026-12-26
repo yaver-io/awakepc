@@ -416,7 +416,7 @@ export default function PublishScreen() {
             <EmptyState
               icon="hammer-outline"
               title="No build machine yet"
-              body="Publishing runs on your own Mac. Run Yaver there, signed in as you, and it shows up here."
+              body="Publishing runs on your own Mac. Run AwakePC there, signed in as you, and it shows up here."
               action={{
                 label: "Set up a machine",
                 onPress: () => router.push("/(tabs)/devices" as any),

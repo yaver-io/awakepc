@@ -1,4 +1,4 @@
-# Yaver Box gate: the Worker in front of every box name.
+# AwakePC Box gate: the Worker in front of every box name.
 #
 # PLACEHOLDERS ONLY. Nothing in this file is a real account, zone, host name or
 # id, and none may be committed here. The real values are filled in at deploy
@@ -20,7 +20,7 @@ BOX_ZONE = "<box-zone>"
 # One or two Ed25519 public keys (base64url), comma separated. Two during a key rotation.
 GRANT_PUBLIC_KEYS = "<grant-public-key>,<next-grant-public-key>"
 # The web pages whose scripts may talk to a box, comma separated.
-WEB_ORIGINS = "https://yaver.io"
+WEB_ORIGINS = "https://awakepc.com,https://yaver.io"
 
 [[kv_namespaces]]
 binding = "BOX_CLOSED"

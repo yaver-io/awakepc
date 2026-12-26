@@ -104,7 +104,7 @@ test("Convex-backed runner default beats an unpicked stale UI seed", () => {
   }), "gpt-5.6-sol");
 });
 
-test("an explicit user model still wins over the Yaver global default", () => {
+test("an explicit user model still wins over the AwakePC global default", () => {
   assert.equal(resolveModelForRemoteSend({
     runnerId: "codex",
     activeDevice: { id: "dev-1", os: "linux" } as any,

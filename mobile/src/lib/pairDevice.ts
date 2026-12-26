@@ -4,7 +4,7 @@ import { urlHost } from "./urlHost";
 //
 // Flow:
 //   1. Target prints a short-lived QR, 6-char passkey, and reachable URLs.
-//   2. User opens Yaver mobile → More → Pair Machine → Scan QR.
+//   2. User opens AwakePC mobile → More → Pair Machine → Scan QR.
 //   3. Mobile decodes the target + passkey and asks for confirmation.
 //      Manual passkey/URL entry remains the fallback.
 //   4. After confirmation, mobile POSTs {token, convexSiteUrl, userId} to
@@ -54,7 +54,7 @@ function normalizeCode(input: string): string {
 }
 
 // PairURLPayload is the parsed contents of a canonical pair URL
-// (https://yaver.io/pair?sid=…). Mirrors the agent-side buildPairURL
+// (https://awakepc.com/pair?sid=…). Mirrors the agent-side buildPairURL
 // in desktop/agent/pair_url.go. Every field except sid is optional —
 // the URL is purely a locator.
 export interface PairURLPayload {
@@ -70,7 +70,7 @@ const PAIR_PATHS = ["/pair", "/auth/pair"];
 
 /**
  * parsePairUrl recognises:
- *   - https://yaver.io/pair?...           (canonical hosted)
+ *   - https://awakepc.com/pair?...           (canonical hosted)
  *   - https://<self-hosted>/pair?...      (custom WebBaseURL)
  *   - yaver://pair?...                    (deep-link variant)
  *

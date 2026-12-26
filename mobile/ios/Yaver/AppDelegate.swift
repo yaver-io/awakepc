@@ -19,7 +19,7 @@ public class AppDelegate: ExpoAppDelegate {
   ) -> Bool {
     YaverGuestCrashReporter.recoverCrashIfNeeded()
 
-    // Clean up any stale guest bundle from previous sessions so Yaver's own UI loads
+    // Clean up any stale guest bundle from previous sessions so AwakePC's own UI loads
     let docsPath = NSSearchPathForDirectoriesInDomains(.documentDirectory, .userDomainMask, true).first!
     let staleBundlePath = (docsPath as NSString).appendingPathComponent("bundles/main.jsbundle")
     if FileManager.default.fileExists(atPath: staleBundlePath) {
@@ -47,7 +47,7 @@ public class AppDelegate: ExpoAppDelegate {
       self, selector: #selector(handleBundleRestore(_:)),
       name: Notification.Name("YaverBundleLoaderRestore"), object: nil)
 
-    // Listen for JS load success/failure on ANY bridge (guest or Yaver's own)
+    // Listen for JS load success/failure on ANY bridge (guest or AwakePC's own)
     NotificationCenter.default.addObserver(
       forName: NSNotification.Name("RCTJavaScriptDidLoad"),
       object: nil, queue: .main
@@ -127,7 +127,7 @@ public class AppDelegate: ExpoAppDelegate {
       moduleName: UserDefaults.standard.string(forKey: "yaverCurrentModuleName")
     )
 
-    // Only show error screen if we're loading a guest app (not Yaver's own bundle)
+    // Only show error screen if we're loading a guest app (not AwakePC's own bundle)
     let isGuestBundle = UserDefaults.standard.string(forKey: "yaverCurrentModuleName") != nil
       || UserDefaults.standard.string(forKey: "yaverLoadedModuleName") != nil
     if isGuestBundle, let window = self.window {
@@ -294,7 +294,7 @@ public class AppDelegate: ExpoAppDelegate {
     )
 
     guard SDKManifest.shared.supportsRuntimeFamily(id: runtimeFamily.id) else {
-      let message = "Runtime family \(runtimeFamily.id) is not compiled into this Yaver build."
+      let message = "Runtime family \(runtimeFamily.id) is not compiled into this AwakePC build."
       NSLog("[AppDelegate] %@", message)
       YaverGuestCrashReporter.recordGuestFailure(
         phase: "runtime_family_unsupported",
@@ -339,7 +339,7 @@ public class AppDelegate: ExpoAppDelegate {
       bundlePath: bundleURL.path
     )
 
-    // Guest app is running. Shake phone to reveal "Back to Yaver" overlay.
+    // Guest app is running. Shake phone to reveal "Back to AwakePC" overlay.
     isGuestAppRunning = true
 
     // Restart shake detection. The UIKit responder-chain delivery of
@@ -354,7 +354,7 @@ public class AppDelegate: ExpoAppDelegate {
 
     // If the user opted into the floating-Y trigger, mount it now over
     // the freshly loaded guest UI. dismounted automatically when we
-    // route back to the Yaver shell (isGuestAppRunning = false).
+    // route back to the AwakePC shell (isGuestAppRunning = false).
     refreshFeedbackTriggerMount()
 
     // Phase-3 signal in the reload protocol. The feedback overlay
@@ -625,7 +625,7 @@ public class AppDelegate: ExpoAppDelegate {
   @objc private func handleFeedbackTap() {
     NSLog("[AppDelegate] Feedback tapped — presenting native pane")
     dismissOverlay()
-    // Present Yaver's native feedback pane over the guest bundle. Works
+    // Present AwakePC's native feedback pane over the guest bundle. Works
     // for ANY guest app regardless of which version of yaver-feedback-
     // react-native it ships with — even apps without the SDK at all.
     // The pane talks directly to the agent's HTTP API (/tasks +
@@ -704,7 +704,7 @@ public class AppDelegate: ExpoAppDelegate {
   /// POST /dev/build-native to the agent (Metro bundles + hermesc compiles),
   /// download the fresh bundle over the existing URL, then reload the guest bridge.
   /// This is what the JS side does in handleRunInYaver — but we do it natively
-  /// so it works even while the guest bundle is running (no Yaver JS available).
+  /// so it works even while the guest bundle is running (no AwakePC JS available).
   private func rebuildAndReloadGuestBundle() {
     guard let baseURL = UserDefaults.standard.string(forKey: "yaverAgentBaseURL"),
           let auth = UserDefaults.standard.string(forKey: "yaverAgentAuth"),
@@ -911,11 +911,11 @@ public class AppDelegate: ExpoAppDelegate {
   }
 
   @objc private func handleBackTap() {
-    NSLog("[AppDelegate] Back to Yaver tapped")
+    NSLog("[AppDelegate] Back to AwakePC tapped")
     dismissOverlay()
     isGuestAppRunning = false
     // Floating-Y trigger only makes sense over a guest app; pull it
-    // back when we route to the Yaver shell.
+    // back when we route to the AwakePC shell.
     YaverFloatingTrigger.shared.dismount()
     // Kill the dev server so next "Open App" starts from a clean initial state
     stopDevServerOnAgent()
@@ -980,7 +980,7 @@ public class AppDelegate: ExpoAppDelegate {
     stack.addArrangedSubview(detail)
 
     let backBtn = UIButton(type: .system)
-    backBtn.setTitle("Back to Yaver", for: .normal)
+    backBtn.setTitle("Back to AwakePC", for: .normal)
     backBtn.titleLabel?.font = .boldSystemFont(ofSize: 16)
     backBtn.setTitleColor(UIColor(red: 0.5, green: 0.55, blue: 0.97, alpha: 1.0), for: .normal)
     backBtn.addTarget(self, action: #selector(handleErrorScreenBack), for: .touchUpInside)
@@ -999,12 +999,12 @@ public class AppDelegate: ExpoAppDelegate {
   }
 
   @objc private func handleErrorScreenBack() {
-    NSLog("[AppDelegate] error screen: user tapped Back to Yaver")
+    NSLog("[AppDelegate] error screen: user tapped Back to AwakePC")
     NotificationCenter.default.post(name: Notification.Name("YaverBundleLoaderRestore"), object: nil)
   }
 
   @objc func handleBundleRestore(_ notification: Notification) {
-    NSLog("[AppDelegate] Restoring original Yaver bundle...")
+    NSLog("[AppDelegate] Restoring original AwakePC bundle...")
     YaverGuestCrashReporter.clearGuestSession()
     isGuestAppRunning = false
     overlayDismissTimer?.invalidate()
@@ -1034,7 +1034,7 @@ public class AppDelegate: ExpoAppDelegate {
       self.bindReactNativeFactory(factory)
 
       // Restore: pull the guest out of the framed host before
-      // mounting Yaver's own bundle, so Yaver's UI renders full-screen
+      // mounting AwakePC's own bundle, so AwakePC's UI renders full-screen
       // (it has its own internal tablet layout — no need to frame).
       YaverFramedHost.removeIfActive(window: window)
 
@@ -1043,7 +1043,7 @@ public class AppDelegate: ExpoAppDelegate {
         in: window,
         launchOptions: nil)
 
-      print("[AppDelegate] Yaver restored")
+      print("[AppDelegate] AwakePC restored")
     }
   }
 
@@ -1106,11 +1106,11 @@ public class AppDelegate: ExpoAppDelegate {
 // When a guest app is running we deliberately DO NOT forward motionShake up
 // the responder chain. That blocks:
 //   • RN's built-in dev menu (RCTDevMenu in Debug) from opening over our
-//     2-button "Reload / Back to Yaver" overlay.
+//     2-button "Reload / Back to AwakePC" overlay.
 //   • DeviceEventEmitter 'shakeEvent' from firing inside the guest's JS
 //     context (yaver-feedback-react-native's ShakeDetector, guest-side
 //     dev helpers, etc.). The only thing a shake can do inside a third-
-//     party app loaded through Yaver is show our two buttons.
+//     party app loaded through AwakePC is show our two buttons.
 // Other motion events (rotation, etc.) still flow normally so we do not
 // break unrelated guest behaviour.
 class ShakeDetectingWindow: UIWindow {
@@ -1178,7 +1178,7 @@ final class YaverFramedHost: UIViewController {
   }
 
   /// Reverse of `applyIfNeeded` — used by handleBundleRestore so
-  /// Yaver's own bundle goes back to fullscreen when the user exits
+  /// AwakePC's own bundle goes back to fullscreen when the user exits
   /// the guest app.
   static func removeIfActive(window: UIWindow) {
     guard let host = window.rootViewController as? YaverFramedHost else { return }
@@ -1336,7 +1336,7 @@ class ReactNativeDelegate: ExpoReactNativeFactoryDelegate {
 
   override func customize(_ rootView: UIView) {
     // Expo's iOS splash subscriber can leave its Fabric loading view over the
-    // mounted React surface in Release/TestFlight builds. Yaver owns the native
+    // mounted React surface in Release/TestFlight builds. AwakePC owns the native
     // launch storyboard, so do not install a second runtime splash overlay.
     rootView.backgroundColor = .black
   }

@@ -168,7 +168,7 @@ export interface RuntimeTurnListResponse {
 /**
  * Result of asking "is this shippable?" WITHOUT shipping it.
  *
- * `command` is what a human runs; Yaver never executes it for you. A voice
+ * `command` is what a human runs; AwakePC never executes it for you. A voice
  * surface cannot meaningfully consent to a store submission, and TestFlight
  * has no rollback — a bad build can only be superseded.
  */

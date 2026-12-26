@@ -67,14 +67,14 @@ export default function PreviewManifestScreen() {
       if (!compatibility.ok) {
         Alert.alert(
           "Native Modules Missing",
-          `This preview needs modules not compiled into Yaver: ${compatibility.missingModules.join(", ")}`,
+          `This preview needs modules not compiled into AwakePC: ${compatibility.missingModules.join(", ")}`,
         );
         return;
       }
       await launchThirdPartyPreview(manifest, {
         requestHeaders: quicClient.getAuthHeaders(),
       });
-      Alert.alert("Preview Loaded", `${manifest.name} is now running inside Yaver.`);
+      Alert.alert("Preview Loaded", `${manifest.name} is now running inside AwakePC.`);
     } catch (e) {
       Alert.alert("Preview Launch Failed", e instanceof Error ? e.message : String(e));
     } finally {
@@ -97,7 +97,7 @@ export default function PreviewManifestScreen() {
         </Pressable>
         <Text style={[styles.title, { color: c.textPrimary }]}>Third-Party Preview</Text>
         <Text style={[styles.subtitle, { color: c.textMuted }]}>
-          Load a Hermes preview manifest and run that bundle inside Yaver without rebuilding the app binary.
+          Load a Hermes preview manifest and run that bundle inside AwakePC without rebuilding the app binary.
         </Text>
 
         {(params.project || params.path) ? (
@@ -155,7 +155,7 @@ export default function PreviewManifestScreen() {
               disabled={launching}
               style={[styles.button, { backgroundColor: "#16a34a", opacity: launching ? 0.7 : 1 }]}
             >
-              {launching ? <ActivityIndicator color="#fff" /> : <Text style={styles.buttonText}>Launch Inside Yaver</Text>}
+              {launching ? <ActivityIndicator color="#fff" /> : <Text style={styles.buttonText}>Launch Inside AwakePC</Text>}
             </Pressable>
           </View>
         ) : null}

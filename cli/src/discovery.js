@@ -28,7 +28,7 @@ async function discoverDevice(manualIp) {
 
   throw new Error(
     'No yaver.io device found on network.\n' +
-    '  Make sure the Yaver desktop agent is running on the same Wi-Fi.\n' +
+    '  Make sure the AwakePC desktop agent is running on the same Wi-Fi.\n' +
     '  Or specify device IP: yaver push --device <ip>'
   );
 }
@@ -52,7 +52,7 @@ function deviceFromBeacon(msg, rinfo) {
   }
 }
 
-/** Listen for UDP beacon from the Yaver desktop agent. */
+/** Listen for UDP beacon from the AwakePC desktop agent. */
 function listenForBeacon(timeout) {
   return new Promise((resolve) => {
     const socket = dgram.createSocket({ type: 'udp4', reuseAddr: true });

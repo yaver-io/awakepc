@@ -125,7 +125,7 @@ export default function RuntimeTurnsScreen() {
 
   const load = useCallback(async () => {
     if (!deviceId) {
-      setError("No Yaver device selected");
+      setError("No AwakePC device selected");
       setLoading(false);
       return;
     }
@@ -175,7 +175,7 @@ export default function RuntimeTurnsScreen() {
     [deviceId, load],
   );
 
-  // Preflight only. Yaver does not deploy for you — it reports whether the
+  // Preflight only. AwakePC does not deploy for you — it reports whether the
   // turn is shippable and hands back the command to run. A tap on a phone is
   // not consent to burn one of ~15 daily TestFlight slots that cannot be
   // rolled back.

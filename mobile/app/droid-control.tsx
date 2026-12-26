@@ -415,7 +415,7 @@ export default function DroidControlScreen() {
                 1. On Android: Developer options → Wireless debugging → Pair device with pairing code.
               </Text>
               <Text style={{ color: "#fef3c7", fontSize: 11, lineHeight: 16 }}>
-                2. Ask your Yaver coding agent to call wireless_setup_android with the six-digit code, or run yaver wireless setup-android on the selected machine.
+                2. Ask your AwakePC coding agent to call wireless_setup_android with the six-digit code, or run yaver wireless setup-android on the selected machine.
               </Text>
             </View>
           ) : null}

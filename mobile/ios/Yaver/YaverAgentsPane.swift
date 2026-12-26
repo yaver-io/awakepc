@@ -29,7 +29,7 @@ func humanizeRunnerAuthFailure(code: Int, body: String?, networkErr: Error?) -> 
   }
 
   if normalizedBody.contains("relay password") || normalizedBody.contains("invalid relay") {
-    // Don't suggest "re-auth Yaver" — the user's Yaver session is
+    // Don't suggest "re-auth AwakePC" — the user's AwakePC session is
     // almost always fine when this fires (the JS task path is using
     // the same relay successfully). The real cause is the native
     // pane not having the in-flight relay password mirrored into
@@ -53,14 +53,14 @@ func humanizeRunnerAuthFailure(code: Int, body: String?, networkErr: Error?) -> 
     return "Reload this app from the device card"
   }
   if normalizedBody.contains("device not connected") {
-    return "Host agent offline · start Yaver on the device"
+    return "Host agent offline · start AwakePC on the device"
   }
 
   switch code {
   case 401, 403:
     return "Not signed in · tap to sign in"
   case 404:
-    return "Endpoint missing · update host Yaver"
+    return "Endpoint missing · update host AwakePC"
   case 408, 504:
     return "Agent timed out · try again"
   case 429:
@@ -267,7 +267,7 @@ final class YaverAgentsPane: NSObject {
     status.textColor = UIColor(white: 1, alpha: 0.55)
     status.font = .systemFont(ofSize: 12)
     // Allow status text to wrap to 2 lines so longer humanized error
-    // strings ("Relay password mismatch · re-auth Yaver", etc.) aren't
+    // strings ("Relay password mismatch · re-auth AwakePC", etc.) aren't
     // clipped to a single line that runs off the right edge.
     status.numberOfLines = 2
     status.lineBreakMode = .byWordWrapping

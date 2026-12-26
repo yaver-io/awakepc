@@ -2,9 +2,9 @@
 // device-code URL.
 //
 // Today the iOS *system* camera already scans the box's
-// https://yaver.io/auth/device?code=… QR and (via universal links)
+// https://awakepc.com/auth/device?code=… QR and (via universal links)
 // opens the in-app approver. This component is the in-app equivalent so
-// the user never has to leave Yaver: open the approve screen → "Scan
+// the user never has to leave AwakePC: open the approve screen → "Scan
 // QR" → point at the terminal → we lift the ?code= and hand it back.
 //
 // Deliberately dumb: it only DECODES and returns a code string via

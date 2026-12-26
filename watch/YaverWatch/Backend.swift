@@ -209,7 +209,7 @@ enum AgentUpdate {
         if let version, !version.isEmpty { body["version"] = version }
         req.httpBody = try JSONSerialization.data(withJSONObject: body)
         let (data, resp) = try await URLSession.shared.data(for: req)
-        guard let http = resp as? HTTPURLResponse else { throw AgentError(message: "No response from Yaver.") }
+        guard let http = resp as? HTTPURLResponse else { throw AgentError(message: "No response from AwakePC.") }
         if http.statusCode == 401 || http.statusCode == 403 {
             throw AgentError(message: "Session expired — sign in again.")
         }
@@ -240,7 +240,7 @@ enum DeviceRemoval {
         req.httpBody = try JSONSerialization.data(withJSONObject: ["deviceId": deviceId])
         let (data, response) = try await URLSession.shared.data(for: req)
         guard let http = response as? HTTPURLResponse else {
-            throw AgentError(message: "No response from Yaver.")
+            throw AgentError(message: "No response from AwakePC.")
         }
         guard (200..<300).contains(http.statusCode) else {
             let message = (try? JSONSerialization.jsonObject(with: data) as? [String: Any])?["error"] as? String

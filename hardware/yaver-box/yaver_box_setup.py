@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Yaver Box setup over Bluetooth, plus the box's optional own Wi-Fi.
+"""AwakePC Box setup over Bluetooth, plus the box's optional own Wi-Fi.
 
 The phone finds the box, sends it the Wi-Fi password and makes the box its own.
 No screen, no keyboard and no cable are needed. Protocol: README.md beside this file.
@@ -158,7 +158,7 @@ class Box:
         write_private(self.state_dir / "state.json", json.dumps(saved))
 
     def name(self):
-        return "Yaver Box " + self.state()["id"]
+        return "AwakePC Box " + self.state()["id"]
 
     def allowed(self, key):
         if not self.owned():
@@ -284,7 +284,7 @@ class Box:
         if not saved.get("hotspotPassword"):
             saved["hotspotPassword"] = "".join(secrets.choice("abcdefghjkmnpqrstuvwxyz23456789") for _ in range(12))
             self.save(saved)
-        return {"mode": saved.get("hotspot", "off"), "ssid": "Yaver-" + saved["id"],
+        return {"mode": saved.get("hotspot", "off"), "ssid": "AwakePC-" + saved["id"],
                 "password": saved["hotspotPassword"], "address": "10.42.0.1", "active": self.hotspot_active()}
 
     def hotspot_active(self):

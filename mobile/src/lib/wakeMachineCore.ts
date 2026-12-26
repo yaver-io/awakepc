@@ -108,7 +108,7 @@ export const PHASE_META: Record<LifecyclePhase, PhaseMeta> = {
   online: { label: "Network connected — finishing up…", short: "Online", percent: 86, kind: "wake", tone: "network" },
   ready: { label: "Ready", short: "Ready", percent: 100, kind: "terminal", tone: "ok" },
   // The box is UP — server created, OS booted, agent process running. The only
-  // thing missing is a Yaver session it can't obtain by itself. Terminal on
+  // thing missing is an AwakePC session it can't obtain by itself. Terminal on
   // purpose: nothing will change until the user acts, so creeping a bar or
   // polling for a flip that can never come is a lie. Sits at the same percent
   // as `registering` because that is honestly how far it got.
@@ -253,7 +253,7 @@ export function describeRest(
   switch (String(machine?.lastWakeOutcome ?? "")) {
     case "needs-auth":
       warning =
-        "Its last wake got the box running but stopped there — the Yaver session had expired, so it parked again. Waking now will hit the same wall until it's signed in.";
+        "Its last wake got the box running but stopped there — the AwakePC session had expired, so it parked again. Waking now will hit the same wall until it's signed in.";
       break;
     case "abandoned":
       warning =

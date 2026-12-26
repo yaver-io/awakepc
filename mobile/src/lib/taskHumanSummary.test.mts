@@ -46,8 +46,8 @@ test("running summary names the latest action and explicit outcomes", () => {
   assert.deepEqual(summary.steps.map((step) => step.state), ["succeeded", "failed", "running"]);
   assert.ok(summary.facts.includes("1 command succeeded"));
   assert.ok(summary.facts.includes("1 command failed"));
-  assert.ok(summary.facts.includes("Yaver 1.99.397 -> 1.99.435 (38 behind)"));
-  assert.match(summary.nextAction || "", /Update the box from Yaver 1\.99\.397 to 1\.99\.435 after this task/);
+  assert.ok(summary.facts.includes("AwakePC 1.99.397 -> 1.99.435 (38 behind)"));
+  assert.match(summary.nextAction || "", /Update the box from AwakePC 1\.99\.397 to 1\.99\.435 after this task/);
 });
 
 test("structured failure carries cause and recovery route", () => {

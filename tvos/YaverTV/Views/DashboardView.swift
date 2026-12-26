@@ -1,6 +1,6 @@
 // DashboardView.swift — the TV's home for the box product (25.12.2026).
 //
-// Yaver is a box next to a PC. The TV does three things with it, nothing else:
+// AwakePC is a box next to a PC. The TV does three things with it, nothing else:
 //
 //   1. Your PCs   — the account's boxes (MachinePickerView). With no PC chosen
 //                   yet this list IS the home screen.
@@ -104,7 +104,7 @@ struct DashboardView: View {
     private var header: some View {
         HStack(alignment: .center, spacing: 18) {
             VStack(alignment: .leading, spacing: 6) {
-                Text("Yaver").font(.system(size: 48, weight: .heavy))
+                Text("AwakePC").font(.system(size: 48, weight: .heavy))
                 Text(store.selectedBox.map { "PC: \($0.name)" } ?? "Finding your PC")
                     .font(.system(size: 20)).foregroundStyle(.secondary)
             }

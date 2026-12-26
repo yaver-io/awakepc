@@ -1,6 +1,6 @@
 // Inline SVG icon set for the admin console. Matches the prop shape
 // of lucide-react (className) so usage sites stay identical, but
-// keeps Yaver's lean-stack policy intact — no icon library, no extra
+// keeps AwakePC's lean-stack policy intact — no icon library, no extra
 // kB on the Cloudflare bundle.
 //
 // All icons inherit currentColor for stroke and use the same

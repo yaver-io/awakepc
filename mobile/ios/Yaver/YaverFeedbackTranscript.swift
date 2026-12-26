@@ -525,7 +525,7 @@ final class YaverFeedbackTranscript: UIView {
   // mobile SYSTEM_CONTEXT_END_MARKERS constant in tasks.tsx.
   private static let systemContextEndMarkers: [String] = [
     "Kill any stale expo/metro processes before retrying.",
-    "or related Yaver preview tools instead of asking them to guess.",
+    "or related AwakePC preview tools instead of asking them to guess.",
     "pick up where you left off.",
     "give correct results when using with locales other than en-US.",
     // Was "the user wants…" — wrong word; the agent's actual string

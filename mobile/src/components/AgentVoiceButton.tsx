@@ -47,7 +47,7 @@ const LABEL_FOR_STATUS: Record<Status, string> = {
   idle: "Tap to speak",
   recording: "Listening…",
   uploading: "Sending…",
-  thinking: "Yaver is thinking…",
+  thinking: "AwakePC is thinking…",
   speaking: "Reading back…",
   error: "Try again",
 };

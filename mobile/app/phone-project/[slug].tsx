@@ -244,7 +244,7 @@ export default function PhoneProjectDetailScreen() {
     try {
       await quicClient.managedGitBackupRun({ slug: project.slug });
       await load();
-      Alert.alert("Backup saved", "Yaver created a recoverable git backup for this project.");
+      Alert.alert("Backup saved", "AwakePC created a recoverable git backup for this project.");
     } catch (e: any) {
       Alert.alert("Backup failed", e?.message ?? "Could not create backup.");
     } finally {
@@ -262,9 +262,9 @@ export default function PhoneProjectDetailScreen() {
         visibility: "private",
       });
       await load();
-      Alert.alert("Yaver Git is on", "Yaver will now save versions of this project on the main branch.");
+      Alert.alert("AwakePC Git is on", "AwakePC will now save versions of this project on the main branch.");
     } catch (e: any) {
-      Alert.alert("Could not turn on Yaver Git", e?.message ?? "Try again after connecting a Yaver agent.");
+      Alert.alert("Could not turn on AwakePC Git", e?.message ?? "Try again after connecting an AwakePC agent.");
     } finally {
       setGitBusy(null);
     }
@@ -273,7 +273,7 @@ export default function PhoneProjectDetailScreen() {
   async function restoreLastManagedGitBackup() {
     const path = project?.managedGit?.lastBackup?.path;
     if (!project?.managedGit?.enabled || !path) return;
-    Alert.alert("Restore backup?", "Yaver will restore the last git backup onto the main branch.", [
+    Alert.alert("Restore backup?", "AwakePC will restore the last git backup onto the main branch.", [
       { text: "Cancel", style: "cancel" },
       {
         text: "Restore",
@@ -283,7 +283,7 @@ export default function PhoneProjectDetailScreen() {
           try {
             await quicClient.managedGitBackupRestore({ slug: project.slug, bundlePath: path });
             await load();
-            Alert.alert("Restored", "The project was restored from the last Yaver Git backup.");
+            Alert.alert("Restored", "The project was restored from the last AwakePC Git backup.");
           } catch (e: any) {
             Alert.alert("Restore failed", e?.message ?? "Could not restore backup.");
           } finally {
@@ -315,7 +315,7 @@ export default function PhoneProjectDetailScreen() {
         targetId: target.id,
       });
       await load();
-      Alert.alert("Backed up", `Yaver copied a recoverable backup to ${target.name || target.id}.`);
+      Alert.alert("Backed up", `AwakePC copied a recoverable backup to ${target.name || target.id}.`);
     } catch (e: any) {
       Alert.alert("Backup failed", e?.message ?? "Could not back up to your storage.");
     } finally {
@@ -335,12 +335,12 @@ export default function PhoneProjectDetailScreen() {
         if (start?.authUrl) {
           await Linking.openURL(start.authUrl).catch(() => undefined);
         }
-        Alert.alert("Dropbox approval opened", "Approve Yaver in Dropbox, then paste the returned code here. Dropbox is an extra copy; Yaver Git stays on.");
+        Alert.alert("Dropbox approval opened", "Approve AwakePC in Dropbox, then paste the returned code here. Dropbox is an extra copy; AwakePC Git stays on.");
         return;
       }
       await quicClient.managedGitBackupCopy({ slug: project.slug, targetKind: "dropbox" });
       await load();
-      Alert.alert("Backed up", "Yaver copied a recoverable backup to Dropbox.");
+      Alert.alert("Backed up", "AwakePC copied a recoverable backup to Dropbox.");
     } catch (e: any) {
       Alert.alert("Dropbox backup failed", e?.message ?? "Could not back up to Dropbox.");
     } finally {
@@ -360,7 +360,7 @@ export default function PhoneProjectDetailScreen() {
       setDropboxOAuth(null);
       setDropboxCode("");
       await load();
-      Alert.alert("Dropbox synced", "Yaver copied a recoverable git backup to Dropbox. Other backups and mirrors can stay enabled too.");
+      Alert.alert("Dropbox synced", "AwakePC copied a recoverable git backup to Dropbox. Other backups and mirrors can stay enabled too.");
     } catch (e: any) {
       Alert.alert("Dropbox failed", e?.message ?? "Could not finish Dropbox setup.");
     } finally {
@@ -371,7 +371,7 @@ export default function PhoneProjectDetailScreen() {
   async function backupToSelectedBox() {
     if (!project?.managedGit?.enabled) return;
     if (!selectedDevMachine) {
-      Alert.alert("No box selected", "Pick or connect a Yaver box first.");
+      Alert.alert("No box selected", "Pick or connect an AwakePC box first.");
       return;
     }
     const relayHttpUrl = quicClient.activeRelayHttpUrl;
@@ -394,7 +394,7 @@ export default function PhoneProjectDetailScreen() {
       });
       if (!put.ok) throw new Error(`receive HTTP ${put.status}: ${await put.text().catch(() => "")}`);
       await load();
-      Alert.alert("Backed up", `Yaver copied a recoverable backup to ${selectedDevMachine.name || selectedDevMachine.id}.`);
+      Alert.alert("Backed up", `AwakePC copied a recoverable backup to ${selectedDevMachine.name || selectedDevMachine.id}.`);
     } catch (e: any) {
       Alert.alert("Self-hosted backup failed", e?.message ?? "Could not copy backup to your box.");
     } finally {
@@ -429,13 +429,13 @@ export default function PhoneProjectDetailScreen() {
 
   async function runProjectQualityChecks() {
     if (!project?.dir) {
-      Alert.alert("Not ready", "Move this project to a Yaver agent before running quality checks.");
+      Alert.alert("Not ready", "Move this project to an AwakePC agent before running quality checks.");
       return;
     }
     setGitBusy("quality");
     try {
       await quicClient.runAllQualityChecks(project.dir);
-      Alert.alert("Quality checks started", "Yaver is checking the project and will keep the results in the quality history.");
+      Alert.alert("Quality checks started", "AwakePC is checking the project and will keep the results in the quality history.");
     } catch (e: any) {
       Alert.alert("Quality check failed", e?.message ?? "Could not start checks.");
     } finally {
@@ -526,7 +526,7 @@ export default function PhoneProjectDetailScreen() {
       if (devMachines.length === 0) {
         Alert.alert(
           "No dev machine paired",
-          "Install Yaver on your Mac/Linux/Pi and sign in with the same account. It'll appear here.",
+          "Install AwakePC on your Mac/Linux/Pi and sign in with the same account. It'll appear here.",
         );
         return;
       }
@@ -581,7 +581,7 @@ export default function PhoneProjectDetailScreen() {
     if (devMachines.length === 0) {
       Alert.alert(
         "No dev machines online",
-        "Install Yaver on your Mac/Linux/Pi and sign in with the same account.",
+        "Install AwakePC on your Mac/Linux/Pi and sign in with the same account.",
       );
       return;
     }
@@ -856,7 +856,7 @@ export default function PhoneProjectDetailScreen() {
             ]}
           >
             <Text style={{ color: c.textPrimary, fontSize: 13, fontWeight: "700" }}>
-              Saved by Yaver
+              Saved by AwakePC
             </Text>
             <Text style={{ color: c.textMuted, fontSize: 11, marginTop: 3 }}>
               {project.managedGit.visibility} · {project.managedGit.defaultBranch}
@@ -886,7 +886,7 @@ export default function PhoneProjectDetailScreen() {
                 Sync copies are additive
               </Text>
               <Text style={{ color: c.textMuted, fontSize: 11, lineHeight: 16, marginTop: 4 }}>
-                Yaver keeps the repo on the main branch. Dropbox, your own storage, a self-hosted box, GitHub, and GitLab can all be turned on together for recovery or later migration.
+                AwakePC keeps the repo on the main branch. Dropbox, your own storage, a self-hosted box, GitHub, and GitLab can all be turned on together for recovery or later migration.
               </Text>
             </View>
             {dropboxOAuth ? (
@@ -895,7 +895,7 @@ export default function PhoneProjectDetailScreen() {
                   Finish Dropbox from this phone
                 </Text>
                 <Text style={{ color: c.textMuted, fontSize: 11, lineHeight: 16, marginTop: 4 }}>
-                  After approving Yaver in Dropbox, paste the returned code below. Yaver will immediately upload a recoverable git bundle.
+                  After approving AwakePC in Dropbox, paste the returned code below. AwakePC will immediately upload a recoverable git bundle.
                 </Text>
                 <TextInput
                   value={dropboxCode}
@@ -1015,7 +1015,7 @@ export default function PhoneProjectDetailScreen() {
               Code storage
             </Text>
             <Text style={{ color: c.textMuted, fontSize: 11, marginTop: 3 }}>
-              Turn on Yaver Git first, then add Dropbox, your own computer, a self-hosted box, GitHub, and GitLab as extra copies. They are mutually inclusive.
+              Turn on AwakePC Git first, then add Dropbox, your own computer, a self-hosted box, GitHub, and GitLab as extra copies. They are mutually inclusive.
             </Text>
             <Pressable
               onPress={enableManagedGit}
@@ -1023,7 +1023,7 @@ export default function PhoneProjectDetailScreen() {
               style={[styles.btnSecondary, { borderColor: c.border, marginTop: 10, opacity: gitBusy ? 0.65 : 1 }]}
             >
               <Text style={[styles.btnText, { color: c.textPrimary }]}>
-                {gitBusy === "enable" ? "Turning on..." : "Turn on Yaver Git"}
+                {gitBusy === "enable" ? "Turning on..." : "Turn on AwakePC Git"}
               </Text>
             </Pressable>
           </View>

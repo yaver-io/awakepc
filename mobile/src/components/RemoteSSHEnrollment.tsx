@@ -26,7 +26,7 @@ export default function RemoteSSHEnrollment({connectionId}:{connectionId:string}
  const link=output.match(/https:\/\/[^\s]+/g)?.find(value=>{try{const u=new URL(value);return u.origin===new URL(getWebBaseUrlSync()).origin && u.pathname.startsWith("/auth/");}catch{return false;}});
  const approve=async()=>{
   if(!link)return;
-  if(!token){setError("Connect your Yaver account in the card above, then reconnect SSH and retry remote setup. You can also approve the displayed code on another signed-in device.");return;}
+  if(!token){setError("Connect your AwakePC account in the card above, then reconnect SSH and retry remote setup. You can also approve the displayed code on another signed-in device.");return;}
   const code=new URL(link).searchParams.get("code")||"";
   const clean=code.toUpperCase().replace(/[^A-Z0-9]/g,"");if(clean.length!==8){setError("Use the displayed approval link on another signed-in device.");return;}
   setApproving(true);
@@ -41,15 +41,15 @@ export default function RemoteSSHEnrollment({connectionId}:{connectionId:string}
    await confirmDeviceApprovalPresence(request.info.machineName || "this remote");
    const result=await approveDeviceCode(formatted,token);
    if(!result.ok)throw new Error(result.error);setRequest(null);setError("");
-  }catch(cause){setError(cause instanceof Error?cause.message:"Yaver approval failed.");}finally{setApproving(false);}
+  }catch(cause){setError(cause instanceof Error?cause.message:"AwakePC approval failed.");}finally{setApproving(false);}
  };
  return <View style={{padding:12,gap:8}}>
-  <Text style={{color:c.textPrimary,fontWeight:"600"}}>Connect this remote to Yaver</Text>
+  <Text style={{color:c.textPrimary,fontWeight:"600"}}>Connect this remote to AwakePC</Text>
   <Text style={{color:c.textMuted,fontSize:12}}>Optional. SSH and your runner pane remain available.</Text>
-  <Pressable accessibilityRole="button" disabled={busy} onPress={()=>void run("enroll")}><Text style={{color:c.accent}}>{busy?"Remote setup running…":"Sign this remote into Yaver"}</Text></Pressable>
-  {request && <Text style={{color:c.textPrimary}}>Approve {request.info.machineName || "this device"} ({request.info.platform || "unknown platform"})? Match code {request.code} on the requesting device. It will receive its own Yaver session.</Text>}
+  <Pressable accessibilityRole="button" disabled={busy} onPress={()=>void run("enroll")}><Text style={{color:c.accent}}>{busy?"Remote setup running…":"Sign this remote into AwakePC"}</Text></Pressable>
+  {request && <Text style={{color:c.textPrimary}}>Approve {request.info.machineName || "this device"} ({request.info.platform || "unknown platform"})? Match code {request.code} on the requesting device. It will receive its own AwakePC session.</Text>}
   {!!link && <Pressable accessibilityRole="button" disabled={approving} onPress={()=>void approve()}><Text style={{color:c.accent}}>{request?"Confirm remote sign-in":"Review remote sign-in"}</Text></Pressable>}
-  {output.includes("Yaver is not installed") && <Pressable accessibilityRole="button" disabled={busy} onPress={()=>void run("installYaver")}><Text style={{color:c.accent}}>Install Yaver on this remote</Text></Pressable>}
+  {output.includes("AwakePC is not installed") && <Pressable accessibilityRole="button" disabled={busy} onPress={()=>void run("installYaver")}><Text style={{color:c.accent}}>Install AwakePC on this remote</Text></Pressable>}
   {!!output && <ScrollView style={{maxHeight:160}}><Text selectable style={{fontFamily:"monospace",fontSize:12,color:c.textPrimary}}>{output}</Text></ScrollView>}
   {!!error && <Text accessibilityRole="alert" style={{color:c.error}}>{error}</Text>}
  </View>;

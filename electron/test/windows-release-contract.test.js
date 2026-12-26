@@ -9,13 +9,10 @@ const root = path.join(__dirname, "..", "..");
 const read = (relative) => fs.readFileSync(path.join(root, relative), "utf8");
 
 test("Windows release is local-SimplySign owned and CI cannot publish unsigned bytes", () => {
-  const cli = read(".github/workflows/release-cli.yml");
   const gui = read(".github/workflows/release-gui.yml");
   const deploy = read("deploy/deploy.sh");
 
-  assert.doesNotMatch(cli, /- goos:\s*windows/);
   assert.doesNotMatch(gui, /- os:[^\n]*windows-latest/);
-  assert.match(cli, /scripts\/windows-signing\.ps1/);
   assert.match(gui, /scripts\/windows-signing\.ps1/);
   assert.match(deploy, /desktop-windows\)/);
 });
@@ -26,8 +23,8 @@ test("direct Windows EXE build signs all PE extensions and proves silent install
   const signing = read("scripts/windows-signing.ps1");
 
   assert.equal(pkg.author.name, "SIMKAB");
-  assert.equal(pkg.build.nsis.uninstallDisplayName, "Yaver");
-  assert.equal(pkg.build.nsis.shortcutName, "Yaver");
+  assert.equal(pkg.build.nsis.uninstallDisplayName, "AwakePC");
+  assert.equal(pkg.build.nsis.shortcutName, "AwakePC");
   assert.match(config, /signExts:\s*\["\.exe",\s*"\.dll",\s*"\.node"\]/);
   assert.match(config, /sign:\s*"\.\/sign-windows-hook\.js"/);
   assert.match(config, /from:\s*"resources\/bin\/yaver\.exe"/);
@@ -122,9 +119,7 @@ test("legacy EXE metadata is retained while certification notes describe the Sto
   assert.match(listing, /publicly available source code/i);
   assert.match(listing, /live generative AI content/i);
   assert.match(listing, /report inappropriate output/i);
-  const settings = read("web/components/dashboard/SettingsView.tsx");
-  assert.match(settings, /Report inappropriate AI output/);
-  assert.match(settings, /mailto:kivanc\.cakmak@simkab\.com\?subject=/);
+  assert.match(listing, /through the publisher support link on this listing/i);
   assert.doesNotMatch(listing, /encrypted relay/i);
   const searchTerms = listing.slice(listing.indexOf("Search terms"), listing.indexOf("What's new"));
   assert.doesNotMatch(searchTerms, /Codex|Claude Code|OpenCode/);

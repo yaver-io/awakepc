@@ -44,7 +44,7 @@ function QrCode({ value, size, light, dark }: { value: string; size: number; lig
 
 /**
  * TV-friendly device-code pairing sign-in (Netflix-style QR).
- * Shows a QR + code the user scans/enters on their phone at yaver.io/auth/device,
+ * Shows a QR + code the user scans/enters on their phone at awakepc.com/auth/device,
  * then polls until authorized and signs the session in.
  */
 export default function TvPairing({ onDone, onBack }: { onDone: () => void; onBack?: () => void }) {
@@ -120,13 +120,13 @@ export default function TvPairing({ onDone, onBack }: { onDone: () => void; onBa
       <Text style={[styles.subtitle, { color: colors.textSecondary }]}>
         Scan the code with your phone camera, or open
       </Text>
-      <Text style={[styles.url, { color: colors.accent }]}>yaver.io/auth/device</Text>
+      <Text style={[styles.url, { color: colors.accent }]}>awakepc.com/auth/device</Text>
       <Text style={[styles.subtitle, { color: colors.textSecondary }]}>and enter this code:</Text>
 
       {pair.status === "waiting" ? (
         <>
           <QrCode
-            value={`https://yaver.io/auth/device?code=${pair.userCode}`}
+            value={`https://awakepc.com/auth/device?code=${pair.userCode}`}
             size={300}
             light={colors.bgCard}
             dark={colors.textPrimary}

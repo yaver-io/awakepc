@@ -65,7 +65,7 @@ let flutterGap: [String: Any] = [
     "code": "capability.toolchain_missing",
     "capability": "flutter",
     "summary": "Flutter is not installed on this machine.",
-    "detail": "Yaver can install it here — about 1.2 GB, a few minutes.",
+    "detail": "AwakePC can install it here — about 1.2 GB, a few minutes.",
     "fix": [
         "label": "Install Flutter",
         "method": "POST",

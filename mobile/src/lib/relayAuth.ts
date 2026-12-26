@@ -128,7 +128,7 @@ export function isRelayAuthFailure(message: string | null | undefined): boolean 
  *
  *  Twin of web/lib/relayAuth.ts::isRelayTunnelDown — same shape, same wording,
  *  because a user who reads one diagnosis on their phone and a different one in
- *  the browser learns that Yaver's answer depends on which screen they picked
+ *  the browser learns that AwakePC's answer depends on which screen they picked
  *  up, which is the opposite of what a named cause is for.
  *
  *  This is the failure a box in the wild actually produces. On 2026-08-01

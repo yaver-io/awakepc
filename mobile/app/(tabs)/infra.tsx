@@ -32,7 +32,7 @@ const TOOL_META: Record<string, { emoji: string; tagline: string }> = {
   node: { emoji: "🟢", tagline: "Node.js runtime — required for Expo, Vite, Next.js builds." },
   python: { emoji: "🐍", tagline: "Python 3 — required for ML tooling, some CLIs." },
   go: { emoji: "🐹", tagline: "Go toolchain — needed to rebuild the agent or relay from source." },
-  rust: { emoji: "🦀", tagline: "Rust toolchain — some Yaver runners + Hermes compiler." },
+  rust: { emoji: "🦀", tagline: "Rust toolchain — some AwakePC runners + Hermes compiler." },
   git: { emoji: "🔀", tagline: "Version control — required for every scaffold." },
 };
 
@@ -236,8 +236,8 @@ export default function InfraScreen() {
 
   async function powerAction(action: "agent_shutdown" | "host_reboot") {
     Alert.alert(
-      action === "host_reboot" ? "Reboot host?" : "Stop Yaver agent?",
-      action === "host_reboot" ? "This will reboot the remote machine." : "This will stop the remote Yaver agent.",
+      action === "host_reboot" ? "Reboot host?" : "Stop AwakePC agent?",
+      action === "host_reboot" ? "This will reboot the remote machine." : "This will stop the remote AwakePC agent.",
       [
         { text: "Cancel", style: "cancel" },
         {
@@ -528,7 +528,7 @@ export default function InfraScreen() {
               <View style={{ backgroundColor: c.bgCard, borderTopLeftRadius: 22, borderTopRightRadius: 22, padding: 22, paddingBottom: insets.bottom + 22, gap: 12 }}>
                 <Text style={{ color: c.textPrimary, fontSize: 18, fontWeight: "800" }}>Enable host reboot</Text>
                 <Text style={{ color: c.textMuted, fontSize: 13, lineHeight: 19 }}>
-                  Yaver runs as {summary.rebootGrant?.agentUser || "a normal user"}, which can't reboot the machine. Your sudo password installs a scoped rule that permits ONLY the reboot commands — not a root shell. It's used once and never stored.
+                  AwakePC runs as {summary.rebootGrant?.agentUser || "a normal user"}, which can't reboot the machine. Your sudo password installs a scoped rule that permits ONLY the reboot commands — not a root shell. It's used once and never stored.
                 </Text>
                 <TextInput
                   value={rebootPw}
@@ -726,7 +726,7 @@ export default function InfraScreen() {
             ) : null}
           </Section>
 
-          <Section c={c} title="Microservices" subtitle="Wrap repo commands as durable Yaver companion services">
+          <Section c={c} title="Microservices" subtitle="Wrap repo commands as durable AwakePC companion services">
             <View style={{ gap: 8, marginTop: 8 }}>
               <TextInput
                 value={msRepo}
@@ -878,7 +878,7 @@ export default function InfraScreen() {
             )}
           </Section>
 
-          <Section c={c} title="Containerization" subtitle="Whether remote Yaver tasks run directly on the host or inside Docker">
+          <Section c={c} title="Containerization" subtitle="Whether remote AwakePC tasks run directly on the host or inside Docker">
             <View style={styles.metricGrid}>
               <Metric
                 c={c}
@@ -904,7 +904,7 @@ export default function InfraScreen() {
               <Text style={{ color: c.textMuted, fontSize: 11 }}>
                 {summary.sandbox.enabledMode === "off"
                   ? "Remote dev tasks are currently running directly on the host."
-                  : "Yaver is configured to containerize all tasks on this machine."}
+                  : "AwakePC is configured to containerize all tasks on this machine."}
               </Text>
               {!!summary.sandbox.recommendedReason && (
                 <Text style={{ color: c.textMuted, fontSize: 11 }}>
@@ -927,7 +927,7 @@ export default function InfraScreen() {
                   setBusy("sandbox:build");
                   try {
                     await quicClient.buildSandboxImage();
-                    Alert.alert("Sandbox build started", "Yaver is building the container image in the background.");
+                    Alert.alert("Sandbox build started", "AwakePC is building the container image in the background.");
                     await refresh();
                   } finally {
                     setBusy(null);

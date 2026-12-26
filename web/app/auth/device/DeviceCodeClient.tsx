@@ -96,7 +96,7 @@ export default function DeviceCodeClient({
         if (looksLikeCancel) {
           if (elapsed < 800) {
             setPasskeyError(
-              "No passkey found on this browser. Use an OAuth provider below, or sign in with passkey on yaver.io first.",
+              "No passkey found on this browser. Use an OAuth provider below, or sign in with passkey on awakepc.com first.",
             );
           }
           return;
@@ -390,7 +390,7 @@ export default function DeviceCodeClient({
       if (error instanceof DOMException && error.name === "AbortError") {
         setErrorMsg(authorizeTimeoutMessage);
       } else {
-        setErrorMsg("Could not reach Yaver. Check your connection and try again.");
+        setErrorMsg("Could not reach AwakePC. Check your connection and try again.");
       }
       setStatus("error");
     } finally { window.clearTimeout(timeout); }
@@ -510,7 +510,7 @@ export default function DeviceCodeClient({
                 Authorize Remote Machine
               </div>
               <p className="mt-2 text-sm text-surface-200">
-                You are authorizing a waiting Yaver machine. This browser only completes sign-in and sends the result back to the remote device.
+                You are authorizing a waiting AwakePC machine. This browser only completes sign-in and sends the result back to the remote device.
               </p>
               {prefillCode ? (
                 <div className="mt-4 rounded-xl border border-surface-700 bg-surface-950/70 px-4 py-3 text-center">
@@ -554,14 +554,14 @@ export default function DeviceCodeClient({
                   </div>
                   {deviceInfo.platform === "wsl1" && (
                     <div className="mt-3 rounded-lg border border-amber-500/20 bg-amber-500/10 px-3 py-2 text-xs text-amber-700 dark:text-amber-200">
-                      WSL1 detected. Yaver requires WSL2 for most mobile and React Native features.
+                      WSL1 detected. AwakePC requires WSL2 for most mobile and React Native features.
                     </div>
                   )}
                 </div>
               )}
               <div className="mt-4 space-y-1 text-xs text-surface-400">
                 <p>1. Sign in with Apple, Google, or Microsoft.</p>
-                <p>2. Yaver returns here and authorizes the waiting machine automatically.</p>
+                <p>2. AwakePC returns here and authorizes the waiting machine automatically.</p>
                 <p>3. The remote machine finishes sign-in without opening a browser.</p>
               </div>
             </div>
@@ -626,7 +626,7 @@ export default function DeviceCodeClient({
           </div>
 
           <p className="mt-6 text-center text-xs text-surface-600">
-            After login, Yaver comes back here and links the remote machine automatically.
+            After login, AwakePC comes back here and links the remote machine automatically.
           </p>
         </div>
       </div>
@@ -720,7 +720,7 @@ export default function DeviceCodeClient({
             {status === "loading" ? "Checking..." : reviewedCode ? "Approve sign-in" : "Review device"}
           </button>
         </form>
-        {reviewedCode && <p className="mt-3 text-center text-sm">Match {reviewedCode} on {deviceInfo?.machineName || "the requesting device"}. Approval gives it its own Yaver session.</p>}
+        {reviewedCode && <p className="mt-3 text-center text-sm">Match {reviewedCode} on {deviceInfo?.machineName || "the requesting device"}. Approval gives it its own AwakePC session.</p>}
 
 
         <p className="mt-6 text-center text-xs text-surface-600">
@@ -748,13 +748,13 @@ function detectMobileOS(): "ios" | "android" | "other" {
 //
 //   1. Tell the user the terminal handoff is already complete — their
 //      coding agent at home is now signed in, no further action needed.
-//   2. Hand them the Yaver mobile app so they don't have to figure out
+//   2. Hand them the AwakePC mobile app so they don't have to figure out
 //      "so what do I install next?". The cousin-at-a-cafe path lands
 //      here right after tapping a single link; making him root around
 //      for the App Store would break the "pasted one sentence, done"
 //      seamlessness we built the whole resumable-auth flow for.
 //
-// On iOS we send the user to the official Yaver download page; on
+// On iOS we send the user to the official AwakePC download page; on
 // Android, Play; otherwise both.
 function DeviceAuthorizedSuccess({ machineName }: { machineName: string | null }) {
   const [os, setOs] = useState<"ios" | "android" | "other">("other");
@@ -786,10 +786,10 @@ function DeviceAuthorizedSuccess({ machineName }: { machineName: string | null }
             On this phone
           </div>
           <h3 className="mt-2 text-base font-semibold text-surface-50">
-            Open the Yaver app
+            Open the AwakePC app
           </h3>
           <p className="mt-2 text-sm leading-relaxed text-surface-400">
-            If you already have the Yaver app, open it and sign in with the{" "}
+            If you already have the AwakePC app, open it and sign in with the{" "}
             <em>same</em> OAuth provider you just used. Your dev machine should
             appear in the device list within seconds.
           </p>
@@ -809,7 +809,7 @@ function DeviceAuthorizedSuccess({ machineName }: { machineName: string | null }
                 <svg className="h-5 w-5" viewBox="0 0 24 24" fill="currentColor">
                   <path d="M17.05 20.28c-.98.95-2.05.88-3.08.4-1.09-.5-2.08-.48-3.24 0-1.44.62-2.2.44-3.06-.4C2.79 15.25 3.51 7.59 9.05 7.31c1.35.07 2.29.74 3.08.8 1.18-.24 2.31-.93 3.57-.84 1.51.12 2.65.72 3.4 1.8-3.12 1.87-2.38 5.98.48 7.13-.57 1.5-1.31 2.99-2.54 4.09zM12.03 7.25c-.15-2.23 1.66-4.07 3.74-4.25.29 2.58-2.34 4.5-3.74 4.25z" />
                 </svg>
-                Get Yaver for iPhone
+                Get AwakePC for iPhone
               </a>
             )}
             {(os === "android" || os === "other") && (

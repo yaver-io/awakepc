@@ -1,4 +1,4 @@
-// YaverMeshModule.swift — RN bridge for the on-device Yaver Mesh tunnel (iOS).
+// YaverMeshModule.swift — RN bridge for the on-device AwakePC Mesh tunnel (iOS).
 //
 // REFERENCE IMPLEMENTATION. Backs `NativeModules.YaverMesh` consumed by
 // src/lib/yaverMesh.ts. NOT yet wired into the Xcode project — the
@@ -56,10 +56,10 @@ class YaverMeshModule: NSObject {
       let manager = managers?.first ?? NETunnelProviderManager()
       let proto = NETunnelProviderProtocol()
       proto.providerBundleIdentifier = self.tunnelBundleId
-      proto.serverAddress = "Yaver Mesh"
+      proto.serverAddress = "AwakePC Mesh"
       proto.providerConfiguration = ["wgQuickConfig": resolved]
       manager.protocolConfiguration = proto
-      manager.localizedDescription = "Yaver Mesh"
+      manager.localizedDescription = "AwakePC Mesh"
       manager.isEnabled = true
       manager.saveToPreferences { saveErr in
         if let saveErr = saveErr { reject("save", saveErr.localizedDescription, saveErr); return }

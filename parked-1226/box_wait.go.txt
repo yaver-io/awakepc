@@ -1,0 +1,79 @@
+package main
+
+// The box's side of the close message (signin/boxwait.go): one signed waiting
+// request to the coordination service, open at all times. When the owner
+// stops a share or removes the box, the answer comes at once and the box ends
+// that share (or everything from outside) within a second. The 30-second share
+// check stays underneath as the floor.
+
+import (
+	"context"
+	"log"
+	"net/http"
+	"time"
+)
+
+const (
+	boxWaitClientTimeout = 40 * time.Second // the service holds a wait up to 25 s
+	boxWaitBackoffStep   = 5 * time.Second
+	boxWaitBackoffMax    = time.Minute
+)
+
+type boxWaitAnswer struct {
+	Closed       bool     `json:"closed"`
+	Epoch        string   `json:"epoch"`
+	Since        int64    `json:"since"`
+	Reset        bool     `json:"reset"`
+	ClosedShares []string `json:"closedShares"`
+}
+
+// forgetShares drops every "yes" the box remembers, so the next guest request
+// asks the coordination service again.
+func (rm *boxRemote) forgetShares() {
+	rm.mu.Lock()
+	rm.shares = nil
+	rm.mu.Unlock()
+}
+
+// runBoxWait keeps the waiting request open until ctx ends or the box is
+// removed. sleep is sleepCtx outside the tests.
+func runBoxWait(ctx context.Context, coord *boxCoord, rm *boxRemote, sleep func(context.Context, time.Duration) bool) {
+	c := *coord
+	c.client = &http.Client{Timeout: boxWaitClientTimeout, CheckRedirect: coord.client.CheckRedirect}
+	var epoch string
+	var since int64
+	failures := 0
+	for ctx.Err() == nil {
+		var ans boxWaitAnswer
+		if err := c.call(ctx, http.MethodPost, "/box/self/wait", map[string]any{"epoch": epoch, "since": since}, &ans); err != nil {
+			if ctx.Err() != nil {
+				return
+			}
+			failures++
+			wait := time.Duration(failures) * boxWaitBackoffStep
+			if wait > boxWaitBackoffMax {
+				wait = boxWaitBackoffMax
+			}
+			if failures == 1 || failures%10 == 0 {
+				log.Printf("[box-wait] the coordination service cannot tell this box about closed shares right now (%v); the 30-second check still runs", err)
+			}
+			if !sleep(ctx, wait) {
+				return
+			}
+			continue
+		}
+		failures = 0
+		if ans.Closed {
+			forgetBoxDirectPhones()
+			rm.closeBox()
+			return
+		}
+		if ans.Reset {
+			rm.forgetShares()
+		}
+		for _, id := range ans.ClosedShares {
+			rm.closeShare(id)
+		}
+		epoch, since = ans.Epoch, ans.Since
+	}
+}

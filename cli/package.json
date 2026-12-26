@@ -2,7 +2,7 @@
   "name": "yaver-cli",
   "version": "1.99.478",
   "mcpName": "io.github.yaver-io/yaver",
-  "description": "Unified npm bootstrap for the Yaver agent, SDK injection, and local-first developer runtime",
+  "description": "Unified npm bootstrap for the AwakePC agent, SDK injection, and local-first developer runtime",
   "bin": {
     "yaver": "bin/yaver",
     "yaver-push": "bin/yaver-push",
@@ -36,7 +36,7 @@
     "yaver",
     "expo-go-alternative"
   ],
-  "author": "Yaver <hello@yaver.io>",
+  "author": "AwakePC <hello@yaver.io>",
   "license": "Apache-2.0",
   "repository": {
     "type": "git",

@@ -389,7 +389,7 @@ function spokenFromRuntimeTurn(resp: RuntimeTurnResponse): string {
   const state = String(resp.state || "").toLowerCase();
   if (resp.spoken) return resp.spoken;
   if (resp.awaitingChoice || state === "needs_input") return "It needs your answer.";
-  if (state === "ready_to_test") return "Done. You can test it in Yaver mobile.";
+  if (state === "ready_to_test") return "Done. You can test it in AwakePC mobile.";
   if (state === "ready_to_deploy") return "Done. Confirm deploy from your phone.";
   if (state === "failed") return "That failed. I sent the details to your phone.";
   if (state === "captured") return "Captured.";

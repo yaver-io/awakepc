@@ -1,4 +1,4 @@
-// PacketTunnelProvider.swift — Yaver Mesh on-device tunnel (iOS extension).
+// PacketTunnelProvider.swift — AwakePC Mesh on-device tunnel (iOS extension).
 //
 // STAGE-A STUB (no WireGuardKit). Lives in the COMMITTED iOS project (force-
 // tracked like the other mobile/ios/Yaver*.swift overlays) so it survives

@@ -59,7 +59,7 @@ export function classifyIncident(code: string | null | undefined): IncidentVerdi
 
     case BUILD_NATIVE_FAILED:
       // The user's own project failed to build. This is the canonical case for
-      // escalating to a coding agent: Yaver has no command that fixes source.
+      // escalating to a coding agent: AwakePC has no command that fixes source.
       return { fault: "project", title: "The project failed to build", retryable: false, aiFixable: true };
   }
   return null;

@@ -15,7 +15,7 @@ test("every mobile TweetNaCl caller uses the explicitly configured secure PRNG",
   const setup = await readFile(new URL("./secureNacl.ts", import.meta.url), "utf8");
   assert.match(setup, /expoCrypto\.getRandomValues\(random\)/);
   assert.match(setup, /nacl\.setPRNG/);
-  assert.match(setup, /Secure encryption is unavailable in this Yaver build/);
+  assert.match(setup, /Secure encryption is unavailable in this AwakePC build/);
   assert.doesNotMatch(setup.replace(/\/\*[\s\S]*?\*\//g, "").replace(/\/\/.*$/gm, ""), /Math\.random/);
 
   for (const filename of runtimeCryptoModules) {

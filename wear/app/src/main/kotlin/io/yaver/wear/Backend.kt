@@ -289,7 +289,7 @@ class Backend(
                 )
                 val host = runCatching { URI(boxUrl).host.orEmpty() }.getOrDefault("")
                 val rows = JSONObject(text).optJSONArray("devices")
-                    ?: throw IllegalStateException("Yaver returned no device list.")
+                    ?: throw IllegalStateException("AwakePC returned no device list.")
                 val matches = (0 until rows.length()).map { rows.getJSONObject(it) }.filter { row ->
                     val ips = row.optJSONArray("localIps")
                     row.optString("deviceId") == idHint ||
@@ -299,8 +299,8 @@ class Backend(
                 }
                 when (matches.size) {
                     1 -> matches.first()
-                    0 -> throw IllegalStateException("This watch couldn't identify the configured box in your Yaver account.")
-                    else -> throw IllegalStateException("More than one Yaver device matches this box. Remove it from your phone.")
+                    0 -> throw IllegalStateException("This watch couldn't identify the configured box in your AwakePC account.")
+                    else -> throw IllegalStateException("More than one AwakePC device matches this box. Remove it from your phone.")
                 }
             }
 

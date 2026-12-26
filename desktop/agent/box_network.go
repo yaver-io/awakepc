@@ -226,7 +226,7 @@ func (src boxNetSource) look(now time.Time) boxNetView {
 	sort.SliceStable(view.Wifi, func(i, j int) bool { return view.Wifi[i].Signal > view.Wifi[j].Signal })
 	if view.Hotspot.Active {
 		for _, w := range view.Wifi {
-			if w.Current && strings.HasPrefix(w.SSID, "Yaver-") {
+			if w.Current && (strings.HasPrefix(w.SSID, "AwakePC-") || strings.HasPrefix(w.SSID, "Yaver-")) {
 				view.Hotspot.SSID = w.SSID
 			}
 		}

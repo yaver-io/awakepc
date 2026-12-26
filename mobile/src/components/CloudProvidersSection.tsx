@@ -152,7 +152,7 @@ export default function CloudProvidersSection({
         if (a.provider !== "hetzner") byId[a.provider] = a;
       }
     } catch {
-      // Phone-direct Hetzner remains available without an online Yaver agent.
+      // Phone-direct Hetzner remains available without an online AwakePC agent.
     }
     setProviders(provs);
     setAccounts(byId);
@@ -287,8 +287,8 @@ export default function CloudProvidersSection({
     }));
     if (!matchingDevice) {
       Alert.alert(
-        "Not a Yaver device",
-        `${name} does not match any device on your Yaver account by public IP or alias. Yaver will not enable power control for it. On the connected computer, switch hcloud to the project containing your Yaver VPS, then transfer the credential again.`,
+        "Not an AwakePC device",
+        `${name} does not match any device on your AwakePC account by public IP or alias. AwakePC will not enable power control for it. On the connected computer, switch hcloud to the project containing your AwakePC VPS, then transfer the credential again.`,
       );
       return;
     }
@@ -422,7 +422,7 @@ export default function CloudProvidersSection({
     }
     Alert.alert(
       "Share with connected endpoint?",
-      "The token will be encrypted directly for the currently connected same-account endpoint and saved in that endpoint's local OS vault. This requires LAN or Yaver Mesh; the inspectable relay path is refused.",
+      "The token will be encrypted directly for the currently connected same-account endpoint and saved in that endpoint's local OS vault. This requires LAN or AwakePC Mesh; the inspectable relay path is refused.",
       [
         { text: "Cancel", style: "cancel" },
         {
@@ -430,11 +430,11 @@ export default function CloudProvidersSection({
           onPress: async () => {
             setBusy("hetzner-handoff");
             try {
-              if (!activeDevice) throw new Error("Select the trusted Yaver device that should receive the credential first.");
+              if (!activeDevice) throw new Error("Select the trusted AwakePC device that should receive the credential first.");
               await shareLocalHetznerWithConnectedEndpoint(user.id, token || "", activeDevice);
               Alert.alert("Shared securely", "The connected endpoint stored the token in its local encrypted credential vault.");
             } catch (e: any) {
-              Alert.alert("Secure handoff failed", e?.message || "Use the same account over LAN or Yaver Mesh and try again.");
+              Alert.alert("Secure handoff failed", e?.message || "Use the same account over LAN or AwakePC Mesh and try again.");
             } finally {
               setBusy(null);
             }
@@ -451,12 +451,12 @@ export default function CloudProvidersSection({
     }
     setBusy("hetzner-receive");
     try {
-      if (!activeDevice) throw new Error("Select the Yaver device that holds your Hetzner token first.");
+      if (!activeDevice) throw new Error("Select the AwakePC device that holds your Hetzner token first.");
       await receiveLocalHetznerFromConnectedEndpoint(user.id, token || "", activeDevice);
       await load();
       Alert.alert("Hetzner received securely", "The connected PC encrypted its token directly to this phone. It is now stored in this phone's Keychain/Keystore.");
     } catch (e: any) {
-      Alert.alert("Couldn't receive from connected PC", e?.message || "Confirm both devices use the same Yaver account and try again.");
+      Alert.alert("Couldn't receive from connected PC", e?.message || "Confirm both devices use the same AwakePC account and try again.");
     } finally {
       setBusy(null);
     }
@@ -491,7 +491,7 @@ export default function CloudProvidersSection({
           ) : (
             <>
               <Text style={{ color: c.textMuted, fontSize: 11 }}>
-                Hetzner credentials stay in this phone&apos;s native Keychain/Keystore across normal app and OS updates. This phone calls Hetzner directly; Yaver Cloud and Relay Free never receive the token.
+                Hetzner credentials stay in this phone&apos;s native Keychain/Keystore across normal app and OS updates. This phone calls Hetzner directly; AwakePC Cloud and Relay Free never receive the token.
               </Text>
 
               {hetznerConnected && quicClient.isConnected ? (
@@ -618,7 +618,7 @@ export default function CloudProvidersSection({
               <View style={{ borderTopWidth: 1, borderTopColor: c.border, paddingTop: 10, gap: 8 }}>
                 <Text style={{ color: c.textPrimary, fontSize: 13, fontWeight: "700" }}>Local credential recovery</Text>
                 <Text style={{ color: c.textMuted, fontSize: 11 }}>
-                  iOS Keychain normally survives reinstall with the same app identity. Android uninstall/reset removes Keystore data. Create an encrypted backup and keep its recovery key separately; Yaver cannot recover either for you.
+                  iOS Keychain normally survives reinstall with the same app identity. Android uninstall/reset removes Keystore data. Create an encrypted backup and keep its recovery key separately; AwakePC cannot recover either for you.
                 </Text>
                 {activeDevice ? (
                   <Text style={{ color: c.textMuted, fontSize: 11 }}>
@@ -704,12 +704,12 @@ export default function CloudProvidersSection({
                   <Text style={{ color: c.textMuted, fontSize: 11 }}>
                     {managedServer
                       ? `Managed server: ${managedServer.name} · ${managedServer.ip || "no public IPv4"}`
-                      : "Choose exactly one server below. Yaver will refuse power actions for every other server."}
+                      : "Choose exactly one server below. AwakePC will refuse power actions for every other server."}
                   </Text>
                   {managedServer && !managedServerBindingValid ? (
                     <View style={{ borderWidth: 1, borderColor: c.warn, borderRadius: 8, padding: 9, gap: 7 }}>
                       <Text style={{ color: c.warn, fontSize: 11, fontWeight: "700" }}>
-                        This saved server no longer matches a current Yaver device. Power actions are blocked.
+                        This saved server no longer matches a current AwakePC device. Power actions are blocked.
                       </Text>
                       <Pressable
                         onPress={() => {
@@ -776,7 +776,7 @@ export default function CloudProvidersSection({
                             <Pressable disabled={busy !== null} onPress={() => chooseManagedServer(s)} style={{ opacity: busy ? 0.5 : 1, paddingHorizontal: 6, paddingVertical: 4 }}>
                               {busy === `manage:${id}` ? <ActivityIndicator size="small" color="#0ea5e9" /> : (
                                 <Text style={{ color: isYaverDevice ? "#0ea5e9" : c.textMuted, fontSize: 11, fontWeight: "700" }}>
-                                  {isYaverDevice ? "Manage this Yaver VPS" : "Not a Yaver device"}
+                                  {isYaverDevice ? "Manage this AwakePC VPS" : "Not an AwakePC device"}
                                 </Text>
                               )}
                             </Pressable>
@@ -852,7 +852,7 @@ export default function CloudProvidersSection({
                         </Pressable>
                       </View>
                       {actions === null ? (
-                        <Text style={{ color: c.textMuted, fontSize: 10 }}>Recent native Hetzner actions stay on this phone and are never copied to Yaver Cloud.</Text>
+                        <Text style={{ color: c.textMuted, fontSize: 10 }}>Recent native Hetzner actions stay on this phone and are never copied to AwakePC Cloud.</Text>
                       ) : actions.length === 0 ? (
                         <Text style={{ color: c.textMuted, fontSize: 10 }}>No recent actions returned by Hetzner.</Text>
                       ) : actions.slice(0, 8).map((action) => (
@@ -870,7 +870,7 @@ export default function CloudProvidersSection({
                 Power on and graceful shutdown keep the same server and Primary IP. They never delete the server, and an off server remains allocated and billable.
               </Text>
               <Text style={{ color: c.textMuted, fontSize: 10 }}>
-                Create the VPS in Hetzner Console, SSH into it, then install and authenticate Yaver CLI manually. This screen supports only list, rename, power on, and graceful shutdown; use Hetzner Console for everything else.
+                Create the VPS in Hetzner Console, SSH into it, then install and authenticate AwakePC CLI manually. This screen supports only list, rename, power on, and graceful shutdown; use Hetzner Console for everything else.
               </Text>
             </>
           )}

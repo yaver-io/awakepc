@@ -6,7 +6,7 @@ import { fileURLToPath } from "node:url";
 const mobileRoot = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
 const source = readFileSync(join(mobileRoot, "app/(tabs)/more.tsx"), "utf8");
 const leanGuard = source.indexOf("{!LEAN_MORE_SURFACE ? (");
-const dogfoodEntry = source.indexOf('accessibilityLabel="Develop Yaver with Yaver"');
+const dogfoodEntry = source.indexOf('accessibilityLabel="Develop AwakePC with AwakePC"');
 
 assert.ok(dogfoodEntry > 0 && dogfoodEntry < leanGuard,
   "the lean More surface must expose Dogfood outside the unreachable legacy tool block");

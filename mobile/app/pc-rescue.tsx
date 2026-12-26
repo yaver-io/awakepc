@@ -1,4 +1,4 @@
-// PC rescue: see and control a PC through its Yaver box, even when the PC's own
+// PC rescue: see and control a PC through its AwakePC box, even when the PC's own
 // software is not running (BIOS, boot menu, installer, frozen desktop).
 //
 // Picture: live video straight from the box (/kvm/live). Until it runs, and
@@ -722,7 +722,7 @@ export default function PcRescueScreen() {
         {!live ? (
           <View style={[styles.overlay, lockedView && { backgroundColor: "#000" }]} pointerEvents="none">
             {connected && !lockedView ? <ActivityIndicator color="#fff" /> : null}
-            <Text accessibilityLiveRegion="polite" style={styles.overlayText}>{lockedView ? BOX_LOCKED_TEXT : connected ? "Waiting for the PC's picture…" : shared || direct ? "Connecting to the box…" : "Choose a PC's Yaver box to connect."}</Text>
+            <Text accessibilityLiveRegion="polite" style={styles.overlayText}>{lockedView ? BOX_LOCKED_TEXT : connected ? "Waiting for the PC's picture…" : shared || direct ? "Connecting to the box…" : "Choose a PC's AwakePC box to connect."}</Text>
           </View>
         ) : null}
       </View>

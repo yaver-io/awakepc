@@ -1,6 +1,6 @@
 // startupScreen.ts — which tab the app opens on.
 //
-// Defaults to Chat so opening Yaver lands on the primary conversation surface.
+// Defaults to Chat so opening AwakePC lands on the primary conversation surface.
 // Projects remains available as a user preference.
 //
 // Stored locally with AsyncStorage so the very first render can read it

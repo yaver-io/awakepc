@@ -31,7 +31,7 @@ import io.yaver.wear.BoxLifecycle
  *   - Asleep      → a "Box asleep" line + a big Wake chip.
  *   - Waking      → a circular bar filled to the phase percent, the phase label,
  *                   and a row of step dots (Waking..Ready) filled to here.
- *   - PhoneNeeded → tell the user to open Yaver on their phone.
+ *   - PhoneNeeded → tell the user to open AwakePC on their phone.
  *
  * Purely a function of the passed [status] — the same canonical ladder the phone
  * and TV render, so "waking up" reads identically on the wrist.
@@ -153,7 +153,7 @@ private fun NeedsAuthView(onDismiss: () -> Unit) {
         Spacer(modifier = Modifier.height(4.dp))
         Text(
             text = "The box woke up, but it is signed out. Run `yaver auth` on the box, " +
-                "then approve it in Yaver on your phone.",
+                "then approve it in AwakePC on your phone.",
             textAlign = TextAlign.Center,
             style = MaterialTheme.typography.caption2,
             color = MaterialTheme.colors.onSurfaceVariant,
@@ -234,7 +234,7 @@ private fun PhoneNeededView(onDismiss: () -> Unit) {
         verticalArrangement = Arrangement.Center,
     ) {
         Text(
-            text = "Open Yaver on your phone to wake the box.",
+            text = "Open AwakePC on your phone to wake the box.",
             textAlign = TextAlign.Center,
             style = MaterialTheme.typography.title3,
             maxLines = 4,

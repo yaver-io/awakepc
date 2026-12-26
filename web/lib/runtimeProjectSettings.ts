@@ -182,7 +182,7 @@ export async function saveLastProjectToConvex(
 
 // ── MCP selection preference, Convex-backed (2026-08-09) ───────────────
 // Per-device `mcpServersByDevice` (replace-by-deviceId): which external MCP
-// servers a task attaches, plus whether Yaver's own `yaver mcp` doorway is
+// servers a task attaches, plus whether AwakePC's own `yaver mcp` doorway is
 // included. New task composers start empty and only restore this row after an
 // explicit local Use latest opt-in.
 

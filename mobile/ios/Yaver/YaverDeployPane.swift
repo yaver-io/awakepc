@@ -1,7 +1,7 @@
 import Foundation
 import UIKit
 
-/// Yaver's native deploy pane — fifth shake-overlay action ("Deploy").
+/// AwakePC's native deploy pane — fifth shake-overlay action ("Deploy").
 ///
 /// Visual language matches YaverFeedbackPane / YaverAgentsPane / YaverSettings-
 /// Pane: same purple-tinted blur, rounded top corners, drag handle, close X.

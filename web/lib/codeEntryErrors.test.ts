@@ -1,7 +1,7 @@
 /**
  * codeEntryErrors.test.ts — `npx tsx lib/codeEntryErrors.test.ts`.
  *
- * Every wrong-code path in Yaver reported a 500.
+ * Every wrong-code path in AwakePC reported a 500.
  *
  * The sentinels are thrown inside Convex mutations (`throw new Error(
  * "INVALID_CODE")` in deviceCode.ts and totp.ts) and read back in an

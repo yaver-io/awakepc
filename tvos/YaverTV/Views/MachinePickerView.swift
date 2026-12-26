@@ -1,4 +1,4 @@
-// MachinePickerView.swift — the account's PCs (one Yaver box each).
+// MachinePickerView.swift — the account's PCs (one AwakePC box each).
 //
 // Box product (25.12.2026): with no PC chosen yet this list is the TV's home
 // screen (isHome); otherwise it opens from the chosen PC's card to switch.
@@ -188,7 +188,7 @@ struct MachinePickerView: View {
         VStack(spacing: 16) {
             Image(systemName: "pc").font(.system(size: 56)).foregroundStyle(.secondary)
             Text("No box on your account yet").font(.title2)
-            Text("Add a box with the Yaver app on your phone. It shows up here.")
+            Text("Add a box with the AwakePC app on your phone. It shows up here.")
                 .foregroundStyle(.secondary).multilineTextAlignment(.center).frame(maxWidth: 640)
             NavigationLink("Type the box's address", destination: AddBoxView()).padding(.top, 8)
         }
@@ -242,7 +242,7 @@ struct MachinePickerView: View {
         defer { connecting = nil }
 
         if d.needsAuth == true || d.controlPlaneStatus?.state == "needs-auth" {
-            error = "\(d.displayName) is on but signed out. Sign it in from the Yaver app on your phone."
+            error = "\(d.displayName) is on but signed out. Sign it in from the AwakePC app on your phone."
             return
         }
 
@@ -349,7 +349,7 @@ private struct MachineRow: View {
 
     // The box's platform is the box's, not the PC's, so it is not shown.
     private var subtitle: String {
-        device.agentVersion.map { "Box \($0)" } ?? "Yaver box"
+        device.agentVersion.map { "Box \($0)" } ?? "AwakePC box"
     }
 
     private var fresh: Bool {

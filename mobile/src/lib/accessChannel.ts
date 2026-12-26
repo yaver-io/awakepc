@@ -1,4 +1,4 @@
-// Yaver Access Channel account API. The hosted WebSocket or optional BYO MQTT
+// AwakePC Access Channel account API. The hosted WebSocket or optional BYO MQTT
 // broker receives only short-lived capability JWTs and public rendezvous
 // signals. Yaver/OAuth tokens stay on this HTTPS connection.
 
@@ -75,7 +75,7 @@ function signalId(prefix: string): string {
 }
 
 /**
- * Ask an already-enrolled headless device to start Yaver's existing one-tap
+ * Ask an already-enrolled headless device to start AwakePC's existing one-tap
  * device-code recovery. The Access Channel carries only the request/ack; the
  * approval code and minted account session remain on Convex's auth path.
  */

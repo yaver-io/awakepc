@@ -7,7 +7,7 @@ import ActivityKit
 /// and updates the activity) and the widget extension (which draws it). One
 /// file, two targets — the shape can never drift between them.
 ///
-/// This is what puts Yaver on the CarPlay Dashboard. Per Apple's CarPlay
+/// This is what puts AwakePC on the CarPlay Dashboard. Per Apple's CarPlay
 /// Developer Guide (June 2026): "Your app does not need to be a CarPlay app to
 /// support widgets and Live Activities in CarPlay." No entitlement is involved.
 /// The Dashboard renders the `.small` supplemental activity family — the same

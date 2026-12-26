@@ -39,7 +39,7 @@ fun AddBoxScreen(store: TvStore, nav: NavHostController) {
     ) {
         BackBar(title = "Type the box's address", subtitle = "A box on the same network as this TV", onBack = { nav.popBackStack() })
         Text(
-            "A box added with the Yaver app on your phone shows up in Your PCs by itself. Type an address only for a box on this network that the list does not show.",
+            "A box added with the AwakePC app on your phone shows up in Your PCs by itself. Type an address only for a box on this network that the list does not show.",
             color = TvColors.TextSecondary,
             fontSize = 18.sp,
         )

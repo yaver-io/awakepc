@@ -41,7 +41,7 @@ test("MAS entitlements are least-privilege network client permissions", () => {
   assert.match(child, /com\.apple\.security\.inherit/);
 });
 
-test("MAS deploy preserves the existing Yaver app identity and verifies the packaged build", () => {
+test("MAS deploy preserves the existing AwakePC app identity and verifies the packaged build", () => {
   const deploy = readFileSync(join(electronRoot, "..", "scripts", "deploy-macos-testflight.sh"), "utf8");
   assert.match(deploy, /MAS_BUNDLE_ID="io\.yaver\.mobile"/);
   assert.match(deploy, /manageAppVersionAndBuildNumber -bool NO/);

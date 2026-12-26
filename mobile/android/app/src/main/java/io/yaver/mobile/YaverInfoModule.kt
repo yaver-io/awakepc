@@ -6,7 +6,7 @@ package io.yaver.mobile
 //   - constants: isYaver, version, build, sdkVersion, guestSafeMode,
 //     and the inheritedAuthToken / inheritedAgentUrl / inheritedDeviceId
 //     a guest bundle's bundled feedback SDK reads to skip its own login
-//     and inherit Yaver's session.
+//     and inherit AwakePC's session.
 //   - setInheritedAuth(token, agentUrl, deviceId) — host JS calls this on
 //     sign-in; we persist into SharedPreferences. Constants are recomputed
 //     at every bundle load, so guest reload picks up fresh values.
@@ -68,8 +68,8 @@ class YaverInfoModule(private val ctx: ReactApplicationContext) :
         // panes have always read these straight from prefs; the guest's own
         // bundled feedback SDK could not, because they were never exported.
         // It needs them: inside this container every ambient identity lookup
-        // (expo-constants, PlatformConstants) answers "Yaver" /
-        // io.yaver.mobile, so a guest report would be filed against Yaver's
+        // (expo-constants, PlatformConstants) answers "AwakePC" /
+        // io.yaver.mobile, so a guest report would be filed against AwakePC's
         // repo and the fix task would edit the SDK instead of the app under
         // test. iOS counterpart: YaverInfo.swift constantsToExport.
         "inheritedGuestProjectName" to (p.getString(YaverNativePrefs.GUEST_PROJECT_NAME, "") ?: ""),
@@ -191,7 +191,7 @@ object YaverNativePrefs {
 }
 
 /**
- * Android GATT peripheral for Yaver Secure Handoff. It exposes only a short-
+ * Android GATT peripheral for AwakePC Secure Handoff. It exposes only a short-
  * lived public request and accepts a framed encrypted envelope. Decryption and
  * secure-storage writes remain in shared JS; BLE is never the trust boundary.
  * Registered beside YaverInfo in YaverInfoPackage so this tracked native tree

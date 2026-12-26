@@ -10,7 +10,7 @@
 //   if reply is working → spinner until the phone/agent wakes us with a summary
 
 //
-// Box product (25.12.2026): the screen is now the PC behind the Yaver box — is
+// Box product (25.12.2026): the screen is now the PC behind the AwakePC box — is
 // it on, turn it on, restart it (PcPowerView). The voice line, SSH and the
 // companion hint are out of the screen; their code stays until the old
 // product is removed on its own.
@@ -30,7 +30,7 @@ struct RootView: View {
                 .padding(.horizontal, 6)
                 .padding(.top, 4)
             }
-            .navigationTitle("Yaver")
+            .navigationTitle("AwakePC")
             .toolbar {
                 ToolbarItem(placement: .topBarTrailing) {
                     Button { showSettings = true } label: { Image(systemName: "gearshape") }
@@ -110,7 +110,7 @@ struct RootView: View {
             } else if store.standaloneOptIn && store.hasStandaloneCreds {
                 label("Direct to box", "server.rack", .orange)
             } else {
-                label("Open Yaver on phone", "iphone.slash", .secondary)
+                label("Open AwakePC on phone", "iphone.slash", .secondary)
             }
         }
         .font(.footnote)

@@ -170,9 +170,9 @@ function versionFact(task: HumanTaskLike): string | null {
   const latest = cleanLine(task.latestAgentVersion || "");
   const distance = typeof task.agentVersionDistance === "number" ? task.agentVersionDistance : -1;
   if (latest && distance > 0) {
-    return `Yaver ${current} -> ${latest} (${distance} behind)`;
+    return `AwakePC ${current} -> ${latest} (${distance} behind)`;
   }
-  return `Yaver ${current}`;
+  return `AwakePC ${current}`;
 }
 
 export function buildTaskHumanSummary(
@@ -247,7 +247,7 @@ export function buildTaskHumanSummary(
       ]),
       tone: "warning",
       nextAction: task.agentVersionDistance && task.agentVersionDistance > 0
-        ? `Update the box from Yaver ${cleanLine(task.agentVersion || "")} to ${cleanLine(task.latestAgentVersion || "")}.`
+        ? `Update the box from AwakePC ${cleanLine(task.agentVersion || "")} to ${cleanLine(task.latestAgentVersion || "")}.`
         : undefined,
       facts,
       steps,
@@ -262,7 +262,7 @@ export function buildTaskHumanSummary(
     ]),
     tone: "active",
     nextAction: task.agentVersionDistance && task.agentVersionDistance > 0
-      ? `Update the box from Yaver ${cleanLine(task.agentVersion || "")} to ${cleanLine(task.latestAgentVersion || "")} after this task.`
+      ? `Update the box from AwakePC ${cleanLine(task.agentVersion || "")} to ${cleanLine(task.latestAgentVersion || "")} after this task.`
       : undefined,
     facts,
     steps,

@@ -5,7 +5,7 @@
 	<key>CFBundleDevelopmentRegion</key>
 	<string>en</string>
 	<key>CFBundleDisplayName</key>
-	<string>Yaver</string>
+	<string>AwakePC</string>
 	<key>CFBundleExecutable</key>
 	<string>$(EXECUTABLE_NAME)</string>
 	<key>CFBundleIdentifier</key>
@@ -71,7 +71,7 @@
 		     NSAllowsLocalNetworking above exempts RFC1918 + link-local +
 		     .local. It does NOT exempt 100.64.0.0/10 — that is RFC 6598 shared
 		     address space (CGNAT), and BOTH overlays live there: Tailscale on
-		     100.64/10 and Yaver Mesh on 100.96/12. So every plaintext request
+		     100.64/10 and AwakePC Mesh on 100.96/12. So every plaintext request
 		     to a box reached over either overlay failed -1022 BEFORE A PACKET
 		     LEFT THE DEVICE, and no amount of box-side debugging could have
 		     found it.
@@ -100,7 +100,7 @@
 		     lost by dropping the narrower key. -->
 	</dict>
 	<key>NSLocalNetworkUsageDescription</key>
-	<string>Yaver connects to your development machine on your local network.</string>
+	<string>AwakePC connects to your development machine on your local network.</string>
 	<!-- Dictation. BOTH keys are mandatory: requesting either permission without
 	     its usage string is a HARD CRASH at the request, not a denial — so a
 	     missing key here would take the app down the first time anyone tapped
@@ -110,9 +110,9 @@
 	     requiresOnDeviceRecognition and refuses rather than falling back to
 	     Apple's servers). -->
 	<key>NSSpeechRecognitionUsageDescription</key>
-	<string>Yaver turns what you say into a prompt for your coding agent. Recognition happens entirely on this device — your speech is never sent to Apple or to Yaver.</string>
+	<string>AwakePC turns what you say into a prompt for your coding agent. Recognition happens entirely on this device — your speech is never sent to Apple or to AwakePC.</string>
 	<key>NSMicrophoneUsageDescription</key>
-	<string>Yaver uses the microphone only while you are dictating a prompt. The audio stays on this device and is never uploaded.</string>
+	<string>AwakePC uses the microphone only while you are dictating a prompt. The audio stays on this device and is never uploaded.</string>
 	<!-- Export compliance: no proprietary crypto; HTTPS/TLS only. Declaring it
 	     here is what stops every upload from asking again. -->
 	<key>ITSAppUsesNonExemptEncryption</key>

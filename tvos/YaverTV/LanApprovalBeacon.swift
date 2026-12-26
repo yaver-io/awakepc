@@ -1,5 +1,5 @@
 // LanBeacon.swift — broadcast this TV's waiting sign-in on the LAN so any
-// authenticated Yaver surface on the same network can approve it with one
+// authenticated AwakePC surface on the same network can approve it with one
 // tap (the "no QR, no typing" path).
 //
 // Transport: UDP broadcast on port 19837 — the SAME port the mobile app's

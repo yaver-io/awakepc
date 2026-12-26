@@ -1,21 +1,21 @@
-YAVER — MICROSOFT STORE LISTING (ENGLISH)
+AWAKEPC — MICROSOFT STORE LISTING (ENGLISH)
 
 Product name
-Yaver.io
+AwakePC
 
 Short description
 Open Claude, Codex or a terminal on this PC with one press, and reach your own PCs.
 
 Description
-Yaver opens the programs you work with: Claude, Codex, Terminal, and Claude in Terminal. One press each. It shows which of them are installed, and it works without internet or an account.
+AwakePC opens the programs you work with: Claude, Codex, Terminal, and Claude in Terminal. One press each. It shows which of them are installed, and it works without internet or an account.
 
-My PCs shows your own computers. Sign in to reach them. Yaver is a developer tool with publicly available source code, and this edition includes a native x64 Windows agent, so this PC can be reached too while the app is open. From My PCs you can also start a terminal or a coding program on an authorized PC and follow its output. That output is live generative AI content when you select a generative AI program. Report inappropriate output through the publisher support link on this listing.
+My PCs shows your own computers. Sign in to reach them. AwakePC is a developer tool with publicly available source code, and this edition includes a native x64 Windows agent, so this PC can be reached too while the app is open. From My PCs you can also start a terminal or a coding program on an authorized PC and follow its output. That output is live generative AI content when you select a generative AI program. Report inappropriate output through the publisher support link on this listing.
 
-Claude and Codex are made by other companies. They are not included, and Yaver is not connected with those companies.
+Claude and Codex are made by other companies. They are not included, and AwakePC is not connected with those companies.
 
 Your source code remains on the machine running the task unless you choose a workflow that sends it elsewhere. The Store package does not bundle WSL, a Linux distribution, services, drivers, or third-party coding tools. Node.js, project SDKs, browsers, FFmpeg, and coding runners are installed or selected only for workflows that need them. The local agent runs only while the desktop app is open; the Store package creates no hidden startup task.
 
-Yaver's core source is published under FSL-1.1-Apache-2.0 and each release converts to Apache-2.0 after two years; client SDKs are Apache-2.0 from release. The Store download is free. Optional third-party AI providers, managed workspaces, or relay services may require separate accounts or subscriptions.
+AwakePC's core source is published under FSL-1.1-Apache-2.0 and each release converts to Apache-2.0 after two years; client SDKs are Apache-2.0 from release. The Store download is free. Optional third-party AI providers, managed workspaces, or relay services may require separate accounts or subscriptions.
 
 Features — enter each line separately
 Open Claude, Codex or a terminal with one press
@@ -39,17 +39,17 @@ Leave this field blank for the first Microsoft Store submission.
 
 System requirements
 64-bit Windows 10 or Windows 11 and an x64 processor.
-Internet access and a Yaver account are needed for My PCs only.
+Internet access and an AwakePC account are needed for My PCs only.
 Git, Node.js, project SDKs, browsers, FFmpeg, or coding-agent accounts are required only for workflows that use them.
 WSL2 is not bundled or required for the native Windows agent. It may be installed separately for optional Unix-shell workflows.
 
-Website: https://yaver.io
-Privacy policy: https://yaver.io/privacy
-Terms: https://yaver.io/terms
+Website: https://awakepc.com
+Privacy policy: https://awakepc.com/privacy
+Terms: https://awakepc.com/terms
 Source: https://github.com/yaver-io/yaver.io
 
 Copyright and trademark info
-Copyright © 2026 SIMKAB. Yaver and Yaver.io are product names of the publisher. Microsoft, Windows, Codex, Claude, and OpenCode are trademarks or product names of their respective owners.
+Copyright © 2026 SIMKAB. AwakePC is a product name of the publisher. Microsoft, Windows, Codex, Claude, and OpenCode are trademarks or product names of their respective owners.
 
 Applicable license terms
 Functional Source License, Version 1.1, Apache 2.0 Future License (FSL-1.1-Apache-2.0). Full license terms: https://github.com/yaver-io/yaver.io/blob/main/LICENSE

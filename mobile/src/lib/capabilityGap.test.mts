@@ -49,7 +49,7 @@ const FLUTTER_GAP = {
   capability: "flutter",
   summary: "Flutter isn't installed on this machine.",
   detail:
-    "Yaver can install it here, no sudo needed. The download streams into this panel, and the preview starts by itself when it finishes. Same thing from a terminal: `yaver install flutter`.",
+    "AwakePC can install it here, no sudo needed. The download streams into this panel, and the preview starts by itself when it finishes. Same thing from a terminal: `yaver install flutter`.",
   fix: {
     label: "Install Flutter",
     method: "POST",
@@ -88,7 +88,7 @@ test("no fix ⇒ the constraint is named, and NO button is offered", () => {
     code: CAPABILITY_TOOLCHAIN_MISSING,
     capability: "wda",
     summary: "wda isn't installed on this machine.",
-    constraint: "Yaver has no install recipe for wda on this machine, so there is nothing to tap here.",
+    constraint: "AwakePC has no install recipe for wda on this machine, so there is nothing to tap here.",
   });
   assert.ok(gap);
   assert.equal(gapFixLabel(gap!), null, "a button with no route is the 404 lie");
@@ -123,7 +123,7 @@ test("a platform constraint renders as a first-class state, never as a button", 
     capability: "xcodebuild",
     summary: "Xcode isn't installed on this machine.",
     constraint:
-      "Xcode only exists on macOS — Apple ships no Xcode or iOS simulator runtime for linux, so there is nothing Yaver could install here.",
+      "Xcode only exists on macOS — Apple ships no Xcode or iOS simulator runtime for linux, so there is nothing AwakePC could install here.",
   });
   assert.ok(gap);
   assert.equal(gapState(gap!), "constrained");

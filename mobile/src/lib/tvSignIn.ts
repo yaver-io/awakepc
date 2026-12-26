@@ -46,7 +46,7 @@ export interface PollResult {
 
 /** The web/app deep link that routes a scanned QR into the phone approver. */
 export function deviceVerifyUrl(userCode: string): string {
-  return `https://yaver.io/auth/device?code=${encodeURIComponent(userCode)}`;
+  return `https://awakepc.com/auth/device?code=${encodeURIComponent(userCode)}`;
 }
 
 export async function createTVDeviceCode(machineName: string, platform: string): Promise<DeviceCodeStart> {

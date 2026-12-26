@@ -3,7 +3,7 @@ const path = require('path');
 const { spawnSync } = require('child_process');
 
 const FEEDBACK_HELP = `
-yaver feedback — install the Yaver Feedback SDK into the current project
+yaver feedback — install the AwakePC Feedback SDK into the current project
 
 Commands:
   init [--platform <p>]   Install the right feedback SDK for this project

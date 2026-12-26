@@ -8,7 +8,7 @@ import ActivityKit
 /// Screen, the Dynamic Island, the Watch Smart Stack, and the CarPlay Dashboard.
 ///
 /// `supplementalActivityFamilies` arrived in the iOS 18.4 SDK and is the hook
-/// that makes this Live Activity eligible for the CarPlay Dashboard. Yaver's
+/// that makes this Live Activity eligible for the CarPlay Dashboard. AwakePC's
 /// local Apple worker may still carry Xcode 16.2 / iOS 18.2, so the source has
 /// two compile-time configurations: newer compilers include the CarPlay hook;
 /// older compilers still ship the same Lock Screen / Dynamic Island / Watch

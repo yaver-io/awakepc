@@ -144,7 +144,7 @@ export interface VaultEntry extends VaultEntrySummary {
   value: string;
 }
 
-// ── Yaver Agent (control-plane LLM) types — mirrors yaver_agent_config.go ─
+// ── AwakePC Agent (control-plane LLM) types — mirrors yaver_agent_config.go ─
 
 export type YaverAgentProviderId = "glm" | "anthropic" | "openai" | "openrouter";
 
@@ -1841,9 +1841,9 @@ export interface TunnelServer {
 }
 
 function relayStatusHint(status: number): string {
-  if (status === 429) return "Yaver relay is rate limiting this connection. Wait a moment and try again.";
+  if (status === 429) return "AwakePC relay is rate limiting this connection. Wait a moment and try again.";
   if (status === 413) return "This request is larger than the relay allows. Reduce the upload size or use a direct/tunnel path.";
-  if (status === 503) return "Yaver relay is temporarily overloaded. Try again shortly or switch to another transport.";
+  if (status === 503) return "AwakePC relay is temporarily overloaded. Try again shortly or switch to another transport.";
   if (status === 401) return "Relay authentication failed. Check the relay password or sign in again.";
   return `HTTP ${status}`;
 }
@@ -2854,7 +2854,7 @@ export class QuicClient {
       // machine is REACHABLE but not USABLE, and relaying the raw 404 told the
       // user nothing they could act on. Name the real condition.
       throw new Error(
-        "This machine is reachable but not signed in — its Yaver agent is waiting to be paired, so it can't accept tasks yet. Sign in on that machine (`yaver auth`), or pair it from Devices, then try again.",
+        "This machine is reachable but not signed in — its AwakePC agent is waiting to be paired, so it can't accept tasks yet. Sign in on that machine (`yaver auth`), or pair it from Devices, then try again.",
       );
     }
     if (!res.ok) {
@@ -3486,7 +3486,7 @@ export class QuicClient {
     const payload = await res.json().catch(() => ({})) as Partial<TaskRunnerControlCatalog> & { error?: string };
     if (!res.ok || payload.ok === false) {
       throw new Error(payload.error || (res.status === 404
-        ? "Task controls are unavailable on this machine. Update the Yaver agent on the task machine, reconnect, and try /model or /exit again."
+        ? "Task controls are unavailable on this machine. Update the AwakePC agent on the task machine, reconnect, and try /model or /exit again."
         : `Couldn't load runner controls (${res.status})`));
     }
     return payload as TaskRunnerControlCatalog;
@@ -3506,7 +3506,7 @@ export class QuicClient {
     let result: TaskRunnerControlResult = { ok: false };
     try { result = await res.json(); } catch { /* retain status fallback */ }
     if (!res.ok || !result.ok) throw new Error(result.error || (res.status === 404
-      ? "Task controls are unavailable on this machine. Update the Yaver agent on the task machine, reconnect, and try again."
+      ? "Task controls are unavailable on this machine. Update the AwakePC agent on the task machine, reconnect, and try again."
       : `Runner control failed (${res.status})`));
     return result;
   }
@@ -3578,7 +3578,7 @@ export class QuicClient {
     // it protects new mobile builds talking to a drifting/older agent.
     if (reply.taskId !== taskId || reply.sameTask === false || reply.executionSession?.taskId !== taskId) {
       throw new TaskContinuationError(
-        `The machine did not confirm this message stayed in task ${taskId}. Yaver refused it.`,
+        `The machine did not confirm this message stayed in task ${taskId}. AwakePC refused it.`,
         "follow_up_task_identity_changed",
         reply.executionSession,
       );
@@ -4567,14 +4567,14 @@ export class QuicClient {
   /** List repo-level projects (monorepo roots + standalone repos) so the
    *  mobile UI can offer full-stack vibe-coding scoped to /Workspace/<repo>
    *  rather than a per-framework subdir. /projects returns framework/app
-   *  sub-apps only — for monorepos like yaver.io that means tasks always
+   *  sub-apps only — for monorepos like awakepc.com that means tasks always
    *  scope to mobile/ and never the Go agent / web / cli code.
    *  Uses /repos/list directly so stale framework caches cannot hide repo roots.
    */
   /** One app from the monorepo workspace manifest (/workspace/apps). Mirrors
    *  web/lib/agent-client.ts::WorkspaceAppView — mobile previously had NO
    *  client for this route, so tapping a monorepo project could never offer
-   *  its sub-apps (yaver.io → mobile · expo / web · next) the way web does. */
+   *  its sub-apps (awakepc.com → mobile · expo / web · next) the way web does. */
   async getWorkspaceApps(kind?: string | string[], root?: string): Promise<Array<{
     name: string;
     path: string;
@@ -4879,7 +4879,7 @@ export class QuicClient {
     return res.json();
   }
 
-  // ── Attach Mode (Yaver rendering Yaver) ──────────────────────────────────
+  // ── Attach Mode (AwakePC rendering AwakePC) ──────────────────────────────────
   //
   // The capability the agent issues is an HttpOnly cookie; nothing here ever
   // sees it, and nothing here should try to. These calls speak only in session
@@ -4900,7 +4900,7 @@ export class QuicClient {
   }
 
   /** Fetch canonical main (origin for a clone, upstream for a fork) and safely
-   * rebase the selected Yaver checkout before Dogfood starts. Community users
+   * rebase the selected AwakePC checkout before Dogfood starts. Community users
    * are moved off main. Never pushes or force-writes history. */
   async prepareDogfoodCheckout(workDir: string, signal?: AbortSignal): Promise<{
     ok: boolean;
@@ -4950,7 +4950,7 @@ export class QuicClient {
     return res.ok && !!data?.ok;
   }
 
-  /** The agent's own verdict on whether workDir is Yaver's checkout. Identity,
+  /** The agent's own verdict on whether workDir is AwakePC's checkout. Identity,
    *  not a client-side path guess. */
   async getProjectPreviewCapabilities(workDir: string): Promise<ProjectPreviewCapabilitiesWire> {
     this.assertConnected();
@@ -6397,7 +6397,7 @@ export class QuicClient {
       return data.sessions || [];
     } catch (error) {
       if (error instanceof Error && (error.name === "AbortError" || /abort/i.test(error.message))) {
-        throw new Error("Session scan timed out after 8s. The machine is connected, but the Yaver session service did not answer.");
+        throw new Error("Session scan timed out after 8s. The machine is connected, but the AwakePC session service did not answer.");
       }
       throw error;
     }
@@ -6438,7 +6438,7 @@ export class QuicClient {
       return Number(data?.discovered ?? data?.adopted) || 0;
     } catch (error) {
       if (error instanceof Error && (error.name === "AbortError" || /abort/i.test(error.message))) {
-        throw new Error("Session reconciliation timed out after 8s. The machine is connected, but the Yaver session service did not answer.");
+        throw new Error("Session reconciliation timed out after 8s. The machine is connected, but the AwakePC session service did not answer.");
       }
       throw error;
     }
@@ -6467,7 +6467,7 @@ export class QuicClient {
     }
   }
 
-  /** Adopt a tmux PANE as a Yaver task. Returns the created task.
+  /** Adopt a tmux PANE as an AwakePC task. Returns the created task.
    *
    *  Pass `paneId` to pick which agent: one session split across panes is
    *  several agents, and without it the session's currently-active pane is
@@ -6513,7 +6513,7 @@ export class QuicClient {
     });
     if (!res.ok) {
       const data = await res.json().catch(() => ({}));
-      throw new Error(data.error || `Failed to close Yaver session: ${res.status}`);
+      throw new Error(data.error || `Failed to close AwakePC session: ${res.status}`);
     }
   }
 
@@ -6808,7 +6808,7 @@ export class QuicClient {
     if (!res.ok) throw new Error(`vault delete: HTTP ${res.status}`);
   }
 
-  // ── Yaver Agent (mobile-embedded control-plane LLM) provider config ──
+  // ── AwakePC Agent (mobile-embedded control-plane LLM) provider config ──
 
   async yaverAgentConfigGet(): Promise<{
     config: YaverAgentConfig;
@@ -8046,7 +8046,7 @@ export class QuicClient {
               .filter((candidate: any) => typeof candidate?.path === "string" && candidate.path.trim())
               .map((candidate: any) => ({ path: candidate.path, branch: candidate.branch }))
           : [],
-        message: String(data?.message || data?.error || "Could not inspect Yaver source on this box."),
+        message: String(data?.message || data?.error || "Could not inspect AwakePC source on this box."),
         remedy: data?.remedy,
         action: data?.action,
       };
@@ -8329,7 +8329,7 @@ export class QuicClient {
       const target = this.host ? `last host ${this.host}:${this.port}` : "no host learned yet";
       throw new Error(
         `No usable connection for this request (device ${id}, state ${this._connectionState}, ${target}). ` +
-          "Yaver's focused connection has drifted off the selected machine — " +
+          "AwakePC's focused connection has drifted off the selected machine — " +
           "pick the machine again from the banner to re-focus it.",
       );
     }
@@ -8603,12 +8603,12 @@ export class QuicClient {
   }
 
   /** Check if an IP address is direct-routable without the relay:
-   * RFC1918 private LAN/VPN ranges plus Yaver Mesh/Tailscale/headscale CGNAT. */
+   * RFC1918 private LAN/VPN ranges plus AwakePC Mesh/Tailscale/headscale CGNAT. */
   private isPrivateIP(host: string): boolean {
     return /^(192\.168\.|10\.|172\.(1[6-9]|2\d|3[01])\.)/.test(host) || this.isMeshOverlayIP(host) || this.isTailscaleIP(host);
   }
 
-  /** Yaver Mesh overlay range (100.96.0.0/12). It intentionally lives
+  /** AwakePC Mesh overlay range (100.96.0.0/12). It intentionally lives
    *  inside the wider CGNAT block, so test it before Tailscale. */
   private isMeshOverlayIP(host: string): boolean {
     if (!/^100\./.test(host)) return false;
@@ -8618,7 +8618,7 @@ export class QuicClient {
 
   /** Tailscale CGNAT range (100.64.0.0/10). Only relevant when both ends are
    *  on the same tailnet — but the cost of probing it is bounded by the
-   *  parallel race budget, so we let it ride. Excludes Yaver Mesh addresses. */
+   *  parallel race budget, so we let it ride. Excludes AwakePC Mesh addresses. */
   private isTailscaleIP(host: string): boolean {
     if (!/^100\./.test(host)) return false;
     const second = parseInt(host.split(".")[1] ?? "0", 10);
@@ -8781,7 +8781,7 @@ export class QuicClient {
         .then(async (res) => {
           clearTimeout(timer);
           const body = await readAgentHealth(res);
-          if (!body) throw new Error(res.ok ? "200 response was not Yaver agent health JSON" : `status ${res.status}`);
+          if (!body) throw new Error(res.ok ? "200 response was not AwakePC agent health JSON" : `status ${res.status}`);
           // Positive proof: this path label works on the current network.
           // Enables observedTailnetUp() to relax the exploration budget on
           // the NEXT race (audit §2).
@@ -8856,7 +8856,7 @@ export class QuicClient {
    *  when it decides to use this result. Never rejects — records the last
    *  non-200 as _lastTransportError and resolves null. */
   private async probeRelayServers(): Promise<{ relay: RelayServer; authExpired: boolean } | null> {
-    // Relay is Yaver's OWN always-available path — it does not care whether
+    // Relay is AwakePC's OWN always-available path — it does not care whether
     // either end is on a tailnet — so when a box is unreachable this is the leg
     // that matters most, and it was the only one with no user-visible logging
     // at all. The direct race appLogs every candidate; relay used console.log,
@@ -8886,7 +8886,7 @@ export class QuicClient {
           return { relay, authExpired: healthData.authExpired };
         }
         this._lastTransportError = res.ok
-          ? `Relay ${relay.id} returned 200, but the body was not Yaver agent health JSON`
+          ? `Relay ${relay.id} returned 200, but the body was not AwakePC agent health JSON`
           : await responseErrorMessage(res, `Relay ${relay.id} returned HTTP ${res.status}`);
         // relayStatusHint already turns the common codes into something
         // actionable (rate limited / overloaded / auth failed) — surface it
@@ -9821,7 +9821,7 @@ export class QuicClient {
   }
 
   /** Push a batch of blackbox events for a mobile worker session. */
-  async pushBlackBoxEvents(deviceId: string, events: Array<Record<string, unknown>>, appName = "Yaver"): Promise<boolean> {
+  async pushBlackBoxEvents(deviceId: string, events: Array<Record<string, unknown>>, appName = "AwakePC"): Promise<boolean> {
     if (!this.isConnected && !this.hasConnectionInfo) return false;
     try {
       const res = await this.fetchWithTimeout(`${this.baseUrl}/blackbox/events`, {
@@ -9864,7 +9864,7 @@ export class QuicClient {
   streamBlackBoxCommands(
     deviceId: string,
     onCommand: (event: BlackBoxCommandEnvelope) => void,
-    appName = "Yaver",
+    appName = "AwakePC",
   ): () => void {
     const controller = new AbortController();
     // High priority — this is the command bus that drives navigation /
@@ -11128,7 +11128,7 @@ export class QuicClient {
     }
   }
 
-  /** Start a coding task from Yaver's own captured error ledger. The agent
+  /** Start a coding task from AwakePC's own captured error ledger. The agent
    * keeps runner/model empty so the account's global selection remains the
    * authority. */
   async errorFix(fingerprint: string, input?: { workDir?: string; projectName?: string }): Promise<{ taskId: string }> {

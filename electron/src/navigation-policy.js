@@ -1,7 +1,7 @@
 "use strict";
 
 /**
- * Navigation policy for the Yaver GUI — sign-in → app only.
+ * Navigation policy for the AwakePC GUI — sign-in → app only.
  *
  * The GUI is NOT the marketing web app: no docs, blog, pricing, download,
  * support, or any other web surface (user directive 2026-08-12). Only the
@@ -13,6 +13,9 @@
  */
 
 const APP_ORIGINS = new Set([
+  "https://awakepc.com",
+  "https://www.awakepc.com",
+  // Sign-in providers still answer on the old name, which passes the answer on.
   "https://yaver.io",
   "https://www.yaver.io",
   "https://relay.yaver.io",

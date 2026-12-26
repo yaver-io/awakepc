@@ -86,13 +86,13 @@ enum YaverBundleValidator {
     if let version = metadata.version, version != 1 {
       return BundleValidationError(
         code: "METADATA_VERSION_UNSUPPORTED",
-        localizedDescription: "Bundle metadata version \(version) is not supported by this Yaver build."
+        localizedDescription: "Bundle metadata version \(version) is not supported by this AwakePC build."
       )
     }
     if metadata.size < 1024 || metadata.size > 100 * 1024 * 1024 {
       return BundleValidationError(
         code: "BUNDLE_SIZE_INVALID",
-        localizedDescription: "Bundle size \(metadata.size) bytes is outside Yaver's expected range."
+        localizedDescription: "Bundle size \(metadata.size) bytes is outside AwakePC's expected range."
       )
     }
     if metadata.format.lowercased() != "hbc" {
@@ -111,7 +111,7 @@ enum YaverBundleValidator {
     if expectedBC > 0 && metadata.hermesBCVersion != expectedBC {
       return BundleValidationError(
         code: "BC_VERSION_MISMATCH",
-        localizedDescription: "Hermes BC\(metadata.hermesBCVersion) does not match Yaver BC\(expectedBC)."
+        localizedDescription: "Hermes BC\(metadata.hermesBCVersion) does not match AwakePC BC\(expectedBC)."
       )
     }
     if let hostSDKVersion = trimmed(metadata.hostSdkVersion),
@@ -127,13 +127,13 @@ enum YaverBundleValidator {
        !rnVersionMatchesSupportedRange(rnVersion, supportedRange: supportedRange) {
       return BundleValidationError(
         code: "RN_VERSION_UNSUPPORTED",
-        localizedDescription: "Project React Native \(rnVersion) is outside Yaver's supported range \(supportedRange)."
+        localizedDescription: "Project React Native \(rnVersion) is outside AwakePC's supported range \(supportedRange)."
       )
     }
     if let incompat = metadata.incompatibleNativeModules, !incompat.isEmpty {
       return BundleValidationError(
         code: "NATIVE_MODULE_INCOMPATIBLE",
-        localizedDescription: "Blocked because this project needs native modules Yaver does not include: \(incompat.joined(separator: ", "))."
+        localizedDescription: "Blocked because this project needs native modules AwakePC does not include: \(incompat.joined(separator: ", "))."
       )
     }
     if let versionMismatches = metadata.nativeModuleVersionMismatches, !versionMismatches.isEmpty {
@@ -149,7 +149,7 @@ enum YaverBundleValidator {
       guard SDKManifest.shared.supportsRuntimeFamily(id: familySelection.selected.id) else {
         return BundleValidationError(
           code: "RUNTIME_FAMILY_UNSUPPORTED",
-          localizedDescription: "Host runtime family \(familySelection.selected.id) is not compiled into this Yaver build."
+          localizedDescription: "Host runtime family \(familySelection.selected.id) is not compiled into this AwakePC build."
         )
       }
       if !familySelection.exactMatch {
@@ -162,19 +162,19 @@ enum YaverBundleValidator {
     if let reactMismatch = metadata.reactVersionMismatch {
       return BundleValidationError(
         code: "REACT_VERSION_MISMATCH",
-        localizedDescription: "Blocked because project React \(reactMismatch.projectVersion) does not match Yaver host React \(reactMismatch.hostVersion) at a supported boundary."
+        localizedDescription: "Blocked because project React \(reactMismatch.projectVersion) does not match AwakePC host React \(reactMismatch.hostVersion) at a supported boundary."
       )
     }
     if let reactNativeMismatch = metadata.reactNativeVersionMismatch {
       return BundleValidationError(
         code: "FRAMEWORK_VERSION_MISMATCH",
-        localizedDescription: "Blocked because project React Native \(reactNativeMismatch.projectVersion) does not match Yaver host React Native \(reactNativeMismatch.hostVersion)."
+        localizedDescription: "Blocked because project React Native \(reactNativeMismatch.projectVersion) does not match AwakePC host React Native \(reactNativeMismatch.hostVersion)."
       )
     }
     if let expoMismatch = metadata.expoVersionMismatch {
       return BundleValidationError(
         code: "FRAMEWORK_VERSION_MISMATCH",
-        localizedDescription: "Blocked because project Expo \(expoMismatch.projectVersion) does not match Yaver host Expo \(expoMismatch.hostVersion)."
+        localizedDescription: "Blocked because project Expo \(expoMismatch.projectVersion) does not match AwakePC host Expo \(expoMismatch.hostVersion)."
       )
     }
     return nil
@@ -218,7 +218,7 @@ enum YaverBundleValidator {
     if expectedBC > 0 && bcVersion != expectedBC {
       return BundleValidationError(
         code: "BC_VERSION_MISMATCH",
-        localizedDescription: "Bundle BC\(bcVersion) does not match Yaver BC\(expectedBC)."
+        localizedDescription: "Bundle BC\(bcVersion) does not match AwakePC BC\(expectedBC)."
       )
     }
     return nil

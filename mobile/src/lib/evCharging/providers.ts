@@ -71,7 +71,7 @@ function routeOptions(provider: string, env: EVRouteEnv): EVRouteOption[] {
     {
       kind: "remote_android",
       label: "Use remote Android",
-      description: "Launch the real provider app on an Android device attached to your selected Yaver machine.",
+      description: "Launch the real provider app on an Android device attached to your selected AwakePC machine.",
       risk: "medium",
       requiresUserPresent: true,
       requiresApproval: true,
@@ -80,12 +80,12 @@ function routeOptions(provider: string, env: EVRouteEnv): EVRouteOption[] {
         ? env.hasRemoteAndroid
           ? undefined
           : "The selected machine has no attached Android device yet."
-        : "Connect to a Yaver device first.",
+        : "Connect to an AwakePC device first.",
     },
     {
       kind: "manual_assist",
       label: "Manual assist",
-      description: "Use Yaver to track station, connector, timer, and notes while you finish in the provider app.",
+      description: "Use AwakePC to track station, connector, timer, and notes while you finish in the provider app.",
       risk: "low",
       requiresUserPresent: true,
       requiresApproval: false,
