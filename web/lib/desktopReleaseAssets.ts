@@ -49,6 +49,12 @@ export function desktopReleaseAssetNames(
   }
 }
 
+/** GitHub limits anonymous questions; when it refuses one, hand out this known release. Raise it with each desktop release. */
+export function knownDesktopReleaseAsset(slug: DesktopReleaseSlug): string {
+  const version = slug === "windows-x64" ? "0.1.16" : "0.1.17";
+  return `${RELEASE_DOWNLOAD_PREFIXES[0]}gui/v${version}/${desktopReleaseAssetNames(slug, version)[0]}`;
+}
+
 export function findNewestDesktopReleaseAsset(
   releases: readonly GitHubDesktopRelease[],
   slug: DesktopReleaseSlug,

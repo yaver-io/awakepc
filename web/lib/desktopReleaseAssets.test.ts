@@ -4,6 +4,7 @@ import {
   desktopReleaseAssetNames,
   findNewestDesktopReleaseAsset,
   isDesktopReleaseSlug,
+  knownDesktopReleaseAsset,
 } from "./desktopReleaseAssets.ts";
 
 test("desktop release resolver chooses the newest published asset that really exists", () => {
@@ -46,4 +47,11 @@ test("all public stable download slugs have deterministic release filenames", ()
   ]);
   assert.equal(isDesktopReleaseSlug("linux-deb-arm64"), true);
   assert.equal(isDesktopReleaseSlug("../../private"), false);
+});
+
+test("the fallback names a file of the renamed repository", () => {
+  assert.equal(
+    knownDesktopReleaseAsset("macos-arm64"),
+    "https://github.com/yaver-io/awakepc/releases/download/gui/v0.1.17/yaver-gui-0.1.17-mac-arm64.dmg",
+  );
 });

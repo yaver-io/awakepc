@@ -300,7 +300,12 @@ export async function exchangeCodeForTokens(
     throw new Error(`Token exchange failed: ${text}`);
   }
 
-  return await res.json();
+  // GitHub answers a refused code or a wrong key with 200 and an "error" field.
+  const tokens = (await res.json()) as OAuthTokens & { error?: string; error_description?: string };
+  if (tokens.error) {
+    throw new Error(`Token exchange failed: ${tokens.error} ${tokens.error_description ?? ""}`.trim());
+  }
+  return tokens;
 }
 
 export type OAuthUserInfo = {

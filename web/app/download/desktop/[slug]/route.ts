@@ -1,13 +1,13 @@
 import { NextResponse } from "next/server";
 import {
   findNewestDesktopReleaseAsset,
+  knownDesktopReleaseAsset,
   isDesktopReleaseSlug,
   type GitHubDesktopRelease,
 } from "@/lib/desktopReleaseAssets";
 
 const RELEASES_API =
   "https://api.github.com/repos/yaver-io/awakepc/releases?per_page=100";
-const RELEASES_PAGE = "https://github.com/yaver-io/awakepc/releases";
 
 export async function GET(
   _request: Request,
@@ -39,5 +39,5 @@ export async function GET(
     // unsigned mirror or a similarly-named asset when discovery is unavailable.
   }
 
-  return NextResponse.redirect(RELEASES_PAGE, 307);
+  return NextResponse.redirect(knownDesktopReleaseAsset(slug), 307);
 }
