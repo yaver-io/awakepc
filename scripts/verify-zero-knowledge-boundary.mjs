@@ -1,21 +1,34 @@
 #!/usr/bin/env node
 
-import { readFileSync, readdirSync } from "node:fs";
+import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { resolve } from "node:path";
 
 const root = resolve(import.meta.dirname, "..");
 const read = (path) => readFileSync(resolve(root, path), "utf8");
 const filesUnder = (path) => readdirSync(resolve(root, path), { recursive: true })
-  .filter((entry) => typeof entry === "string" && /\.(?:ts|tsx|js|mjs|toml)$/.test(entry))
+  .filter((entry) => typeof entry === "string" && !entry.includes("node_modules") && /\.(?:ts|tsx|js|mjs|toml)$/.test(entry))
   .map((entry) => `${path}/${entry}`);
 const failures = [];
+// Deleted with the old product (26.12.2026). Absent is fine; if one comes back it is checked again.
+// Any other missing file is a failure, so a rename cannot silently switch a check off.
+const RETIRED = new Set(["gateway/src/index.ts", "gateway/wrangler.toml", "web/lib/sandbox/gateway.ts",
+  "backend/convex/openrouterKeys.ts"]);
 const forbid = (path, pattern, reason) => {
+  if (!existsSync(resolve(root, path))) {
+    if (!RETIRED.has(path) && !failures.includes(`${path}: file is missing, its check did not run`)) {
+      failures.push(`${path}: file is missing, its check did not run`);
+    }
+    return;
+  }
   if (pattern.test(read(path))) failures.push(`${path}: ${reason}`);
 };
 
 // AwakePC-operated Cloudflare code is a tombstone/router only. It must not grow
 // body parsing, credentials, model/provider calls, or secret-bearing storage.
-for (const path of [...filesUnder("gateway/src"), "gateway/wrangler.toml"]) {
+for (const path of [
+  ...["gateway/src", "cloudflare"].filter((dir) => existsSync(resolve(root, dir))).flatMap(filesUnder),
+  "gateway/wrangler.toml",
+]) {
   forbid(path, /\b(?:OPENAI|ANTHROPIC|DEEPINFRA|OPENROUTER|ZAI|HCLOUD|GITHUB|GITLAB)_(?:API_)?(?:KEY|TOKEN|SECRET)\b/i,
     "provider credential entered the Cloudflare package");
   forbid(path, /\b(?:KVNamespace|R2Bucket|D1Database|Queue<|DurableObjectNamespace)\b/,
