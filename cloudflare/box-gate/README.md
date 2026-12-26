@@ -32,6 +32,13 @@ user's sign-in never goes to a box through a carrier; other `Authorization` sche
 per-request proof uses one). Set by the gate: `X-Forwarded-For` (from `CF-Connecting-IP`) and
 `X-Yaver-Gate: 1`. The box must not treat either as proof of anything.
 
+## A browser's question first (CORS)
+
+A page on `WEB_ORIGINS` asks with `OPTIONS` before it sends a grant. The gate answers that itself
+(`204`), never forwards it, and gives the same answer for a box that exists and one that does not.
+Other origins get the usual `404`. On every answer the gate sets the `Access-Control-*` headers and
+drops the box's own. The apps send no `Origin` and see no difference.
+
 ## Files
 
 | File | What |

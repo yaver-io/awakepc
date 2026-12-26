@@ -1,0 +1,14 @@
+{
+  "comment": "What a box sends to POST /boxes. Test keys only: the signing seed is 32 times the byte 7.",
+  "signSeed": "BwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwc",
+  "request": {
+    "boxId": "box-example-0001",
+    "publicKey": "V9tLNZ8jrl4Ubk4lEgVnBHIlBjSMFQwUdT0Mkz0E1CE=",
+    "signKey": "6kpsY+KcUgq+9VB7Ey7F+ZVHdq6+vnuSQh7qaRRG0iw=",
+    "proof": {
+      "time": 1798000000,
+      "nonce": "AAECAwQFBgcICQoLDA0ODxAR",
+      "signature": "-XzUkKAjP_pK9f5bYzkANPvPGBjhvmR554r7V8_8vtw4QASLo4_Aabl18xTDI7Oy21Jy_BAyAwkrq_HrdLubBA"
+    }
+  }
+}

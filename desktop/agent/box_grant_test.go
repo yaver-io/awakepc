@@ -874,3 +874,26 @@ func TestBoxCoordRefusesPlainHTTP(t *testing.T) {
 		}
 	}
 }
+
+// The app makes the same three keys: mobile/src/lib/boxRemote.test.ts.
+func TestBoxRemoteNumbersSharedWithTheApp(t *testing.T) {
+	box, app := bytes.Repeat([]byte{1}, 32), bytes.Repeat([]byte{2}, 32)
+	appPublic, err := curve25519.X25519(app, curve25519.Basepoint)
+	if err != nil {
+		t.Fatal(err)
+	}
+	shared, err := curve25519.X25519(box, appPublic)
+	if err != nil {
+		t.Fatal(err)
+	}
+	mac, seal, answer := boxRemoteKeys(shared, "|box-example-0001|"+boxDirectText(appPublic)+"|AAAAAAAAAAAAAAAAAAAAAA|BBBBBBBBBBBBBBBBBBBBBB")
+	for name, pair := range map[string][2]string{
+		"mac":    {boxDirectText(mac[:]), "0plbiASrUm96hNj7svWsfce67VLUiCU95xkBdpBiWvg"},
+		"seal":   {boxDirectText(seal[:]), "pb4kYkb6k9ZaVS0o3BoLT4KgWvL-o_k-h4_18SUu1Fs"},
+		"answer": {boxDirectText(answer[:]), "_yQf8dr0M__pfos3aKhyuQYvUbObUY0fB4PoWWFGd_Y"},
+	} {
+		if pair[0] != pair[1] {
+			t.Errorf("%s = %s, the app makes %s", name, pair[0], pair[1])
+		}
+	}
+}

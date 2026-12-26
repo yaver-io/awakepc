@@ -8,14 +8,16 @@ import type { BoxWay } from "./boxAccess";
 import { boxSaysLocked } from "./pcRescue";
 import {
   DirectBoxWay, fromBase64, rememberBox, syncKnownBoxes, toBase64,
-  type DirectCrypto, type DirectOptions, type KnownBox, type ListedBox, type PhoneKey,
+  type DirectOptions, type KnownBox, type ListedBox, type PhoneKey,
 } from "./boxDirect";
+import type { RemoteCrypto } from "./boxRemote";
 
-export const phoneCrypto: DirectCrypto = {
+export const phoneCrypto: RemoteCrypto = {
   random: (n) => nacl.randomBytes(n),
   sha512: (data) => nacl.hash(data),
   x25519: (secret, theirs) => nacl.scalarMult(secret, theirs),
   seal: (key, nonce, plain) => nacl.secretbox(plain, nonce, key),
+  unseal: (key, nonce, sealed) => nacl.secretbox.open(sealed, nonce, key),
 };
 
 const clean = (userId: string) => userId.replace(/[^A-Za-z0-9]/g, "-");

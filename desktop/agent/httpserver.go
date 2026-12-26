@@ -650,6 +650,7 @@ func (s *HTTPServer) Start(ctx context.Context) error {
 	mux.HandleFunc("/box/direct/ping", s.auth(s.handleBoxDirectSession))
 	mux.HandleFunc("/box/direct/close", s.auth(s.handleBoxDirectSession))
 	mux.HandleFunc("/box/network", s.auth(s.handleBoxNetwork))
+	mux.HandleFunc(boxPairProofPath, s.auth(s.handleBoxPairProof))
 	// Apple TV now-playing metadata SSE (delta push to phone / car / glass).
 	mux.HandleFunc("/appletv/nowplaying/stream", s.auth(s.handleAppleTVNowPlayingStream))
 	// Phone-camera-as-source: a signed-in phone pushes its own frames here; the

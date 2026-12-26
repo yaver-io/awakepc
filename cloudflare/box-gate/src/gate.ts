@@ -43,6 +43,8 @@ export interface GateConfig {
   publicKeys: string[];
   skewSeconds: number;
   maxLifetimeSeconds: number;
+  /** Web pages whose scripts may read an answer, e.g. "https://yaver.io". The apps send no Origin. */
+  webOrigins: string[];
 }
 
 export interface Grant {
@@ -192,9 +194,60 @@ export function forwardHeaders(incoming: Headers): Headers {
   return out;
 }
 
+/**
+ * What a browser needs before it lets a page of ours read an answer. It opens
+ * nothing: the grant and the box's own check decide. The result depends on the
+ * Origin header only, so a refusal still says nothing about the box.
+ */
+function crossOrigin(origin: string | null, cfg: GateConfig): Record<string, string> {
+  if (!origin || !cfg.webOrigins.includes(origin)) return {};
+  return { "access-control-allow-origin": origin, "access-control-expose-headers": "retry-after", vary: "origin" };
+}
+
+/**
+ * A browser's question before the real request. It cannot carry a grant, so it
+ * is answered here, never sent to a box, and the answer is the same for a box
+ * that exists and one that does not. null: not a question we answer.
+ */
+export function preflight(request: Request, cfg: GateConfig): Response | null {
+  if (request.method !== "OPTIONS" || !request.headers.get("access-control-request-method")) return null;
+  const cors = crossOrigin(request.headers.get("origin"), cfg);
+  const url = new URL(request.url);
+  if (!cors["access-control-allow-origin"] || !labelOf(url.host, cfg.zone) || !BOX_PATHS.test(url.pathname)) return null;
+  return new Response(null, {
+    status: 204,
+    headers: {
+      ...cors,
+      "access-control-allow-methods": "GET, POST, DELETE",
+      "access-control-allow-headers": "authorization, content-type, x-yaver-box-grant, x-yaver-box-sealed",
+      "access-control-max-age": "600",
+      "cache-control": "no-store",
+    },
+  });
+}
+
+/** The gate alone says which page may read an answer; what the box said about it is dropped. */
+function withCrossOrigin(res: Response, cors: Record<string, string>): Response {
+  if (res.status === 101) return res; // an upgraded connection cannot be wrapped
+  const headers = new Headers(res.headers);
+  for (const name of [...headers.keys()]) if (name.startsWith("access-control-")) headers.delete(name);
+  for (const [name, value] of Object.entries(cors)) {
+    if (name === "vary") headers.append(name, value);
+    else headers.set(name, value);
+  }
+  return new Response(res.body, { status: res.status, statusText: res.statusText, headers });
+}
+
 export type Forward = (request: Request) => Promise<Response>;
 
 export async function handle(request: Request, cfg: GateConfig, closed: ClosedList, forward: Forward, nowSeconds: number): Promise<Response> {
+  const asked = preflight(request, cfg);
+  if (asked) return asked;
+  const res = await answer(request, cfg, closed, forward, nowSeconds);
+  return withCrossOrigin(res, crossOrigin(request.headers.get("origin"), cfg));
+}
+
+async function answer(request: Request, cfg: GateConfig, closed: ClosedList, forward: Forward, nowSeconds: number): Promise<Response> {
   let decision: Decision;
   try {
     const url = new URL(request.url);
@@ -232,6 +285,7 @@ export function kvClosedList(kv: KVNamespaceLike): ClosedList {
 export interface GateEnv {
   BOX_ZONE?: string;
   GRANT_PUBLIC_KEYS?: string;
+  WEB_ORIGINS?: string;
   BOX_CLOSED?: KVNamespaceLike;
 }
 
@@ -243,6 +297,9 @@ export function configFromEnv(env: GateEnv): { cfg: GateConfig; closed: ClosedLi
   if (publicKeys.length === 0 || publicKeys.length > 2 || publicKeys.some((k) => k.includes("<"))) {
     throw new Error("GRANT_PUBLIC_KEYS must hold one or two public keys");
   }
+  const webOrigins = (env.WEB_ORIGINS || "").split(",").map((o) => o.trim()).filter(Boolean);
+  // Exact https origins only: no "*", no path, no trailing slash.
+  if (webOrigins.some((o) => !/^https:\/\/[a-z0-9.-]+(:\d+)?$/.test(o))) throw new Error("WEB_ORIGINS must hold https origins");
   if (!env.BOX_CLOSED) throw new Error("the BOX_CLOSED list is not bound");
-  return { cfg: { zone, publicKeys, skewSeconds: 30, maxLifetimeSeconds: 300 }, closed: kvClosedList(env.BOX_CLOSED) };
+  return { cfg: { zone, publicKeys, skewSeconds: 30, maxLifetimeSeconds: 300, webOrigins }, closed: kvClosedList(env.BOX_CLOSED) };
 }

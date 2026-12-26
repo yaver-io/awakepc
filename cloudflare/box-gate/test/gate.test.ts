@@ -24,7 +24,7 @@ const signer = await keyPair();
 const retired = await keyPair(); // the other configured key: rotation
 const stranger = await keyPair(); // not configured anywhere
 
-const cfg: GateConfig = { zone: ZONE, publicKeys: [retired.public, signer.public], skewSeconds: 30, maxLifetimeSeconds: 300 };
+const cfg: GateConfig = { zone: ZONE, publicKeys: [retired.public, signer.public], skewSeconds: 30, maxLifetimeSeconds: 300, webOrigins: ["https://yaver.io"] };
 
 function grantFor(over: Partial<Grant> = {}): Grant {
   return {
@@ -162,7 +162,7 @@ test("host names and paths", () => {
 test("the vectors made by the Go service verify here", async () => {
   const file = JSON.parse(readFileSync(new URL("../../../signin/testdata/grant_vectors.json", import.meta.url), "utf8"));
   assert.equal(String(file.header).toLowerCase(), GRANT_HEADER);
-  const config: GateConfig = { zone: ZONE, publicKeys: file.publicKeys, skewSeconds: file.skewSeconds, maxLifetimeSeconds: file.maxLifetimeSeconds };
+  const config: GateConfig = { zone: ZONE, publicKeys: file.publicKeys, skewSeconds: file.skewSeconds, maxLifetimeSeconds: file.maxLifetimeSeconds, webOrigins: [] };
   let valid = 0;
   for (const v of file.vectors) {
     // Every vector is issued for the same label, so only the grant itself decides.
@@ -213,4 +213,63 @@ test("the Worker entry refuses everything when it is not configured, and gates w
   assert.throws(() => configFromEnv({ ...env, BOX_ZONE: "<box-zone>" }), /BOX_ZONE/);
   assert.throws(() => configFromEnv({ ...env, GRANT_PUBLIC_KEYS: "<grant-public-key>" }), /GRANT_PUBLIC_KEYS/);
   assert.equal(configFromEnv(env).cfg.zone, ZONE);
+});
+
+test("a browser on our own page may ask first; nobody else, and nothing about the box is told", async () => {
+  const ask = (over: { origin?: string; label?: string; path?: string } = {}) =>
+    request({ label: over.label, path: over.path, method: "OPTIONS", headers: { origin: over.origin ?? "https://yaver.io", "access-control-request-method": "POST" } });
+
+  const yes = await through(ask(), closedList("box:box-example-0001"));
+  assert.equal(yes.status, 204);
+  assert.equal(yes.reached, null, "the question must not reach a box");
+  const h = new Headers(JSON.parse(yes.headers));
+  assert.equal(h.get("access-control-allow-origin"), "https://yaver.io");
+  assert.equal(h.get("access-control-allow-credentials"), null);
+  for (const name of [GRANT_HEADER, "authorization", "content-type", "x-yaver-box-sealed"]) {
+    assert.ok(h.get("access-control-allow-headers")!.split(", ").includes(name), name);
+  }
+  // A box that does not exist gives the same answer.
+  const other = await through(ask({ label: OTHER_LABEL }));
+  assert.deepEqual([other.status, other.headers], [yes.status, yes.headers]);
+
+  for (const [name, req] of Object.entries({
+    "another site": ask({ origin: "https://evil.example" }),
+    "a look-alike site": ask({ origin: "https://yaver.io.evil.example" }),
+    "plain http": ask({ origin: "http://yaver.io" }),
+    "a path that is not a box route": ask({ path: "/tasks" }),
+    "a name that is not a box name": ask({ label: "www" }),
+    "OPTIONS that is no browser question": request({ method: "OPTIONS", headers: { origin: "https://yaver.io" } }),
+  })) {
+    const got = await through(req);
+    assert.equal(got.status, 404, name);
+    assert.equal(got.reached, null, name);
+  }
+});
+
+test("only the gate says which page may read an answer", async () => {
+  const boxSays = async () => new Response("sealed", { headers: { "access-control-allow-origin": "*", "access-control-allow-credentials": "true", "x-keep": "kept" } });
+  const grant = await sign(grantFor());
+  const go = (origin?: string, token: string | undefined = grant) =>
+    handle(request({ grant: token, headers: origin ? { origin } : {} }), cfg, closedList(), boxSays, NOW);
+
+  const ours = await go("https://yaver.io");
+  assert.equal(ours.status, 200);
+  assert.equal(await ours.text(), "sealed");
+  assert.equal(ours.headers.get("access-control-allow-origin"), "https://yaver.io");
+  assert.equal(ours.headers.get("access-control-allow-credentials"), null);
+  assert.equal(ours.headers.get("x-keep"), "kept");
+  for (const origin of ["https://evil.example", undefined]) {
+    assert.equal((await go(origin)).headers.get("access-control-allow-origin"), null, String(origin));
+  }
+  // Our page can read a refusal, and the refusal is still the same one.
+  const refused = await go("https://yaver.io", "v1.x.y");
+  assert.equal(refused.status, 404);
+  assert.equal(await refused.text(), NOT_FOUND_BODY);
+  assert.equal(refused.headers.get("access-control-allow-origin"), "https://yaver.io");
+
+  const env = { BOX_ZONE: ZONE, GRANT_PUBLIC_KEYS: signer.public, BOX_CLOSED: { get: async () => null } };
+  assert.deepEqual(configFromEnv(env).cfg.webOrigins, []);
+  for (const bad of ["*", "http://yaver.io", "https://yaver.io/", "https://*.yaver.io"]) {
+    assert.throws(() => configFromEnv({ ...env, WEB_ORIGINS: bad }), /WEB_ORIGINS/, bad);
+  }
 });

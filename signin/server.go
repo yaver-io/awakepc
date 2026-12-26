@@ -52,6 +52,7 @@ type server struct {
 	startedAt  time.Time
 	nonces     *nonceCache
 	locks      keyedLock
+	webOrigins []string // see cors.go
 }
 
 func (s *server) routes() http.Handler {
@@ -72,7 +73,7 @@ func (s *server) routes() http.Handler {
 	mux.HandleFunc("GET /box/self/tunnel-token", s.handleBoxToken)
 	mux.HandleFunc("POST /box/self/tunnel-token/confirm", s.handleBoxTokenConfirm)
 	mux.HandleFunc("POST /box/self/share-active", s.handleBoxShareActive)
-	return mux
+	return s.crossOrigin(mux)
 }
 
 // ── answers ─────────────────────────────────────────────────────────

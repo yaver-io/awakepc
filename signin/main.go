@@ -41,6 +41,7 @@ type config struct {
 	boxPort                          int
 	grantKey                         ed25519.PrivateKey
 	cf                               cloudflareConfig
+	webOrigins                       []string
 }
 
 type configError struct{ text string }
@@ -81,8 +82,13 @@ func loadConfig(getenv func(string) string) (config, error) {
 			return config{}, &configError{name + " must be https (plain http is accepted only for 127.0.0.1 / localhost)"}
 		}
 	}
+	webOrigins, err := parseWebOrigins(getenv("SIGNIN_WEB_ORIGINS"))
+	if err != nil {
+		return config{}, err
+	}
 	return config{
-		listen: env["SIGNIN_LISTEN"], dataFile: env["SIGNIN_DATA_FILE"], upstream: env["SIGNIN_UPSTREAM_AUTH_URL"],
+		webOrigins: webOrigins,
+		listen:     env["SIGNIN_LISTEN"], dataFile: env["SIGNIN_DATA_FILE"], upstream: env["SIGNIN_UPSTREAM_AUTH_URL"],
 		zone:    strings.Trim(strings.ToLower(env["SIGNIN_BOX_ZONE"]), "."),
 		boxPort: port, grantKey: ed25519.NewKeyFromSeed(raw),
 		cf: cloudflareConfig{
@@ -155,6 +161,7 @@ func newServer(cfg config, st store.Store, ident Identity, prov TunnelProvider, 
 		pairLimit:  newLimiter(5, time.Minute),
 		startedAt:  time.Now(),
 		nonces:     &nonceCache{},
+		webOrigins: cfg.webOrigins,
 	}
 }
 

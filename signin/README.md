@@ -26,7 +26,7 @@ byte for byte, on every route.
   Convex-compatible sign-in routes and the data move of section 5.6 are not here.
 - **The box side** (`desktop/agent/box_grant.go`): verifying the grant on the box, the per-request
   proof with `clientKey`, fetching and running the sealed tunnel token, the 30 second share check.
-- **The app side**: asking for a grant, renewing it, sending it in the header.
+- **The app side** is written (`mobile/src/lib/boxRemote.ts`) but no screen uses it yet.
 - **End-to-end sealing of section 5.4** (bodies, answers, signalling). `clientKey` is carried in
   the grant for it; nothing uses it yet.
 - **The signed "close share" message to the box** (5.3, share removed, step 3). The share is
@@ -91,6 +91,9 @@ the encoding changes on purpose: `go test -run TestGrantVectors -update-vectors`
 `"yaver-box-pair-v1"`, box id, public key, sign key, time and a nonce, joined by newlines
 (`pairProofText` in `server.go`). It is at most 5 minutes old and works once. Without it a
 signed-in user could register a box id they do not hold and receive the grants for it.
+The box makes it at `POST /box/pair-proof` (`desktop/agent/box_pair.go`), for its owner's sign-in
+only and never through the tunnel; the app sends it on unchanged. `testdata/pair_vector.json` pins
+the bytes on both sides.
 
 ## Sealed tunnel token
 
@@ -128,6 +131,7 @@ back to a built-in value.
 | `SIGNIN_CF_ACCOUNT_ID` | Cloudflare account of the boxes |
 | `SIGNIN_CF_ZONE_ID` | Id of the box zone |
 | `SIGNIN_CF_KV_NAMESPACE_ID` | Id of the closed-list store the Worker reads |
+| `SIGNIN_WEB_ORIGINS` | Optional. Web pages that may call this service from a browser, exact https origins, comma separated (`cors.go`). Empty: none; the apps are not affected |
 
 The two URLs must be `https`; plain `http` is accepted only for `127.0.0.1` / `localhost`. A secret
 file that group or others can read is refused. No secret is read from the environment itself.
