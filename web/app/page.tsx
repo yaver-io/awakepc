@@ -17,7 +17,7 @@ const USES = [
 
 const ALWAYS = [
   { title: "The internet is gone", text: "The box changes to its own SIM card by itself. The PC can use that connection too, through the second network port of the box." },
-  { title: "The power is gone", text: "A battery between the wall socket and the PC keeps both running. Our goal is 24 hours for a mini PC." },
+  { title: "The power is gone", text: "The box will have its own battery, so you can still reach it, see what happened, and turn the PC on when the power returns. The battery runs the box, not the PC." },
   { title: "You are far away", text: "See what is still running on the PC, open a terminal or any other program, and type." },
 ];
 
@@ -40,7 +40,7 @@ const FAQ = [
   { q: "Can it switch on a PC that is off?", a: "Yes, in one of two ways: a small cable from the box to the PC’s power button, or Wake on LAN if the PC supports it. Turning it off and restarting work without either." },
   { q: "Does it work with a Mac?", a: "Yes, any computer with a screen output and a USB port. A Mac opens its start-up options by holding the power button, so that needs a hand at the Mac." },
   { q: "Is there a monthly fee?", a: "No monthly fee is planned. Video goes straight from the box to your phone, free and without a limit. When a network blocks that, it goes through our servers: 10 GB a month for 10 years is planned with every box, with extra packs for those who need more." },
-  { q: "What is in the set?", a: "One set is planned: the box with its screen and SIM slot, the USB stick, the battery unit and the cables." },
+  { q: "What is in the set?", a: "One set is planned: the box with its screen, SIM slot and built-in battery, the USB stick and the cables." },
   { q: "Do I need a SIM card?", a: "No. It is a backup for when your internet fails. You choose the card and its data plan." },
   { q: "Does it use AI?", a: "No. You see the screen and you press the keys. What you run on your PC is up to you." },
   { q: "Can I buy one?", a: "Not yet. The box is in development. The plans are public if you want to build one." },
