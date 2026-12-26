@@ -5,8 +5,8 @@
  * bundle it via extraResources (the GUI's embedded agent).
  *
  * Asset shapes mirror the CLI's agent-runtime.js::fetchRemoteAsset:
- *   darwin/linux → yaver-io/yaver.io releases, `yaver-v<ver>-<os>-<arch>.tar.gz`
- *   windows      → yaver-io/yaver.io releases, `yaver-windows-<arch>.exe`
+ *   darwin/linux → yaver-io/awakepc releases, `yaver-v<ver>-<os>-<arch>.tar.gz`
+ *   windows      → yaver-io/awakepc releases, `yaver-windows-<arch>.exe`
  *
  * The agent version is independent from the GUI version — it is read from
  * versions.json ("cli") unless YAVER_AGENT_VERSION is set.
@@ -29,7 +29,7 @@ const __dirname = dirname(fileURLToPath(import.meta.url));
 const repoRoot = join(__dirname, "..", "..");
 const versions = JSON.parse(readFileSync(join(repoRoot, "versions.json"), "utf8"));
 const version = process.env.YAVER_AGENT_VERSION || versions.cli;
-const DEFAULT_REPO = process.env.YAVER_AGENT_REPO || "yaver-io/yaver.io";
+const DEFAULT_REPO = process.env.YAVER_AGENT_REPO || "yaver-io/awakepc";
 // Windows agent assets live in the MAIN repo at the same version as darwin/
 // linux (verified v1.99.411 → yaver-windows-amd64.exe). The CLI's historical
 // fallback repo (kivanccakmak/yaver-cli) is stale (v1.37.0) — never use it.

@@ -4,7 +4,7 @@ import BootDemo from "@/components/BootDemo";
 import ToneStage from "@/components/ToneStage";
 
 // The plans are on the pivot branch until it is merged to main.
-const PLANS = "https://github.com/yaver-io/yaver.io/tree/kvm-pivot/hardware/yaver-box";
+const PLANS = "https://github.com/yaver-io/awakepc/tree/kvm-pivot/hardware/yaver-box";
 
 const USES = [
   { title: "It will not start", text: "Open the BIOS or the boot menu, choose a USB drive, and repair it." },

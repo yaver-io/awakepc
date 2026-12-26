@@ -150,7 +150,7 @@ export function DogfoodOverlayProvider({ children }: { children: React.ReactNode
       framework: "expo",
       lane: next.lane,
       fallbackLane: next.fallbackLane,
-      repositoryUrl: "https://github.com/yaver-io/yaver.io.git",
+      repositoryUrl: "https://github.com/yaver-io/awakepc.git",
     }, {
       async start(context) {
         if (context.project.lane === "hermes") {

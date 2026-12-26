@@ -87,7 +87,7 @@ note() { printf '        %s\n' "$*"; }
 say "Pull"
 if [ ! -d "$CLONE/.git" ]; then
   echo "No deploy clone at $CLONE." >&2
-  echo "Create it once:  git clone git@github.com:yaver-io/yaver.io.git $CLONE" >&2
+  echo "Create it once:  git clone git@github.com:yaver-io/awakepc.git $CLONE" >&2
   exit 2
 fi
 cd "$CLONE"

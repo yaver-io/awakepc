@@ -21,7 +21,7 @@ const organization = {
   founder: { "@type": "Person", name: "Kıvanç Çakmak" },
   parentOrganization: { "@type": "Organization", name: "SIMKAB", url: "https://simkab.com/" },
   email: "kivanc.cakmak@simkab.com",
-  sameAs: ["https://github.com/yaver-io/yaver.io"],
+  sameAs: ["https://github.com/yaver-io/awakepc"],
 };
 
 export default function AboutPage() {

@@ -46,10 +46,10 @@ WSL2 is not bundled or required for the native Windows agent. It may be installe
 Website: https://awakepc.com
 Privacy policy: https://awakepc.com/privacy
 Terms: https://awakepc.com/terms
-Source: https://github.com/yaver-io/yaver.io
+Source: https://github.com/yaver-io/awakepc
 
 Copyright and trademark info
 Copyright © 2026 SIMKAB. AwakePC is a product name of the publisher. Microsoft, Windows, Codex, Claude, and OpenCode are trademarks or product names of their respective owners.
 
 Applicable license terms
-Functional Source License, Version 1.1, Apache 2.0 Future License (FSL-1.1-Apache-2.0). Full license terms: https://github.com/yaver-io/yaver.io/blob/main/LICENSE
+Functional Source License, Version 1.1, Apache 2.0 Future License (FSL-1.1-Apache-2.0). Full license terms: https://github.com/yaver-io/awakepc/blob/main/LICENSE

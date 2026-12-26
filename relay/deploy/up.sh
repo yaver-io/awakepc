@@ -19,7 +19,7 @@ MODE="${2:---binary}"
 
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
 RELAY_DIR="$(dirname "$SCRIPT_DIR")"
-REPO_URL="https://github.com/yaver-io/yaver.io.git"
+REPO_URL="https://github.com/yaver-io/awakepc.git"
 
 if [[ "$SERVER" == *@* ]]; then
   TARGET="$SERVER"

@@ -12,7 +12,7 @@ const mobile: RuntimeProjectSeed = {
   projectName: "yaver / mobile",
   repoName: "yaver.io",
   gitProvider: "github",
-  gitRemote: "https://github.com/yaver-io/yaver.io.git",
+  gitRemote: "https://github.com/yaver-io/awakepc.git",
   branch: "main",
   framework: "expo",
 };
@@ -21,7 +21,7 @@ const web: RuntimeProjectSeed = {
   projectName: "yaver / web",
   repoName: "yaver.io",
   gitProvider: "github",
-  gitRemote: "https://github.com/yaver-io/yaver.io.git",
+  gitRemote: "https://github.com/yaver-io/awakepc.git",
   branch: "main",
   framework: "nextjs",
 };

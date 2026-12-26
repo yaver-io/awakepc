@@ -19,7 +19,7 @@ const path = require("node:path");
 const { spawn, spawnSync } = require("node:child_process");
 const { pipeline } = require("node:stream/promises");
 
-const DEFAULT_REPO = "yaver-io/yaver.io";
+const DEFAULT_REPO = "yaver-io/awakepc";
 const WINDOWS_PUBLISHER_PATTERN = "Simkab";
 
 const DESKTOP_HELP = `

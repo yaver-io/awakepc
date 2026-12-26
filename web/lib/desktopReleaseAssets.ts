@@ -16,8 +16,11 @@ export type GitHubDesktopRelease = {
   assets?: Array<{ name?: string; browser_download_url?: string }>;
 };
 
-const RELEASE_DOWNLOAD_PREFIX =
-  "https://github.com/yaver-io/yaver.io/releases/download/";
+// The repository was renamed; GitHub answers with either name.
+const RELEASE_DOWNLOAD_PREFIXES = [
+  "https://github.com/yaver-io/awakepc/releases/download/",
+  "https://github.com/yaver-io/yaver.io/releases/download/",
+];
 
 export function desktopReleaseAssetNames(
   slug: DesktopReleaseSlug,
@@ -56,7 +59,8 @@ export function findNewestDesktopReleaseAsset(
     const names = new Set(desktopReleaseAssetNames(slug, version));
     for (const asset of release.assets || []) {
       if (!asset.name || !asset.browser_download_url || !names.has(asset.name)) continue;
-      if (!asset.browser_download_url.startsWith(RELEASE_DOWNLOAD_PREFIX)) continue;
+      const url = asset.browser_download_url;
+      if (!RELEASE_DOWNLOAD_PREFIXES.some((prefix) => url.startsWith(prefix))) continue;
       return asset.browser_download_url;
     }
   }

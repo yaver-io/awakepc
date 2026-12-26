@@ -4,7 +4,7 @@ import { usePathname } from "next/navigation";
 import { isAppSurfacePath } from "@/lib/app-surface";
 
 const LINKS = [
-  ["Download", "/download"], ["GitHub", "https://github.com/yaver-io/yaver.io"], ["Support", "https://github.com/yaver-io/yaver.io/issues"],
+  ["Download", "/download"], ["GitHub", "https://github.com/yaver-io/awakepc"], ["Support", "https://github.com/yaver-io/awakepc/issues"],
   ["Privacy", "/privacy"], ["Terms", "/terms"], ["About", "/about"],
 ];
 

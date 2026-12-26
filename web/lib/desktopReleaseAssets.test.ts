@@ -10,22 +10,22 @@ test("desktop release resolver chooses the newest published asset that really ex
   const releases = [
     {
       tag_name: "v1.99.469",
-      assets: [{ name: "yaver-darwin-arm64.tar.gz", browser_download_url: "https://github.com/yaver-io/yaver.io/releases/download/v1.99.469/yaver-darwin-arm64.tar.gz" }],
+      assets: [{ name: "yaver-darwin-arm64.tar.gz", browser_download_url: "https://github.com/yaver-io/awakepc/releases/download/v1.99.469/yaver-darwin-arm64.tar.gz" }],
     },
     {
       tag_name: "gui/v0.1.11",
       draft: true,
-      assets: [{ name: "yaver-gui-0.1.11-mac-arm64.dmg", browser_download_url: "https://github.com/yaver-io/yaver.io/releases/download/gui/v0.1.11/yaver-gui-0.1.11-mac-arm64.dmg" }],
+      assets: [{ name: "yaver-gui-0.1.11-mac-arm64.dmg", browser_download_url: "https://github.com/yaver-io/awakepc/releases/download/gui/v0.1.11/yaver-gui-0.1.11-mac-arm64.dmg" }],
     },
     {
       tag_name: "gui/v0.1.10",
-      assets: [{ name: "yaver-gui-0.1.10-mac-arm64.dmg", browser_download_url: "https://github.com/yaver-io/yaver.io/releases/download/gui/v0.1.10/yaver-gui-0.1.10-mac-arm64.dmg" }],
+      assets: [{ name: "yaver-gui-0.1.10-mac-arm64.dmg", browser_download_url: "https://github.com/yaver-io/awakepc/releases/download/gui/v0.1.10/yaver-gui-0.1.10-mac-arm64.dmg" }],
     },
   ];
 
   assert.equal(
     findNewestDesktopReleaseAsset(releases, "macos-arm64"),
-    "https://github.com/yaver-io/yaver.io/releases/download/gui/v0.1.10/yaver-gui-0.1.10-mac-arm64.dmg",
+    "https://github.com/yaver-io/awakepc/releases/download/gui/v0.1.10/yaver-gui-0.1.10-mac-arm64.dmg",
   );
 });
 

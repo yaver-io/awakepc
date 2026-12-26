@@ -6,8 +6,8 @@ import {
 } from "@/lib/desktopReleaseAssets";
 
 const RELEASES_API =
-  "https://api.github.com/repos/yaver-io/yaver.io/releases?per_page=100";
-const RELEASES_PAGE = "https://github.com/yaver-io/yaver.io/releases";
+  "https://api.github.com/repos/yaver-io/awakepc/releases?per_page=100";
+const RELEASES_PAGE = "https://github.com/yaver-io/awakepc/releases";
 
 export async function GET(
   _request: Request,

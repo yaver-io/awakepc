@@ -8067,7 +8067,7 @@ export class QuicClient {
   ): Promise<{ ok: boolean; path?: string; alreadyExisted?: boolean; autoinit?: any; error?: string }> {
     try {
       const res = await this.cloneRepo(
-        "https://github.com/yaver-io/yaver.io.git",
+        "https://github.com/yaver-io/awakepc.git",
         undefined,
         undefined,
         target,

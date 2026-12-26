@@ -12,7 +12,7 @@ const PACKAGE = require('../package.json');
 // redirects the old kivanccakmak path for git, but API errors echo the
 // stale owner ("release lookup failed (403) from kivanccakmak/yaver.io"),
 // so resolve releases from the canonical path directly.
-const DEFAULT_REPO = process.env.YAVER_AGENT_REPO || 'yaver-io/yaver.io';
+const DEFAULT_REPO = process.env.YAVER_AGENT_REPO || 'yaver-io/awakepc';
 // Windows is released beside every other agent build in the canonical repo.
 // The historical yaver-cli repo stopped at v1.37.0; resolving from it made a
 // current npm wrapper silently install a years-old Windows agent.

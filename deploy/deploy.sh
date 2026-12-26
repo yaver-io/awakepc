@@ -240,7 +240,7 @@ case "$target" in
       else
         gh release create "$tag" "$apk_path" --title "Yaver Android ${mobile_version}" --notes "Signed universal APK for direct installation. Google Play uses the matching AAB build ${version_code}."
       fi
-      echo "Android APK published: https://github.com/yaver-io/yaver.io/releases/tag/$tag"
+      echo "Android APK published: https://github.com/yaver-io/awakepc/releases/tag/$tag"
     '
     ;;
   android-upload|playstore-upload)
@@ -321,7 +321,7 @@ case "$target" in
     ;;
   desktop-windows-store-package)
     require_deploy_boundary
-    run gh workflow run microsoft-store-release.yml --repo yaver-io/yaver.io
+    run gh workflow run microsoft-store-release.yml --repo yaver-io/awakepc
     ;;
   desktop-windows-store-status)
     require_deploy_boundary

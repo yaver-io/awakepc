@@ -1,6 +1,6 @@
 [Unit]
 Description=Yaver Relay Server — authenticated Web/QUIC gateway
-Documentation=https://github.com/yaver-io/yaver.io
+Documentation=https://github.com/yaver-io/awakepc
 After=network-online.target
 Wants=network-online.target
 StartLimitIntervalSec=15min
