@@ -3,7 +3,7 @@ package main
 // ops_mfg.go - local-first manufacturing RFQ/BOM assist verbs.
 //
 // Talos remains the long-term record/UI plane for quotes, supplier RFQs, and
-// orders. These verbs give Yaver a concrete, shared contract today: web, mobile,
+// orders. These verbs give AwakePC a concrete, shared contract today: web, mobile,
 // CLI, and MCP can all edit a BOM-backed RFQ assist workspace through /ops.
 
 import (

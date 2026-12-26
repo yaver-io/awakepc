@@ -112,7 +112,7 @@ export function buildFailureHint(buildResult: any, rawMessage: string): string {
   if (code === "YAVER_SELF_DEVELOPMENT_RECURSION") return "";
 
   if (code === "RUNTIME_FAMILY_MISMATCH" || code === "FRAMEWORK_VERSION_MISMATCH") {
-    return "\n\nYaver picked the nearest supported runtime family, but the project app still does not match it exactly. "
+    return "\n\nAwakePC picked the nearest supported runtime family, but the project app still does not match it exactly. "
       + "Align the project app to one of AwakePC's supported families or switch to a native build fallback.";
   }
   if (code === "BC_VERSION_MISMATCH") {

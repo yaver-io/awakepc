@@ -4,7 +4,7 @@ package main
 // action and answers out loud. This is the all-surfaces entry point.
 //
 // WHY A VERB AND NOT AN HTTP ROUTE PER SURFACE:
-// Every Yaver surface already speaks `ops` — mobile, tablet, web, CarPlay,
+// Every AwakePC surface already speaks `ops` — mobile, tablet, web, CarPlay,
 // glass/AR-VR, tvOS, watchOS, Wear, the CLI. Routing desktop control through a
 // verb means all of them reach it with the client they already have, and
 // dispatchOps (ops.go:268) gives cross-machine proxying for free: a watch can
@@ -59,7 +59,7 @@ func desktopVoiceHandler(c OpsContext, payload json.RawMessage) OpsResult {
 		return OpsResult{OK: false, Code: "bad_payload", Error: "`transcript` is required"}
 	}
 
-	// Reuse the CLI's normalizer so "Hey Yaver, click Save." and "click save"
+	// Reuse the CLI's normalizer so "Hey AwakePC, click Save." and "click save"
 	// route identically on every surface.
 	act, ok := routeVoiceDesktopCommand(normalizeVoiceCommand(said))
 	if !ok {

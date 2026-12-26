@@ -340,7 +340,7 @@ func (nm *NotificationManager) sendLinear(title, status, detail string) {
 		}
 	}`
 	variables := map[string]string{
-		"title":       fmt.Sprintf("[Yaver] %s — %s", title, status),
+		"title":       fmt.Sprintf("[AwakePC] %s — %s", title, status),
 		"teamId":      nm.config.Linear.TeamID,
 		"description": detail,
 	}
@@ -371,7 +371,7 @@ func (nm *NotificationManager) sendJira(title, status, detail string) {
 	issueData := map[string]interface{}{
 		"fields": map[string]interface{}{
 			"project":     map[string]string{"key": nm.config.Jira.ProjectKey},
-			"summary":     fmt.Sprintf("[Yaver] %s — %s", title, status),
+			"summary":     fmt.Sprintf("[AwakePC] %s — %s", title, status),
 			"description": detail,
 			"issuetype":   map[string]string{"name": "Task"},
 		},
@@ -406,7 +406,7 @@ func (nm *NotificationManager) sendPagerDuty(title, detail string) {
 		"routing_key":  nm.config.PagerDuty.RoutingKey,
 		"event_action": "trigger",
 		"payload": map[string]interface{}{
-			"summary":  fmt.Sprintf("[Yaver] %s", title),
+			"summary":  fmt.Sprintf("[AwakePC] %s", title),
 			"severity": "error",
 			"source":   "yaver-agent",
 			"custom_details": map[string]string{
@@ -435,7 +435,7 @@ func (nm *NotificationManager) sendOpsgenie(title, detail string) {
 	}
 
 	alert := map[string]interface{}{
-		"message":     fmt.Sprintf("[Yaver] %s", title),
+		"message":     fmt.Sprintf("[AwakePC] %s", title),
 		"description": detail,
 		"priority":    "P2",
 		"source":      "yaver-agent",
@@ -466,7 +466,7 @@ func (nm *NotificationManager) sendEmailNotify(message string) {
 
 	// Use the global email manager if available
 	if globalEmailMgr != nil {
-		err := globalEmailMgr.SendEmail(nm.config.Email.To, "Yaver Notification", message, "")
+		err := globalEmailMgr.SendEmail(nm.config.Email.To, "AwakePC Notification", message, "")
 		if err != nil {
 			log.Printf("[notify:email] send failed: %v", err)
 		}
@@ -480,7 +480,7 @@ var globalEmailMgr *EmailManager
 
 // TestNotification sends a test message to verify configuration.
 func (nm *NotificationManager) TestNotification(channel string) string {
-	msg := "🧪 Yaver test notification — your integration is working!"
+	msg := "🧪 AwakePC test notification — your integration is working!"
 
 	switch strings.ToLower(channel) {
 	case "telegram":

@@ -1,6 +1,6 @@
 package main
 
-// launch_gcp.go — provisions a GCE instance from the public Yaver custom
+// launch_gcp.go — provisions a GCE instance from the public AwakePC custom
 // image. Uses the `gcloud` CLI; default project/zone resolution = same
 // chain that `gcloud config get-value` produces.
 
@@ -65,7 +65,7 @@ func launchGCP(ctx context.Context, opts *launchOptions) error {
 
 	if usingFallback {
 		fmt.Printf("Provisioning GCP instance %q (project=%s, zone=%s, type=%s, image-family=%s + cloud-init install)...\n", name, project, zone, machineType, imageRef)
-		fmt.Println("  No published Yaver image for this arch — first boot installs yaver-cli from npm.")
+		fmt.Println("  No published AwakePC image for this arch — first boot installs yaver-cli from npm.")
 	} else {
 		fmt.Printf("Provisioning GCP instance %q (project=%s, zone=%s, type=%s)...\n", name, project, zone, machineType)
 	}

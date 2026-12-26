@@ -4,7 +4,7 @@ package main
 // relay is gone.
 //
 // Policy (user directive 2026-10-11): Tailscale if the user already has it;
-// otherwise a Cloudflare tunnel is the default, free-but-limited path Yaver
+// otherwise a Cloudflare tunnel is the default, free-but-limited path AwakePC
 // provides. The agent does it all by itself — no wizard, no Cloudflare account:
 //
 //  1. Skip when Tailscale is Running (it is the better path), when the user

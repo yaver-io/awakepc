@@ -125,7 +125,7 @@ func buildHeadlessKeepAwakeCommand(pid int) *osexec.Cmd {
 			return nil
 		}
 		script := fmt.Sprintf("while kill -0 %d 2>/dev/null; do sleep 30; done", pid)
-		return osexec.Command("systemd-inhibit", "--what=sleep", "--why=Yaver headless agent", "--mode=block", "sh", "-lc", script)
+		return osexec.Command("systemd-inhibit", "--what=sleep", "--why=AwakePC headless agent", "--mode=block", "sh", "-lc", script)
 	default:
 		return nil
 	}

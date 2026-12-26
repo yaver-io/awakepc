@@ -26,7 +26,7 @@ Flags:
   --apk PATH           install this APK first (optional)
   --flows-dir DIR      *.flow.yaml dir (default ./yaver-tests/flows)
   --mode catch|fix     default catch
-  --base VERSION       restore a warm Yaver Base Image instead of cold boot
+  --base VERSION       restore a warm AwakePC Base Image instead of cold boot
   --container NAME     redroid container (default yaver-qa)
   --host-workdir DIR   /data mount on the surface host (ssh: required)
   --ssh-host U@H       run on an on-prem host (default: local)
@@ -43,7 +43,7 @@ Flags:
 	apk := fs.String("apk", "", "APK to install first")
 	flowsDir := fs.String("flows-dir", "", "flows dir (default ./yaver-tests/flows)")
 	mode := fs.String("mode", "catch", "catch|fix")
-	base := fs.String("base", "", "warm Yaver Base Image version")
+	base := fs.String("base", "", "warm AwakePC Base Image version")
 	container := fs.String("container", "yaver-qa", "redroid container name")
 	hostWorkDir := fs.String("host-workdir", "", "/data mount on the surface host")
 	sshHost := fs.String("ssh-host", "", "on-prem host (default local)")

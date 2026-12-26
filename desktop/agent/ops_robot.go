@@ -178,7 +178,7 @@ var robotStore = robot.DefaultProgramStore()
 
 // --- vault-backed config (profiles, calibration, recipes) ---
 //
-// The robot config lives in the Yaver VAULT (project "robot", name "config"):
+// The robot config lives in the AwakePC VAULT (project "robot", name "config"):
 // encrypted per-user, local-first, locks with the auth token — so a wire-harness
 // shop's profile + squeeze calibration stays private even on shared infra, with
 // NO Talos required. Talos backup is an optional seam (robot_backup). A user can
@@ -265,7 +265,7 @@ func robotConfigSave(c robot.Config) error {
 			Name:     robotVaultConfigName,
 			Category: "custom",
 			Value:    string(b),
-			Notes:    "Yaver robot cell config (profile + calibration)",
+			Notes:    "AwakePC robot cell config (profile + calibration)",
 		})
 	} else {
 		vaultErr = err

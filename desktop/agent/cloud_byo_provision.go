@@ -14,7 +14,7 @@ import (
 // cloud_byo_provision.go — one-tap "spin up a box on YOUR OWN Hetzner"
 // from mobile/web. Creates a server on the user's account via their
 // vault token (accountField — never the platform token, never the
-// payload), optionally from a prebuilt Yaver image (fast boot) and
+// payload), optionally from a prebuilt AwakePC image (fast boot) and
 // optionally shallow-cloning a git repo on first boot. Plus
 // cloud_snapshots to list stopped boxes / recovery points for restart.
 //
@@ -26,7 +26,7 @@ import (
 // MONEY-SAFETY: a real Hetzner create fires ONLY when confirm=true (an
 // explicit user tap on "Spin up"). Without confirm a PLAN is returned
 // (dry-run; nothing is created). It's the user's OWN account + token, so
-// they pay Hetzner directly per-hour — Yaver's wallet/meter is NOT
+// they pay Hetzner directly per-hour — AwakePC's wallet/meter is NOT
 // involved (this is the BYO plane, not the managed plane).
 
 // gitURLRe only accepts http(s):// and git@ forms — keeps a repo URL
@@ -67,7 +67,7 @@ func (m *CloudDeployManager) hetznerCreateServerCustom(token, name, plan, region
 		// Clone into the non-root yaver user's managed repositories directory.
 		// Development sessions get siblings under Workspace/worktrees.
 		userData += fmt.Sprintf(
-			"\n# Yaver: keep pristine repos separate from development worktrees\ninstall -d -o yaver -g yaver -m 0755 /home/yaver/Workspace/repos /home/yaver/Workspace/worktrees && sudo -u yaver git -C /home/yaver/Workspace/repos clone --depth 1 %s || echo '[yaver] repo clone skipped'\n",
+			"\n# AwakePC: keep pristine repos separate from development worktrees\ninstall -d -o yaver -g yaver -m 0755 /home/yaver/Workspace/repos /home/yaver/Workspace/worktrees && sudo -u yaver git -C /home/yaver/Workspace/repos clone --depth 1 %s || echo '[yaver] repo clone skipped'\n",
 			shellQuote(repoURL),
 		)
 	}
@@ -120,13 +120,13 @@ func (m *CloudDeployManager) hetznerCreateServerCustom(token, name, plan, region
 func init() {
 	registerOpsVerb(opsVerbSpec{
 		Name:        "cloud_provision",
-		Description: "Spin up a box on YOUR OWN Hetzner account (vault token) — optionally from a prebuilt Yaver image id (fast boot) and optionally shallow-cloning a git repo on first boot. You pay Hetzner directly per-hour; Yaver's wallet is NOT involved (BYO plane). confirm=true creates for real; without it returns the plan (dry-run, nothing created). The new box self-installs and appears as a pending device to claim.",
+		Description: "Spin up a box on YOUR OWN Hetzner account (vault token) — optionally from a prebuilt AwakePC image id (fast boot) and optionally shallow-cloning a git repo on first boot. You pay Hetzner directly per-hour; AwakePC's wallet is NOT involved (BYO plane). confirm=true creates for real; without it returns the plan (dry-run, nothing created). The new box self-installs and appears as a pending device to claim.",
 		Schema: map[string]interface{}{
 			"type": "object",
 			"properties": map[string]interface{}{
 				"plan":    map[string]interface{}{"type": "string", "description": "starter|pro|scale (default starter = cax11 arm64)"},
 				"region":  map[string]interface{}{"type": "string", "description": "eu|us (default eu)"},
-				"imageId": map[string]interface{}{"type": "string", "description": "Optional prebuilt Yaver snapshot id on YOUR account for fast boot. Omit ⇒ ubuntu-22.04 + first-boot install."},
+				"imageId": map[string]interface{}{"type": "string", "description": "Optional prebuilt AwakePC snapshot id on YOUR account for fast boot. Omit ⇒ ubuntu-22.04 + first-boot install."},
 				"repoUrl": map[string]interface{}{"type": "string", "description": "Optional git URL to shallow-clone on the new box (https:// or git@). Private repos need creds pushed via git_push_creds."},
 				"name":    map[string]interface{}{"type": "string", "description": "Optional server name (auto-generated if omitted)."},
 				"confirm": map[string]interface{}{"type": "boolean"},
@@ -234,7 +234,7 @@ func opsCloudProvisionHandler(_ OpsContext, payload json.RawMessage) OpsResult {
 	})
 	return OpsResult{OK: true, Initial: map[string]interface{}{
 		"provisioned": id, "ip": ip, "name": name, "plan": plan, "region": region,
-		"note": "Box booting on your Hetzner account — it self-installs the Yaver agent and will appear as a pending device to claim. Stop it anytime (cloud_stop) to halt hourly billing.",
+		"note": "Box booting on your Hetzner account — it self-installs the AwakePC agent and will appear as a pending device to claim. Stop it anytime (cloud_stop) to halt hourly billing.",
 	}}
 }
 

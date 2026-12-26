@@ -93,7 +93,7 @@ func mcpToolFamily(name string) string {
 // It used to only opt UP: owners returned true unconditionally, on the
 // reasoning "so this account never loses tools". That made the owner the one
 // account that could not shrink its surface, and on 2026-07-26 it is what broke
-// the owner's own box. Yaver advertised 1135 tools; z.ai/GLM hard-caps a
+// the owner's own box. AwakePC advertised 1135 tools; z.ai/GLM hard-caps a
 // request at 1000; opencode got
 //
 //	Error: Parameter The number of tools cannot exceed 1000. is invalid.
@@ -138,7 +138,7 @@ func mcpToolBudget() int {
 // useful ones, and reports what it dropped.
 //
 // CLAUDE.md, "No silent caps": if a limit bounds coverage, SAY what was dropped
-// — a silently truncated list reads as "this is everything Yaver can do", which
+// — a silently truncated list reads as "this is everything AwakePC can do", which
 // is how an agent concludes a capability does not exist. The notice goes to
 // stderr so it lands in the agent log without corrupting the JSON-RPC stream on
 // stdout.

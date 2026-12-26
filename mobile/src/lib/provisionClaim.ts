@@ -1,5 +1,5 @@
 // provisionClaim.ts — buyer-side helpers for zero-touch (DPP-style) device
-// provisioning. The user scans the QR printed on a Yaver-powered box's label
+// provisioning. The user scans the QR printed on an AwakePC-powered box's label
 // (a `yaver://provision/v1?...` URI) and this turns that into ownership:
 // parse the payload, then POST /devices/provision-claim with their bearer.
 //

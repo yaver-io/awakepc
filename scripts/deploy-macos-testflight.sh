@@ -1,7 +1,7 @@
 #!/bin/bash
 set -euo pipefail
 
-# Build the sandboxed Mac App Store variant of Yaver Desktop and optionally
+# Build the sandboxed Mac App Store variant of AwakePC Desktop and optionally
 # upload it to the macOS TestFlight train. The direct DMG is intentionally a
 # different product lane: it embeds the Go agent; this MAS package does not.
 
@@ -220,7 +220,7 @@ BUILD_LABEL="App Store"
 if [ "$DEV_BUILD" = "1" ]; then
   BUILD_LABEL="sandbox development"
 fi
-echo "Building Yaver macOS ${BUILD_LABEL} package ${YAVER_MAC_BUILD_NUMBER} (client-only; embedded agent excluded)…"
+echo "Building AwakePC macOS ${BUILD_LABEL} package ${YAVER_MAC_BUILD_NUMBER} (client-only; embedded agent excluded)…"
 # A previous failed exporter can leave a valid package for an older build in
 # dist-mas. electron-builder does not clear it, and `find ... '*.pkg'` would
 # select that stale package after signing the new app. Start from a measured,

@@ -97,7 +97,7 @@ func cloneClientSessionSettings(in *ClientSessionSettings) *ClientSessionSetting
 func inferredClientSessionSettings(surface, source string) *ClientSessionSettings {
 	surface = strings.ToLower(firstNonEmpty(cleanSessionSetting(surface), cleanSessionSetting(source), "unknown"))
 	settings := &ClientSessionSettings{
-		AppName: "Yaver client", Surface: surface, ClientSurface: surface,
+		AppName: "AwakePC client", Surface: surface, ClientSurface: surface,
 		Lane: "yaver-native", RuntimeMode: "native", UsageMode: "chat-only",
 	}
 	switch surface {

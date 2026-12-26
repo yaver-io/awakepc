@@ -150,7 +150,7 @@ func detectEgressIdentity(ctx context.Context, cfg *Config, refresh bool) Egress
 	return id
 }
 
-// coarseRegion buckets a country/continent into the same coarse labels Yaver
+// coarseRegion buckets a country/continent into the same coarse labels AwakePC
 // uses elsewhere (cloudMachines region is "eu"/"us"). US is special-cased; the
 // rest fall back to a lowercased continent code.
 func coarseRegion(countryCode, continentCode string) string {

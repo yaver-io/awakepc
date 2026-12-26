@@ -112,7 +112,7 @@ func buildMapsOpenPlan(p mapsOpenPayload) (MapsOpenPlan, error) {
 		OpenMode:    normalizeMeetingOpenMode(p.OpenMode),
 		Surface:     normalizeMeetingSurface(p.Surface),
 		Spoken:      mapsFoundSpeech(provider, query, dest, p.Traffic),
-		Note:        "Opens the official maps provider URL on the selected Yaver runtime. Navigation, live traffic, account state, and rerouting stay in the provider app/browser.",
+		Note:        "Opens the official maps provider URL on the selected AwakePC runtime. Navigation, live traffic, account state, and rerouting stay in the provider app/browser.",
 	}
 	return plan, nil
 }

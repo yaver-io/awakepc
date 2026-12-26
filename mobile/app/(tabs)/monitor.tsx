@@ -62,7 +62,7 @@ export default function MonitorScreen() {
       <AppScreenHeader title="Monitor" onBack={() => router.navigate("/(tabs)/more" as any)} />
       <View style={[styles.header, { borderBottomColor: c.border }]}>
         <Text style={[styles.subtitle, { color: c.textSecondary }]}>
-          Yaver-owned · P2P · no SaaS account
+          AwakePC-owned · P2P · no SaaS account
         </Text>
       </View>
 

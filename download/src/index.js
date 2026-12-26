@@ -20,9 +20,9 @@ const PAGE_ALIASES = new Set(["", "index.html", "install", "android"]);
 // full QR page lives in R2 as `index.html` (source: scripts/download-site/).
 const FALLBACK_HTML = `<!doctype html><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Install Yaver for Android</title>
+<title>Install AwakePC for Android</title>
 <body style="font-family:-apple-system,Segoe UI,Roboto,sans-serif;background:#0f1b34;color:#e6edf8;text-align:center;padding:12vh 20px">
-<h1>Install Yaver</h1>
+<h1>Install AwakePC</h1>
 <p><a href="/latest.apk" style="display:inline-block;background:#3f6bd0;color:#fff;padding:14px 22px;border-radius:12px;text-decoration:none;font-weight:800">Download APK</a></p>
 <p style="color:#9fb2cd;font-size:13px">Android 8+. Allow &ldquo;install unknown apps&rdquo; if prompted.</p>
 </body>`;

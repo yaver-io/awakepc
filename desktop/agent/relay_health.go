@@ -8,7 +8,7 @@ package main
 // daemon had already died. DNS still resolved (MagicDNS interception
 // remained installed), so applications believed the network was fine,
 // but every TCP connect to a public host timed out at the kernel.
-// Yaver's existing /health check was happy because it polled the relay
+// AwakePC's existing /health check was happy because it polled the relay
 // over HTTP via the local agent's network stack — which was the same
 // stack that was silently blackholing — and a deadlocked stack returns
 // a perfectly polite "context deadline exceeded" rather than anything

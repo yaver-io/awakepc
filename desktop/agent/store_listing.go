@@ -30,7 +30,7 @@ import (
 // DataCollection is one declared data type the app collects — the shared
 // shape behind Apple's App Privacy and Google's Data Safety questionnaires.
 type DataCollection struct {
-	Category        string   `json:"category"`        // canonical Yaver label
+	Category        string   `json:"category"`        // canonical AwakePC label
 	AppleType       string   `json:"appleType"`       // Apple App Privacy data type
 	GoogleType      string   `json:"googleType"`      // Google Data Safety category
 	Purposes        []string `json:"purposes"`        // AppFunctionality | Analytics | Advertising | …
@@ -212,7 +212,7 @@ func draftDescription(name string, caps []string) string {
 		name = "This app"
 	}
 	if len(caps) == 0 {
-		return name + " — a mobile app built with Yaver."
+		return name + " — a mobile app built with AwakePC."
 	}
 	return fmt.Sprintf("%s — a mobile app. Detected features to highlight: %s.", name, strings.Join(caps, ", "))
 }
@@ -307,7 +307,7 @@ func printListing(l StoreListing) {
 		fmt.Println("\n  Privacy: no data collection detected (declare 'No data collected').")
 	}
 	if len(l.ConsoleForms) > 0 {
-		fmt.Println("\n  Console forms a human must submit (Yaver drafts + routes):")
+		fmt.Println("\n  Console forms a human must submit (AwakePC drafts + routes):")
 		for _, f := range l.ConsoleForms {
 			fmt.Printf("    ◆ %s\n", f)
 		}

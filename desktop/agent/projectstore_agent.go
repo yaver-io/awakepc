@@ -12,7 +12,7 @@ import (
 // It is a thin shim over the existing CreatePhoneProject /
 // LoadPhoneProject / ListPhoneProjects / phoneProjectExists /
 // DeletePhoneProject / uniquePhoneSlug functions in phone_backend.go,
-// not a rewrite. Self-hosted and Yaver Cloud both run this same agent
+// not a rewrite. Self-hosted and AwakePC Cloud both run this same agent
 // binary, so a single implementation backs both runtime tiers.
 //
 // What this gives the rest of the codebase: a stable Store interface

@@ -12,7 +12,7 @@ import (
 )
 
 // YaverUptimeAlert pings an HTTP endpoint on an interval and fires notifications
-// via the existing Yaver notification system when a target flips up→down.
+// via the existing AwakePC notification system when a target flips up→down.
 type YaverUptimeAlert struct {
 	ID              string    `json:"id"`
 	URL             string    `json:"url"`

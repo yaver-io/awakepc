@@ -198,7 +198,7 @@ func TestRawLiveFrames(t *testing.T) {
 }
 
 // OpenCode 1.18.25's default formatter writes the clean assistant reply to
-// stdout and its banner/tool evidence to stderr. Yaver keeps both byte streams
+// stdout and its banner/tool evidence to stderr. AwakePC keeps both byte streams
 // in the folded raw lane, but only stdout may become the visible chat answer.
 func TestOpenCodeRawReaderSeparatesAssistantReplyFromConsoleEvidence(t *testing.T) {
 	tm := NewTaskManager(t.TempDir(), nil, defaultRunner)

@@ -703,7 +703,7 @@ export default defineSchema({
 
   // deviceProducts — the manufacturer/3rd-party registry for zero-touch
   // (DPP-style) provisioned hardware. A "product" is a SKU/model that a
-  // builder (Talos, or any third party shipping Yaver-powered boxes)
+  // builder (Talos, or any third party shipping AwakePC-powered boxes)
   // mints device identities under: "Talos Edge Node", "yaver blackbox",
   // etc. Owned by the builder's user account; surfaced in the claim UI so
   // an end user scanning a QR sees a friendly model name instead of a raw
@@ -1172,7 +1172,7 @@ export default defineSchema({
       testflight: v.optional(v.string()),
       play: v.optional(v.string()),
     })),
-    // Per-capability à-la-carte opt-in for the metered Yaver-managed
+    // Per-capability à-la-carte opt-in for the metered AwakePC-managed
     // services (distinct from `managed` above, which only picks WHO
     // hosts a subsystem). This is the user's explicit "charge me to run
     // this capability for me" switch, keyed to the managedUsage meter

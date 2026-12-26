@@ -131,7 +131,7 @@ Options:
   --require-owner          Exit non-zero unless the signed-in user is an owner
 
 This command logs in through the gated email/password auth path and stores only
-the returned Yaver session token in ~/.yaver/config.json. It never stores the
+the returned AwakePC session token in ~/.yaver/config.json. It never stores the
 raw password; keep YAVER_TEST_EMAIL/YAVER_TEST_PASSWORD in GitHub Secrets,
 Convex env, or the local keychain/vault instead.
 

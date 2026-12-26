@@ -32,7 +32,7 @@ var sudoPromptPattern = regexp.MustCompile(`(?i)(?:\[(?:sudo|SUDO)\]\s*)?passwor
 //   - 2026-07-26, INBOUND: an unrecognised text frame was TYPED INTO THE PTY,
 //     so the web terminal's own 30s keepalive landed inside a live Claude Code
 //     TUI as `> /login {"ping":1,"t":1785067684755}` — the one command that
-//     fixes an expired login, corrupted by Yaver's own heartbeat.
+//     fixes an expired login, corrupted by AwakePC's own heartbeat.
 //   - 2026-07-27, OUTBOUND: the reply to that keepalive was written as a bare
 //     `{"pong":1}` TextMessage on the data socket, and the web client painted
 //     every text frame into xterm. An idle terminal accumulated

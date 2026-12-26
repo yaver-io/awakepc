@@ -41,7 +41,7 @@ func TestRunRunnerProbeOpenCodeUsesMobileWorkspaceLauncher(t *testing.T) {
 		t.Fatalf("selection = %+v", gotSelection)
 	}
 	if !gotSelection.SkipYaverMCP {
-		t.Fatal("provider readiness probe must not spawn the Yaver MCP tool tree")
+		t.Fatal("provider readiness probe must not spawn the AwakePC MCP tool tree")
 	}
 }
 

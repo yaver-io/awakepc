@@ -150,7 +150,7 @@ func runCloudSmoke(args []string) {
 	}
 	if _, err := adapter.Insert("todos", map[string]interface{}{
 		"id":       "smoke-" + slugSuffix,
-		"title":    "Yaver Cloud smoke test",
+		"title":    "AwakePC Cloud smoke test",
 		"done":     false,
 		"owner_id": "alice",
 	}); err != nil {
@@ -190,7 +190,7 @@ func runCloudSSH() {
 		os.Exit(1)
 	}
 	if machine == nil || strings.TrimSpace(machine.ServerIP) == "" {
-		fmt.Println("No ready Yaver Cloud machine found yet.")
+		fmt.Println("No ready AwakePC Cloud machine found yet.")
 		fmt.Println("Run `yaver cloud status` and wait for the machine to become active.")
 		return
 	}
@@ -480,7 +480,7 @@ func printCloudMachine(machine *cloudMachineRecord) {
 		return
 	}
 	fmt.Println()
-	fmt.Println("Yaver Cloud machine")
+	fmt.Println("AwakePC Cloud machine")
 	fmt.Println("-------------------")
 	fmt.Printf("ID: %s\n", machine.ID)
 	fmt.Printf("Type: %s\n", machine.MachineType)

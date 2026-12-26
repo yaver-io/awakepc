@@ -41,7 +41,7 @@ var feedbackSourceVariants = map[string]struct{}{
 	"feedback-console":   {}, // mobile FeedbackOverlay typed message
 	"feedback-sdk":       {}, // SDK's modal "Hot Reload" / "Fix" buttons
 	"native-guest-shake": {}, // shake-inside-Yaver-host that escalated to feedback
-	"mobile-feedback":    {}, // YaverFeedbackPane.swift native send (host-mode bottom sheet inside the Yaver mobile container)
+	"mobile-feedback":    {}, // YaverFeedbackPane.swift native send (host-mode bottom sheet inside the AwakePC mobile container)
 	"vibing":             {}, // /vibing/execute origin, included so OnTaskDone catches it
 }
 
@@ -93,7 +93,7 @@ func shouldVibingifyFeedbackTask(source string) bool {
 // meant a user who shook their phone and typed "the button is the wrong
 // colour" saw their task named:
 //
-//	Yaver mobile execution context:
+//	AwakePC mobile execution context:
 //	- Project framework: expo
 //	- Selected target phone: …
 //	- Hermes is the only first-class mobile runtime path…
@@ -229,7 +229,7 @@ func (s *HTTPServer) vibingifyFeedbackTaskBody(
 // or feedback-derived task completes successfully. Triggers a fresh
 // /dev/build-native compile, then broadcasts reload_bundle so the loaded
 // guest bundle on the phone swaps to the new HBC. No-op when no preview
-// target is registered (i.e. nothing is loaded inside the Yaver host on
+// target is registered (i.e. nothing is loaded inside the AwakePC host on
 // any paired phone).
 //
 // Gated by intent detection: a successful feedback task only triggers

@@ -543,7 +543,7 @@ func TestTmuxSendInput(t *testing.T) {
 		t.Fatalf("SendTmuxInputWithIntent: %v", err)
 	}
 
-	// Slash commands are runner keyboard input, not Yaver commands. Preserve
+	// Slash commands are runner keyboard input, not AwakePC commands. Preserve
 	// them byte-for-byte so an adopted Codex seat can open its live model
 	// chooser with `/model` (and then accept the numbered menu choice).
 	err = mgr.SendTmuxInputWithIntent(task.ID, "/model", true)

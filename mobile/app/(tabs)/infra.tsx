@@ -959,7 +959,7 @@ export default function InfraScreen() {
   );
 }
 
-// ParkedMachinesSection — lists the user's Yaver-managed cloud boxes that are
+// ParkedMachinesSection — lists the user's AwakePC-managed cloud boxes that are
 // parked (asleep) or actively waking, each with a prominent Wake button and a
 // staged "waking up" ladder. Rendered only for accounts with managed-cloud
 // access; the server independently authorises + balance-gates every wake.
@@ -984,7 +984,7 @@ function ParkedMachinesSection({ c, token }: { c: any; token: string | null | un
     <View style={[card(c), { gap: 6 }]}>
       <Text style={{ color: c.textPrimary, fontSize: 16, fontWeight: "700" }}>Cloud machines</Text>
       <Text style={{ color: c.textMuted, fontSize: 11 }}>
-        Yaver-managed boxes. Parked boxes cost nothing while asleep — wake one to recreate it from its snapshot.
+        AwakePC-managed boxes. Parked boxes cost nothing while asleep — wake one to recreate it from its snapshot.
       </Text>
       <View style={{ gap: 10, marginTop: 4 }}>
         {shown.map((m) => (

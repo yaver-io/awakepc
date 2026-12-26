@@ -192,7 +192,7 @@ func runDogfoodRegistry(args []string) {
 		appID := fs.String("app", "", "Public app id")
 		label := fs.String("label", "", "App label")
 		project := fs.String("project", "", "Allowed project slug")
-		target := fs.String("device", "", "Target Yaver device id")
+		target := fs.String("device", "", "Target AwakePC device id")
 		scopes := fs.String("scopes", "feedback,blackbox", "Comma-separated capabilities")
 		disabled := fs.Bool("disabled", false, "Disable new sessions")
 		_ = fs.Parse(args[1:])
@@ -214,7 +214,7 @@ func runDogfoodRegistry(args []string) {
 	case "tester-set":
 		fs := flag.NewFlagSet("dogfood tester-set", flag.ExitOnError)
 		appID := fs.String("app", "", "Public app id")
-		email := fs.String("email", "", "Yaver account email")
+		email := fs.String("email", "", "AwakePC account email")
 		revoke := fs.Bool("revoke", false, "Revoke access and disable pending/active installations")
 		_ = fs.Parse(args[1:])
 		if strings.TrimSpace(*appID) == "" || strings.TrimSpace(*email) == "" {

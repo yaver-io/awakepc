@@ -54,8 +54,8 @@ func runRemoteUninstall(target string, yes bool) {
 	}
 
 	if !yes {
-		fmt.Printf("This will entirely remove Yaver from %q (%s) and delete its\n", label, dev.DeviceID[:min(8, len(dev.DeviceID))])
-		fmt.Println("record on the public Yaver backend. Cannot be undone.")
+		fmt.Printf("This will entirely remove AwakePC from %q (%s) and delete its\n", label, dev.DeviceID[:min(8, len(dev.DeviceID))])
+		fmt.Println("record on the public AwakePC backend. Cannot be undone.")
 		fmt.Println()
 		fmt.Print("Type 'delete my machine' to confirm: ")
 		var resp string
@@ -105,10 +105,10 @@ func runRemoteUninstall(target string, yes bool) {
 		os.Exit(1)
 	}
 
-	fmt.Printf("Removing Yaver from %s (%s)…\n", label, dev.DeviceID[:min(8, len(dev.DeviceID))])
+	fmt.Printf("Removing AwakePC from %s (%s)…\n", label, dev.DeviceID[:min(8, len(dev.DeviceID))])
 	streamRemoteMachineRemoveProgress(chosen.BaseURL, cfg.AuthToken, resp.Stream)
 	fmt.Println()
-	fmt.Printf("%s has been uninstalled remotely. The device record is gone from the Yaver backend.\n", label)
+	fmt.Printf("%s has been uninstalled remotely. The device record is gone from the AwakePC backend.\n", label)
 }
 
 // streamRemoteMachineRemoveProgress opens GET /streams/<name> as SSE

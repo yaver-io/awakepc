@@ -1,4 +1,4 @@
-// Metro config for the Yaver mobile app.
+// Metro config for the AwakePC mobile app.
 //
 // The only customization: register `.bin` as a bundled asset extension so
 // the on-device whisper STT model (assets/models/ggml-whisper-tiny.bin)
@@ -34,7 +34,7 @@ if (configuredMetroWorkers !== undefined) {
   config.maxWorkers = metroWorkers;
 }
 
-// Yaver mobile is the first real consumer of the published Dogfood runtime in
+// AwakePC mobile is the first real consumer of the published Dogfood runtime in
 // sdk/feedback/react-native. Watch only that SDK package (not the monorepo root)
 // so Metro can compile the exact source third-party apps receive without
 // pulling unrelated workspaces into module discovery.

@@ -143,7 +143,7 @@ grep -q 'PACKAGE_AUTH_SETTINGS=(-packageAuthorizationProvider netrc -scmProvider
 tvos_agent_client="$ROOT/tvos/YaverTV/AgentClient.swift"
 create_task_signature="$(sed -n '/func createTask(/,/async throws -> TaskSummary/p' "$tvos_agent_client")"
 printf '%s\n' "$create_task_signature" | grep -q 'sessionStartedFrom: String = "tasks"' || \
-  fail "tvOS createTask must accept and default the Yaver session origin"
+  fail "tvOS createTask must accept and default the AwakePC session origin"
 
 visionos_deploy="$ROOT/scripts/deploy-visionos.sh"
 vision_generate_line="$(grep -n 'xcodegen generate' "$visionos_deploy" | head -1 | cut -d: -f1)"
@@ -167,7 +167,7 @@ grep -q 'apple_upload_log_succeeded "$UPLOAD_LOG"' "$visionos_deploy" || \
 testflight_script="$ROOT/scripts/deploy-testflight.sh"
 disk_preflight_line="$(grep -n '^AVAILABLE_KB=' "$testflight_script" | head -1 | cut -d: -f1)"
 dependency_preflight_line="$(grep -n '^ensure_mobile_dependencies$' "$testflight_script" | head -1 | cut -d: -f1)"
-signing_keychain_preflight_line="$(grep -n 'configured Yaver signing keychain does not exist' "$testflight_script" | head -1 | cut -d: -f1)"
+signing_keychain_preflight_line="$(grep -n 'configured AwakePC signing keychain does not exist' "$testflight_script" | head -1 | cut -d: -f1)"
 codesign_probe_line="$(grep -n '^[[:space:]]*SIGNING_PROBE_IDENTITY=' "$testflight_script" | head -1 | cut -d: -f1)"
 watch_inject_line="$(grep -n '^node .*add-watch-ios-target.js' "$testflight_script" | head -1 | cut -d: -f1)"
 [ -n "$disk_preflight_line" ] && [ -n "$dependency_preflight_line" ] && [ -n "$watch_inject_line" ] && \
@@ -252,7 +252,7 @@ grep -q 'MACOS_BUILD_MIN_KB=.*3 \* 1024 \* 1024' "$macos_deploy" || \
 grep -q "Inspect the disposable output first" "$macos_deploy" || \
   fail "macOS low-disk failures must name the exact generated output to inspect"
 grep -q 'DEFAULT_DISTRIBUTION_PROFILE=.*\.appstoreconnect/profiles/yaver-mac-app-store.mobileprovision' "$macos_deploy" || \
-  fail "macOS headless deploys must discover the standard owner-only Yaver profile path"
+  fail "macOS headless deploys must discover the standard owner-only AwakePC profile path"
 
 # Xcode echoes its full invocation, including API-key flags. Every Apple build
 # lane that supplies those flags must filter the stream before it reaches a

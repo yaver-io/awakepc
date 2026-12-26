@@ -5,7 +5,7 @@ package main
 // register. The customer installs ONLY the remote-view tool on their Logo PC;
 // this agent connects a client and the ghost_* verbs operate the window.
 //
-// Heavy management is in Yaver (remoteview.go); these verbs are thin dispatch.
+// Heavy management is in AwakePC (remoteview.go); these verbs are thin dispatch.
 
 import (
 	"encoding/json"

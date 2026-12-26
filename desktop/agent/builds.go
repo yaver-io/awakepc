@@ -741,7 +741,7 @@ func (bm *BuildManager) WatchDir(dir string, patterns []string, platform BuildPl
 }
 
 // compileHermesBundle compiles a JS bundle to Hermes bytecode in-place.
-// Uses the embedded hermesc (matching Yaver app's exact Hermes version).
+// Uses the embedded hermesc (matching AwakePC app's exact Hermes version).
 // Falls back to project-local hermesc if embedded is unavailable.
 // Returns nil if hermesc is not available (plain JS bundle still works).
 //

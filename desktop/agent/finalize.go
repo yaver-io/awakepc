@@ -582,7 +582,7 @@ func runFinalizeTestkit(ctx context.Context, root string) (bool, string) {
 }
 
 func finalizeInitialPrompt(r *FinalizeRun) string {
-	return strings.TrimSpace(`You are running under Yaver finalize mode.
+	return strings.TrimSpace(`You are running under AwakePC finalize mode.
 
 Objective:
 ` + r.Objective + `

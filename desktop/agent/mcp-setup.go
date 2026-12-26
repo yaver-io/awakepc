@@ -1,11 +1,11 @@
 package main
 
-// mcp-setup.go — `yaver mcp setup <client>` registers Yaver as an MCP
+// mcp-setup.go — `yaver mcp setup <client>` registers AwakePC as an MCP
 // server inside one of yaver's three first-class runner CLIs.
 //
 // Only claude-code, codex, and opencode are supported. Editor MCP
 // clients (Claude Desktop, Cursor, VS Code, Windsurf, Zed) are out
-// of scope; if a user wants Yaver in those, they can paste the
+// of scope; if a user wants AwakePC in those, they can paste the
 // `yaver mcp setup show` output into the editor's config manually.
 
 import (
@@ -21,14 +21,14 @@ import (
 
 func runMCPSetup(args []string) {
 	if len(args) == 0 {
-		fmt.Print("Yaver MCP Setup — register Yaver as an MCP server\n\n" +
+		fmt.Print("AwakePC MCP Setup — register AwakePC as an MCP server\n\n" +
 			"Usage:\n" +
-			"  yaver mcp setup all          Wire Yaver into every installed runner at once\n" +
+			"  yaver mcp setup all          Wire AwakePC into every installed runner at once\n" +
 			"                               (claude-code + codex + opencode) and federate\n" +
 			"                               Talos when TALOS_MCP_URL/LICENSE is set\n" +
-			"  yaver mcp setup claude-code  Add Yaver to the Claude Code user MCP config\n" +
-			"  yaver mcp setup codex        Add Yaver to the Codex CLI MCP config\n" +
-			"  yaver mcp setup opencode     Add Yaver to opencode's MCP config\n" +
+			"  yaver mcp setup claude-code  Add AwakePC to the Claude Code user MCP config\n" +
+			"  yaver mcp setup codex        Add AwakePC to the Codex CLI MCP config\n" +
+			"  yaver mcp setup opencode     Add AwakePC to opencode's MCP config\n" +
 			"  yaver mcp setup phone        Print the remote-connector URL + QR for the\n" +
 			"                               phone's Claude app (or any remote-MCP client)\n" +
 			"  yaver mcp setup show         Print the config JSON (for manual paste)\n\n" +
@@ -62,9 +62,9 @@ func runMCPSetup(args []string) {
 
 // runMCPSetupPhone prints the remote MCP connector URL for this box (the relay
 // `/d/<deviceId>/mcp` endpoint) plus a scannable QR, so the Claude app on a
-// phone — or ChatGPT, or any remote-MCP client — can add Yaver as a connector.
+// phone — or ChatGPT, or any remote-MCP client — can add AwakePC as a connector.
 // Unlike the stdio clients above, nothing is written to a config file: the
-// client stores the URL, and OAuth (Yaver's own AS) authenticates it. See
+// client stores the URL, and OAuth (AwakePC's own AS) authenticates it. See
 // docs/yaver-phone-mcp-connector.md.
 func runMCPSetupPhone() {
 	url, deviceID, err := phoneConnectorURL()
@@ -72,13 +72,13 @@ func runMCPSetupPhone() {
 		fmt.Fprintf(os.Stderr, "%v\n", err)
 		os.Exit(1)
 	}
-	fmt.Println("Add Yaver to your phone's Claude app (or ChatGPT) as a connector:")
+	fmt.Println("Add AwakePC to your phone's Claude app (or ChatGPT) as a connector:")
 	fmt.Println()
 	fmt.Println("  1. In the app: add a custom connector / remote MCP server with this URL:")
 	fmt.Println()
 	fmt.Printf("       %s\n", url)
 	fmt.Println()
-	fmt.Println("  2. Sign in when prompted — this is Yaver's own OAuth, not Anthropic's.")
+	fmt.Println("  2. Sign in when prompted — this is AwakePC's own OAuth, not Anthropic's.")
 	fmt.Println("  3. On the consent screen, tick \"Full access\" so the connector can run")
 	fmt.Println("     ops and drive coding runners (claude/codex/opencode/glm) on this box.")
 	fmt.Println("     Leaving it unchecked limits the connector to read-only utility tools.")
@@ -144,7 +144,7 @@ func runMCPUnregister(args []string) {
 				continue
 			}
 			if changed {
-				fmt.Println("  MCP: Removed Yaver from Claude Code user MCP config")
+				fmt.Println("  MCP: Removed AwakePC from Claude Code user MCP config")
 			}
 		case "codex":
 			changed, err := removeCodexMCPConfig()
@@ -153,7 +153,7 @@ func runMCPUnregister(args []string) {
 				continue
 			}
 			if changed {
-				fmt.Println("  MCP: Removed Yaver from Codex CLI MCP config")
+				fmt.Println("  MCP: Removed AwakePC from Codex CLI MCP config")
 			}
 		case "opencode":
 			changed, err := removeOpenCodeMCPConfig()
@@ -162,7 +162,7 @@ func runMCPUnregister(args []string) {
 				continue
 			}
 			if changed {
-				fmt.Println("  MCP: Removed Yaver from opencode MCP config")
+				fmt.Println("  MCP: Removed AwakePC from opencode MCP config")
 			}
 		default:
 			fmt.Fprintf(os.Stderr, "Unknown MCP client: %s (use claude-code, codex, or opencode)\n", target)
@@ -170,11 +170,11 @@ func runMCPUnregister(args []string) {
 	}
 }
 
-// setupAllRunners wires Yaver as an MCP server into every first-class runner
+// setupAllRunners wires AwakePC as an MCP server into every first-class runner
 // CLI present on this machine (claude-code, codex, opencode) in one shot, and
 // — when Talos MCP creds are available (TALOS_MCP_URL / TALOS_MCP_LICENSE) —
-// federates Talos behind Yaver's MCP as an ACL peer so the runners reach Talos
-// tools through the same Yaver connection.
+// federates Talos behind AwakePC's MCP as an ACL peer so the runners reach Talos
+// tools through the same AwakePC connection.
 //
 // This is the box-bring-up / one-command path: called by the cloud-image
 // bootstrap after `yaver auth` + runner installs, and safe to re-run. Each
@@ -182,7 +182,7 @@ func runMCPUnregister(args []string) {
 // installed is skipped with a note rather than treated as an error, so a
 // partially-provisioned box still configures whatever runners it has.
 func setupAllRunners(yaverPath string) {
-	fmt.Println("Wiring Yaver MCP into installed runners…")
+	fmt.Println("Wiring AwakePC MCP into installed runners…")
 
 	if _, err := exec.LookPath("claude"); err == nil {
 		setupClaudeCode(yaverPath, false)
@@ -210,7 +210,7 @@ func setupAllRunners(yaverPath string) {
 			if err := runACLTalos(nil, cfg); err != nil {
 				fmt.Fprintf(os.Stderr, "  talos: federation skipped: %v\n", err)
 			} else {
-				fmt.Println("  talos: federated behind Yaver MCP (acl peer)")
+				fmt.Println("  talos: federated behind AwakePC MCP (acl peer)")
 			}
 		} else {
 			fmt.Fprintf(os.Stderr, "  talos: federation skipped: config unavailable: %v\n", err)
@@ -219,7 +219,7 @@ func setupAllRunners(yaverPath string) {
 		fmt.Println("  talos: no TALOS_MCP_URL/LICENSE — skipped (set to federate Talos)")
 	}
 
-	fmt.Println("Done. Runners on this box now expose Yaver's tools (and Talos, if federated).")
+	fmt.Println("Done. Runners on this box now expose AwakePC's tools (and Talos, if federated).")
 }
 
 func setupClaudeCode(yaverPath string, quiet bool) {
@@ -234,10 +234,10 @@ func setupClaudeCode(yaverPath string, quiet bool) {
 		return
 	}
 	if changed {
-		fmt.Println("  MCP: Added Yaver to Claude Code user MCP config")
+		fmt.Println("  MCP: Added AwakePC to Claude Code user MCP config")
 		return
 	}
-	fmt.Println("Yaver is already configured in Claude Code.")
+	fmt.Println("AwakePC is already configured in Claude Code.")
 }
 
 func ensureClaudeCodeMCPConfig(yaverPath string) (bool, error) {
@@ -289,10 +289,10 @@ func setupCodex(yaverPath string, quiet bool) {
 		return
 	}
 	if changed {
-		fmt.Println("  MCP: Added Yaver to Codex CLI MCP config")
+		fmt.Println("  MCP: Added AwakePC to Codex CLI MCP config")
 		return
 	}
-	fmt.Println("Yaver is already configured in Codex.")
+	fmt.Println("AwakePC is already configured in Codex.")
 }
 
 func ensureCodexMCPConfig(yaverPath string) (bool, error) {
@@ -344,13 +344,13 @@ func setupOpenCode(yaverPath string, quiet bool) {
 		return
 	}
 	if changed {
-		fmt.Println("  MCP: Added Yaver to opencode MCP config")
+		fmt.Println("  MCP: Added AwakePC to opencode MCP config")
 		return
 	}
-	fmt.Println("Yaver is already configured in opencode.")
+	fmt.Println("AwakePC is already configured in opencode.")
 }
 
-// ensureOpenCodeMCPConfig adds Yaver to ~/.config/opencode/opencode.json
+// ensureOpenCodeMCPConfig adds AwakePC to ~/.config/opencode/opencode.json
 // under the `mcp.yaver` key. opencode reads this on startup; it does
 // not have a `mcp add` subcommand so we patch the JSON directly.
 func ensureOpenCodeMCPConfig(yaverPath string) (bool, error) {
@@ -514,7 +514,7 @@ func mcpServerEntry(yaverPath string) map[string]interface{} {
 	}
 }
 
-// autoSetupMCP runs silently during `yaver serve` and registers Yaver
+// autoSetupMCP runs silently during `yaver serve` and registers AwakePC
 // in any of the three first-class runner CLIs that are installed and
 // not yet configured. Editor MCP clients are intentionally not
 // auto-configured — yaver only first-classes claude-code, codex, and

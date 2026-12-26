@@ -7,7 +7,7 @@ import (
 )
 
 // The circuit capability scope is the auth layer that lets an external product
-// (Talos, OCPP) drive ONLY the circuit simulator on a Yaver box and nothing
+// (Talos, OCPP) drive ONLY the circuit simulator on a AwakePC box and nothing
 // else. These tests pin that isolation: a "circuit" service credential can
 // invoke circuit_* verbs and is refused every other verb.
 

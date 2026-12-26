@@ -1580,7 +1580,7 @@ func runAgentModeViaDaemon(args []string) {
 }
 
 func printAgentUsage() {
-	fmt.Print(`Yaver agent mode — dependency-aware graph orchestration for chat / autoideas.
+	fmt.Print(`AwakePC agent mode — dependency-aware graph orchestration for chat / autoideas.
 
 Usage:
   yaver agent run --work-dir <path> --prompt "<goal>" [--template fleet] [--master-runner codex] [--worker-runner opencode]

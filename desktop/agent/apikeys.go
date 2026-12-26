@@ -231,7 +231,7 @@ func runAPIKey(args []string) {
 }
 
 func printAPIKeyUsage() {
-	fmt.Print(`Yaver apikey — manage SDK tokens as labeled API keys.
+	fmt.Print(`AwakePC apikey — manage SDK tokens as labeled API keys.
 
 Usage:
   yaver apikey list                               List every registered key + usage

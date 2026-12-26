@@ -12,7 +12,7 @@ package main
 //   browser lane : /dev/ → HTTP 404 (nothing was ever started)
 //   webrtc lane  : "react projects use webview, not WebRTC remote runtime"
 //
-// Two honest-looking answers for a project Yaver can serve perfectly well. The
+// Two honest-looking answers for a project AwakePC can serve perfectly well. The
 // pattern is the recurring one: a PROXY for the fact (a config file) instead of
 // the fact (the manifest that declares the framework).
 

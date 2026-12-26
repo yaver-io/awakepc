@@ -171,7 +171,7 @@ func resolveConversationImportInput(req ConversationImportRequest) (*resolvedCon
 }
 
 func buildConversationImportAIPrompt(resolved *resolvedConversationImport) string {
-	return fmt.Sprintf(`You are turning an imported user conversation into a concrete technical plan for Yaver.
+	return fmt.Sprintf(`You are turning an imported user conversation into a concrete technical plan for AwakePC.
 
 The original user may be non-technical. Your first job is to understand their real product goal in plain language, then fill in the technical path needed to build it.
 

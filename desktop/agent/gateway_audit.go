@@ -4,7 +4,7 @@ package main
 //
 // Every gateway ACT (a write that changes state in one of your credentialed
 // services) appends one line to a LOCAL JSON-lines ledger at
-// ~/.yaver/gateway-audit.jsonl. The ledger is the record of "what Yaver did as
+// ~/.yaver/gateway-audit.jsonl. The ledger is the record of "what AwakePC did as
 // me, when, and how it ended" — the reversibility/forensics backbone of the ACT
 // consent model (docs §16).
 //

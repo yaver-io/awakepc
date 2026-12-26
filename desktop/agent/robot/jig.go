@@ -9,7 +9,7 @@ import (
 // fixturing-fuju.md §1) is a printed plate that seats the terminal blocks at a
 // known grid inside the work area. This generates that plate as OpenSCAD from the
 // SAME grid params the array program uses — so the jig the user prints and the
-// program Yaver runs come from one source of truth. Render with `openscad -o
+// program AwakePC runs come from one source of truth. Render with `openscad -o
 // jig.stl jig.scad` (or the OpenSCAD app), print, drop in the klemens, run the
 // matching grid array anchored at the jig's first-pocket corner.
 
@@ -75,7 +75,7 @@ func BuildJigSCAD(p JigParams) string {
 	plateH := p.PlateH + p.PocketDepth
 
 	var b strings.Builder
-	fmt.Fprintf(&b, "// Yaver klemens jig — %dx%d @ %.2f x %.2f mm pitch\n", p.Cols, p.Rows, p.PitchX, p.PitchY)
+	fmt.Fprintf(&b, "// AwakePC klemens jig — %dx%d @ %.2f x %.2f mm pitch\n", p.Cols, p.Rows, p.PitchX, p.PitchY)
 	fmt.Fprintf(&b, "// Pocket #1 center is the grid origin; build the grid array with captureOrigin there.\n")
 	fmt.Fprintf(&b, "cols=%d; rows=%d; pitchX=%.4f; pitchY=%.4f;\n", p.Cols, p.Rows, p.PitchX, p.PitchY)
 	fmt.Fprintf(&b, "pw=%.4f; pl=%.4f; depth=%.4f; plateH=%.4f; wall=%.4f;\n", pw, pl, p.PocketDepth, plateH, p.Wall)

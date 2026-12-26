@@ -19,7 +19,7 @@ import { getConvexSiteUrl, getToken } from './auth';
  *
  * Flow:
  *   1. User types the 6-char bootstrap passkey printed in the
- *      `yaver serve` terminal on the Mac (also shown in Yaver mobile
+ *      `yaver serve` terminal on the Mac (also shown in AwakePC mobile
  *      app when pairing interactively).
  *   2. SDK POSTs to `http://<device.quicHost>:<device.httpPort>/auth/pair/submit?code=XXXXXX`
  *      with the user's Convex session token (same one the SDK already
@@ -28,7 +28,7 @@ import { getConvexSiteUrl, getToken } from './auth';
  *      out of bootstrap mode — within a couple of seconds it'll
  *      report `needsAuth=false` in /devices/list.
  *
- * This avoids making the user bounce to the Yaver mobile app just to
+ * This avoids making the user bounce to the AwakePC mobile app just to
  * adopt one of their own machines. The pair endpoint verifies the signed-in
  * account as the machine owner.
  */

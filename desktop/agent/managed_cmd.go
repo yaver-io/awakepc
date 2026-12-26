@@ -5,7 +5,7 @@ package main
 // Usage:
 //   yaver managed                      # list every subsystem + current value
 //   yaver managed get                  # same as bare invocation
-//   yaver managed set relay true       # use Yaver-managed relay
+//   yaver managed set relay true       # use AwakePC-managed relay
 //   yaver managed set dns false        # self-hosted DNS (user's Cloudflare/etc.)
 //   yaver managed set analytics null   # clear the preference (revert to default)
 //
@@ -54,13 +54,13 @@ func runManaged(args []string) {
 }
 
 func managedUsage() {
-	fmt.Print(`yaver managed — per-subsystem Yaver-managed vs self-hosted toggle.
+	fmt.Print(`yaver managed — per-subsystem AwakePC-managed vs self-hosted toggle.
 
 Usage:
   yaver managed                      Show every subsystem + current value
   yaver managed get                  Same as bare invocation
   yaver managed set <subsystem> <true|false|null>
-                                     true  = use Yaver-hosted infra
+                                     true  = use AwakePC-hosted infra
                                      false = user-hosted (your own CF/VPS/etc.)
                                      null  = clear; revert to subsystem default
 
@@ -102,7 +102,7 @@ func runManagedGet() {
 			switch v := val.(type) {
 			case bool:
 				if v {
-					label = "managed (Yaver-hosted)"
+					label = "managed (AwakePC-hosted)"
 				} else {
 					label = "self-hosted"
 				}

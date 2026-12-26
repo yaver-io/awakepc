@@ -1,6 +1,6 @@
 package main
 
-// ops_secrets.go — verb "secrets": unified read/write across Yaver's
+// ops_secrets.go — verb "secrets": unified read/write across AwakePC's
 // on-device vault (NaCl secretbox + Argon2id at rest, never touches
 // Convex) and the user's 1Password account (via the existing op_get /
 // op_list CLI wrappers). Agents don't have to know which storage a

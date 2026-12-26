@@ -1,8 +1,8 @@
 package main
 
-// Paid-plan MCP gate. Older launch builds hid Yaver's OWN paid-plan buyer
+// Paid-plan MCP gate. Older launch builds hid AwakePC's OWN paid-plan buyer
 // tools so a fresh user's coding agent saw only the free + self-hosted surface.
-// This release sells Relay Pro only. Yaver-managed Cloud Workspace purchase,
+// This release sells Relay Pro only. AwakePC-managed Cloud Workspace purchase,
 // wake, and onboarding tools are hidden; BYO cloud/VPS tools remain available.
 //
 // Scope is deliberately narrow: ONLY the tools that are purely "buy/manage a
@@ -12,14 +12,14 @@ package main
 // LemonSqueezy env), so hiding them would only break the free BYO story.
 const hidePaidMCPAtLaunch = true
 
-// paidMCPToolsHiddenAtLaunch are the buyer-side "purchase/manage a Yaver plan"
+// paidMCPToolsHiddenAtLaunch are the buyer-side "purchase/manage a AwakePC plan"
 // tools (mcp_billing.go). Managed cloud/relay themselves ride the shared
 // cloud_*/relay verbs and stay reachable for BYO.
 var paidMCPToolsHiddenAtLaunch = map[string]bool{
 	"yaver_managed_cloud_onboarding": true,
-	"cloud_checkout":                  true,
-	"cloud_wake":                      true,
-	"cloud_park":                      true,
+	"cloud_checkout":                 true,
+	"cloud_wake":                     true,
+	"cloud_park":                     true,
 }
 
 // mcpToolIsPaidHiddenAtLaunch reports whether a tool is a launch-hidden paid tool.

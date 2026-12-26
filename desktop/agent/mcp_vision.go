@@ -1,6 +1,6 @@
 package main
 
-// mcp_vision.go — runner-aware vision for the Yaver MCP server.
+// mcp_vision.go — runner-aware vision for the AwakePC MCP server.
 //
 // PROBLEM: a text-only client (e.g. opencode driving deepseek-v4-flash) cannot
 // consume MCP image blocks — the pixels are useless to it, and some clients
@@ -150,7 +150,7 @@ func opencodeModelVisionMode() string {
 // (free-first: OCR + optional vision-LLM verdict).
 func (s *HTTPServer) finalizeMCPResult(result interface{}, toolName string) interface{} {
 	if isYaverBox() {
-		// A box hands the PC's picture to the owner's AI tool as it is. Yaver
+		// A box hands the PC's picture to the owner's AI tool as it is. AwakePC
 		// has no AI of its own: no model is asked to describe it.
 		return result
 	}

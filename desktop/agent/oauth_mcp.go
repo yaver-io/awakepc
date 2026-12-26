@@ -1,7 +1,7 @@
 package main
 
 // oauth_mcp.go — wires the self-hosted OAuth AS (oauth_provider.go) to the /mcp
-// resource so Yaver can be added as a remote MCP connector in Claude Desktop /
+// resource so AwakePC can be added as a remote MCP connector in Claude Desktop /
 // ChatGPT / Codex with per-user OAuth 2.1 (MCP auth spec 2025-11-25).
 //
 // Security model:

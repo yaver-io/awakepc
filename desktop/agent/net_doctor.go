@@ -21,7 +21,7 @@ package main
 //                  you must sign in in a browser.
 //   https       — DNS+IP OK but TLS to the wider web fails (MITM proxy, clock skew).
 //   quality     — everything works but latency/jitter/loss/throughput is bad.
-//   yaver       — Yaver-specific reachability: local agent port + relay DNS, so
+//   yaver       — AwakePC-specific reachability: local agent port + relay DNS, so
 //                  "why can't my phone reach this box" is answered in the same run.
 //
 // Same engine drives three surfaces: the `yaver net doctor` CLI, the `net_doctor`
@@ -143,7 +143,7 @@ func netDefaultGateway() (gw string, iface string) {
 // netDefaultGatewayIPv6 is the family-6 peer of netDefaultGateway. Keeping the
 // probes separate matters on partially broken networks: the 2026-09-07 modem
 // handed macOS a valid global IPv6 route while IPv4 DHCP fell back to
-// 169.254/16. Collapsing that into "no default route" made Yaver call working
+// 169.254/16. Collapsing that into "no default route" made AwakePC call working
 // internet offline.
 func netDefaultGatewayIPv6() (gw string, iface string) {
 	var out string
@@ -413,12 +413,12 @@ func RunNetDoctor(ctx context.Context, opts NetDoctorOptions) NetDoctorReport {
 		inet.Metrics["family"] = "dual-stack"
 	case ipv6Internet:
 		inet.Status = NetWarn
-		inet.Detail = "IPv6 internet works, but IPv4 is unavailable. Yaver can continue over IPv6; IPv4-only services cannot."
-		inet.Hint = "Keep working in Yaver over IPv6. Renew router DHCP/WAN IPv4 when convenient."
+		inet.Detail = "IPv6 internet works, but IPv4 is unavailable. AwakePC can continue over IPv6; IPv4-only services cannot."
+		inet.Hint = "Keep working in AwakePC over IPv6. Renew router DHCP/WAN IPv4 when convenient."
 		inet.Metrics["family"] = "IPv6-only"
 	case ipv4Internet:
 		inet.Status = NetWarn
-		inet.Detail = "IPv4 internet works, but IPv6 is unavailable. Yaver can continue over IPv4."
+		inet.Detail = "IPv4 internet works, but IPv6 is unavailable. AwakePC can continue over IPv4."
 		inet.Hint = "IPv6 is degraded; check router prefix delegation if IPv6 reachability is required."
 		inet.Metrics["family"] = "IPv4-only"
 	case gwLayer.Status == NetOK || gwLayer.Status == NetWarn:
@@ -538,7 +538,7 @@ func RunNetDoctor(ctx context.Context, opts NetDoctorOptions) NetDoctorReport {
 		add(netCheckTarget(ctx, t))
 	}
 
-	// ── Layer 8: Yaver reachability ──────────────────────────────────
+	// ── Layer 8: AwakePC reachability ──────────────────────────────────
 	if !opts.SkipYaver {
 		add(netCheckYaver(rep.Medium))
 	}
@@ -574,7 +574,7 @@ func netPrimaryLocalIPs() (ipv4, ipv6 string) {
 
 // netPrimaryLocalIPv6 returns the source address the kernel selects for an
 // IPv6 internet route. The UDP connect sends no packet; it asks the routing
-// table the same operational question an outbound Yaver connection will ask.
+// table the same operational question an outbound AwakePC connection will ask.
 func netPrimaryLocalIPv6() string {
 	conn, err := net.Dial("udp6", "[2606:4700:4700::1111]:80")
 	if err != nil {
@@ -672,11 +672,11 @@ func netCheckTarget(ctx context.Context, host string) NetLayer {
 	return l
 }
 
-// netCheckYaver answers "can Yaver itself talk over this network" — the local
+// netCheckYaver answers "can AwakePC itself talk over this network" — the local
 // agent HTTP port plus relay-host DNS. Informational: it never downgrades the
-// overall internet verdict, but pins Yaver-specific reachability in one place.
+// overall internet verdict, but pins AwakePC-specific reachability in one place.
 func netCheckYaver(medium string) NetLayer {
-	l := NetLayer{Name: "yaver", Title: "Yaver reachability"}
+	l := NetLayer{Name: "yaver", Title: "AwakePC reachability"}
 	agentUp, _ := netReachTCP("127.0.0.1", 18080, 1500)
 	l.Metrics = map[string]interface{}{"agent_http_18080": agentUp}
 
@@ -711,7 +711,7 @@ func netCheckYaver(medium string) NetLayer {
 	notes = append(notes, "relay "+relayState)
 
 	if strings.HasPrefix(medium, "hotspot") {
-		notes = append(notes, "on a hotspot — phone↔box direct LAN won't work; Yaver will use the relay")
+		notes = append(notes, "on a hotspot — phone↔box direct LAN won't work; AwakePC will use the relay")
 		l.Status = NetWarn
 		l.Hint = "On a hotspot, devices are often isolated from each other. Pair via the relay (Convex-known IP), or put both devices on the same Wi-Fi/LAN for direct mode."
 	} else if agentUp {

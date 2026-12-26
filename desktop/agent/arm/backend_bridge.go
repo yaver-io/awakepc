@@ -15,7 +15,7 @@ import (
 // bridge" server that owns the real robot driver. This is the same proven
 // pattern the Cartesian cell uses (robot.BridgeBackend → ender_ui): a thin
 // process next to the hardware exposes /describe /state /movej /movel /enable
-// /stop, and Yaver drives THAT. It is the correct integration for robots whose
+// /stop, and AwakePC drives THAT. It is the correct integration for robots whose
 // official control stack is a library/daemon we should reuse rather than
 // reimplement — e.g. PAROL6 (driver "parol6" → scripts/parol6_bridge.py, which
 // wraps the official PAROL6 headless_commander UDP client).

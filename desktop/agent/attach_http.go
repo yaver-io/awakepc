@@ -46,7 +46,7 @@ func (s *HTTPServer) handleAttachStart(w http.ResponseWriter, r *http.Request) {
 
 	sess, err := StartAttachSession(strings.TrimSpace(req.WorkDir), s.ownerUserID, time.Now())
 	if err != nil {
-		// The overwhelmingly common cause is "that path is not the Yaver
+		// The overwhelmingly common cause is "that path is not the AwakePC
 		// checkout", and saying so beats a generic 400 — the user typed or
 		// picked a path and needs to know which one we wanted.
 		writeJSON(w, http.StatusBadRequest, attachStartResponse{
@@ -181,7 +181,7 @@ func (s *HTTPServer) attachOrAuth(next http.HandlerFunc) http.HandlerFunc {
 					Code: "ATTACH_OUT_OF_SCOPE",
 					Error: "Attach Mode's capability does not cover " +
 						strings.ToUpper(r.Method) + " " + r.URL.Path + ".",
-					Remedy: "Do this from the host Yaver app instead. The attached surface is " +
+					Remedy: "Do this from the host AwakePC app instead. The attached surface is " +
 						"deliberately limited to reading status, running coding turns and " +
 						"reloading its own preview.",
 				})

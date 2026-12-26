@@ -16,7 +16,7 @@ import (
 // Tokamak is a SwiftUI-compatible API that compiles through SwiftWasm to
 // WebAssembly and renders in a browser. `carton dev` builds the WASM bundle and
 // serves it over HTTP — from that point the project is indistinguishable to the
-// rest of Yaver from a Vite app, so the existing chrome-webrtc path streams it
+// rest of AwakePC from a Vite app, so the existing chrome-webrtc path streams it
 // with no further work.
 //
 // ─── What this does NOT do ──────────────────────────────────────────────────

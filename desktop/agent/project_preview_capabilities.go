@@ -73,7 +73,7 @@ type ProjectPreviewCapabilities struct {
 	// Framework as DETECTED on disk — never taken from the caller. A surface
 	// that guesses wrong would render options the project cannot support.
 	Framework string `json:"framework"`
-	// SelfDevelopment marks Yaver developing Yaver, which removes Hermes.
+	// SelfDevelopment marks AwakePC developing AwakePC, which removes Hermes.
 	SelfDevelopment bool `json:"selfDevelopment"`
 	HasPairedDevice bool `json:"hasPairedDevice"`
 	// HermesBuildState is the operation-level bundle state for this exact
@@ -183,34 +183,34 @@ func DetectProjectPreviewCapabilities(workDir, frameworkHint string, hasPairedDe
 	// ── React Native / Expo — the only Hermes-capable stacks ─────────────
 	case hermesCapableFramework(framework):
 		if caps.SelfDevelopment {
-			// Native host code owns Back to Yaver outside the guest JS bridge:
+			// Native host code owns Back to AwakePC outside the guest JS bridge:
 			// AppDelegate/CoreMotion on iOS and the native unload/recreate path
-			// on Android. Yaver's own bundle therefore uses the same three-lane
+			// on Android. AwakePC's own bundle therefore uses the same three-lane
 			// contract as every other React Native project.
 			caps.Options = append(caps.Options,
 				ProjectPreviewOption{
 					ID: PreviewOptionDevServer, Label: "Browser Reload",
 					Supported: true, Primary: true, Framework: framework,
-					Reason: "Yaver developing Yaver — the RN web target renders in a WebView whose escape " +
+					Reason: "AwakePC developing AwakePC — the RN web target renders in a WebView whose escape " +
 						"lives in the phone's native chrome, outside anything the previewed app can reach",
 				},
 				ProjectPreviewOption{
-					ID: PreviewOptionOpenNative, Label: "Open in Yaver",
+					ID: PreviewOptionOpenNative, Label: "Open in AwakePC",
 					Supported: hasPairedDevice, Framework: framework,
 					Reason: pairedDeviceReason(hasPairedDevice),
 				},
 				ProjectPreviewOption{
 					ID: PreviewOptionHermes, Label: "Compile Hermes bundle",
 					Supported: true, Framework: framework,
-					Reason: "the installed host keeps a native Back to Yaver escape outside the guest JS bridge",
+					Reason: "the installed host keeps a native Back to AwakePC escape outside the guest JS bridge",
 				},
 				ProjectPreviewOption{
 					ID: PreviewOptionRemoteRuntime, Label: "Stream over WebRTC",
 					Supported: true, Framework: framework,
-					Reason: "runs Yaver on a native runtime and streams its pixels to the viewer",
+					Reason: "runs AwakePC on a native runtime and streams its pixels to the viewer",
 				},
 			)
-			caps.Reason = "Yaver self-development supports Browser Reload, Hermes in the installed host, and native WebRTC. Native host code owns the Hermes escape."
+			caps.Reason = "AwakePC self-development supports Browser Reload, Hermes in the installed host, and native WebRTC. Native host code owns the Hermes escape."
 		} else {
 			caps.Options = append(caps.Options,
 				ProjectPreviewOption{
@@ -218,7 +218,7 @@ func DetectProjectPreviewCapabilities(workDir, frameworkHint string, hasPairedDe
 					Supported: true, Primary: true, Framework: framework,
 				},
 				ProjectPreviewOption{
-					ID: PreviewOptionOpenNative, Label: "Open in Yaver",
+					ID: PreviewOptionOpenNative, Label: "Open in AwakePC",
 					Supported: hasPairedDevice, Framework: framework,
 					Reason: pairedDeviceReason(hasPairedDevice),
 				},

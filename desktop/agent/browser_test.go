@@ -37,7 +37,7 @@ func TestBrowserManagerLifecycle(t *testing.T) {
 	}
 
 	// Navigate to a data URL (no network needed).
-	result, err := bm.Navigate("test-1", "data:text/html,<h1>Hello Yaver</h1>")
+	result, err := bm.Navigate("test-1", "data:text/html,<h1>Hello AwakePC</h1>")
 	if err != nil {
 		t.Fatalf("navigate: %v", err)
 	}
@@ -51,8 +51,8 @@ func TestBrowserManagerLifecycle(t *testing.T) {
 	if err != nil {
 		t.Fatalf("extract text: %v", err)
 	}
-	if text != "Hello Yaver" {
-		t.Fatalf("expected 'Hello Yaver', got %q", text)
+	if text != "Hello AwakePC" {
+		t.Fatalf("expected 'Hello AwakePC', got %q", text)
 	}
 
 	// Screenshot.
@@ -91,7 +91,7 @@ func TestBrowserManagerLifecycle(t *testing.T) {
 	time.Sleep(500 * time.Millisecond)
 
 	// Type into input.
-	typeResult, err := bm.Type("test-1", "#name", "Yaver Test", false)
+	typeResult, err := bm.Type("test-1", "#name", "AwakePC Test", false)
 	if err != nil {
 		t.Fatalf("type: %v", err)
 	}

@@ -187,7 +187,7 @@ func (s *HTTPServer) buildFlutterShortcutBundle(w http.ResponseWriter, r *http.R
 	})
 }
 
-// buildNativeShortcutShell snapshots only Yaver-owned viewer assets. The
+// buildNativeShortcutShell snapshots only AwakePC-owned viewer assets. The
 // Swift/Kotlin application remains native and is built/launched on the runtime
 // host when the installed shortcut opens; this shell is the authenticated,
 // full-screen WebRTC remote display and input client.
@@ -200,7 +200,7 @@ func (s *HTTPServer) buildNativeShortcutShell(w http.ResponseWriter, req buildWe
 		jsonReply(w, http.StatusInternalServerError, map[string]string{"error": fmt.Sprintf("clear shortcut shell output: %v", err)})
 		return
 	}
-	index := `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><title>Yaver native app</title><link rel="stylesheet" href="/runtime.css"></head><body><main id="app" aria-live="polite"><section class="boot"><div class="mark">Y</div><h1>Opening native app…</h1><p>Checking the simulator or emulator.</p></section></main><script src="/runtime.js" defer></script></body></html>`
+	index := `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><title>AwakePC native app</title><link rel="stylesheet" href="/runtime.css"></head><body><main id="app" aria-live="polite"><section class="boot"><div class="mark">Y</div><h1>Opening native app…</h1><p>Checking the simulator or emulator.</p></section></main><script src="/runtime.js" defer></script></body></html>`
 	files := map[string][]byte{
 		"index.html":  []byte(index),
 		"runtime.css": []byte(browserShortcutNativeRuntimeCSS),
@@ -467,7 +467,7 @@ func (s *HTTPServer) buildWebJSBundle(w http.ResponseWriter, r *http.Request, re
 		HeadCommit: gitHeadCommitForStamp(workDir),
 		Caller:     req.Caller,
 	})
-	// Yaver Protocol v1 — webview/transport. Spin up a per-bundle
+	// AwakePC Protocol v1 — webview/transport. Spin up a per-bundle
 	// transport tracker so the dashboard CONSOLE has a live view of
 	// the post-compile delivery pipeline (compiled → ready_to_serve →
 	// serving → streaming → delivered/error). Replaces any previous
@@ -739,7 +739,7 @@ const hermesWasmRunnerHTML = `<!doctype html>
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Yaver Web Hermes WASM Preview</title>
+<title>AwakePC Web Hermes WASM Preview</title>
 <style>
   html, body, #root { margin: 0; padding: 0; width: 100%; height: 100%; background: #0b0b0b; color: #ddd; font-family: -apple-system, system-ui, "Segoe UI", Roboto, sans-serif; }
   #yaver-status { position: fixed; bottom: 8px; left: 8px; right: 8px; padding: 6px 10px; border-radius: 8px; font-size: 11px; background: rgba(20,20,30,0.85); z-index: 99999; }
@@ -908,7 +908,7 @@ func (s *HTTPServer) handleServeWebBundle(w http.ResponseWriter, r *http.Request
 		http.Error(w, "not found", http.StatusNotFound)
 		return
 	}
-	// Yaver Protocol v1 — webview/transport. Per-file SSE event so
+	// AwakePC Protocol v1 — webview/transport. Per-file SSE event so
 	// the dashboard can render a streaming progress bar between
 	// "compile complete" and "iframe rendered".
 	s.devServerMgr.GetWebTransport().recordFile(strings.TrimPrefix(cleaned, "/"), st.Size())

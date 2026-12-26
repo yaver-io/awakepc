@@ -2,7 +2,7 @@ package main
 
 // gateway_phone_inventory.go — the phone→clone INVENTORY BRIDGE.
 //
-// The user's own phone (the Yaver mobile app) enumerates its launchable apps
+// The user's own phone (the AwakePC mobile app) enumerates its launchable apps
 // (mobile YaverAppInventoryModule.kt → appSync.ts::listPhoneApps) and PUSHES that
 // list up to the agent here. The agent persists it LOCAL-FIRST (never Convex) and
 // can derive a clone node's desired app-set from it (gateway_appsync.go's
@@ -267,7 +267,7 @@ func mcpGatewayCloneFromPhone(phone, clone string, connectorOnly bool, mode stri
 		return map[string]interface{}{"error": err.Error()}
 	}
 	if len(inv.Apps) == 0 {
-		return map[string]interface{}{"error": "phone " + phone + " has not reported any apps yet — open the Yaver app on that phone to report its app list"}
+		return map[string]interface{}{"error": "phone " + phone + " has not reported any apps yet — open the AwakePC app on that phone to report its app list"}
 	}
 
 	var connectorPkgs map[string]bool

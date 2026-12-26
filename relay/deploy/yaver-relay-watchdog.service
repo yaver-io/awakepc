@@ -1,5 +1,5 @@
 [Unit]
-Description=Bounded health supervisor for the Yaver relay
+Description=Bounded health supervisor for the AwakePC relay
 After=network-online.target yaver-relay.service
 Wants=network-online.target
 

@@ -93,7 +93,7 @@ func runAndroidSpec(ctx context.Context, spec *Spec, opts RunOptions, res *Resul
 }
 
 // runRedroidSpec drives an android-redroid spec: it brings up the Studio redroid
-// surface (cold boot, or restore a warm Yaver Base Image when redroid.base is
+// surface (cold boot, or restore a warm AwakePC Base Image when redroid.base is
 // set), installs the APK, then runs the SAME mobile phases the android-emu
 // target uses — only the backend differs.
 func runRedroidSpec(ctx context.Context, spec *Spec, opts RunOptions, res *Result) {

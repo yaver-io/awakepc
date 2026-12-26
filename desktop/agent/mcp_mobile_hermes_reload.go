@@ -2,7 +2,7 @@ package main
 
 // mobile_hermes_reload MCP tool — thin wrapper over the existing
 // POST /dev/reload HTTP handler so any MCP client (Claude Code on a
-// remote dev box, the Yaver mobile app's direct-MCP path, ChatGPT
+// remote dev box, the AwakePC mobile app's direct-MCP path, ChatGPT
 // Apps over OAuth, etc.) can trigger a Hermes hot-reload of the RN
 // app under test without going through an LLM round-trip.
 //

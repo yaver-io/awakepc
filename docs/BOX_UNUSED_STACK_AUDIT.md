@@ -74,7 +74,7 @@ Whole repository: **8,571 files, about 1,769,000 lines of text** (binary files h
 | E2 | Phone app: old screens, components and libs | REMOVE | 505 | 151,644 |
 | E3 | Phone app: old native modules, Hermes loader, manifests, speech model | REMOVE | 97 | 17,116 |
 | E4 | Phone app: tests | DECIDE | 66 | 5,987 |
-| F1 | `signin/`, `cloudflare/box-gate/`, `hardware/yaver-box`, `hardware/yaver-physical-kvm` | KEEP | 45 | about 8,100 |
+| F1 | `signin/`, `cloudflare/box-gate/`, `hardware/awakepc-box`, `hardware/awakepc-physical-kvm` | KEEP | 45 | about 8,100 |
 | F2 | `hardware/` other folders (connector box, edge Pi, harness jig, kits, lite v0) | DECIDE | 33 | about 1,700 |
 | G1 | `sdk/` (feedback SDKs and client SDKs) | REMOVE | 1,646 | 89,467 |
 | G2 | `cli/` (the npm package) | DECIDE | 42 | 7,842 |
@@ -409,7 +409,7 @@ hits are inside the big shared client files, not the box screens. Routes the box
 ### 6. Box service, gate and hardware
 
 KEEP: `signin/` (18 files, 4,271 lines), `cloudflare/box-gate/` (5 files, 582),
-`hardware/yaver-box` and `hardware/yaver-physical-kvm` (22 files, about 3,300).
+`hardware/awakepc-box` and `hardware/awakepc-physical-kvm` (22 files, about 3,300).
 
 DECIDE: the other folders under `hardware/` (33 files: `yaver-connector-box`, `yaver-edge-pi`,
 `yaver-harness-jig`, `yaver-kits`, `yaver-box-lite-v0`) are earlier hardware ideas; the call is

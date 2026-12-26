@@ -21,7 +21,7 @@ import {
 } from './preferences';
 
 // Mirror the suppression rule used by YaverFeedback + ShakeDetector:
-// when loaded through Yaver's super-host Hermes bundle, the host owns
+// when loaded through AwakePC's super-host Hermes bundle, the host owns
 // shake + reload UX. We must not render a second action surface.
 function isRunningInsideYaverHost(): boolean {
   try {
@@ -56,7 +56,7 @@ export interface QuickActionIconProps {
 }
 
 /**
- * Small tap-to-open icon for the Yaver Feedback SDK.
+ * Small tap-to-open icon for the AwakePC Feedback SDK.
  *
  * Default UX:
  *  - **Tap** opens the feedback modal (same as shake).
@@ -74,8 +74,8 @@ export interface QuickActionIconProps {
  *  - `'after-shake'` → hidden until `yaverFeedback:firstShake` fires.
  *  - `'off'` → never rendered.
  *
- * Suppressed entirely when the SDK is loaded inside Yaver's super-host
- * (the Yaver mobile app owns the shake gesture + overlay in that case).
+ * Suppressed entirely when the SDK is loaded inside AwakePC's super-host
+ * (the AwakePC mobile app owns the shake gesture + overlay in that case).
  */
 export const QuickActionIcon: React.FC<QuickActionIconProps> = ({
   color: colorProp,
@@ -319,7 +319,7 @@ export const QuickActionIcon: React.FC<QuickActionIconProps> = ({
           delayLongPress={LONG_PRESS_MS}
           hitSlop={6}
           accessibilityRole="button"
-          accessibilityLabel="Open Yaver feedback"
+          accessibilityLabel="Open AwakePC feedback"
           style={({ pressed }) => [
             styles.icon,
             {

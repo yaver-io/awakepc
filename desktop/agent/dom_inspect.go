@@ -192,7 +192,7 @@ func FormatDomElementBlock(d DomElement) string {
 	var sb strings.Builder
 	sb.WriteString("\n\n")
 	sb.WriteString(promptEchoSentinel)
-	sb.WriteString("\n[DOM element the user selected in the live preview — captured by Yaver, not typed by the user]\n")
+	sb.WriteString("\n[DOM element the user selected in the live preview — captured by AwakePC, not typed by the user]\n")
 	for _, p := range parts {
 		sb.WriteString(p)
 		sb.WriteString("\n")

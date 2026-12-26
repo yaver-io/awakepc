@@ -3,7 +3,7 @@ package main
 // provision.go — agent side of zero-touch (DPP-style) device provisioning.
 //
 // The big picture (see backend/convex/provisioning.ts for the server half):
-// a Yaver-powered box is flashed at the factory with a per-device "seed"
+// an AwakePC-powered box is flashed at the factory with a per-device "seed"
 // written to its SD boot partition. The seed holds an Ed25519 PRIVATE key
 // and a one-time claimSecret. The matching PUBLIC key + claimSecret are
 // printed as a QR on the box's label. The buyer scans the QR — while the
@@ -407,7 +407,7 @@ func runProvisionAttestLoop(ctx context.Context, seed *ProvisionSeed) {
 
 		case "awaiting-claim":
 			if !announcedWaiting {
-				log.Printf("[provision] device %s is waiting to be claimed — scan its QR in the Yaver app to take ownership", shortID(seed.DeviceID))
+				log.Printf("[provision] device %s is waiting to be claimed — scan its QR in the AwakePC app to take ownership", shortID(seed.DeviceID))
 				announcedWaiting = true
 			}
 			if !sleepCtx(ctx, 5*time.Second) {

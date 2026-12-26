@@ -1,4 +1,4 @@
-// dom_inspect_probe.js — the in-page half of Yaver's DOM MODE (element
+// dom_inspect_probe.js — the in-page half of AwakePC's DOM MODE (element
 // inspect, Orca-Design-Mode style: click any element in the preview to send
 // its HTML, CSS and a cropped screenshot into the agent).
 //

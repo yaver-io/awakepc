@@ -68,7 +68,7 @@ func TestEnsureMasterKeyFirstRun(t *testing.T) {
 
 // TestEnsureMasterKeyUserGuard: a different userID on the same machine
 // is refused. Protects the on-disk vault from being read by a different
-// Yaver user who happens to share the same OS account.
+// AwakePC user who happens to share the same OS account.
 func TestEnsureMasterKeyUserGuard(t *testing.T) {
 	isolatedVaultDir(t)
 	if _, err := EnsureMasterKey("user-first", "device-1"); err != nil {

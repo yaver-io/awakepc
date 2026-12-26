@@ -147,7 +147,7 @@ export interface StoreShotsConfig {
 }
 
 export interface FeedbackConfig {
-  /** URL of the Yaver agent (e.g. "http://192.168.1.10:18080"). If omitted, auto-discovery is used. */
+  /** URL of the AwakePC agent (e.g. "http://192.168.1.10:18080"). If omitted, auto-discovery is used. */
   agentUrl?: string;
   /** Optional coding route. Defaults to agentUrl. */
   codingAgentUrl?: string;
@@ -161,7 +161,7 @@ export interface FeedbackConfig {
   appVersion?: string;
   buildNumber?: string;
   /**
-   * Show the small "Y" mark while this app is running INSIDE Yaver's container
+   * Show the small "Y" mark while this app is running INSIDE AwakePC's container
    * (a Hermes-pushed development bundle), so a tester can tell it apart from
    * the build they installed — and can find the way back.
    *
@@ -170,7 +170,7 @@ export interface FeedbackConfig {
    * branch produces "bug reports" against unfinished work, and a tester with
    * no visible way out is simply stuck. That class should not be opt-in.
    *
-   * Costs nothing in a standalone build — outside Yaver's container the badge
+   * Costs nothing in a standalone build — outside AwakePC's container the badge
    * renders null (the YaverInfo native module is absent), so shipping with it
    * enabled has no effect on what your users see.
    *
@@ -185,7 +185,7 @@ export interface FeedbackConfig {
   /** Account-scoped direct Dogfood UX for an approved third-party app.
    * When the current app account is allowlisted, the small Y opens Vibing
    * directly instead of the normal feedback actions. This is a client UX gate,
-   * never an authentication mechanism; agent calls still require Yaver auth. */
+   * never an authentication mechanism; agent calls still require AwakePC auth. */
   dogfood?: SDKDogfoodConfig;
   /**
    * Enables the overlay's "App Store screenshots" action + the
@@ -195,7 +195,7 @@ export interface FeedbackConfig {
    */
   storeShots?: StoreShotsConfig;
   /**
-   * Auth token for the Yaver agent. Optional in 0.5+: if omitted, the SDK
+   * Auth token for the AwakePC agent. Optional in 0.5+: if omitted, the SDK
    * will hydrate one from AsyncStorage or show its in-app login screen
    * (Apple native / OAuth in-app browser / email) the first time the user
    * triggers feedback.
@@ -210,7 +210,7 @@ export interface FeedbackConfig {
    */
   autoLogin?: boolean;
   /**
-   * Override the public Yaver endpoints the in-app login screen talks to.
+   * Override the public AwakePC endpoints the in-app login screen talks to.
    * Useful when running against staging. Defaults to the production
    * yaver.io / Convex site URLs.
    */
@@ -220,7 +220,7 @@ export interface FeedbackConfig {
    * Convex site URL for cloud IP resolution.
    * When set, the SDK fetches the agent's IP from Convex instead of
    * requiring a hardcoded agentUrl. Works with cloud machines (CPU/GPU)
-   * where the IP is managed by Yaver.
+   * where the IP is managed by AwakePC.
    *
    * Set this OR agentUrl — not both. If both are set, agentUrl wins.
    *
@@ -239,10 +239,10 @@ export interface FeedbackConfig {
    * omitted, so most apps never set them.
    *
    * Set them when the ambient answer would be wrong — above all when the
-   * app's JS is pushed into Yaver's container as a Hermes guest. There the
-   * runtime IS Yaver: `expo-constants` and `SettingsManager` describe the
-   * host (`Yaver` / `io.yaver.mobile`), not the guest, so auto-resolution
-   * would file every report against Yaver's own repo and the fix task would
+   * app's JS is pushed into AwakePC's container as a Hermes guest. There the
+   * runtime IS AwakePC: `expo-constants` and `SettingsManager` describe the
+   * host (`AwakePC` / `io.yaver.mobile`), not the guest, so auto-resolution
+   * would file every report against AwakePC's own repo and the fix task would
    * edit the SDK instead of the app. Declaring identity here is the only
    * answer that holds in both a standalone build and a guest bundle.
    *
@@ -252,14 +252,14 @@ export interface FeedbackConfig {
    */
   projectName?: string;
   bundleId?: string;
-  /** Primary Yaver product surface for this app/package. */
+  /** Primary AwakePC product surface for this app/package. */
   surface?: YaverSurface;
   /** All product surfaces this app/package owns. */
   surfaces?: YaverSurface[];
   /** Canonical development stack labels, e.g. react-native-expo, yaver-xml. */
   stack?: string;
   stacks?: string[];
-  /** Yaver preview/runtime targets that can exercise this app. */
+  /** AwakePC preview/runtime targets that can exercise this app. */
   testSurfaces?: string[];
   feedbackSdk?: string;
   feedbackTransport?: string;
@@ -423,7 +423,7 @@ export interface FeedbackConfig {
    * - installGlobalHandler: opt-in only. Wraps React Native's global ErrorUtils
    *   handler without suppressing the existing handler. Leave false when Sentry,
    *   Crashlytics, Bugsnag, or another crash tool owns the global handler.
-   * - autoFix: after uploading a crash report, ask the connected Yaver agent to
+   * - autoFix: after uploading a crash report, ask the connected AwakePC agent to
    *   create a fix task. The normal BlackBox command stream can then deliver a
    *   reload/reload_bundle command after the agent rebuilds.
    * - captureScreenshot: attach a best-effort screenshot to the crash report.
@@ -462,7 +462,7 @@ export interface FeedbackConfig {
   panelBackgroundColor?: string;
   /**
    * Callback invoked when the agent pushes a reload command.
-   * This happens when the vibe coder triggers a reload from the Yaver mobile app
+   * This happens when the vibe coder triggers a reload from the AwakePC mobile app
    * or from another connected device.
    *
    * If not provided, the SDK will attempt `DevSettings.reload()` in dev mode
@@ -481,7 +481,7 @@ export interface FeedbackConfig {
    * can fetch and load the new bundle.
    *
    * If not provided, the SDK will attempt to POST the bundle to localhost:8347
-   * (Yaver's on-device HTTP server) for native container reload.
+   * (AwakePC's on-device HTTP server) for native container reload.
    */
   onReloadBundle?: (bundleUrl: string, assetsUrl?: string) => void;
   /**
@@ -590,7 +590,7 @@ export interface AppInfo {
   version?: string;
   buildNumber?: string;
   /** Whether this report came from the installed app, approved in-app
-   * Dogfood, or a guest bundle hosted by Yaver. */
+   * Dogfood, or a guest bundle hosted by AwakePC. */
   runtimeMode?: 'native' | 'dogfood' | 'yaver-hosted-dogfood';
 }
 

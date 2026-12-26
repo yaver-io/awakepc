@@ -1,6 +1,6 @@
 # download.yaver.io — Worker + R2 APK hub
 
-Public, HTTPS, `$0`-egress distribution for the Yaver Android app, plus the
+Public, HTTPS, `$0`-egress distribution for the AwakePC Android app, plus the
 QR install page. The serverless analog of talos's Hetzner APK server.
 
 - **`src/index.js`** — Worker: serves the QR install page at `/` (the

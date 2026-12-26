@@ -214,7 +214,7 @@ export interface Device {
   /** Epoch ms of the last server-side write of agentVersion. */
   agentVersionReportedAt?: number;
   /**
-   * Hosting provenance from listMyDevices. "yaver-hosted" = a Yaver-managed box
+   * Hosting provenance from listMyDevices. "yaver-hosted" = an AwakePC-managed box
    * (paid via LemonSqueezy or owner-adopted); "byo" = Yaver-provisioned on the
    * user's own cloud account; "self-hosted" = the user's own box.
    */
@@ -225,7 +225,7 @@ export interface Device {
   runtimeProjectCatalog?: RuntimeProjectSeed[];
   defaultRuntimeProject?: RuntimeProjectSeed;
   /** Managed-cloud machine id + status — needed to Pause (snapshot+delete) or
-   *  Resume a Yaver-hosted box from the web dashboard, same as mobile does. */
+   *  Resume an AwakePC-hosted box from the web dashboard, same as mobile does. */
   machineId?: string;
   machineStatus?: string;
   /** Backend verdict (isMachineWakeable): can this box actually be woken from a snapshot? */

@@ -44,7 +44,7 @@ func studioUsage() {
   permission-video --permission <PERM>   Analyze an app's permission usage and
                                           generate the Play Console justification
                                           prose + demo-video shot-list.
-  base build|up|ls|gc                     Yaver Base Image: build a warm golden
+  base build|up|ls|gc                     AwakePC Base Image: build a warm golden
                                           redroid snapshot once, restore it in
                                           seconds per app-test run.
   screenshots | preview-video | icons | feature-graphic | plan | status

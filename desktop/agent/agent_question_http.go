@@ -224,7 +224,7 @@ func (s *HTTPServer) handleTaskAnswer(w http.ResponseWriter, r *http.Request, ta
 				"ok":    false,
 				"code":  ReasonAuthSessionScopeDenied,
 				"scope": "tv",
-				"error": "Secret task questions must be answered from Yaver on a phone or desktop.",
+				"error": "Secret task questions must be answered from AwakePC on a phone or desktop.",
 			})
 			return
 		}

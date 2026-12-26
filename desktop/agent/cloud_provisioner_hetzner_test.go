@@ -11,7 +11,7 @@ import (
 // Phase A (BYO self-hosted Hetzner). These exercise the agent-side
 // provisioner whose token is the USER's own vault-backed Hetzner
 // account (provisionHetzner / mcpCloudDestroy) — distinct from the
-// managed-cloud Convex path (Yaver's platform token + LemonSqueezy
+// managed-cloud Convex path (AwakePC's platform token + LemonSqueezy
 // gate). Real httptest fake Hetzner API, no mocks, no 100s boot wait.
 
 type fakeHetzner struct {

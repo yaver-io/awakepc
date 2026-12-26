@@ -7644,7 +7644,7 @@ export class QuicClient {
   /** Create a brand-new GitHub or GitLab repo on the user's behalf
    *  using a previously-stored PAT (set via /git/provider/setup).
    *  When writeSandbox is true the agent also seeds a starter
-   *  yaver.workspace.yaml that flags the repo as Yaver-mobile-
+   *  yaver.workspace.yaml that flags the repo as AwakePC-mobile-
    *  sandbox-aware. Returns the clone URL the caller can record on
    *  the project. Used by the phone-projects wizard's
    *  "Configure now" git path. */
@@ -9924,7 +9924,7 @@ export class QuicClient {
     // (expo web / Flutter web / plain web dev server) instead of building a
     // Hermes native bundle. This is what "Browser Reload" needs: Hermes is
     // coupled to the guest app's native modules (sfmg dies on expo-gl), has no
-    // meaning for Flutter, and is blocked for Yaver-self-dev — the web target
+    // meaning for Flutter, and is blocked for AwakePC-self-dev — the web target
     // has none of those dependencies. Default (undefined/false) keeps the
     // Hermes/native path for the Hermes lane.
     web?: boolean;

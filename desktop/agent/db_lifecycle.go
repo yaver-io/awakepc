@@ -1,6 +1,6 @@
 package main
 
-// db_lifecycle.go — Database lifecycle manager for Yaver workspaces.
+// db_lifecycle.go — Database lifecycle manager for AwakePC workspaces.
 //
 // Handles migrations, schema generation, seeding, backups, and database GUI
 // (studio) across common ORMs and databases:

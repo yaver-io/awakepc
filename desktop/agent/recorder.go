@@ -365,7 +365,7 @@ func preferredClipVideo(sess *ClipSession) string {
 }
 
 // handleClipPrivateDetail is the authenticated playback surface for
-// first-party Yaver clients.
+// first-party AwakePC clients.
 func (s *HTTPServer) handleClipPrivateDetail(w http.ResponseWriter, r *http.Request) {
 	path := strings.TrimPrefix(r.URL.Path, "/clips/private/")
 	parts := strings.SplitN(path, "/", 2)

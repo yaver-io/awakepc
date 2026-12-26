@@ -1,7 +1,7 @@
 package main
 
 // shell_cmd.go — `yaver shell [device]`: an interactive PTY on a remote
-// (or local) Yaver machine over the agent's existing owner-gated
+// (or local) AwakePC machine over the agent's existing owner-gated
 // /ws/terminal WebSocket. This is the NAT-friendly "ssh" path: it rides
 // the same transport resolution as the rest of the agent (LAN → mesh →
 // public endpoint → relay), so it reaches a headless box behind CGNAT
@@ -42,7 +42,7 @@ func runShellCmd(args []string) {
 		case "-h", "--help":
 			fmt.Println(`yaver shell [device] [--shell <sh>]
 
-  Open an interactive shell on a Yaver machine over the relay-friendly
+  Open an interactive shell on a AwakePC machine over the relay-friendly
   /ws/terminal transport (works through NAT — no sshd or port-forward).
 
   yaver shell                 Shell on this machine's local agent

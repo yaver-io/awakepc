@@ -5,7 +5,7 @@ import (
 	"strings"
 )
 
-// Tenant runners inherit only a scrubbed process environment. Yaver does not
+// Tenant runners inherit only a scrubbed process environment. AwakePC does not
 // mint or inject hosted-inference credentials: model credentials belong to the
 // trusted endpoint or user-owned runner that calls the provider directly.
 
@@ -56,7 +56,7 @@ func cleanTenantEnv(base []string) []string {
 	return out
 }
 
-// tenantRunnerBaseEnv never injects a provider or Yaver gateway credential.
+// tenantRunnerBaseEnv never injects a provider or AwakePC gateway credential.
 func (s *HTTPServer) tenantRunnerBaseEnv(tenantUserID string) []string {
 	_ = s
 	_ = tenantUserID

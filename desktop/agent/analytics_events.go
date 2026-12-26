@@ -266,7 +266,7 @@ func runAnalytics(args []string) {
 }
 
 func printAnalyticsUsage() {
-	os.Stdout.WriteString(`Yaver analytics — local event ingest + webhook bridge.
+	os.Stdout.WriteString(`AwakePC analytics — local event ingest + webhook bridge.
 
 Usage:
   yaver analytics webhook set <url>     Forward every track event to <url>

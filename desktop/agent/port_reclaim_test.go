@@ -78,11 +78,11 @@ func TestReclaimPortNeverTouchesHealthyYaver(t *testing.T) {
 		return &localAgentHealthInfo{OK: true, Version: "test"}
 	}
 	portHolderPIDs = func(port int) []int {
-		t.Fatalf("healthy Yaver must short-circuit before PID discovery")
+		t.Fatalf("healthy AwakePC must short-circuit before PID discovery")
 		return nil
 	}
 
 	if reclaimPortFromStaleYaver(18080) {
-		t.Fatal("healthy Yaver must never be reclaimed")
+		t.Fatal("healthy AwakePC must never be reclaimed")
 	}
 }

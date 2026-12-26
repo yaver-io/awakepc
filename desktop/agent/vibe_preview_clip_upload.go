@@ -2,7 +2,7 @@ package main
 
 // vibe_preview_clip_upload.go — Phase 5 agent side: receive an MP4 from
 // the developer's own phone (recorded via ReplayKit on iOS or
-// MediaProjection on Android by the Yaver mobile app's super-host) and
+// MediaProjection on Android by the AwakePC mobile app's super-host) and
 // land it as a clip ready for playback.
 //
 // Flow:

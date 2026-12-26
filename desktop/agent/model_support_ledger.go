@@ -20,7 +20,7 @@ package main
 // ── Why the existing guard could not catch it ──────────────────────────────
 //
 // effectiveModelFor applies the right REMEDY: route a model that this account
-// already refused to Yaver's current Convex-managed default for that runner.
+// already refused to AwakePC's current Convex-managed default for that runner.
 //
 // But it gates on runnerModelCompatible, a NAME heuristic —
 // `strings.HasPrefix(m, "gpt")` is true for gpt-5.4, so the model sails
@@ -147,7 +147,7 @@ func (l *modelSupportLedger) Record(runnerID, model, reason string) {
 		Runner: normalizeRunnerID(runnerID), Model: m, At: time.Now(), Reason: reason,
 	}
 	l.persistLocked()
-	log.Printf("[model] %s refused %q on this machine — future tasks fall back to Yaver's current global default. Reason: %s",
+	log.Printf("[model] %s refused %q on this machine — future tasks fall back to AwakePC's current global default. Reason: %s",
 		normalizeRunnerID(runnerID), m, reason)
 }
 
@@ -214,7 +214,7 @@ func classifyUnsupportedModel(output string) (model string, reason string) {
 
 // classifyUnsupportedModelForAttempt handles provider/adaptor messages that
 // state the entitlement failure but omit the model token. The attempted model
-// comes from Yaver's actual task selection, so this remains narrow without
+// comes from AwakePC's actual task selection, so this remains narrow without
 // guessing a model from prose. This covers the cross-surface wording shown in
 // the 2026-09-05 incident: "Selected model is rejected by the account" /
 // "account cannot use the configured model".

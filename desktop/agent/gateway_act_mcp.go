@@ -173,6 +173,6 @@ func mcpGatewayAudit(limit int) interface{} {
 	return map[string]interface{}{
 		"count":   len(entries),
 		"entries": entries,
-		"note":    "Local audit ledger only — never synced to Convex. Records what Yaver did as you.",
+		"note":    "Local audit ledger only — never synced to Convex. Records what AwakePC did as you.",
 	}
 }

@@ -9,8 +9,8 @@ package main
 //   mobile_project_status   (is this RN/Expo, deps installed, Hermes ready?)
 //   mobile_project_prepare  (auto-install deps if missing)
 //   mobile_hermes_doctor    (blockers + native-module compatibility)
-//   mobile_project_build    (compile the Hermes bundle Yaver loads)
-//   mobile_hermes_reload    (push the bundle into the Yaver app on the phone)
+//   mobile_project_build    (compile the Hermes bundle AwakePC loads)
+//   mobile_hermes_reload    (push the bundle into the AwakePC app on the phone)
 //
 // It is doctor-driven: the doctor already computes projectDir, framework,
 // blockers, readiness, and an ordered nextActions list, so we reuse it as
@@ -128,12 +128,12 @@ func (s *HTTPServer) mobileDeployToPhone(ctx context.Context, args mobileDeployT
 	}
 	res.add("build", true, "compiled the Hermes bundle")
 
-	// 5) Push the bundle into the Yaver app on the paired phone.
+	// 5) Push the bundle into the AwakePC app on the paired phone.
 	reload := mcpMobileHermesReload(mobileHermesReloadArgs{Mode: args.Mode})
 	if errText := reloadError(reload); errText != "" {
 		res.add("reload", false, errText)
 		res.Detail = errText
-		res.NextAction = "Built the bundle, but pushing it to your phone failed. Open the Yaver app on your phone and make sure it's signed in with the same account as this machine, then ask me to reload."
+		res.NextAction = "Built the bundle, but pushing it to your phone failed. Open the AwakePC app on your phone and make sure it's signed in with the same account as this machine, then ask me to reload."
 		return res
 	}
 
@@ -146,14 +146,14 @@ func (s *HTTPServer) mobileDeployToPhone(ctx context.Context, args mobileDeployT
 	if reloadDeliveredTo(reload) == 0 {
 		res.add("reload", true, "bundle built and served, but no phone is connected to this machine yet")
 		res.OK = true
-		res.NextAction = "Your app is built and ready. To see it: open the Yaver app on your phone, sign in with the same account, and make sure it's connected to THIS machine (the one I'm running on). Then ask me to deploy again and it'll pop up inside Yaver."
+		res.NextAction = "Your app is built and ready. To see it: open the AwakePC app on your phone, sign in with the same account, and make sure it's connected to THIS machine (the one I'm running on). Then ask me to deploy again and it'll pop up inside AwakePC."
 		return res
 	}
 
-	res.add("reload", true, "pushed the bundle to the Yaver app on your phone")
+	res.add("reload", true, "pushed the bundle to the AwakePC app on your phone")
 	res.OK = true
 	res.Done = true
-	res.NextAction = "Done — your app is now running inside the Yaver app on your phone. Open Yaver there to see it. After you change code, just ask me to deploy again to reload."
+	res.NextAction = "Done — your app is now running inside the AwakePC app on your phone. Open AwakePC there to see it. After you change code, just ask me to deploy again to reload."
 	return res
 }
 
@@ -193,7 +193,7 @@ func (s *HTTPServer) mobileDeployToPhoneRemote(ctx context.Context, args mobileD
 	reload, err := proxyToDeviceJSON(ctx, "mobile_deploy_to_phone", dev, http.MethodPost, "/dev/reload", mobileHermesReloadBody(mobileHermesReloadArgs{Mode: args.Mode}))
 	if err != nil {
 		res.add("reload", false, err.Error())
-		res.NextAction = "Built the bundle, but pushing it to your phone failed: " + err.Error() + ". Make sure the Yaver app is open and signed in with the same account."
+		res.NextAction = "Built the bundle, but pushing it to your phone failed: " + err.Error() + ". Make sure the AwakePC app is open and signed in with the same account."
 		return res
 	}
 
@@ -202,14 +202,14 @@ func (s *HTTPServer) mobileDeployToPhoneRemote(ctx context.Context, args mobileD
 	if reloadDeliveredTo(reload) == 0 {
 		res.add("reload", true, "bundle built and served on "+dev+", but no phone is connected to it yet")
 		res.OK = true
-		res.NextAction = "Your app is built on " + dev + ". To see it: open the Yaver app on your phone, sign in with the same account, and connect it to " + dev + ". Then ask me to deploy again."
+		res.NextAction = "Your app is built on " + dev + ". To see it: open the AwakePC app on your phone, sign in with the same account, and connect it to " + dev + ". Then ask me to deploy again."
 		return res
 	}
 
 	res.add("reload", true, "pushed the bundle to your phone")
 	res.OK = true
 	res.Done = true
-	res.NextAction = "Done — your app is now running inside the Yaver app on your phone."
+	res.NextAction = "Done — your app is now running inside the AwakePC app on your phone."
 	return res
 }
 

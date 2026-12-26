@@ -54,14 +54,14 @@ var fieldsWeForbidInAnyConvexPayload = []string{
 	"claimSecret",
 	"ed25519Seed",
 	"claimSecretPlaintext",
-	// Yaver Mesh (mesh_cmd.go + backend/convex/mesh.ts). The WireGuard
+	// AwakePC Mesh (mesh_cmd.go + backend/convex/mesh.ts). The WireGuard
 	// PRIVATE key lives ONLY in the vault — joinMesh publishes the public
 	// half + endpoints. If a sync path ever tries to ship the private key
 	// (under any of these spellings) it trips here first.
 	"wgPrivateKey",
 	"wg_private_key",
 	"meshPrivateKey",
-	// Voice provider API keys — Yaver itself does NOT ship default
+	// Voice provider API keys — AwakePC itself does NOT ship default
 	// keys; each user pastes their own into ~/.yaver/config.json.
 	// These MUST NEVER reach Convex. Defense-in-depth: VoiceConfig
 	// lives only in the host-local Config file, but the same name

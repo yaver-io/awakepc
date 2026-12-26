@@ -4,7 +4,7 @@ import "strings"
 
 // Config is the vault/file-backed definition of ONE arm cell. It is fully
 // parametric: a user (or an auto-read) supplies the driver + address + the joint
-// table, and Yaver drives it — no robot-specific code required for the generic
+// table, and AwakePC drives it — no robot-specific code required for the generic
 // drivers. Stored next to the Cartesian robot config (vault project "robot",
 // name "arm-config").
 type Config struct {
@@ -46,7 +46,7 @@ type Config struct {
 	PoseParse        string            `json:"poseParse,omitempty"`
 
 	// Sim configures the headless simulator backend (Driver "sim"). The harness
-	// is a PyBullet process Yaver spawns; SimModel is its load token (see
+	// is a PyBullet process AwakePC spawns; SimModel is its load token (see
 	// SimModels / SimSource: "builtin:arm6", "pybullet:<path>", "desc:<name>",
 	// "urdf:<path-or-url>"). The same arm_* verbs + the rendered-frame camera path
 	// drive it, so sim and hardware are interchangeable everywhere.

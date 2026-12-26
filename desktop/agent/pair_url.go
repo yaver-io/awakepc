@@ -1,6 +1,6 @@
 package main
 
-// pair_url.go — canonical Yaver pairing URL.
+// pair_url.go — canonical AwakePC pairing URL.
 //
 // The QR / pair-URL layer is purely additive on top of the existing
 // passkey + /auth/pair/submit flow. The 6-character code remains the
@@ -18,7 +18,7 @@ package main
 //     &code=<short passkey>           # optional fallback
 //
 // This URL is consumable by:
-//   - the Yaver mobile app (deep-link / paste / future QR scan)
+//   - the AwakePC mobile app (deep-link / paste / future QR scan)
 //   - a browser (Slice B will add yaver.io/pair web route)
 //   - any CLI that wants to forward the same locator without re-rolling
 //

@@ -3,7 +3,7 @@ package main
 // tailscale_peers.go — ask Tailscale whether it can reach a peer, instead of
 // guessing.
 //
-// WHY. Yaver publishes a peer's 100.x address on the heartbeat and then races
+// WHY. AwakePC publishes a peer's 100.x address on the heartbeat and then races
 // it. That address only proves the peer HAD a tailnet address when it last
 // beat; it says nothing about whether this machine can reach it now. The
 // 2026-07-20 connect logs are entirely this mistake: every lan-tailscale leg
@@ -265,7 +265,7 @@ func tailscalePeerReachability(ctx context.Context, hint string) tailscalePeerRe
 
 // meshShouldRoutePeer is the per-peer deferral decision (audit §9.1/§11.1).
 //
-// Yaver Mesh is a FALLBACK overlay, not a competitor: if the incumbent tunnel
+// AwakePC Mesh is a FALLBACK overlay, not a competitor: if the incumbent tunnel
 // already carries this pair, mesh must not install a route for it. But when the
 // incumbent cannot reach the peer — the hybrid case, e.g. a mac mini on
 // Tailscale and a phone that is not — mesh should serve that pair rather than

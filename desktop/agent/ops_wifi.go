@@ -14,13 +14,13 @@ func init() {
 	})
 	registerOpsVerb(opsVerbSpec{
 		Name:           "wifi_status",
-		Description:    "Return current Yaver-managed Wi-Fi hotspot/repeater status.",
+		Description:    "Return current AwakePC-managed Wi-Fi hotspot/repeater status.",
 		Handler:        opsWiFiStatus,
 		AllowCompanion: false,
 	})
 	registerOpsVerb(opsVerbSpec{
 		Name:        "wifi_start",
-		Description: "Start a Yaver-managed Wi-Fi access point or AP+STA repeater. Payload is WiFiHotspotConfig. In APSTA mode, upstreamSsid/upstreamPass are optional when the Linux box uses NetworkManager with a saved PSK readable by root; otherwise returns code credentials_required so MCP/mobile can ask the user for them.",
+		Description: "Start an AwakePC-managed Wi-Fi access point or AP+STA repeater. Payload is WiFiHotspotConfig. In APSTA mode, upstreamSsid/upstreamPass are optional when the Linux box uses NetworkManager with a saved PSK readable by root; otherwise returns code credentials_required so MCP/mobile can ask the user for them.",
 		Schema: map[string]interface{}{
 			"type":     "object",
 			"required": []string{"ssid", "password"},
@@ -45,7 +45,7 @@ func init() {
 	})
 	registerOpsVerb(opsVerbSpec{
 		Name:           "wifi_stop",
-		Description:    "Stop the Yaver-managed Wi-Fi access point/repeater and clean up Yaver-owned NAT/processes.",
+		Description:    "Stop the AwakePC-managed Wi-Fi access point/repeater and clean up AwakePC-owned NAT/processes.",
 		Handler:        opsWiFiStop,
 		AllowCompanion: false,
 	})
@@ -57,19 +57,19 @@ func init() {
 	})
 	registerOpsVerb(opsVerbSpec{
 		Name:           "wifi_mesh_status",
-		Description:    "Return current Yaver-managed Wi-Fi mesh status.",
+		Description:    "Return current AwakePC-managed Wi-Fi mesh status.",
 		Handler:        opsWiFiMeshStatus,
 		AllowCompanion: false,
 	})
 	registerOpsVerb(opsVerbSpec{
 		Name:           "wifi_mesh_start",
-		Description:    "Start a Yaver-managed Linux 802.11s Wi-Fi mesh. Payload is WiFiMeshConfig. backend can be 80211s or batman.",
+		Description:    "Start an AwakePC-managed Linux 802.11s Wi-Fi mesh. Payload is WiFiMeshConfig. backend can be 80211s or batman.",
 		Handler:        opsWiFiMeshStart,
 		AllowCompanion: false,
 	})
 	registerOpsVerb(opsVerbSpec{
 		Name:           "wifi_mesh_stop",
-		Description:    "Stop the Yaver-managed Wi-Fi mesh and clean up Yaver-owned wpa_supplicant/BATMAN state.",
+		Description:    "Stop the AwakePC-managed Wi-Fi mesh and clean up AwakePC-owned wpa_supplicant/BATMAN state.",
 		Handler:        opsWiFiMeshStop,
 		AllowCompanion: false,
 	})

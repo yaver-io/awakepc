@@ -8,17 +8,17 @@ package main
 //	                Instant, free, no model involved.
 //	SEMI-DETERMINISTIC   ← this file. A failure whose TEXT we recognise from a
 //	                past incident, mapped to a remedy we already know, expressed
-//	                as an existing Yaver verb. Still no model: a lookup.
+//	                as an existing AwakePC verb. Still no model: a lookup.
 //	RUNNER          no table entry matched — hand the evidence to a coding runner
 //	                with a composed prompt and let it act (custodian_runner.go).
 //
-// Yaver has an unusual advantage here: after months of incidents, MOST failures
+// AwakePC has an unusual advantage here: after months of incidents, MOST failures
 // a user hits are ones we have already diagnosed once. Every one of those is a
 // table row, not a model call. `errSecInternalComponent` does not need an LLM to
 // work out that two keychains need unlocking — it needs the sentence somebody
 // already paid a whole session to learn (2026-07-19).
 //
-// ── Why remedies are Yaver verbs, not shell strings ─────────────────────────
+// ── Why remedies are AwakePC verbs, not shell strings ─────────────────────────
 //
 // Each row's remedy names an existing MCP/ops verb (`ops` grand-tool, `yaver`
 // CLI, or an agent HTTP route). That is the cross-surface parity rule doing real
@@ -51,7 +51,7 @@ type PlaybookEntry struct {
 	// Because is what we learned the LAST time this happened — the part that
 	// makes the remedy make sense instead of looking like a magic incantation.
 	Because string `json:"because"`
-	// Verb is the Yaver verb that fixes it, so every surface can apply it.
+	// Verb is the AwakePC verb that fixes it, so every surface can apply it.
 	Verb string `json:"verb"`
 	// Args are the verb's arguments, human-readable.
 	Args string `json:"args,omitempty"`
@@ -120,7 +120,7 @@ var playbook = []PlaybookEntry{
 	{
 		ID:    "runner-oauth-expired",
 		Match: regexp.MustCompile(`(?i)OAuth token (has )?expired|QUIC .*401|please run /login`),
-		Because: "a QUIC 401 from a runner means the RUNNER is logged out, not Yaver — headless `-p` mode " +
+		Because: "a QUIC 401 from a runner means the RUNNER is logged out, not AwakePC — headless `-p` mode " +
 			"fakes this same message even when auth is fine, so the runner must be driven through a TUI",
 		Verb: "runner_auth_status", Args: "", AutoApply: false,
 		Remedy: "re-auth the coding runner in a tmux TUI (never `-p` headless): yaver runner auth",
@@ -214,7 +214,7 @@ var playbook = []PlaybookEntry{
 		ID:    "flutter-no-web-device",
 		Match: regexp.MustCompile(`(?i)No supported devices|no web target|Unable to find a target device.*web`),
 		Because: "web support is off, or the browser lane asked for a device instead of web-server — Flutter " +
-			"is classed DevServerKindWeb in Yaver and never takes the Hermes path",
+			"is classed DevServerKindWeb in AwakePC and never takes the Hermes path",
 		Verb: "flutter_enable_web", Args: "config --enable-web", AutoApply: true,
 	},
 	{
@@ -389,7 +389,7 @@ func PlaybookFinding(warden, subject, text string) (CustodianFinding, bool) {
 	return f, true
 }
 
-// PlaybookCatalog exposes the table so every surface can render "what Yaver
+// PlaybookCatalog exposes the table so every surface can render "what AwakePC
 // already knows how to fix" — and so a reader can audit it without reading Go.
 func PlaybookCatalog() []PlaybookEntry {
 	out := make([]PlaybookEntry, 0, len(playbook))

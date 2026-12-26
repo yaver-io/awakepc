@@ -595,7 +595,7 @@ func runAuthPair(args []string) {
 	}
 
 	fmt.Println()
-	fmt.Printf("Yaver auth pairing — target: %s\n", hostname)
+	fmt.Printf("AwakePC auth pairing — target: %s\n", hostname)
 	fmt.Println()
 	fmt.Println("Passkey:")
 	fmt.Println()

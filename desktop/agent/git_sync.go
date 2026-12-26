@@ -140,7 +140,7 @@ func (s *HTTPServer) handleGitSyncRemote(w http.ResponseWriter, r *http.Request)
 // status → pull --rebase --autostash against origin/<branch> → push (never
 // force). Returns the HTTP status and the structured response. The MCP
 // `git_sync_remote` tool and the `/git/sync-remote` HTTP handler share it so a
-// constrained surface reaching Yaver over MCP gets the identical conflict-abort
+// constrained surface reaching AwakePC over MCP gets the identical conflict-abort
 // guarantee as a direct HTTP caller.
 func runGitSyncRemote(workDir string) (int, gitSyncRemoteResponse) {
 	lock := gitOperationLock(workDir)

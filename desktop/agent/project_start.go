@@ -52,9 +52,9 @@ func projectStartPrompt(name, palette string, colors [4]string) string {
 		paletteName = strings.ToUpper(palette[:1]) + palette[1:]
 	}
 	return strings.Join([]string{
-		"I want to build a new app in this initialized Yaver project. Start by asking me what it should do, then work with me in this chat and render as you build.",
+		"I want to build a new app in this initialized AwakePC project. Start by asking me what it should do, then work with me in this chat and render as you build.",
 		fmt.Sprintf("Use the %s palette as the initial visual direction: %s.", paletteName, strings.Join(colors[:], ", ")),
-		"Yaver Serverless is already initialized as the default backend. Infer the product structure, data model, auth, navigation, permissions, surfaces, and implementation details from my intent. Do not turn this into a questionnaire or ask whether the app needs a backend. Ask only when a consequential choice genuinely cannot be inferred.",
+		"AwakePC Serverless is already initialized as the default backend. Infer the product structure, data model, auth, navigation, permissions, surfaces, and implementation details from my intent. Do not turn this into a questionnaire or ask whether the app needs a backend. Ask only when a consequential choice genuinely cannot be inferred.",
 		"This project may be continued from phone, web, desktop, TV, car, watch, or AR/VR. Keep the Developing conversation and render intent consistent across them.",
 	}, "\n\n")
 }

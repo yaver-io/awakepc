@@ -22,7 +22,7 @@ func launchCloudAuto(ctx context.Context, opts *launchOptions) error {
 		}
 		selected := *opts
 		selected.Provider = c.provider
-		fmt.Printf("Yaver selected a cloud workspace location (%s). Provider choice is automatic.\n", cloudLaunchLabel(c.provider))
+		fmt.Printf("AwakePC selected a cloud workspace location (%s). Provider choice is automatic.\n", cloudLaunchLabel(c.provider))
 		switch c.provider {
 		case "gcp":
 			return launchGCP(ctx, &selected)
@@ -40,7 +40,7 @@ func launchCloudAuto(ctx context.Context, opts *launchOptions) error {
 }
 
 func launchCloudCandidates(opts *launchOptions) []launchProviderCandidate {
-	// Product placement prefers Yaver-owned paid capacity and credit-aware
+	// Product placement prefers AwakePC-owned paid capacity and credit-aware
 	// backend policy. This local dev fallback only chooses among credentials
 	// already configured on this machine, without exposing a provider picker.
 	return []launchProviderCandidate{

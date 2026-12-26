@@ -4,7 +4,7 @@ package main
 // native-direct vs reverse-SSH, and the autossh-grade lifecycle discipline for
 // the reverse tunnel (docs/architecture/ROBUST_TRANSPORT_SSH_QUIC.md).
 //
-// "Yaver Mesh wraps SSH": from the Convex-signaled reachability, we either wrap
+// "AwakePC Mesh wraps SSH": from the Convex-signaled reachability, we either wrap
 // NATIVE DIRECT SSH (a usable overlay/LAN route to the box exists — Tailscale/
 // VPN/mesh) or REVERSE SSH (box behind NAT / no shared overlay: the box dials out
 // and holds the tunnel at the relay). The lifecycle is deliberately NOT a tight

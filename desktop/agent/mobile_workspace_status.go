@@ -91,7 +91,7 @@ func buildMobileWorkspaceStatus(runners []runnerAuthStatusRow, onboarding machin
 		OK:      true,
 		Stack:   map[string]string{"framework": "react-native", "language": "typescript", "backend": "yaver-serverless", "database": "sqlite", "runtime": "remote-box"},
 		Device:  mobileWorkspaceGate{ID: "remote-box", Code: "mobile_workspace.device.ready", Label: "Remote device", Ready: true, Configured: true, Detail: "Agent answered this operational readiness probe"},
-		Backend: mobileWorkspaceGate{ID: "yaver-serverless", Code: "mobile_workspace.backend.ready", Label: "Yaver Serverless · SQLite", Ready: true, Configured: true, Detail: "Built into the Yaver agent; no Docker required"},
+		Backend: mobileWorkspaceGate{ID: "yaver-serverless", Code: "mobile_workspace.backend.ready", Label: "AwakePC Serverless · SQLite", Ready: true, Configured: true, Detail: "Built into the AwakePC agent; no Docker required"},
 	}
 
 	opencodeAuthConfigured := false
@@ -135,7 +135,7 @@ func buildMobileWorkspaceStatus(runners []runnerAuthStatusRow, onboarding machin
 	}
 
 	status.GitProviders = append(status.GitProviders, mobileWorkspaceGate{
-		ID: "yaver-git", Code: "mobile_workspace.git.ready", Label: "Yaver Git", Ready: true, Configured: true, Detail: "Built in",
+		ID: "yaver-git", Code: "mobile_workspace.git.ready", Label: "AwakePC Git", Ready: true, Configured: true, Detail: "Built in",
 	})
 	for _, providerStatus := range onboarding.Providers {
 		if providerStatus.ID != "github" && providerStatus.ID != "gitlab" {

@@ -101,6 +101,6 @@ func TestTaskExecutionIdentityCarriesRunnerAndTmuxNamespaces(t *testing.T) {
 		t.Fatalf("execution identity lost a namespace: %+v", got)
 	}
 	if got.YaverSessionID != "ys_test" || got.RemoteBoxID != "box-test" || got.RunnerName != "OpenCode" || got.StartedFrom != "vibing" || got.StartedFromSurface != "mobile" {
-		t.Fatalf("execution identity lost Yaver session provenance: %+v", got)
+		t.Fatalf("execution identity lost AwakePC session provenance: %+v", got)
 	}
 }

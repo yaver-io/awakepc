@@ -114,7 +114,7 @@ func resolveAppleASCCreds(project string) (*ascCreds, error) {
 			return e.Value
 		}
 		// A named third-party project must never inherit the operator's global
-		// App Store identity. Global fallback is reserved for Yaver's own/default
+		// App Store identity. Global fallback is reserved for AwakePC's own/default
 		// project for backwards compatibility with the original vault layout.
 		if ownProject {
 			if e, err := vs.Get("", name); err == nil {
@@ -183,7 +183,7 @@ func resolveGoogleSA(project string) (*googleSA, error) {
 	if e, err := vs.Get(project, "PLAY_STORE_KEY_FILE"); err == nil {
 		path = e.Value
 	} else if project == "" || project == "mobile" || project == "yaver" {
-		// As with Apple credentials, only Yaver's own/default project may use
+		// As with Apple credentials, only AwakePC's own/default project may use
 		// the legacy global vault entry. Named projects fail closed.
 		if e, err := vs.Get("", "PLAY_STORE_KEY_FILE"); err == nil {
 			path = e.Value

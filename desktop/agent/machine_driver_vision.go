@@ -3,7 +3,7 @@ package main
 // machine_driver_vision.go — THE MOAT: wrap a screen-only machine (no Modbus, no
 // OPC-UA, no API) by pointing a camera at its HMI and reading the displayed
 // counter / state / alarm with a VLM. Kepware/HighByte/Ignition can't wrap a
-// machine that only has a screen; Yaver can. Read-only by design — vision drives
+// machine that only has a screen; AwakePC can. Read-only by design — vision drives
 // the WATCH surface, never control (writing setpoints by simulated touch stays a
 // frontier we don't ship until a hardware interlock backs it).
 //

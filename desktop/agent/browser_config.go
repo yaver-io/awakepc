@@ -1,7 +1,7 @@
 package main
 
 // browser_config.go loads non-secret project browser targets. Browser profile
-// contents stay in owner-only Yaver storage; the committed file only names a
+// contents stay in owner-only AwakePC storage; the committed file only names a
 // target, engine, driver, viewport, and local profile alias.
 
 import (

@@ -87,7 +87,7 @@ func (s *HTTPServer) handleInstall(w http.ResponseWriter, r *http.Request) {
 	// product then refused ("unknown tool: flutter"). Measured live
 	// 2026-07-26: e-mobile's 412 named the install, POST /install/flutter
 	// 404'd, `yaver install flutter` exited 2. A remedy that names a
-	// command the product rejects teaches the user Yaver lies.
+	// command the product rejects teaches the user AwakePC lies.
 	if plan, ok := metaInstallPlan(tool); ok {
 		go func() {
 			// Flutter on linux/arm64 is a full git clone + precache; an SDK

@@ -149,7 +149,7 @@ func ListTransferableSessions(tm *TaskManager) []TransferableSession {
 		sessions = append(sessions, ts)
 	}
 
-	// Also scan for native Claude Code sessions not tracked by Yaver
+	// Also scan for native Claude Code sessions not tracked by AwakePC
 	seenSessionIDs := make(map[string]bool)
 	for _, s := range sessions {
 		if s.SessionID != "" {
@@ -160,7 +160,7 @@ func ListTransferableSessions(tm *TaskManager) []TransferableSession {
 	claudeSessions := listClaudeSessions(tm.workDir)
 	for _, cs := range claudeSessions {
 		if seenSessionIDs[cs.SessionID] {
-			continue // already listed via Yaver task
+			continue // already listed via AwakePC task
 		}
 		title := cs.Summary
 		if title == "" {
@@ -183,7 +183,7 @@ func ListTransferableSessions(tm *TaskManager) []TransferableSession {
 }
 
 // ExportSession packages a task into a TransferBundle.
-// taskID can be a Yaver task ID or a native Claude Code session UUID.
+// taskID can be a AwakePC task ID or a native Claude Code session UUID.
 func ExportSession(tm *TaskManager, taskID string, opts ExportOptions) (*TransferBundle, error) {
 	hostname, _ := os.Hostname()
 

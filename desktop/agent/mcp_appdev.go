@@ -39,7 +39,7 @@ func mcpAppStoreStatus(bundleID string) interface{} {
 // THIS VERB COULD NEVER SUCCEED (fixed 2026-08-02). It shelled out to
 // `xcrun altool --list-builds`, and modern altool has no such command — it
 // accepts only --upload-app / --validate-app / --notarization-*. Every single
-// call returned the same thing, on every surface that asked Yaver what was on
+// call returned the same thing, on every surface that asked AwakePC what was on
 // TestFlight:
 //
 //	ArgumentParsingFailure("Missing or no command argument specified.")

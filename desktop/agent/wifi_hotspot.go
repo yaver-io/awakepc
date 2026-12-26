@@ -1086,7 +1086,7 @@ func (wm *WiFiHotspotManager) StartHotspot(cfg *WiFiHotspotConfig) error {
 	return nil
 }
 
-// StopHotspot stops the platform AP implementation and removes Yaver-owned plumbing.
+// StopHotspot stops the platform AP implementation and removes AwakePC-owned plumbing.
 func (wm *WiFiHotspotManager) StopHotspot() error {
 	wm.mu.Lock()
 	defer wm.mu.Unlock()
@@ -1399,7 +1399,7 @@ func (wm *WiFiHotspotManager) connectedClientCount(iface string) int {
 
 func (wm *WiFiHotspotManager) startMacOSHotspotLocked(cfg *WiFiHotspotConfig) error {
 	if cfg.Mode != "ap" {
-		return fmt.Errorf("macOS supports Yaver hotspot mode through Internet Sharing only; AP+STA requires Linux hostapd/nl80211 support")
+		return fmt.Errorf("macOS supports AwakePC hotspot mode through Internet Sharing only; AP+STA requires Linux hostapd/nl80211 support")
 	}
 	if err := os.MkdirAll(filepath.Dir(wm.configPath), 0o700); err != nil {
 		return fmt.Errorf("create hotspot state dir: %w", err)

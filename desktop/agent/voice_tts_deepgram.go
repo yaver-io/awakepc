@@ -6,7 +6,7 @@ package main
 // a user can run the full voice loop on a single signup + single API key.
 // Pricing is ~$0.030/1k chars (roughly half Cartesia Sonic-3) with
 // comparable real-time latency and 40+ English voices. Sits in the
-// "one-vendor, lowest billing-friction" slot of Yaver's TTS picker.
+// "one-vendor, lowest billing-friction" slot of AwakePC's TTS picker.
 //
 // Wire format (WebSocket):
 //

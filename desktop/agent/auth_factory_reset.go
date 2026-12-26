@@ -23,7 +23,7 @@ func runAuthFactoryReset(args []string) {
 	skipNPM := fs.Bool("skip-npm", false, "Skip npm refresh and reuse the current yaver binary")
 	fs.Parse(args)
 
-	fmt.Println("Factory-resetting Yaver auth state...")
+	fmt.Println("Factory-resetting AwakePC auth state...")
 
 	cfg, loadErr := LoadConfig()
 	if loadErr == nil && cfg.AuthToken != "" {
@@ -31,7 +31,7 @@ func runAuthFactoryReset(args []string) {
 	} else if pid, running := isAgentRunning(); running {
 		if proc, findErr := os.FindProcess(pid); findErr == nil {
 			terminateProcess(proc)
-			fmt.Println("Stopped running Yaver agent.")
+			fmt.Println("Stopped running AwakePC agent.")
 		}
 	}
 
@@ -136,7 +136,7 @@ func refreshNpmYaverCLI() (string, error) {
 	if err != nil {
 		return "", fmt.Errorf("npm not found in PATH")
 	}
-	fmt.Println("Refreshing npm-installed Yaver CLI...")
+	fmt.Println("Refreshing npm-installed AwakePC CLI...")
 	cmd := osexec.Command(npmPath, "install", "-g", "yaver-cli@latest")
 	cmd.Stdout = os.Stdout
 	cmd.Stderr = os.Stderr

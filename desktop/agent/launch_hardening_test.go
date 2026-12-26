@@ -60,7 +60,7 @@ func TestAuthSDK_ForeignSdkTokenRejectedFromCache(t *testing.T) {
 
 	const foreign = "yv_sdk_attacker_token"
 	srv.tokenCache.Store(foreign, &cachedTokenInfo{
-		userID: "some-other-account", // a DIFFERENT Yaver account
+		userID: "some-other-account", // a DIFFERENT AwakePC account
 		isSdk:  true,
 		scopes: []string{"ops", "builds", "runners"},
 	})

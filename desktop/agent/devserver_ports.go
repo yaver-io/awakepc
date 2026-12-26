@@ -5,7 +5,7 @@ package main
 //
 // ── Why this exists ───────────────────────────────────────────────────────────
 //
-// Yaver's whole pitch is that one good machine (a Mac mini today, a Mac Studio
+// AwakePC's whole pitch is that one good machine (a Mac mini today, a Mac Studio
 // later) serves many projects and many people at once. Every lane instead hard-
 // coded the framework's canonical port — Metro 8081, Expo Web 19006, Flutter
 // 9100, Vite 5173, Next 3000 — and then decided "ready" by GETting that port.
@@ -36,8 +36,8 @@ package main
 //
 // ── What it deliberately does NOT do ─────────────────────────────────────────
 //
-// It does not make a port "safe" by itself. A reservation says "no other Yaver
-// session may take this port"; it says nothing about a process outside Yaver
+// It does not make a port "safe" by itself. A reservation says "no other AwakePC
+// session may take this port"; it says nothing about a process outside AwakePC
 // grabbing it in the same millisecond. That is why readiness ALSO has to prove
 // the listener is ours (see baseDevServer.startProcess / startProcessWithStdin):
 // reserve to avoid self-collisions, verify to survive the rest of the machine.
@@ -96,7 +96,7 @@ func acquireDevPort(kind, owner string, preferred, span int) (int, bool, func())
 		}
 		release, ok := devPortClaims.tryClaim(p, kind, owner)
 		if !ok {
-			continue // another Yaver session is about to bind this
+			continue // another AwakePC session is about to bind this
 		}
 		if p != preferred {
 			log.Printf("[devports] %s for %s: :%d is unavailable — reserved :%d instead (the client loads /dev/, so the port is an implementation detail)",
@@ -125,7 +125,7 @@ func DevPortSnapshot() []devPortReservation {
 	return out
 }
 
-// devPortHeld reports whether a Yaver workload holds a reservation on this port.
+// devPortHeld reports whether a AwakePC workload holds a reservation on this port.
 func devPortHeld(port int) bool {
 	_, ok := devPortClaims.heldBy(port)
 	return ok

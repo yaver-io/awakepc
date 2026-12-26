@@ -162,7 +162,7 @@ func recordedToStep(e recordedEvent) Step {
 }
 
 // injectRecorderScript installs the page-side hook that turns user
-// clicks and inputs into Yaver step events. Re-injected on every
+// clicks and inputs into AwakePC step events. Re-injected on every
 // navigation so single-page-app routing keeps working.
 func injectRecorderScript(ctx context.Context) (interface{}, error) {
 	// Wrap the script in a CSS-path computer + listeners. The result

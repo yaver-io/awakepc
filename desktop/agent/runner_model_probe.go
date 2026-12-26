@@ -4,7 +4,7 @@ package main
 //
 // WHY THIS VERB EXISTS (2026-08-02)
 //
-// Yaver drives coding agents on the user's OWN subscription, never an API key.
+// AwakePC drives coding agents on the user's OWN subscription, never an API key.
 // Which models such a login may use is decided by the provider, changes
 // without notice, and is NOT derivable from the model id — the day this
 // shipped, `gpt-5.3-codex` (the one whose name says "codex") was refused while

@@ -2,7 +2,7 @@ package main
 
 // bus_websocket_access.go is the default hosted Access Channel transport.
 // It carries only the strict accessSignal grammar over a hibernating
-// Cloudflare WebSocket. The normal Yaver bearer is exchanged over HTTPS for a
+// Cloudflare WebSocket. The normal AwakePC bearer is exchanged over HTTPS for a
 // five-minute capability JWT and never reaches the WebSocket service.
 
 import (
@@ -113,7 +113,7 @@ func (t *websocketAccessTransport) fetchGrant(ctx context.Context) (accessTokenR
 	}
 	// Normal reconnects authenticate with the installation-generated Ed25519
 	// key. This keeps a remote box reachable after its account bearer expires.
-	// Only first enrollment needs the owner's live Yaver session.
+	// Only first enrollment needs the owner's live AwakePC session.
 	if signingKey, err := LoadOrGenerateSigningKey(); err == nil {
 		timestamp := time.Now().UnixMilli()
 		nonce := newSigNonce()

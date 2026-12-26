@@ -53,7 +53,7 @@ const (
 
 // masterKeyMeta is the side-car JSON next to master.key. UserID identifies
 // who provisioned the key; the vault refuses to open under a different
-// user. CreatedAt is informational. DeviceID is the Yaver device UUID,
+// user. CreatedAt is informational. DeviceID is the AwakePC device UUID,
 // useful for sync attribution (the vault entries already carry it; this
 // is here for symmetry + diagnostics).
 type masterKeyMeta struct {
@@ -171,7 +171,7 @@ func readMasterKeyMeta(metaPath string) (*masterKeyMeta, error) {
 }
 
 // keychainAccount derives the macOS keychain "account" attribute for a
-// given Yaver owner. Account-scoped so operator-fleet state never overlaps.
+// given AwakePC owner. Account-scoped so operator-fleet state never overlaps.
 // Falls back to "default" when userID is empty (offline mode).
 func keychainAccount(userID string) string {
 	userID = strings.TrimSpace(userID)
@@ -271,7 +271,7 @@ func writeMasterKeyToKeychain(userID string, key [masterKeyLen]byte) {
 		"-s", keychainService,
 		"-a", keychainAccount(userID),
 		"-w", hexKey,
-		"-D", "Yaver vault master key",
+		"-D", "AwakePC vault master key",
 		"-j", "Per-machine random 32B key encrypting ~/.yaver/vault.enc. Safe to delete; will be re-derived from ~/.yaver/master.key on next vault open.",
 	)
 	var stderr strings.Builder

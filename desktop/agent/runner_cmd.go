@@ -120,8 +120,8 @@ Remote coding-agent shortcut:
   yaver runner test codex
   yaver runner test claude-code
 
-  Resolves the target machine alias/device, checks local Yaver auth,
-  checks the target machine's Yaver auth, runs remote 'yaver auth
+  Resolves the target machine alias/device, checks local AwakePC auth,
+  checks the target machine's AwakePC auth, runs remote 'yaver auth
   --headless' over 'yaver ssh' when needed, starts the remote Codex /
   Claude auth flow, and switches that machine's active coding runner.
 

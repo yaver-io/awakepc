@@ -19,7 +19,7 @@ if (require.main === module) {
   const before = fs.readFileSync(podfile, 'utf8');
   const after = configureVisionCameraPodfile(before);
   if (after !== before) fs.writeFileSync(podfile, after);
-  console.log('VisionCamera frame processors disabled (Yaver does not use them).');
+  console.log('VisionCamera frame processors disabled (AwakePC does not use them).');
 }
 
 module.exports = { configureVisionCameraPodfile };

@@ -14,7 +14,7 @@ package main
 //
 // Rules this flow lives by:
 //
-//   - Opt-in, never automatic. Yaver does not escalate its own privileges as a
+//   - Opt-in, never automatic. AwakePC does not escalate its own privileges as a
 //     side effect of some other action. The user asks for this, explicitly.
 //   - The password is used once and never stored: it is piped to `sudo -S` on
 //     stdin, held in a local variable for the length of one exec, and zeroed. It

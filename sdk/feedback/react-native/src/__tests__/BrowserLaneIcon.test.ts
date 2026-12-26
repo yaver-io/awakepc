@@ -1,6 +1,6 @@
 /**
  * Browser-lane DOM icon (feedback-sdk-lanes audit 2026-07-28). RN-web inside
- * Yaver's fullScreen preview WebView: native shake can't fire and the container
+ * AwakePC's fullScreen preview WebView: native shake can't fire and the container
  * overlay is occluded, so the SDK mounts an occlusion-proof DOM icon. Node env,
  * so we stub Platform.OS='web' + a minimal DOM.
  */

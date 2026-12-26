@@ -18,7 +18,7 @@ import (
 
 // Chrome CDP driver — the default Auto Test web surface.
 //
-// This is the driver the Yaver agent wraps when a user runs Auto Test
+// This is the driver the AwakePC agent wraps when a user runs Auto Test
 // against a React Native app: it launches Chrome with
 // `--remote-debugging-port=<port> --user-data-dir=<tmp>` (exactly the
 // flags the feature spec calls for) and drives it over the Chrome

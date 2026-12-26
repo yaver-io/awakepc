@@ -100,7 +100,7 @@ func capabilityForMobileHermes() CapabilityTargetReadiness {
 	if nodePath != "" && hermesErr == nil {
 		return CapabilityTargetReadiness{
 			Enabled: true,
-			Notes:   append(notes, "Ready for Hermes bundle reload into Yaver mobile."),
+			Notes:   append(notes, "Ready for Hermes bundle reload into AwakePC mobile."),
 		}
 	}
 	reason := "This machine is not ready for Hermes reload."

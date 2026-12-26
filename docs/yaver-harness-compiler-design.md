@@ -2,8 +2,8 @@
 
 **Status:** design, 2026-06-06, branch `feat/yaver-robot-cell`. Design-only.
 **Why it's the moat:** yaver-harness-automation-thesis §2,§7.
-**Inputs/outputs touch:** [`harness-recipe.schema.json`](../hardware/yaver-harness-jig/harness-recipe.schema.json),
-[`formboard.scad`/`nest_grid.scad`](../hardware/yaver-harness-jig/),
+**Inputs/outputs touch:** [`harness-recipe.schema.json`](../hardware/awakepc-harness-jig/harness-recipe.schema.json),
+[`formboard.scad`/`nest_grid.scad`](../hardware/awakepc-harness-jig/),
 `desktop/agent/robot/` (`Program`, `Controller`, `VerifyMotion`),
 `gpu-rental-orchestration`, Talos.
 
@@ -68,7 +68,7 @@ the "pano-way" service (EPLAN upload → finished panel) possible; hand-authorin
 recipe (as in `example-harn-0042.json`) is only the test path.
 
 `harnessRecipe` is defined in
-[`harness-recipe.schema.json`](../hardware/yaver-harness-jig/harness-recipe.schema.json).
+[`harness-recipe.schema.json`](../hardware/awakepc-harness-jig/harness-recipe.schema.json).
 The load-bearing fields:
 - `connectors[]` — `ref`, `family` (→ nest preset), `class`
   (`housing` = crimp-contact-into-cavity | `terminal_block` = ferrule/wire-into-cage),
@@ -117,9 +117,9 @@ different cells.
 ### Pass 3 — Emit the jig package (a)
 - Per connector: choose the nest generator + parameters from the family, write a
   `-D`-parameterized OpenSCAD invocation against
-  [`nest_grid.scad`](../hardware/yaver-harness-jig/nest_grid.scad)
+  [`nest_grid.scad`](../hardware/awakepc-harness-jig/nest_grid.scad)
   (or `block_clamp.scad` for terminal blocks) and render STL.
-- Emit the board STL from [`formboard.scad`](../hardware/yaver-harness-jig/formboard.scad)
+- Emit the board STL from [`formboard.scad`](../hardware/awakepc-harness-jig/formboard.scad)
   sized to `board.tile`, with the AprilTag + part-number QR pockets.
 - Output: STLs + the OpenSCAD commands (reproducible) + the place sheet.
 - **Per-SKU tooling cost = filament + print time.** Weird geometry is free.
@@ -154,7 +154,7 @@ hosted on `gpu-rental-orchestration` (opex, autoscaled, shared across cells).
 - `continuity`: assign each `connector:cavity` a companion `MATRIX` index →
   the `pinMap`; expected adjacency derived from `fromTo`. (Drives the firmware
   `MATRIXPINS`/`MATRIX` command; diff per the
-  [jig README](../hardware/yaver-harness-jig/README.md).)
+  [jig README](../hardware/awakepc-harness-jig/README.md).)
 - `pull`: per-contact retention targets (already applied during insertion).
 - `mating`: max insertion force for the Fairino F/T plug-in check.
 
@@ -203,7 +203,7 @@ path adds its fields to `fieldsWeForbidInAnyConvexPayload`.
 1. **Types + Pass 1–2** (resolve/validate/place) + the family lib for the first
    real SKU. Pure Go, fully unit-testable with no hardware (golden recipes).
 2. **Pass 6 + Pass 3** → drives the **P0 self-test bed + printed jig** that
-   already exist in `hardware/yaver-harness-jig/`. First end-to-end: recipe →
+   already exist in `hardware/awakepc-harness-jig/`. First end-to-end: recipe →
    board STL + nest STLs + `MATRIX` pinMap → print, wire, test.
 3. **Pass 4** (robot program) once a real arm + cell profile is in hand.
 4. **Pass 5** (AI context) wired to the rented-GPU verify loop.

@@ -145,7 +145,7 @@ func runKVMCmd(args []string) {
 			os.Exit(2)
 		}
 		fs := flag.NewFlagSet("kvm firmware install", flag.ContinueOnError)
-		path := fs.String("file", "", "verified Yaver AtomS3U OTA image")
+		path := fs.String("file", "", "verified AwakePC AtomS3U OTA image")
 		if err := fs.Parse(args[2:]); err != nil || *path == "" {
 			fmt.Fprintln(os.Stderr, "usage: yaver kvm firmware install --file <verified-ota.bin>")
 			os.Exit(2)

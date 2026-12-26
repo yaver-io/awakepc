@@ -151,7 +151,7 @@ func TestRuntimeTurnEnqueuesIdeaAsTaskWhenRequested(t *testing.T) {
 	// The surface contract is a briefing for the RUNNER, so it lives on
 	// PromptText. Description is what the user said and is what the car / glass
 	// surfaces read back aloud — asserting the briefing there is what let
-	// "Surface-neutral Yaver development turn…" get spoken to a driver.
+	// "Surface-neutral AwakePC development turn…" get spoken to a driver.
 	if !strings.Contains(task.PromptText, "Treat this as idea capture first") {
 		t.Fatalf("the runner's prompt did not preserve idea-capture mode:\n%s", task.PromptText)
 	}

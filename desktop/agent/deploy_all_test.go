@@ -159,7 +159,7 @@ func TestComposeDeployReportMarkdown_HeadersAndTable(t *testing.T) {
 	if err != nil {
 		t.Fatalf("compose: %v", err)
 	}
-	if !strings.Contains(md, "# Yaver n2n deploy report") {
+	if !strings.Contains(md, "# AwakePC n2n deploy report") {
 		t.Fatal("missing header")
 	}
 	if !strings.Contains(md, "| convex |") || !strings.Contains(md, "| testflight-ios |") {

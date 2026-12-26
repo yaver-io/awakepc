@@ -148,7 +148,7 @@ func TestScanProjectMarkersAndGitMetadata(t *testing.T) {
 			t.Fatalf("write readme %s: %v", rel, err)
 		}
 		runGitCmd(t, dir, "add", "README.md")
-		runGitCmd(t, dir, "-c", "user.email=test@yaver.local", "-c", "user.name=Yaver Test", "commit", "-m", "init")
+		runGitCmd(t, dir, "-c", "user.email=test@yaver.local", "-c", "user.name=AwakePC Test", "commit", "-m", "init")
 		return dir
 	}
 	write := func(path, body string) {

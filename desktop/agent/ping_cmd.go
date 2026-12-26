@@ -8,7 +8,7 @@ package main
 // the two questions that today require a five-step manual debug:
 //
 //   1. Is the box up at all? (HTTP /info or /health responds)
-//   2. Is its Yaver auth valid, and is it the SAME user as me?
+//   2. Is its AwakePC auth valid, and is it the SAME user as me?
 //
 // Output is one or two short lines per attempt, similar to
 // `tailscale ping ${node}`:

@@ -2,7 +2,7 @@ package arm
 
 // demo.go — record DEMONSTRATIONS for imitation learning. This is the data source
 // of the video→policy pipeline: the practical way to teach a wire-harness step is
-// to hand-guide the arm (free-drive) or teleop it while Yaver densely records
+// to hand-guide the arm (free-drive) or teleop it while AwakePC densely records
 // synchronized {camera frame, joint state, pose} at a fixed rate. Those episodes
 // are what you ship to a rented GPU to train an ACT / Diffusion-Policy / SmolVLA
 // model in LeRobot — the model that later runs via policy.go.

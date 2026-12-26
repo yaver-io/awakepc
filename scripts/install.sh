@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 #
-# yaver.io/install — single-command Yaver installer.
+# yaver.io/install — single-command AwakePC installer.
 #
 # Usage:
 #   curl -fsSL https://yaver.io/install | bash

@@ -57,7 +57,7 @@ func TestParseRemoteBoxProbe_RealHealthyBox(t *testing.T) {
 		t.Fatalf("expected exactly one disk finding, got %+v", findings)
 	}
 	if findings[0].AutoFixable {
-		t.Fatal("disk pressure must never be auto-fixed — Yaver does not delete files it did not create")
+		t.Fatal("disk pressure must never be auto-fixed — AwakePC does not delete files it did not create")
 	}
 }
 

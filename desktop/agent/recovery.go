@@ -11,7 +11,7 @@ import (
 )
 
 // Recovery centralises the prompts we hand to the wrapped AI agent (Claude
-// Code / Codex / Aider / …) when the user hits a friction point on a Yaver
+// Code / Codex / Aider / …) when the user hits a friction point on a AwakePC
 // surface (mobile, web, desktop). Keeping them here — instead of hardcoded on
 // every client — means:
 //
@@ -21,7 +21,7 @@ import (
 //   3. The prompt always sees the real workdir, framework, and dev-machine OS
 //      the agent already knows about, instead of the caller having to guess.
 //
-// The catch is that Yaver is LLM-agnostic — the prompt has to be runner
+// The catch is that AwakePC is LLM-agnostic — the prompt has to be runner
 // neutral. Keep them declarative ("Fix X. Constraints: ...").
 
 // RecoveryKind is the high-level intent the UI is asking for.
@@ -98,13 +98,13 @@ func BuildRecoveryPrompt(ctx RecoveryContext) (title, prompt string) {
 			"",
 			"Figure out the root cause and fix it so `/dev/build-native` succeeds. Typical culprits:",
 			"- Metro not starting (node missing, wrong node version, stale `.expo/`).",
-			"- Runtime-family mismatch or Hermes bytecode drift between the project app and the nearest Yaver host family (align the project's Expo / React Native / React versions to a supported host family).",
+			"- Runtime-family mismatch or Hermes bytecode drift between the project app and the nearest AwakePC host family (align the project's Expo / React Native / React versions to a supported host family).",
 			"- Missing native dependencies after a prebuild reset.",
 			"",
-			"Do not run `expo run:ios`, `xcodebuild`, `gradlew`, or `expo run:android` — Yaver loads the app via Hermes push, so Metro + a fresh bundle is what matters.",
+			"Do not run `expo run:ios`, `xcodebuild`, `gradlew`, or `expo run:android` — AwakePC loads the app via Hermes push, so Metro + a fresh bundle is what matters.",
 		)
 	case RecoveryHermesCompatBlocked:
-		t = fmt.Sprintf("Make %s Hermes-reloadable in Yaver", project)
+		t = fmt.Sprintf("Make %s Hermes-reloadable in AwakePC", project)
 		p = buildHermesCompatFixPrompt(project, fw, wd, hostOS, ctx.Compat, errText)
 	case RecoveryMetroNotStarting:
 		t = fmt.Sprintf("Fix Metro dev server for %s", project)
@@ -115,7 +115,7 @@ func BuildRecoveryPrompt(ctx RecoveryContext) (title, prompt string) {
 			errText != "" && true,
 			fmt.Sprintf("Error reported to the user:\n%s", errText),
 			"",
-			"Diagnose and fix. Check node / npm / expo CLI, and run `npm install` (or pnpm / yarn per lockfile) if dependencies look stale. Start Metro via the Yaver dev-server proxy — do NOT invoke `expo run:ios` or any native build. When Metro is up, the user will retry from the phone.",
+			"Diagnose and fix. Check node / npm / expo CLI, and run `npm install` (or pnpm / yarn per lockfile) if dependencies look stale. Start Metro via the AwakePC dev-server proxy — do NOT invoke `expo run:ios` or any native build. When Metro is up, the user will retry from the phone.",
 		)
 	case RecoveryFlutterFlushFailed:
 		t = fmt.Sprintf("Fix Flutter flush for %s", project)
@@ -135,7 +135,7 @@ func BuildRecoveryPrompt(ctx RecoveryContext) (title, prompt string) {
 			fmt.Sprintf("`flutter devices` on the dev machine does not list the user's phone, so the LAN flush for %s has nothing to push to.", project),
 			fmt.Sprintf("Working directory: %s", fallback(wd, "(unknown)")),
 			"",
-			"Figure out why: simulator / emulator not running, iOS trust prompt not accepted, USB unplugged, `adb devices` empty, wireless debugging expired. Fix it end-to-end so the phone shows up in `flutter devices --machine` and the Yaver Flutter dev server can target it.",
+			"Figure out why: simulator / emulator not running, iOS trust prompt not accepted, USB unplugged, `adb devices` empty, wireless debugging expired. Fix it end-to-end so the phone shows up in `flutter devices --machine` and the AwakePC Flutter dev server can target it.",
 		)
 	case RecoverySwiftBuildFailed:
 		t = fmt.Sprintf("Fix Swift / Xcode build for %s", project)
@@ -178,12 +178,12 @@ func BuildRecoveryPrompt(ctx RecoveryContext) (title, prompt string) {
 			errText != "" && true,
 			fmt.Sprintf("Install error reported to the user:\n%s", errText),
 			"",
-			"Walk the user through enabling \"Install unknown apps\" for Yaver if the OS refused, or fix the signing mismatch if the system is rejecting because a debug-signed APK conflicts with a previously installed release build. Uninstall the conflicting copy if needed.",
+			"Walk the user through enabling \"Install unknown apps\" for AwakePC if the OS refused, or fix the signing mismatch if the system is rejecting because a debug-signed APK conflicts with a previously installed release build. Uninstall the conflicting copy if needed.",
 		)
 	case RecoveryApkDownloadFailed:
 		t = fmt.Sprintf("Fix APK download for %s", project)
 		p = joinLines(
-			fmt.Sprintf("Yaver built an APK for %s but the phone could not download it from the dev machine.", project),
+			fmt.Sprintf("AwakePC built an APK for %s but the phone could not download it from the dev machine.", project),
 			errText != "" && true,
 			fmt.Sprintf("Error reported to the user:\n%s", errText),
 			"",
@@ -193,10 +193,10 @@ func BuildRecoveryPrompt(ctx RecoveryContext) (title, prompt string) {
 		tool := fallback(ctx.Tool, "the missing runtime")
 		t = fmt.Sprintf("Install %s on the dev machine", tool)
 		p = joinLines(
-			fmt.Sprintf("The user tried to run %s and Yaver reported that `%s` is missing on the dev machine (OS: %s).", fallback(ctx.UserGoal, "a dev action"), tool, hostOS),
+			fmt.Sprintf("The user tried to run %s and AwakePC reported that `%s` is missing on the dev machine (OS: %s).", fallback(ctx.UserGoal, "a dev action"), tool, hostOS),
 			fmt.Sprintf("Working directory: %s", fallback(wd, "(unknown)")),
 			"",
-			fmt.Sprintf("Install %s via the user's package manager (brew on darwin, apt on debian/ubuntu, dnf on fedora, winget / scoop on windows) — do not install into `/usr/local` without sudo. Prefer Yaver's per-user runtime path (`~/.yaver/runtimes/%s`) so the user does not need sudo.", tool, tool),
+			fmt.Sprintf("Install %s via the user's package manager (brew on darwin, apt on debian/ubuntu, dnf on fedora, winget / scoop on windows) — do not install into `/usr/local` without sudo. Prefer AwakePC's per-user runtime path (`~/.yaver/runtimes/%s`) so the user does not need sudo.", tool, tool),
 			fmt.Sprintf("When %s is installed and on PATH, re-run the user's original action.", tool),
 		)
 	case RecoveryDepsInstallFailed:
@@ -216,7 +216,7 @@ func BuildRecoveryPrompt(ctx RecoveryContext) (title, prompt string) {
 		}
 		t = fmt.Sprintf("Install missing dev tools: %s", missing)
 		p = joinLines(
-			fmt.Sprintf("Yaver's dev-compatibility check flagged missing tools on the dev machine: %s.", missing),
+			fmt.Sprintf("AwakePC's dev-compatibility check flagged missing tools on the dev machine: %s.", missing),
 			fmt.Sprintf("Working directory: %s", fallback(wd, "(unknown)")),
 			fmt.Sprintf("Dev machine OS: %s", hostOS),
 			"",
@@ -241,7 +241,7 @@ func BuildRecoveryPrompt(ctx RecoveryContext) (title, prompt string) {
 		p += "\n\nUser-provided hint: " + s
 	}
 	if s := strings.TrimSpace(ctx.Surface); s != "" {
-		p += "\n\n(Triggered from Yaver " + s + ".)"
+		p += "\n\n(Triggered from AwakePC " + s + ".)"
 	}
 	return t, p
 }
@@ -258,7 +258,7 @@ func BuildRecoveryPrompt(ctx RecoveryContext) (title, prompt string) {
 // its require is currently unguarded.
 func buildHermesCompatFixPrompt(project, fw, wd, hostOS string, compat *CompatReport, errText string) string {
 	lines := []string{
-		fmt.Sprintf("The Yaver mobile host compiled a Hermes bundle for %s (%s) at %s, but blocked the on-phone reload because the project app's native runtime contract does not match the host.",
+		fmt.Sprintf("The AwakePC mobile host compiled a Hermes bundle for %s (%s) at %s, but blocked the on-phone reload because the project app's native runtime contract does not match the host.",
 			project, fallback(fw, "react-native/expo"), fallback(wd, "(unknown)")),
 		fmt.Sprintf("Dev machine OS: %s.", hostOS),
 		"",
@@ -307,7 +307,7 @@ func buildHermesCompatFixPrompt(project, fw, wd, hostOS string, compat *CompatRe
 
 	if compat != nil && len(compat.Incompatible) > 0 {
 		lines = append(lines,
-			fmt.Sprintf("Warning-only (do NOT block on these, but guard any UNGUARDED usage): the following native modules are declared but not registered in the Yaver host: %s. They throw only if the app calls them at runtime; a require() wrapped in try/catch never reaches the throw.",
+			fmt.Sprintf("Warning-only (do NOT block on these, but guard any UNGUARDED usage): the following native modules are declared but not registered in the AwakePC host: %s. They throw only if the app calls them at runtime; a require() wrapped in try/catch never reaches the throw.",
 				strings.Join(compat.Incompatible, ", ")),
 			"")
 	}
@@ -317,7 +317,7 @@ func buildHermesCompatFixPrompt(project, fw, wd, hostOS string, compat *CompatRe
 	}
 
 	lines = append(lines,
-		fmt.Sprintf("Your job: make this app load into the Yaver Hermes host without changing what it does. Work ONLY inside %s. Choose the smallest change per issue:", fallback(wd, "the project directory")),
+		fmt.Sprintf("Your job: make this app load into the AwakePC Hermes host without changing what it does. Work ONLY inside %s. Choose the smallest change per issue:", fallback(wd, "the project directory")),
 		"",
 		"1. For each version/family mismatch above — align the GUEST DOWN to the host, never the host up. The guest is this project: pin its dependency to the host version shown (a package.json `overrides`/`resolutions` entry, plus Expo/RN/React set to the host family), then run the package manager once (detect it from the lockfile). Never bump the host, and do NOT add a native module the host lacks — the host binary is fixed and shared across every user.",
 		"",
@@ -329,7 +329,7 @@ func buildHermesCompatFixPrompt(project, fw, wd, hostOS string, compat *CompatRe
 		"",
 		"3. If a mismatch cannot be safely aligned (the app genuinely needs a native API the host does not provide and no JS fallback is possible), stop and report which module, why, and what the host would need — do not force it.",
 		"",
-		"Constraints: NO native builds (`expo run:ios`, `xcodebuild`, `gradlew`, `expo run:android`) — Yaver loads via Hermes push, so a fresh Metro bundle is all that matters. No destructive git. All changes stay inside the project directory; never touch the Yaver host repo.",
+		"Constraints: NO native builds (`expo run:ios`, `xcodebuild`, `gradlew`, `expo run:android`) — AwakePC loads via Hermes push, so a fresh Metro bundle is all that matters. No destructive git. All changes stay inside the project directory; never touch the AwakePC host repo.",
 		"",
 		"When done — re-trigger the reload to verify. Rebuild the Hermes bundle (POST /dev/build-native, or the mobile_project_build MCP verb) and confirm it returns status:ok, not a 409 compat block. If it still 409s, read the new nativeModuleVersionMismatches / runtimeFamilySelection in the response and iterate. Report the exact files changed and the final compat result.",
 	)

@@ -1,6 +1,6 @@
 package main
 
-// doctor_surfaces.go — "can this box actually preview EVERY surface Yaver
+// doctor_surfaces.go — "can this box actually preview EVERY surface AwakePC
 // claims to support?" Simulators (iOS, iPadOS, watchOS, tvOS, visionOS/AR-VR,
 // CarPlay), Android (emulator, device, Redroid), and the browser.
 //
@@ -331,7 +331,7 @@ func runDoctorSurfaces(args []string) {
 		return
 	}
 
-	fmt.Printf("Yaver Surfaces — %s/%s (host: %s)\n\n", rep.Platform, rep.Arch, rep.Host)
+	fmt.Printf("AwakePC Surfaces — %s/%s (host: %s)\n\n", rep.Platform, rep.Arch, rep.Host)
 	avail := 0
 	for _, c := range rep.Checks {
 		mark := "✗"

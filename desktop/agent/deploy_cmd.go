@@ -157,7 +157,7 @@ func runDeployGitLab(projectID, branch string) {
 
 func printDeployUsage() {
 	fmt.Print(`Usage:
-  # Ship the entire Yaver stack (TestFlight → Play internal → Convex →
+  # Ship the entire AwakePC stack (TestFlight → Play internal → Convex →
   # Cloudflare → npm CLI release). Runs locally; npm tag-pushes for CI.
   yaver deploy all                                     Sequential pipeline.
   yaver deploy all --skip-testflight --skip-playstore  Per-stage skips.
@@ -190,7 +190,7 @@ func printDeployUsage() {
   yaver deploy generate --app <name> --target <target> [--out <file>]
                                                        Emit a bash deploy script
                                                        that sources secrets from
-                                                       the Yaver vault.
+                                                       the AwakePC vault.
   yaver deploy ship --app <name> --target <target> [--machine <deviceId>]
                                                        Stream a live deploy via
                                                        the agent. Local by

@@ -1,4 +1,4 @@
-// Package netcapture is Yaver's wire-observe & deep-analysis layer: a persistent,
+// Package netcapture is AwakePC's wire-observe & deep-analysis layer: a persistent,
 // multi-source capture engine for troubleshooting industrial / robotics / ERP
 // links. It taps two kinds of source:
 //

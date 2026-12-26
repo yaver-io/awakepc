@@ -88,7 +88,7 @@ type VibePane struct {
 	// good enough to type a prompt into — see runner_pty.go:367 for the
 	// incident that established this.
 	AgentConfirmed bool `json:"agentConfirmed"`
-	// InputMode distinguishes an interactive TUI from Yaver's observable
+	// InputMode distinguishes an interactive TUI from AwakePC's observable
 	// one-shot task process. Both have a real agent process, but only the TUI
 	// consumes terminal keystrokes; task-followup must go through the task's
 	// Reply/continue route so the native runner session is preserved.
@@ -119,12 +119,12 @@ type VibePane struct {
 	CurrentPath string `json:"currentPath,omitempty"`
 
 	Preview string `json:"preview,omitempty"`
-	TaskID  string `json:"taskId,omitempty"` // the Yaver Task this pane is
+	TaskID  string `json:"taskId,omitempty"` // the AwakePC Task this pane is
 }
 
 // vibeSampler remembers what each pane looked like last time so "is it
 // working?" can be answered by OUTPUT DELTA — the one signal that works for
-// every agent, including ones Yaver has never heard of.
+// every agent, including ones AwakePC has never heard of.
 type vibeSampler struct {
 	mu   sync.Mutex
 	seen map[string]vibeSample
@@ -319,7 +319,7 @@ func enrichVibePane(ctx context.Context, p *VibePane) {
 
 	case inputMode == VibeInputTaskFollowUp:
 		p.Status = VibeStatusWorking
-		p.StatusReason = "Yaver task runner is active in one-shot mode — this pane is observable, but terminal keystrokes are not a runner prompt. Reply from the task composer; Yaver will queue or resume the same runner session."
+		p.StatusReason = "AwakePC task runner is active in one-shot mode — this pane is observable, but terminal keystrokes are not a runner prompt. Reply from the task composer; AwakePC will queue or resume the same runner session."
 
 	case paneAwaitingChoiceAt(ctx, p.PaneID, p):
 		p.Status = VibeStatusAwaiting
@@ -838,7 +838,7 @@ func paneIdentityByID(sessionName, paneID string) (tmuxPaneIdentity, bool) {
 	return tmuxPaneIdentity{}, false
 }
 
-// paneTaskID finds the Yaver Task driving or adopted from a given pane, if any.
+// paneTaskID finds the AwakePC Task driving or adopted from a given pane, if any.
 //
 // Keyed on PANE id, not session name: on a split window several tasks share one
 // session, and a session-keyed lookup would hand every pane the same task.
@@ -929,7 +929,7 @@ func tmuxTargetAcceptsPrompt(target string) (bool, string) {
 		return false, "no coding agent is running there, so this text would be EXECUTED as a shell command rather than read as a prompt. Start an agent in that pane first"
 	}
 	if inputMode == VibeInputTaskFollowUp {
-		return false, "the coding agent is running in one-shot task mode, not an interactive TUI; terminal keystrokes reach the PTY but the runner does not consume them as a prompt. Send a Reply/continue on the Yaver task instead"
+		return false, "the coding agent is running in one-shot task mode, not an interactive TUI; terminal keystrokes reach the PTY but the runner does not consume them as a prompt. Send a Reply/continue on the AwakePC task instead"
 	}
 	return true, ""
 }

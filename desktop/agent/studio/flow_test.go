@@ -90,7 +90,7 @@ func TestGenerateUseCaseJustification(t *testing.T) {
 		ProgressText:   "running",
 		CompletionText: "Task finished",
 	}
-	j := GenerateUseCaseJustification(sampleFacts(), "Yaver", cfg)
+	j := GenerateUseCaseJustification(sampleFacts(), "AwakePC", cfg)
 	if !strings.Contains(j.Description, "foreground service") {
 		t.Fatalf("description must justify foreground service: %s", j.Description)
 	}

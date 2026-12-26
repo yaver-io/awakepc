@@ -70,7 +70,7 @@ func forwardYaverRequestRender(rawArgs json.RawMessage) interface{} {
 	}
 	taskID := strings.TrimSpace(os.Getenv("YAVER_TASK_ID"))
 	if taskID == "" {
-		return mcpToolError("yaver_request_render is only available inside a Yaver task (YAVER_TASK_ID not set)")
+		return mcpToolError("yaver_request_render is only available inside a AwakePC task (YAVER_TASK_ID not set)")
 	}
 	cfg, err := LoadConfig()
 	if err != nil || cfg == nil || strings.TrimSpace(cfg.AuthToken) == "" {
@@ -96,6 +96,6 @@ func forwardYaverRequestRender(rawArgs json.RawMessage) interface{} {
 	}
 	return mcpToolJSON(map[string]interface{}{
 		"queued": true, "taskId": taskID,
-		"hint": "finish the coding turn normally; Yaver will offer or perform one render according to the user's setting",
+		"hint": "finish the coding turn normally; AwakePC will offer or perform one render according to the user's setting",
 	})
 }

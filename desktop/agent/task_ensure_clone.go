@@ -176,7 +176,7 @@ func (tm *TaskManager) clonePlanForTask(task *Task) *taskClonePlan {
 	}
 	dest := strings.TrimSpace(task.WorkDir)
 	if dest == "" {
-		// No explicit workDir: derive the Yaver-managed repositories parent at
+		// No explicit workDir: derive the AwakePC-managed repositories parent at
 		// runtime. An explicit WorkDir still preserves any user hierarchy.
 		base := strings.TrimSuffix(filepath.Base(strings.TrimSuffix(remote, "/")), ".git")
 		if base == "" || base == "." || base == string(filepath.Separator) {
@@ -361,7 +361,7 @@ func (tm *TaskManager) autoPushAfterTask(task *Task) {
 		// A fresh clone box may have no git identity; commits made by the
 		// runner get an honest machine identity rather than failing.
 		if email, _ := git(taskGitProbeTimeout, "config", "user.email"); email == "" {
-			commitArgs = append(commitArgs, "-c", "user.name=Yaver Runner", "-c", "user.email=runner@yaver.io")
+			commitArgs = append(commitArgs, "-c", "user.name=AwakePC Runner", "-c", "user.email=runner@yaver.io")
 		}
 		if _, err := git(taskGitProbeTimeout, append(commitArgs, "add", "-A")...); err != nil {
 			tm.emitTaskLine(task, fmt.Sprintf("[yaver] auto-push: git add failed: %v", err))

@@ -1,6 +1,6 @@
 package arm
 
-// models_sim.go — Yaver's built-in catalog of SIMULATED robot arms. Picking one
+// models_sim.go — AwakePC's built-in catalog of SIMULATED robot arms. Picking one
 // of these (Driver "sim") spins up a headless physics sim (PyBullet today, a
 // MuJoCo seam later) loaded with that robot, so a user can jog/teach/repeat and
 // SEE the arm move — with no hardware at all. Every sim model is driven through

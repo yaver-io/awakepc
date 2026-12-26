@@ -317,7 +317,7 @@ func runIn(dir, bin string, args ...string) (string, error) {
 //	Headers: X-Hub-Signature-256: sha256=<hex>
 //
 // The endpoint is intentionally unauthenticated (no Authorization header)
-// because GitHub/CI systems can't carry a Yaver bearer. The webhookSecret
+// because GitHub/CI systems can't carry a AwakePC bearer. The webhookSecret
 // is therefore the ONLY auth gate. We refuse the request when the project's
 // webhookSecret is empty — previously an empty secret short-circuited the
 // HMAC check, turning every default-config project into a drive-by RCE

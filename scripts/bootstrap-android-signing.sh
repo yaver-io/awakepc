@@ -1,5 +1,5 @@
 #!/bin/bash
-# Pulls the Android upload keystore + signing config from the Yaver vault
+# Pulls the Android upload keystore + signing config from the AwakePC vault
 # and materializes them on disk so `./gradlew bundleRelease` (and the
 # deploy-playstore.sh wrapper) can sign locally.
 #

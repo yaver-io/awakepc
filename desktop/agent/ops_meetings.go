@@ -19,8 +19,8 @@ import (
 // Car/watch/TV/mobile/MCP should all call these verbs instead of learning
 // Google Calendar, Microsoft Graph, Zoom, or browser/runtime details. The verb
 // returns a join plan, and optionally opens the official provider URL on the
-// selected Yaver runtime host. Audio/video stays in the official client unless
-// a future Yaver-native room is explicitly selected.
+// selected AwakePC runtime host. Audio/video stays in the official client unless
+// a future AwakePC-native room is explicitly selected.
 
 type meetingNextPayload struct {
 	Provider     string `json:"provider,omitempty"`       // auto | local | google | o365 | microsoft | teams | zoom
@@ -66,7 +66,7 @@ type MeetingJoinPlan struct {
 func init() {
 	registerOpsVerb(opsVerbSpec{
 		Name:        "meeting_next",
-		Description: "Find the next meeting from local Yaver bookings or configured Google/O365 calendar. Payload {provider?: auto|local|google|o365|teams|zoom, withinHours?, includePastMin?}. Returns a provider-neutral join plan.",
+		Description: "Find the next meeting from local AwakePC bookings or configured Google/O365 calendar. Payload {provider?: auto|local|google|o365|teams|zoom, withinHours?, includePastMin?}. Returns a provider-neutral join plan.",
 		Schema: map[string]interface{}{
 			"type": "object",
 			"properties": map[string]interface{}{
@@ -152,7 +152,7 @@ func meetingJoinNextOpsHandler(c OpsContext, payload json.RawMessage) OpsResult 
 		plan.BrowserSessionID = sessionID
 		if sessionID != "" {
 			plan.OpenStrategy = "remote-runtime-browser-automation"
-			plan.Note = "Opened in a Yaver-controlled runtime browser session using the shared meetings profile. Media still runs in the official provider web client."
+			plan.Note = "Opened in an AwakePC-controlled runtime browser session using the shared meetings profile. Media still runs in the official provider web client."
 		}
 	}
 	return OpsResult{OK: true, Initial: plan}
@@ -194,7 +194,7 @@ func meetingOpenURLOpsHandler(c OpsContext, payload json.RawMessage) OpsResult {
 		plan.BrowserSessionID = sessionID
 		if sessionID != "" {
 			plan.OpenStrategy = "remote-runtime-browser-automation"
-			plan.Note = "Opened in a Yaver-controlled runtime browser session using the shared meetings profile. Media still runs in the official provider web client."
+			plan.Note = "Opened in an AwakePC-controlled runtime browser session using the shared meetings profile. Media still runs in the official provider web client."
 		}
 	}
 	return OpsResult{OK: true, Initial: plan}
@@ -277,7 +277,7 @@ func nextLocalBooking(provider string, startMin, endMax time.Time) (MeetingJoinP
 		OpenURL:      b.JoinURL,
 		OpenStrategy: meetingOpenStrategy(p),
 		Source:       "local-bookings",
-		Note:         "Local Yaver booking. Open the official provider link when present.",
+		Note:         "Local AwakePC booking. Open the official provider link when present.",
 	}, true
 }
 

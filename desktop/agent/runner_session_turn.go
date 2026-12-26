@@ -382,7 +382,7 @@ func (s *HTTPServer) handleRunnerSessionTurn(w http.ResponseWriter, r *http.Requ
 // drives one turn against a live tmux runner session and returns the resulting
 // state plus the HTTP status the /runner/session/turn endpoint would use. The
 // `runner_turn` ops verb (ops_runner.go) calls it too so a voice/car/watch
-// surface reaching Yaver over MCP gets exactly the same tmux hazard handling as
+// surface reaching AwakePC over MCP gets exactly the same tmux hazard handling as
 // the direct HTTP callers — the three hazards documented at the top of this
 // file live here, once.
 func executeRunnerSessionTurn(req runnerSessionTurnRequest) (runnerSessionTurnResponse, int) {
@@ -428,7 +428,7 @@ func executeRunnerSessionTurn(req runnerSessionTurnRequest) (runnerSessionTurnRe
 		return runnerSessionTurnResponse{
 			Session: sessionName, PaneID: target.PaneID, Runner: runnerID,
 			Pane:  capturePaneTail(tmuxTarget, runnerTurnPaneLines),
-			Error: "this pane is a one-shot Yaver task runner, not an interactive TUI — continue from its task Reply composer",
+			Error: "this pane is a one-shot AwakePC task runner, not an interactive TUI — continue from its task Reply composer",
 		}, http.StatusConflict
 	}
 

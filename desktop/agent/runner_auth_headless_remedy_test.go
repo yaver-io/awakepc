@@ -95,7 +95,7 @@ func TestNoHeadlessHostileCodexRemedyInSource(t *testing.T) {
 // user on a browserless machine is being shown a browser flow.
 func headlessRemedyAllowed(file, line string) bool {
 	switch {
-	// Fixtures for the classifier: these are strings Codex PRINTS, which Yaver
+	// Fixtures for the classifier: these are strings Codex PRINTS, which AwakePC
 	// must recognise as an auth failure. Inputs, not remedies.
 	case file == "runner_test_http.go":
 		return true

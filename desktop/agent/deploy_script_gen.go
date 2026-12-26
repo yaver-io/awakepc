@@ -3,7 +3,7 @@ package main
 // deploy_script_gen.go — generates a vault-aware bash deploy script for
 // a specific (app, target) pair. The script:
 //
-//   1. Sources secrets from the local Yaver vault (project-scoped +
+//   1. Sources secrets from the local AwakePC vault (project-scoped +
 //      globals) — no hardcoded credentials.
 //   2. Runs `yaver doctor build` as a gate — refuses to proceed if the
 //      toolchain is incomplete.
@@ -80,7 +80,7 @@ CURRENT_GIT_SHA=$(git -C "{{.Path}}" rev-parse HEAD 2>/dev/null || echo "nogit")
 #   2. The archive mtime is less than 6 hours old.
 #   3. The sidecar .gitfp file records a git HEAD matching the
 #      project's current HEAD. This is the key guard: without it,
-#      "I fixed a bug, I redeployed, Yaver ships the pre-fix
+#      "I fixed a bug, I redeployed, AwakePC ships the pre-fix
 #      archive because versions still match" is a real failure
 #      mode. The .gitfp pins the archive to the commit it was
 #      built from.
@@ -239,7 +239,7 @@ fi
 echo "✓ AAB ready: $(pwd)/$AAB (versionCode $EFFECTIVE_VC)"
 
 # Multi-tenant upload target: read the CUSTOMER's own applicationId from
-# their gradle and ship to THEIR package — never Yaver's hardcoded one.
+# their gradle and ship to THEIR package — never AwakePC's hardcoded one.
 # The upload helper (upload-playstore.py) reads these from the env, so the
 # same helper serves every customer's app + track.
 APP_ID=$(grep -E 'applicationId' "$GRADLE_FILE" | head -1 | sed -E 's/.*applicationId[[:space:]]*"?([A-Za-z0-9_.]+)"?.*/\1/')
@@ -428,7 +428,7 @@ func GenerateDeployScript(spec DeployScriptSpec) (string, error) {
 	fmt.Fprintln(&sb, "# What this script does:")
 	fmt.Fprintf(&sb, "#   %s\n", tpl.Description)
 	fmt.Fprintln(&sb, "#")
-	fmt.Fprintln(&sb, "# Secrets come from the local Yaver vault (project-scoped + global).")
+	fmt.Fprintln(&sb, "# Secrets come from the local AwakePC vault (project-scoped + global).")
 	fmt.Fprintf(&sb, "#   Project: %s\n", spec.App)
 	fmt.Fprintln(&sb, "# To inspect / edit:")
 	fmt.Fprintf(&sb, "#   yaver vault list --project %s\n", spec.App)
@@ -436,7 +436,7 @@ func GenerateDeployScript(spec DeployScriptSpec) (string, error) {
 	fmt.Fprintln(&sb, "")
 	fmt.Fprintln(&sb, "set -euo pipefail")
 	fmt.Fprintln(&sb, "")
-	fmt.Fprintln(&sb, "# Load secrets from Yaver vault (silently skip if not installed).")
+	fmt.Fprintln(&sb, "# Load secrets from AwakePC vault (silently skip if not installed).")
 	fmt.Fprintln(&sb, "if command -v yaver >/dev/null 2>&1; then")
 	fmt.Fprintf(&sb, "  eval \"$(yaver vault env --project %s 2>/dev/null || true)\"\n", spec.App)
 	fmt.Fprintln(&sb, "fi")

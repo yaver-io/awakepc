@@ -74,7 +74,7 @@ Audit of the current state: `AUDIT_BOX_PIVOT_ALL_SURFACES_2026-12-25.md`.
 ### Phase 0: the box itself, ready to test (first, the owner will test it)
 
 1. Go agent (`desktop/agent`): build for linux arm64, run the box tests, fix what fails.
-2. Box image (`scripts/build-pi-image.sh`, `hardware/yaver-box/install-box.sh`): must include
+2. Box image (`scripts/build-pi-image.sh`, `hardware/awakepc-box/install-box.sh`): must include
    `tesseract-ocr`, start the agent with `YAVER_BOX=1`, start the Bluetooth setup service and the
    box's own small screen. Output: image file + exact flash command + first-boot checklist.
 3. Stick firmware (`hardware/yaver-physical-kvm`): build, write the file path and the manual flash steps.

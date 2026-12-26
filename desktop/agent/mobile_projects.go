@@ -124,7 +124,7 @@ type MobileProject struct {
 	Branch            string   `json:"branch,omitempty"`
 	Remote            string   `json:"remote,omitempty"`
 	SizeHuman         string   `json:"size,omitempty"`
-	// Capabilities (Yaver Protocol v1 — surface the dashboard's mode
+	// Capabilities (AwakePC Protocol v1 — surface the dashboard's mode
 	// toggle correctly per project). One project can be both web and
 	// mobile capable (RN+RN-Web) — that's why these are independent flags.
 	WebCapable    bool `json:"webCapable"`    // can be served as web (has react-native-web, expo with --web, next, vite, etc.)
@@ -243,6 +243,10 @@ func displayProjectName(repoRoot, monorepoApp, appName, framework string, mobile
 	case appName != "" && !genericAppName(appName) && !strings.EqualFold(appName, repoName) && !strings.EqualFold(appName, kind):
 		subproject = appName
 	}
+	// AwakePC was called Yaver: its app in a checkout still named yaver is the main app, not a subproject.
+	if strings.EqualFold(repoName, "yaver") && strings.EqualFold(subproject, "AwakePC") {
+		subproject = ""
+	}
 	if repoName == "" {
 		repoName = appName
 	}
@@ -269,7 +273,7 @@ func displayProjectName(repoRoot, monorepoApp, appName, framework string, mobile
 
 // demoShowcaseProject identifies projects living in the well-known
 // `<repo>/demo/{mobile,web}/<app>/...` showcase layout. These apps
-// exist purely to demo the Yaver Feedback SDK and shouldn't carry
+// exist purely to demo the AwakePC Feedback SDK and shouldn't carry
 // the host repo name in the Hot Reload list — `Bento / mobile` and
 // `Todo RN / mobile` read as discoverable showcases, while
 // `yaver (todo-rn) / mobile` reads like a yaver internal subproject
@@ -629,7 +633,7 @@ func mobileLaunchableProjectRoot(dir, framework string) bool {
 // scanMobileProjects walks workspace roots looking for mobile projects.
 // Detects project roots from bounded marker-file inventory: Flutter,
 // Expo/RN, native iOS/Android, Unity, Next/Vite, Firebase, Supabase, and
-// Yaver Serverless manifests/configs. This is a cache/indexing pass, not
+// AwakePC Serverless manifests/configs. This is a cache/indexing pass, not
 // a runner task; it must never block task creation.
 // Skips: node_modules, .git, build artifacts, system dirs, caches.
 // scanMobileProjects runs a scan with the default timeout, discarding

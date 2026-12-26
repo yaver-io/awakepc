@@ -4,7 +4,7 @@ package main
 //
 // THE PROBLEM IN ONE PARAGRAPH. A Codex refresh token rotates: every renewal consumes
 // the old one and issues a new one. That makes the credential a LINEAGE, not a secret
-// — and a lineage has exactly one valid holder at a time. Yaver's mirror/import
+// — and a lineage has exactly one valid holder at a time. AwakePC's mirror/import
 // feature copies auth.json verbatim between machines and calls itself "the preferred
 // path", which creates a second holder. From that moment the two boxes are in a race
 // neither can win: whoever renews first invalidates the other, which gets
@@ -38,7 +38,7 @@ import (
 // codexLineageMarker records that this machine's credential is a COPY.
 //
 // Stored beside the credential rather than inside it: auth.json belongs to Codex, and
-// a stray Yaver key in a file another program owns and rewrites is a schema fight we
+// a stray AwakePC key in a file another program owns and rewrites is a schema fight we
 // would lose. The marker carries NO token material — only a hash, so we can tell
 // "still the copy we were given" from "this machine has since signed in for itself".
 type codexLineageMarker struct {
@@ -130,7 +130,7 @@ func codexCredentialIsForeignCopy(credentialPath string) (bool, string) {
 		src = "another machine"
 	}
 	return true, "This machine's Codex credential is a copy taken from " + src +
-		". Renewing it here would consume the refresh token that machine is still using and sign it out, so Yaver will not renew it automatically. " +
+		". Renewing it here would consume the refresh token that machine is still using and sign it out, so AwakePC will not renew it automatically. " +
 		"Sign in on this machine with `codex login --device-auth` to give it its own credential."
 }
 

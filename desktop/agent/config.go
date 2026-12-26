@@ -96,7 +96,7 @@ type Config struct {
 	ACLPeers                      []ACLPeerConfig `json:"acl_peers,omitempty"`
 	// ExternalMCPServers are user-registered remote MCP servers (e.g. a private
 	// yaver-bet on Hetzner). Their tools are namespaced "<name>__<tool>" and
-	// proxied through this agent so the mobile/web app can use them via Yaver.
+	// proxied through this agent so the mobile/web app can use them via AwakePC.
 	ExternalMCPServers []ExternalMCPServer `json:"external_mcp_servers,omitempty"`
 	// Speech is the legacy voice config field. Kept parsable so older
 	// config.json files don't error out; new installs should use Voice.
@@ -145,7 +145,7 @@ type Config struct {
 	DisableHeartbeatWatcher bool `json:"disable_heartbeat_watcher,omitempty"`
 	// DisableAutoPublicIP suppresses the agent's "probe my own external
 	// IPv4 at startup and append it to publicEndpoints" behavior.
-	// Default OFF (auto-publish IS on) because Yaver's wedge for
+	// Default OFF (auto-publish IS on) because AwakePC's wedge for
 	// remote primaries is "user reaches the box from their phone, no
 	// SSH" — a device with zero working publicEndpoints is invisible
 	// the moment a Cloudflare tunnel rotates or a relay subdomain
@@ -186,7 +186,7 @@ type Config struct {
 	ContainerMounts   []string               `json:"container_mounts,omitempty"`    // Extra volume mounts e.g. ["/opt/android-sdk:/opt/android-sdk:ro"]
 	SharedStorage     []SharedStorageProfile `json:"shared_storage,omitempty"`
 	Code              *CodeCLIConfig         `json:"code,omitempty"`
-	// Mesh is the optional WireGuard overlay ("Yaver Mesh" — Tailscale
+	// Mesh is the optional WireGuard overlay ("AwakePC Mesh" — Tailscale
 	// alternative). nil = never opted in; nothing in the mesh code path runs
 	// and no TUN/listener is created. Populated by `yaver mesh up`.
 	Mesh *MeshConfig `json:"mesh,omitempty"`
@@ -243,7 +243,7 @@ type SpeechConfig struct {
 type VoiceConfig struct {
 	Enabled bool `json:"enabled,omitempty"`
 
-	// Provider selection — each user picks their own. Yaver itself
+	// Provider selection — each user picks their own. AwakePC itself
 	// does NOT ship a default API key for any provider; everything
 	// here is the USER's account / billing relationship. These keys
 	// are stored locally in ~/.yaver/config.json and never sync to
@@ -309,9 +309,9 @@ type VoiceConfig struct {
 	// Example: {"sfmg": "/Users/me/Workspace/sfmg", "yaver": "/Users/me/Workspace/yaver.io/mobile"}
 	LaunchProjects map[string]string `json:"launch_projects,omitempty"`
 
-	// AssistantName is what the user calls Yaver out loud. Empty = "yaver"
+	// AssistantName is what the user calls AwakePC out loud. Empty = "yaver"
 	// (the default). Setting it to "sam" / "feyi" / "kole" makes
-	// "Hey Sam, deploy web" route exactly like "Hey Yaver, deploy web" —
+	// "Hey Sam, deploy web" route exactly like "Hey AwakePC, deploy web" —
 	// the spoken name is stripped from the front of an utterance before
 	// the remainder is matched against the verb catalogue. This is free
 	// today because the wake phrase is transcript *filtering* (any name
@@ -435,7 +435,7 @@ type CloudflareTunnelConfig struct {
 }
 
 // SharedStorageProfile defines a machine-level shared storage target that any
-// authenticated Yaver client on this machine may browse.
+// authenticated AwakePC client on this machine may browse.
 type SharedStorageProfile struct {
 	ID        string `json:"id"`
 	Name      string `json:"name"`

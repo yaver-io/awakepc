@@ -94,6 +94,6 @@ func relayPinMismatchRemedy(relayAddr string) string {
 	return "relay " + relayAddr + " presented an identity that does not match the pinned one, " +
 		"and the platform config still publishes the pin that just failed. " +
 		"Either the relay operator rotated its key without publishing the new pin, or this connection is being intercepted. " +
-		"Yaver will keep refusing — that is the correct behaviour. " +
+		"AwakePC will keep refusing — that is the correct behaviour. " +
 		"If you run this relay: restart it with a PERSISTENT key (YAVER_RELAY_KEY_PATH on a writable path) and publish the SPKI pin it logs at startup."
 }

@@ -17,7 +17,7 @@ export interface P2PDogfoodDriverOptions {
 }
 
 /**
- * Ready-to-use driver for app owners who authenticate with Yaver's normal
+ * Ready-to-use driver for app owners who authenticate with AwakePC's normal
  * account flow. Their UI owns the trigger and preview surface; this adapter
  * owns the existing Projects endpoints and raw build log stream.
  */

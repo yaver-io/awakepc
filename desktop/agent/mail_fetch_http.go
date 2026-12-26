@@ -476,7 +476,7 @@ func (s *HTTPServer) handleMailOnboardCallback(w http.ResponseWriter, r *http.Re
 func writeCallbackHTML(w http.ResponseWriter, sess *OnboardSession) {
 	w.Header().Set("Content-Type", "text/html; charset=utf-8")
 	if sess.Status == "done" {
-		fmt.Fprintf(w, "<html><body style='font-family:system-ui;padding:40px;text-align:center'><h1>Connected!</h1><p>You can close this tab and return to Yaver.</p><script>setTimeout(()=>window.close(),1500)</script></body></html>")
+		fmt.Fprintf(w, "<html><body style='font-family:system-ui;padding:40px;text-align:center'><h1>Connected!</h1><p>You can close this tab and return to AwakePC.</p><script>setTimeout(()=>window.close(),1500)</script></body></html>")
 	} else {
 		fmt.Fprintf(w, "<html><body style='font-family:system-ui;padding:40px;text-align:center'><h1>Connection failed</h1><p>%s</p></body></html>", sess.Error)
 	}

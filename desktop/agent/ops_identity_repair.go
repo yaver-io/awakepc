@@ -33,7 +33,7 @@ func agentIdentityRepairHandler(c OpsContext, payload json.RawMessage) OpsResult
 	}
 	cfg, err := LoadConfig()
 	if err != nil || cfg == nil {
-		return OpsResult{OK: false, Code: "config_unavailable", Error: "could not read local Yaver config"}
+		return OpsResult{OK: false, Code: "config_unavailable", Error: "could not read local AwakePC config"}
 	}
 	if cfg.ConvexSiteURL == "" || cfg.AuthToken == "" || cfg.DeviceID == "" {
 		return OpsResult{OK: false, Code: "not_authenticated", Error: "this agent has no Convex URL, token, or device_id; run `yaver auth` on the machine"}

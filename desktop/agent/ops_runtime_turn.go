@@ -329,9 +329,9 @@ func startRuntimeTurnTask(c OpsContext, req RuntimeTurnRequest, intentClass, ite
 	}
 
 	// The utterance is what the user SAID; runtimeTurnPrompt is the surface
-	// contract Yaver wraps around it. Keeping them apart matters most on this
+	// contract AwakePC wraps around it. Keeping them apart matters most on this
 	// lane: the car and glass surfaces read turns back ALOUD, and "Surface-
-	// neutral Yaver development turn. Treat this as development vibing against
+	// neutral AwakePC development turn. Treat this as development vibing against
 	// the selected remote runtime…" spoken to a driver is the worst possible
 	// shape of this bug.
 	spokenByUser := strings.TrimSpace(req.Utterance)
@@ -444,8 +444,8 @@ func runtimeTurnVerify(c OpsContext, itemID string) RuntimeTurnResponse {
 		// The honest answer. Saying "ready to test" here is what sent users
 		// hunting through a phone that was never listening.
 		tt.State = "unreachable"
-		tt.Detail = "no device is holding the command stream; open Yaver on your phone and try again"
-		spoken = "Nothing's listening. Open Yaver on your phone."
+		tt.Detail = "no device is holding the command stream; open AwakePC on your phone and try again"
+		spoken = "Nothing's listening. Open AwakePC on your phone."
 	}
 	item, _ = runtimeQueue.update(item.ItemID, func(i *RuntimeTurnQueueItem) {
 		i.TestTarget = tt
@@ -655,7 +655,7 @@ func runtimeTurnPrompt(req RuntimeTurnRequest, intentClass string) string {
 		base = strings.TrimSpace(req.Development.Goal)
 	}
 	lines := []string{
-		"Surface-neutral Yaver development turn.",
+		"Surface-neutral AwakePC development turn.",
 		"Treat this as development vibing against the selected remote runtime.",
 		"Use attached evidence references when available; do not assume private logs or screenshots are synced unless present.",
 		"Do not deploy, publish, push tags, or release externally without explicit user confirmation.",

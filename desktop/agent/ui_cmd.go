@@ -84,7 +84,7 @@ func runUI(args []string) {
 func printUIUsage() {
 	fmt.Println(`usage: yaver ui [--local|--hosted] [--device <id>] [--code <invite>]
 
-Opens the Yaver control surface in your default browser.
+Opens the AwakePC control surface in your default browser.
 
   (default)       auto: local embedded console if this machine's agent
                   is responding, otherwise yaver.io/dashboard.

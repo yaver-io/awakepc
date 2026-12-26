@@ -154,7 +154,7 @@ func TestGitOAuthClientID_EnvOverride(t *testing.T) {
 	}
 }
 
-// TestGitOAuthClientID_CompiledFallback ensures a fresh box uses Yaver's
+// TestGitOAuthClientID_CompiledFallback ensures a fresh box uses AwakePC's
 // public Device Flow application identifier. A public OAuth client ID is not a
 // credential; shipping it is what makes first-run GitHub auth work without
 // asking every user to register an OAuth app.
@@ -169,10 +169,10 @@ func TestGitOAuthClientID_CompiledFallback(t *testing.T) {
 		t.Fatalf("compiled fallback: %v", err)
 	}
 	if id != defaultYaverGitHubOAuthClientID {
-		t.Fatalf("client id = %q, want compiled Yaver public id", id)
+		t.Fatalf("client id = %q, want compiled AwakePC public id", id)
 	}
 	if byo {
-		t.Fatal("compiled Yaver client id must not be reported as BYO")
+		t.Fatal("compiled AwakePC client id must not be reported as BYO")
 	}
 }
 

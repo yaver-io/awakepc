@@ -158,7 +158,7 @@ func printRepoAuthUsage() {
   yaver repo auth setup <github|gitlab> [--token <pat>] [--host <host>] [--ssh]
   yaver repo auth remove <github|gitlab> [--host <host>]
 
-Setup saves the token in both places Yaver uses today:
+Setup saves the token in both places AwakePC uses today:
   1. ~/.yaver/git-credentials.json for clone/pull/private repo access
   2. vault entry github-token / gitlab-token[.<host>] for deploy + CI helpers
 
@@ -355,7 +355,7 @@ func runRepoAuthSetup(args []string) {
 			fmt.Fprintf(os.Stderr, "SSH key generation failed: %v\n", err)
 			os.Exit(1)
 		}
-		title := fmt.Sprintf("Yaver Agent (%s)", hostname())
+		title := fmt.Sprintf("AwakePC Agent (%s)", hostname())
 		switch provider {
 		case "github":
 			err = addSSHKeyToGitHub(secret, title, pubKey)

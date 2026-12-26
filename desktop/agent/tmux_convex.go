@@ -3,7 +3,7 @@ package main
 // tmux_convex.go — privacy-safe tmux runner-session ledger synced to Convex.
 //
 // Why this exists: tmux adoption state is in-memory on the agent, so a runner
-// session survives an agent restart while Yaver's knowledge of it does not —
+// session survives an agent restart while AwakePC's knowledge of it does not —
 // and the mobile Tasks list can only show the tmux sessions of the ONE box it
 // is connected to. This file pushes a minimal per-session record to the
 // tmuxRunnerSessions Convex table on every state-sync tick: session name,
@@ -13,7 +13,7 @@ package main
 //
 // PRIVACY — identifiers + lifecycle ONLY. The tmuxConvexSession struct has
 // exactly the fields Convex is allowed to hold. Besides tmux ids/lifecycle it
-// carries the bounded structured identity encoded by Yaver's own session name
+// carries the bounded structured identity encoded by AwakePC's own session name
 // (kind, runner, project/task hints, start time, input mode). No pane content,
 // no current-path (absolute paths leak the home-dir username), no prompts, no
 // titles, no models. convex_privacy_test.go asserts the payload is clean.
@@ -331,7 +331,7 @@ func convexSafeIdentityHint(s string, max int) string {
 // leading dot/dash (tmux itself forbids leading "." and any ":"), cap length.
 //
 // Distinct from runner_pty.go's sanitizeTmuxSessionName, which is a strict
-// REJECT (returns "") for names Yaver itself spawns. Reporting must be lossy
+// REJECT (returns "") for names AwakePC itself spawns. Reporting must be lossy
 // instead: a real session named "my session" still lands as a safe label.
 // Applied at the snapshot boundary so cache keys and payloads agree.
 func convexSafeSessionName(s string) string {

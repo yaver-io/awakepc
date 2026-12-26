@@ -1,6 +1,6 @@
 package main
 
-// ops_ghost.go — UI ghost verbs. These expose Yaver's cross-OS GUI-automation
+// ops_ghost.go — UI ghost verbs. These expose AwakePC's cross-OS GUI-automation
 // library (desktop/agent/ghost) as ops verbs so a remote Commander (e.g. Talos
 // over the mesh) can drive this machine's desktop: screenshot, click, type,
 // key, scroll, move — plus a vision one-shot (ghost_locate) that asks an

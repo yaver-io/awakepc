@@ -1,5 +1,5 @@
 [Unit]
-Description=Run the bounded Yaver relay health supervisor
+Description=Run the bounded AwakePC relay health supervisor
 
 [Timer]
 OnBootSec=2min

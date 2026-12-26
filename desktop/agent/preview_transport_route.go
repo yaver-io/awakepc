@@ -118,7 +118,7 @@ type PreviewRoute struct {
 	// it rather than discovering the burn afterwards.
 	EstimatedVCPU float64 `json:"estimatedVcpu"`
 
-	// Feedback is how the Yaver Feedback SDK loop reaches the app on this
+	// Feedback is how the AwakePC Feedback SDK loop reaches the app on this
 	// route. It changes WITH the transport, which is the part that is easy to
 	// get wrong: the same app has an in-app SDK when it is a URL and a
 	// viewer-triggered control message when it is video.

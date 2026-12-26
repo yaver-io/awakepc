@@ -1,5 +1,5 @@
 /**
- * The complete application-visible contract accepted by Yaver-operated relay
+ * The complete application-visible contract accepted by AwakePC-operated relay
  * code. Semantics such as message type, tool name, model, filename and command
  * belong inside `ciphertext` and are intentionally unrepresentable here.
  */

@@ -45,7 +45,7 @@ This starts your build tool, streams output, and creates a P2P tunnel
 so your phone can connect to the debug port for hot reload.
 
 On your phone, the installed dev build connects to localhost:<port>
-which tunnels through Yaver to your dev machine — hot reload just works.
+which tunnels through AwakePC to your dev machine — hot reload just works.
 `)
 }
 
@@ -80,7 +80,7 @@ func runDebugFlutter(args []string) {
 	fmt.Println("  Tunnels: localhost:9100, localhost:9101 → your phone")
 	fmt.Println("  Hot reload: phone sends 'r' via tunnel")
 	fmt.Println()
-	fmt.Println("Connect from Yaver mobile to see output and control the session.")
+	fmt.Println("Connect from AwakePC mobile to see output and control the session.")
 }
 
 func runDebugRN(args []string) {
@@ -111,13 +111,13 @@ func runDebugRN(args []string) {
 	fmt.Printf("  Build output: yaver build status %s\n", build.ID)
 	fmt.Println("  Tunnel: localhost:8081 → your phone")
 	fmt.Println()
-	fmt.Println("Connect from Yaver mobile to see output and control the session.")
+	fmt.Println("Connect from AwakePC mobile to see output and control the session.")
 }
 
 func runDebugGeneric(port int, dir string) {
 	createTunnel(port, "custom")
 	fmt.Printf("Tunnel created: localhost:%d → your phone\n", port)
-	fmt.Println("Connect from Yaver mobile to use this tunnel.")
+	fmt.Println("Connect from AwakePC mobile to use this tunnel.")
 }
 
 func createTunnel(port int, protocol string) {

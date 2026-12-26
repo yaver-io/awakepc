@@ -39,7 +39,7 @@ func mcpInitializeResult() map[string]interface{} {
 	}
 }
 
-const mcpStaleDocsWarning = `IMPORTANT — Yaver project guidance rule.
+const mcpStaleDocsWarning = `IMPORTANT — AwakePC project guidance rule.
 
 Every *.md file in this repo (CLAUDE.md, AGENTS.md, AI_ARCH.md,
 REMOTE_WORKER.md, init.md, docs/*.md) was accurate on the day it
@@ -101,9 +101,9 @@ Vision (screenshots, crash logs, UI failures, video frames):
   text-only clients. If no vision provider is configured, the tools say
   so and still return free OCR.
 
-Dogfood mode (Yaver rendering Yaver):
+Dogfood mode (AwakePC rendering AwakePC):
 
-  When the user says reload, re-render, or refresh Yaver itself, call
+  When the user says reload, re-render, or refresh AwakePC itself, call
   dogfood_status first. If it reports active, call dogfood_rerender on that
   renderer device. Never substitute mobile_hermes_reload or reload whichever
   unrelated project happens to be active. If Dogfood is inactive, keep the
@@ -120,7 +120,7 @@ Third-party app Dogfood reload:
 
 Existing app integration:
 
-  When the user asks to add Yaver to an existing Expo app, call
+  When the user asks to add AwakePC to an existing Expo app, call
   yaver_sdk_integrate with the explicit app directory. Do not hand-edit the
   root, install a separate web SDK, invent bundle identifiers, or claim setup
   from package presence alone. The integration tool installs compatible
@@ -157,7 +157,7 @@ OpenRouter inside an app:
   boundary. Use Vibing afterward for domain UI, image inputs, and final-answer
   history.`
 	if runtime := currentDogfoodRuntime(time.Now()); runtime.Active {
-		instructions += "\n\nCURRENT RUNTIME: DOGFOOD ACTIVE on " + runtime.WorkDir + ". Route Yaver re-render intent through dogfood_rerender."
+		instructions += "\n\nCURRENT RUNTIME: DOGFOOD ACTIVE on " + runtime.WorkDir + ". Route AwakePC re-render intent through dogfood_rerender."
 	} else {
 		instructions += "\n\nCURRENT RUNTIME: PRODUCTION (no local Dogfood attach session). Use dogfood_status with device_id when another owned machine may be the renderer."
 	}

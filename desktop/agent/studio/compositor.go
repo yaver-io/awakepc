@@ -14,7 +14,7 @@ import (
 // captioned MP4. Recipes are data; this is the `permission-proof` recipe: a
 // translucent bottom banner with the step caption timed to each Cue.
 //
-// Requires ffmpeg built with drawtext (--enable-libfreetype). On a Yaver farm
+// Requires ffmpeg built with drawtext (--enable-libfreetype). On a AwakePC farm
 // box ffmpeg is provisioned with it; minimal local builds may lack it, in which
 // case CaptionMP4 returns ErrNoDrawtext and the caller ships the raw clip + the
 // caption list for manual compositing.

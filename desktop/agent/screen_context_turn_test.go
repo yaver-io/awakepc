@@ -33,7 +33,7 @@ func TestScreenContextReachesFollowUpTurns(t *testing.T) {
 	}
 	// Still the user's words plus one bounded, self-delimited block — not the
 	// preamble sneaking back in under a different name.
-	if strings.Contains(followUp, "[Yaver — decision policy]") {
+	if strings.Contains(followUp, "[AwakePC — decision policy]") {
 		t.Error("the per-turn hook must not drag the session preamble along with it")
 	}
 	if len(followUp) > 600 {

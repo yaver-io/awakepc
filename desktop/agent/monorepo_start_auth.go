@@ -87,7 +87,7 @@ func runMonorepoAuthInteractive(r *bufio.Reader, loc *runnerLocation, runner str
 		return promptChoice(r, "Continue without authing", []string{"yes", "no"}, "yes") == "yes"
 	}
 
-	// Yaver installs runner binaries but never mediates their authentication.
+	// AwakePC installs runner binaries but never mediates their authentication.
 	// If needed, do the install-only step, then hand control to the native CLI
 	// in the endpoint PTY. No API key/token prompt or cross-device copy exists.
 	if row == nil || !row.Installed {
@@ -102,7 +102,7 @@ func runMonorepoAuthInteractive(r *bufio.Reader, loc *runnerLocation, runner str
 	}
 	fmt.Println()
 	printSelfBrowserHints(runner, loc)
-	fmt.Println("    Authentication stays inside that native CLI; Yaver does not receive credentials.")
+	fmt.Println("    Authentication stays inside that native CLI; AwakePC does not receive credentials.")
 	return promptChoice(r, "Continue with the wizard now", []string{"yes", "no"}, "yes") == "yes"
 
 	// Case 3 / 2 collapse — needs credentials, with or without an
@@ -112,7 +112,7 @@ func runMonorepoAuthInteractive(r *bufio.Reader, loc *runnerLocation, runner str
 	state := authPromptState(row)
 	fmt.Printf("\n  ! %s on %s — %s.\n", runner, loc.Label, state)
 	if row == nil || !row.Installed {
-		fmt.Println("    Yaver can install + authenticate it in one step.")
+		fmt.Println("    AwakePC can install + authenticate it in one step.")
 	}
 
 	choice := promptAuthAction(r, runner, loc)
@@ -194,7 +194,7 @@ const (
 func promptAuthAction(r *bufio.Reader, runner string, loc *runnerLocation) authChoice {
 	fmt.Println()
 	fmt.Println("    How would you like to authenticate?")
-	fmt.Println("      1. Paste an API key / token  (default — Yaver stores it in the vault)")
+	fmt.Println("      1. Paste an API key / token  (default — AwakePC stores it in the vault)")
 	fmt.Println("      2. Open the runner's browser sign-in myself, come back later")
 	fmt.Println("      3. Skip — I'll authenticate before vibing")
 
@@ -212,7 +212,7 @@ func promptAuthAction(r *bufio.Reader, runner string, loc *runnerLocation) authC
 }
 
 // readRunnerCredentialRequest returns setup guidance for a missing runner.
-// Claude/Codex are subscription-OAuth only in Yaver; OpenCode/GLM provider
+// Claude/Codex are subscription-OAuth only in AwakePC; OpenCode/GLM provider
 // credentials are configured through their dedicated provider flows.
 //
 // Always silenced via term.ReadPassword so the secret doesn't
@@ -226,23 +226,23 @@ func readRunnerCredentialRequest(r *bufio.Reader, runner string) (runnerAuthSetu
 	switch runner {
 	case "claude":
 		fmt.Println("Claude Code requires Claude plan OAuth — never API keys.")
-		fmt.Println("Open Yaver mobile → Runner Auth → Claude Code, or run:")
+		fmt.Println("Open AwakePC mobile → Runner Auth → Claude Code, or run:")
 		fmt.Println("    yaver runner-auth browser-start claude")
 		fmt.Println("Then re-run `yaver monorepo start` once auth is in place.")
 		return req, false
 	case "codex":
 		// API-key prompt removed 2026-05-27 per
 		// feedback_no_api_keys_subscription_only. Direct the user to
-		// ChatGPT Plus subscription OAuth via Yaver mobile.
+		// ChatGPT Plus subscription OAuth via AwakePC mobile.
 		fmt.Println("Codex requires ChatGPT Plus subscription OAuth — never API keys.")
-		fmt.Println("Open Yaver mobile → Runner Auth → Codex, or run:")
+		fmt.Println("Open AwakePC mobile → Runner Auth → Codex, or run:")
 		fmt.Println("    yaver runner-auth browser-start codex")
 		fmt.Println("Then re-run `yaver monorepo start` once auth is in place.")
 		return req, false
 	case "opencode":
 		// OpenCode wraps Claude / Codex auth; their credentials cover it.
 		fmt.Println("OpenCode reuses Claude / Codex subscription OAuth.")
-		fmt.Println("Authorize Claude Code or Codex first via Yaver mobile, then re-run `yaver monorepo start`.")
+		fmt.Println("Authorize Claude Code or Codex first via AwakePC mobile, then re-run `yaver monorepo start`.")
 		return req, false
 	default:
 		return req, false

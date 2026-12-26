@@ -143,7 +143,7 @@ type Viewport struct {
 
 // RedroidSpec parameterizes the android-redroid target. The surface runs on a
 // Docker host reached through the Studio runner seam: the local farm box
-// (default) or an on-prem host (ssh_host). Set `base` to restore a warm Yaver
+// (default) or an on-prem host (ssh_host). Set `base` to restore a warm AwakePC
 // Base Image instead of cold-booting — the fast path.
 type RedroidSpec struct {
 	Image       string `yaml:"image,omitempty"`        // redroid image; default redroid 13
@@ -151,7 +151,7 @@ type RedroidSpec struct {
 	SSHHost     string `yaml:"ssh_host,omitempty"`     // on-prem host; empty = local farm box
 	SSHOpts     string `yaml:"ssh_opts,omitempty"`     // extra ssh/scp options
 	Container   string `yaml:"container,omitempty"`    // container name; default yaver-qa
-	Base        string `yaml:"base,omitempty"`         // restore this Yaver Base Image version instead of cold boot
+	Base        string `yaml:"base,omitempty"`         // restore this AwakePC Base Image version instead of cold boot
 	SnapshotDir string `yaml:"snapshot_dir,omitempty"` // base snapshot store (used with base)
 	Keep        bool   `yaml:"keep,omitempty"`         // leave container running after the spec (remote/shared surfaces)
 	Package     string `yaml:"package,omitempty"`      // app package id to launch; default from url

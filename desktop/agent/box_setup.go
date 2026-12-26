@@ -8,7 +8,7 @@ import (
 	"strings"
 )
 
-// A Yaver Box has no screen to show its pairing code. While it waits for an
+// A AwakePC Box has no screen to show its pairing code. While it waits for an
 // owner, the agent leaves the code in a private file for the Bluetooth setup
 // service on the same box (hardware/yaver-box). Ordinary installs write nothing.
 func boxSetupPath() (string, error) {

@@ -3,7 +3,7 @@ package main
 // box_lock.go: the button on the side of the box locks it, like a phone. While it
 // is locked nobody sees or controls the PC from afar, the owner included. Only the
 // button unlocks it: the lock is a file this program may read but not remove
-// (written by hardware/yaver-box/yaver_box_screen.py, which runs as root).
+// (written by hardware/awakepc-box/yaver_box_screen.py, which runs as root).
 //
 // The same file tells the box's own small screen what to show.
 

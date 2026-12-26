@@ -20,7 +20,7 @@ import (
 // over HTTP. It's the same protocol the Firefox/Safari drivers
 // already speak, so the client here is tiny.
 //
-// What ships in Yaver:
+// What ships in AwakePC:
 //
 //   - NewWDADriver connects to a WDA instance already running on
 //     port 8100. The dev starts WDA via `xcodebuild test-without-building`
@@ -31,7 +31,7 @@ import (
 //     tap, type, screenshot).
 //
 // We deliberately don't bundle or compile WDA — solo dev installs
-// it once via the documented path. Yaver just knows how to talk to
+// it once via the documented path. AwakePC just knows how to talk to
 // it.
 
 // WDADriver is a tiny WDA client. Reuses the FirefoxDriver transport

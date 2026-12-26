@@ -35,7 +35,7 @@ import java.util.concurrent.ExecutorService;
 import java.util.Collections;
 
 /**
- * Hot reload native module for the Yaver Feedback SDK (Android).
+ * Hot reload native module for the AwakePC Feedback SDK (Android).
  *
  * Downloads a Hermes bytecode bundle from the agent, saves it to the app's
  * files directory, and recreates the React Native context to load the new bundle.

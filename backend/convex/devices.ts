@@ -236,7 +236,7 @@ type ListedDevice = {
   agentVersionReportedAt?: number;
   /**
    * Hosting provenance for the UI badge (three tiers). "yaver-hosted" = a
-   * Yaver-managed box: a cloudMachines row that is Yaver-side (paid via
+   * AwakePC-managed box: a cloudMachines row that is AwakePC-side (paid via
    * LemonSqueezy or owner-adopted; origin !== "self-hosted"). "byo" = a box
    * AwakePC provisioned on the user's OWN cloud account (a byoMachines row, not
    * deleted, linked by deviceId) — AwakePC holds its snapshot/recreate path and

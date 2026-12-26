@@ -18,7 +18,7 @@ import (
 func init() {
 	registerOpsVerb(opsVerbSpec{
 		Name:        "flight_events",
-		Description: "Read this machine's black box: the lifecycle history (boot / shutdown / unclean_stop / sleep / wake) plus a verdict on whether the last stop was graceful or a hard death (power loss, panic, forced kill). Use this to tell 'the box died' apart from 'Yaver crashed' after a machine goes silent. Newest first.",
+		Description: "Read this machine's black box: the lifecycle history (boot / shutdown / unclean_stop / sleep / wake) plus a verdict on whether the last stop was graceful or a hard death (power loss, panic, forced kill). Use this to tell 'the box died' apart from 'AwakePC crashed' after a machine goes silent. Newest first.",
 		Schema: map[string]interface{}{
 			"type": "object",
 			"properties": map[string]interface{}{

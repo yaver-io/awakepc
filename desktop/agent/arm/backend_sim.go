@@ -7,9 +7,9 @@ package arm
 // mobile/web UI shows the arm moving with no special casing.
 //
 // Mechanically it is the proven bridge pattern (a thin local process owns the
-// physics; Yaver speaks JSON over HTTP to it) plus three things the bridge
+// physics; AwakePC speaks JSON over HTTP to it) plus three things the bridge
 // doesn't do:
-//   1. lifecycle — Yaver SPAWNS the harness (a PyBullet process) and tears it
+//   1. lifecycle — AwakePC SPAWNS the harness (a PyBullet process) and tears it
 //      down, instead of expecting one to already be running;
 //   2. rendering — the harness serves a JPEG at /frame.jpg, which armCamera wires
 //      as an HTTPCamera so snapshot/look/verify render the simulation;
@@ -149,7 +149,7 @@ func (s *SimBackend) Connect(ctx context.Context) error {
 		if s.reachable(quick) {
 			return s.bridge.Connect(ctx)
 		}
-		return fmt.Errorf("sim: port %d is in use but not answering as a Yaver harness; set a different sim.port", s.port)
+		return fmt.Errorf("sim: port %d is in use but not answering as a AwakePC harness; set a different sim.port", s.port)
 	}
 	if _, err := exec.LookPath(s.python); err != nil {
 		return fmt.Errorf("sim: %q not found — install Python 3 (the sim harness needs python3 + pybullet: pip install pybullet)", s.python)

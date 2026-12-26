@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# Execute Yaver's canonical Android release entrypoint on a small ARM64 Linux
-# host. Product source, credentials, caches, and outputs remain Yaver-scoped.
+# Execute AwakePC's canonical Android release entrypoint on a small ARM64 Linux
+# host. Product source, credentials, caches, and outputs remain AwakePC-scoped.
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
@@ -30,10 +30,10 @@ ensure_host() {
 ensure_image() {
   if [ "${YAVER_ANDROID_BUILDER_REBUILD:-0}" != 1 ] \
       && docker image inspect "$IMAGE" >/dev/null 2>&1; then
-    echo "Using cached Yaver Android builder image: $IMAGE"
+    echo "Using cached AwakePC Android builder image: $IMAGE"
     return
   fi
-  echo "Preparing bounded Yaver Android builder image..."
+  echo "Preparing bounded AwakePC Android builder image..."
   docker build --pull=false --platform linux/arm64 \
     --tag "$IMAGE" --file "$DOCKERFILE" "$ROOT"
 }
@@ -91,7 +91,7 @@ run_release() {
   )
 
   if [ -n "${YAVER_PLAY_SERVICE_ACCOUNT_KEY_FILE:-}" ]; then
-    [ -r "$YAVER_PLAY_SERVICE_ACCOUNT_KEY_FILE" ] || fail "Yaver Play credential is unreadable"
+    [ -r "$YAVER_PLAY_SERVICE_ACCOUNT_KEY_FILE" ] || fail "AwakePC Play credential is unreadable"
     docker_args+=(--volume "$YAVER_PLAY_SERVICE_ACCOUNT_KEY_FILE:/run/yaver-secrets/play.json:ro")
     docker_args+=(--env PLAY_STORE_KEY_FILE=/run/yaver-secrets/play.json)
   fi
@@ -112,7 +112,7 @@ run_release() {
       (cd mobile && npm ci --legacy-peer-deps)
       printf "%s\n" "$lock_hash" >"$stamp"
     else
-      echo "Reusing lockfile-matched Yaver mobile dependencies."
+      echo "Reusing lockfile-matched AwakePC mobile dependencies."
     fi
     shift
     exec ./deploy/deploy.sh "$@"

@@ -1,7 +1,7 @@
 package main
 
 // stream_webrtc.go — M15 (WebRTC real-time half). A SELF-CONTAINED, one-way
-// low-latency WebRTC path for the Yaver stream sources (capture card / screen /
+// low-latency WebRTC path for the AwakePC stream sources (capture card / screen /
 // scene / pushed phone). It reuses the existing pion video-track pump
 // (remote_runtime_video_track.go) by registering a "stream-<source>" runtime
 // target whose capture is ffmpeg(JPEG buffer → H264 Annex-B). It is decoupled
@@ -54,7 +54,7 @@ func iceServersForPeer() []webrtc.ICEServer {
 	return out
 }
 
-// ---- runtime target: a Yaver stream source as an H264 capture --------------
+// ---- runtime target: a AwakePC stream source as an H264 capture --------------
 
 type streamSourceTarget struct{ source string }
 

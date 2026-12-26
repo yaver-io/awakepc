@@ -2,8 +2,8 @@ package main
 
 // gateway_local_driver.go — the SELF-DRIVING phone deviceDriver.
 //
-// A second-hand Android running ONLY the Yaver app (no Pi, no USB-adb host) can
-// still be a full gateway clone IF the app can drive its own screen. The Yaver
+// A second-hand Android running ONLY the AwakePC app (no Pi, no USB-adb host) can
+// still be a full gateway clone IF the app can drive its own screen. The AwakePC
 // app's AccessibilityService provides exactly that — tap/type/read/screenshot —
 // and exposes a tiny LOOPBACK control surface that the on-device agent
 // (libyaver.so) calls. This driver is the agent-side client of that surface, so
@@ -43,7 +43,7 @@ import (
 const localDeviceSentinel = "self"
 
 // localA11yControlURL is the on-device AccessibilityService control surface. The
-// Yaver app binds it on loopback only; the agent (same device) is the only
+// AwakePC app binds it on loopback only; the agent (same device) is the only
 // caller.
 const localA11yControlURL = "http://127.0.0.1:18092"
 

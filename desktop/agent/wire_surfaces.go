@@ -316,7 +316,7 @@ func PlanWirePush(surface WireSurface, hostGOOS string) WirePushPlan {
 //
 // One call, not four: devicectl already returns watch/tv/vision alongside
 // iPhone, and the existing listIOSWireDevices() throws all of that away by
-// filtering to iphone|ipad (wire_cmd.go:246). That filter is why Yaver could
+// filtering to iphone|ipad (wire_cmd.go:246). That filter is why AwakePC could
 // not see an Apple TV or a Vision Pro it was already paired with.
 func listAppleWireDevicesBySurface(ctx context.Context) map[WireSurface][]wireDevice {
 	out := map[WireSurface][]wireDevice{}
@@ -390,7 +390,7 @@ func readWireJSONBounded(path string, max int64) ([]byte, error) {
 	return io.ReadAll(io.LimitReader(f, max))
 }
 
-// appleSurfaceFor maps devicectl's platform/deviceType onto a Yaver surface.
+// appleSurfaceFor maps devicectl's platform/deviceType onto a AwakePC surface.
 //
 // Both fields are consulted because Apple has changed which one carries the
 // family across Xcode versions; matching either is the resilient read.
@@ -473,7 +473,7 @@ func (r WireSurfaceReport) JSON() ([]byte, error) { return json.Marshal(r) }
 //
 // This is the third-party monorepo case: `yaver wire push` run from someone
 // else's repo must discover what that repo produces rather than assume the
-// Yaver layout. Detection reads the build files, because a repo containing a
+// AwakePC layout. Detection reads the build files, because a repo containing a
 // watch directory is not the same as a repo that BUILDS a watch target —
 // inventory versus operation again.
 //
@@ -597,7 +597,7 @@ func findPbxprojFiles(root string) []string {
 }
 
 // findXcodeGenProjectFiles finds XcodeGen specs in bounded, conventional app
-// surface locations. This catches repos like Yaver where mobile/ is one app
+// surface locations. This catches repos like AwakePC where mobile/ is one app
 // package and tvos/visionos are sibling native app packages; probing mobile/
 // alone must still tell the user "TV exists" instead of silently omitting it.
 func findXcodeGenProjectFiles(root string) []string {

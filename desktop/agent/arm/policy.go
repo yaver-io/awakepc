@@ -6,7 +6,7 @@ package arm
 // Policy / SmolVLA / π0 via LeRobot) is served behind an HTTP endpoint that maps
 //   observation {camera frames + joint state + task prompt}  →  an ACTION CHUNK
 //   (a short burst of joint targets).
-// Yaver grabs the obs, calls the endpoint, and executes the chunk on the arm —
+// AwakePC grabs the obs, calls the endpoint, and executes the chunk on the arm —
 // with a LOCAL SAFETY GATE in front of every motion. The gate is non-negotiable:
 // per the design (docs/yaver-video-to-policy-harness-cell.md), a remote model and
 // the network are NEVER trusted to move the arm unchecked. Out-of-range targets,

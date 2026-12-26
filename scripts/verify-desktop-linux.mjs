@@ -59,14 +59,14 @@ function verifyDeb(debPath) {
   }
 
   const contents = run("dpkg-deb", ["-c", debPath]);
-  if (!contents.includes("/opt/Yaver/yaver-desktop")) {
-    fail(`${path.basename(debPath)} does not contain /opt/Yaver/yaver-desktop`);
+  if (!contents.includes("/opt/AwakePC/yaver-desktop")) {
+    fail(`${path.basename(debPath)} does not contain /opt/AwakePC/yaver-desktop`);
   }
   if (!contents.includes(".desktop")) {
     fail(`${path.basename(debPath)} is missing desktop entry`);
   }
-  if (!contents.includes("/opt/Yaver/resources/bin/yaver")) {
-    fail(`${path.basename(debPath)} is missing its embedded Yaver agent`);
+  if (!contents.includes("/opt/AwakePC/resources/bin/yaver")) {
+    fail(`${path.basename(debPath)} is missing its embedded AwakePC agent`);
   }
 }
 
@@ -97,7 +97,7 @@ function verifyAppImage(appImagePath) {
     fail(`${path.basename(appImagePath)} did not extract yaver-desktop`);
   }
   if (!fs.existsSync(path.join(extractDir, "resources", "bin", "yaver"))) {
-    fail(`${path.basename(appImagePath)} did not extract the embedded Yaver agent`);
+    fail(`${path.basename(appImagePath)} did not extract the embedded AwakePC agent`);
   }
 }
 

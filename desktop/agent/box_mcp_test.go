@@ -360,7 +360,7 @@ func TestBoxMCPWaitsForAYesInTheApp(t *testing.T) {
 				t.Errorf("%s %v: would type %q, want %q", r.tool, r.args, got, r.wouldType)
 			}
 			said, _ := a.fields["error"].(string)
-			if !strings.Contains(said, "yes in the Yaver app") || boxWordsNotShown.MatchString(said) {
+			if !strings.Contains(said, "yes in the AwakePC app") || boxWordsNotShown.MatchString(said) {
 				t.Errorf("%s: the refusal says %q", r.tool, said)
 			}
 		}

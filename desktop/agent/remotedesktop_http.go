@@ -358,5 +358,5 @@ func (s *HTTPServer) maybeNotifyRemoteControl(pol RemoteDesktopPolicy, remote bo
 	if globalNotifyManager != nil {
 		globalNotifyManager.NotifyAgentEvent("Remote Desktop control started", detail)
 	}
-	defaultDesktopNotify("Yaver: remote control active", "A device on your account is driving this machine.")
+	defaultDesktopNotify("AwakePC: remote control active", "A device on your account is driving this machine.")
 }

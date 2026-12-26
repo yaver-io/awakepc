@@ -539,7 +539,7 @@ func detectStack(dir string) RepoStack {
 	}
 
 	// Derive available actions from detected stack
-	// Hot reload only for React Native/Expo (runs inside Yaver app with native access)
+	// Hot reload only for React Native/Expo (runs inside AwakePC app with native access)
 	if containsAny(s.Frameworks, "expo", "react-native") {
 		s.Actions = append(s.Actions, "hot-reload")
 	}

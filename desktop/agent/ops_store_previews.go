@@ -2,7 +2,7 @@ package main
 
 // ops_store_previews.go — APP PREVIEW VIDEOS for App Store Connect.
 //
-// Screenshots were the only store asset Yaver could push. This adds the other
+// Screenshots were the only store asset AwakePC could push. This adds the other
 // one: the 15-30s app preview video that sits in front of the screenshots on the
 // product page.
 //
@@ -484,13 +484,13 @@ func preflightPreview(path, previewType string) (*videoProbe, error) {
 	name := filepath.Base(path)
 	if probe.Duration > 0 && (probe.Duration < ascPreviewMinSeconds || probe.Duration > ascPreviewMaxSeconds) {
 		return probe, fmt.Errorf("%s is %.1fs — Apple requires an app preview between %.0f and %.0f seconds. "+
-			"Re-cut the video; Yaver will not silently re-encode it",
+			"Re-cut the video; AwakePC will not silently re-encode it",
 			name, probe.Duration, ascPreviewMinSeconds, ascPreviewMaxSeconds)
 	}
 	if want, ok := ascPreviewExactSize[previewType]; ok {
 		if probe.Width != want[0] || probe.Height != want[1] {
 			return probe, fmt.Errorf("%s is %dx%d — %s requires exactly %dx%d. "+
-				"Re-export at the right size; Yaver will not silently re-encode it",
+				"Re-export at the right size; AwakePC will not silently re-encode it",
 				name, probe.Width, probe.Height, previewType, want[0], want[1])
 		}
 	}
@@ -710,7 +710,7 @@ func storePreviewsSetHandler(c OpsContext, payload json.RawMessage) OpsResult {
 			}
 		}
 		lines = append(lines, "",
-			"Yaver does NOT re-encode your video. Fix the source to match Apple's spec "+
+			"AwakePC does NOT re-encode your video. Fix the source to match Apple's spec "+
 				"(resolution / codec / frame rate / 15-30s) and re-run.")
 		return OpsResult{
 			OK:      false,

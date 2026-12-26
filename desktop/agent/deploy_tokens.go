@@ -1,7 +1,7 @@
 package main
 
 // deploy_tokens.go — first-class onboarding for the secrets a user
-// needs in their Yaver vault to export / deploy a mobile sandbox
+// needs in their AwakePC vault to export / deploy a mobile sandbox
 // project to the four canonical targets (Convex, Cloudflare, npm,
 // PyPI) plus the App Store / Play Store binaries. Each target lists
 // the secret names + scope hints + a deep-link to where to generate

@@ -136,7 +136,7 @@ func runtimeTargetFor(targetID string) (runtimeTarget, error) {
 	case physicalKVMTargetID:
 		return physicalPCKVMTarget{}, nil
 	}
-	// "stream-<source>" — a Yaver stream source (capture/screen/scene/<pushed>)
+	// "stream-<source>" — a AwakePC stream source (capture/screen/scene/<pushed>)
 	// exposed as a one-way H264 capture for the self-contained WebRTC path
 	// (stream_webrtc.go). Decoupled from the interactive session targets above.
 	if strings.HasPrefix(targetID, "stream-") {

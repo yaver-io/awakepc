@@ -11,7 +11,7 @@ package main
 //                                    phone. The mobile app receives it on its
 //                                    /blackbox/command-stream subscription and
 //                                    auto-navigates to the Hot Reload tab,
-//                                    finds <app>, and triggers "Open in Yaver"
+//                                    finds <app>, and triggers "Open in AwakePC"
 //                                    — same UI flow as a manual tap.
 //                                    With no deviceId we broadcast to every
 //                                    paired mobile (single-phone shortcut).
@@ -58,7 +58,7 @@ func remoteUsage() {
 	fmt.Println()
 	fmt.Println("Tip: when run on a remote box (yaver-test-ephemeral, GPU rig, ...) the CLI")
 	fmt.Println("targets the local daemon there. The mobile must already be paired to that")
-	fmt.Println("agent (via Yaver app's device list) for it to show up in `remote detect`.")
+	fmt.Println("agent (via AwakePC app's device list) for it to show up in `remote detect`.")
 }
 
 func runRemoteDetect(args []string) {
@@ -81,7 +81,7 @@ func runRemoteDetect(args []string) {
 	if len(rawSessions) == 0 {
 		fmt.Println("No mobile devices paired with this agent yet.")
 		fmt.Println()
-		fmt.Println("  Pair from the Yaver mobile app: open the Devices tab, sign in with the")
+		fmt.Println("  Pair from the AwakePC mobile app: open the Devices tab, sign in with the")
 		fmt.Println("  same account this agent is signed into, then tap this device.")
 		return
 	}

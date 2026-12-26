@@ -119,12 +119,12 @@ if [ "$SKIP_BUILD" != "1" ]; then
     exit 2
   fi
   if [ ! -f "$ROOT/mobile/android/keystore.properties" ] || [ ! -f "$ROOT/keys/yaver-upload.keystore" ]; then
-    echo "Android TV release signing material is missing; running the Yaver signing bootstrap..."
+    echo "Android TV release signing material is missing; running the AwakePC signing bootstrap..."
     (cd "$ROOT" && ./scripts/bootstrap-android-signing.sh)
   fi
   if [ ! -f "$ROOT/mobile/android/keystore.properties" ] || [ ! -f "$ROOT/keys/yaver-upload.keystore" ]; then
     echo "ERROR: Android TV release signing requires mobile/android/keystore.properties and keys/yaver-upload.keystore." >&2
-    echo "Run ./scripts/bootstrap-android-signing.sh with the configured Yaver vault, then retry." >&2
+    echo "Run ./scripts/bootstrap-android-signing.sh with the configured AwakePC vault, then retry." >&2
     exit 2
   fi
   GRADLE_RUNNER="$(resolve_gradle_runner)"

@@ -1,6 +1,6 @@
 package arm
 
-// urdf.go — import a URDF (Unified Robot Description Format) into Yaver's
+// urdf.go — import a URDF (Unified Robot Description Format) into AwakePC's
 // parametric ArmInfo. URDF is the lingua franca of robot descriptions: every
 // simulator (PyBullet, MuJoCo via conversion, Gazebo, Isaac) and every vendor
 // ships one, and curated catalogs (ROS-Industrial, mujoco_menagerie,

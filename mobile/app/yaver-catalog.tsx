@@ -58,7 +58,7 @@ export default function YaverCatalogScreen() {
           </Pressable>
           <Text style={[styles.title, { color: c.textPrimary }]}>AwakePC Catalog</Text>
           <Text style={[styles.subtitle, { color: c.textSecondary }]}>
-            {surface} · {all.length} Yaver-native app{all.length === 1 ? "" : "s"}
+            {surface} · {all.length} AwakePC-native app{all.length === 1 ? "" : "s"}
           </Text>
         </View>
 

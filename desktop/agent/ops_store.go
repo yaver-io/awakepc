@@ -9,7 +9,7 @@ package main
 // Multi-tenant: every verb takes a `project` (the customer's project slug).
 // Credentials are read from that project's vault scope (appstoreconnect.go /
 // playpublish_api.go), so a managed-cloud box can manage dev B's app with dev
-// B's keys without ever touching Yaver's own. Primary-owner only.
+// B's keys without ever touching AwakePC's own. Primary-owner only.
 //
 // Asymmetry to remember: Apple's API fully manages individual beta testers;
 // Google's API manages a track's *Google Groups* and release rollout, NOT the

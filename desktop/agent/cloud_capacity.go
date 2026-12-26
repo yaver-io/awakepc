@@ -43,7 +43,7 @@ func isHetznerCapacityErr(code string) bool {
 	return false
 }
 
-// hetznerServerTypeForPlan maps a Yaver plan to a Hetzner arm (cax) type. arm
+// hetznerServerTypeForPlan maps a AwakePC plan to a Hetzner arm (cax) type. arm
 // so it matches the arm-only bootstrap + golden image. Single source of truth
 // (was duplicated in cloud_deploy.go / cloud_stopstart.go / cloud_byo_provision.go).
 func hetznerServerTypeForPlan(plan string) string {

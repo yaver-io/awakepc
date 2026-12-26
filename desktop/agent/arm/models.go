@@ -1,6 +1,6 @@
 package arm
 
-// models.go — Yaver's built-in knowledge of common robot-arm MODELS. Picking a
+// models.go — AwakePC's built-in knowledge of common robot-arm MODELS. Picking a
 // model in the UI prefills the parametric config (DOF, per-joint limits, the
 // recommended driver/transport, payload, reach) so a user recognizes their
 // robot and is ready in one tap — yet everything stays editable (the arm is

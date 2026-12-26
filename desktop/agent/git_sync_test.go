@@ -38,7 +38,7 @@ func setupSyncRepos(t *testing.T) (seed, local, origin string) {
 	syncGitCmd(t, "", "init", "--bare", origin)
 	syncGitCmd(t, "", "clone", origin, seed)
 	syncGitCmd(t, seed, "config", "user.email", "sync-test@yaver.invalid")
-	syncGitCmd(t, seed, "config", "user.name", "Yaver Sync Test")
+	syncGitCmd(t, seed, "config", "user.name", "AwakePC Sync Test")
 	syncGitCmd(t, seed, "checkout", "-b", "main")
 	syncWrite(t, filepath.Join(seed, "shared.txt"), "base\n")
 	syncGitCmd(t, seed, "add", "shared.txt")
@@ -46,7 +46,7 @@ func setupSyncRepos(t *testing.T) (seed, local, origin string) {
 	syncGitCmd(t, seed, "push", "-u", "origin", "main")
 	syncGitCmd(t, "", "clone", "--branch", "main", origin, local)
 	syncGitCmd(t, local, "config", "user.email", "sync-test@yaver.invalid")
-	syncGitCmd(t, local, "config", "user.name", "Yaver Sync Test")
+	syncGitCmd(t, local, "config", "user.name", "AwakePC Sync Test")
 	return seed, local, origin
 }
 

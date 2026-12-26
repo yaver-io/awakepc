@@ -1,7 +1,7 @@
 package main
 
 // broadcast.go — M15 (RTMP broadcast-out half). Go live to an RTMP endpoint
-// (Twitch / YouTube / your own server) from any Yaver source — the capture card,
+// (Twitch / YouTube / your own server) from any AwakePC source — the capture card,
 // the screen, a pushed phone camera, or the composited "scene". We feed the
 // source's latest JPEG frames into ffmpeg's mjpeg demuxer over a pipe and let
 // ffmpeg x264-encode to FLV/RTMP, so there's no capture-device contention with

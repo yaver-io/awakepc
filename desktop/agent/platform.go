@@ -1190,7 +1190,7 @@ func generateSecret(n int) (string, error) {
 // "sha256=<hex>", consistent with GitHub's X-Hub-Signature-256 header convention.
 func verifyWebhookSignature(payload []byte, secret string) bool {
 	// Parse the signature out of the payload for the simplified wire format used
-	// by the Yaver webhook endpoint (header-less).
+	// by the AwakePC webhook endpoint (header-less).
 	var envelope struct {
 		Signature string          `json:"signature"`
 		Body      json.RawMessage `json:"body"`

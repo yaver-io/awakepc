@@ -1,6 +1,6 @@
 package main
 
-// Yaver P2P bus — distributed pub/sub over the channels every agent
+// AwakePC P2P bus — distributed pub/sub over the channels every agent
 // already maintains (relay QUIC stream, direct peer connections, LAN
 // multicast). No central broker: every topic is published by exactly
 // one device, retained locally on every subscriber, redelivered over

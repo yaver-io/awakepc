@@ -8,7 +8,7 @@ import "testing"
 const fakeUIDump = `<?xml version="1.0" encoding="UTF-8"?>
 <hierarchy rotation="0">
   <node class="android.widget.FrameLayout" bounds="[0,0][1080,2400]">
-    <node class="android.view.View" bounds="[0,100][1080,200]" text="Yaver" />
+    <node class="android.view.View" bounds="[0,100][1080,200]" text="AwakePC" />
     <node class="android.widget.EditText" resource-id="io.yaver.mobile:id/email" content-desc="email-input" bounds="[40,300][1040,400]" />
     <node class="android.widget.EditText" resource-id="io.yaver.mobile:id/password" content-desc="password-input" bounds="[40,420][1040,520]" />
     <node class="android.widget.Button" resource-id="io.yaver.mobile:id/submit" content-desc="submit-button" text="Sign In" bounds="[40,600][1040,700]" />

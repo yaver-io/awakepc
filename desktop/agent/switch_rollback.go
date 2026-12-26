@@ -12,7 +12,7 @@ import (
 func newRestoreCmd(dsn string) *exec.Cmd { return exec.Command("psql", dsn) }
 
 // Rollback reverses a completed switch. It restores the git snapshot branch,
-// removes Yaver's env additions, and (best-effort) re-imports the data snapshot
+// removes AwakePC's env additions, and (best-effort) re-imports the data snapshot
 // into the original backend. Rollback is only valid while the 7-day TTL holds.
 func (e *SwitchEngine) Rollback(projectDir, switchID string) (*SwitchState, error) {
 	s, err := e.Load(projectDir, switchID)
@@ -43,7 +43,7 @@ func (e *SwitchEngine) Rollback(projectDir, switchID string) (*SwitchState, erro
 		}
 	}
 
-	// 2. Strip Yaver's env block.
+	// 2. Strip AwakePC's env block.
 	envPath := filepath.Join(projectDir, ".env.local")
 	if data, err := os.ReadFile(envPath); err == nil {
 		marker := "# === yaver switch " + s.ID + " ==="

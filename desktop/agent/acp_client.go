@@ -3,7 +3,7 @@ package main
 // acp_client.go — Agent Client Protocol (ACP) v1 stdio client.
 //
 // ACP (https://agentclientprotocol.com) standardizes how an editor/agent-host
-// talks to a coding agent over JSON-RPC 2.0. Yaver uses it as an ADDITIVE layer
+// talks to a coding agent over JSON-RPC 2.0. AwakePC uses it as an ADDITIVE layer
 // over the probe-based runner auth (runner_auth.go): when the runner exposes an
 // ACP server (opencode does natively via `opencode acp`), we can drive
 // subscription-login visibility and task turns over a standard protocol instead
@@ -29,7 +29,7 @@ package main
 //     blocks on a full stdout pipe.
 //
 // Security invariants (see the plan §6): the client spawns the runner locally
-// and inherits Yaver's existing Authorization + relay boundaries; it never
+// and inherits AwakePC's existing Authorization + relay boundaries; it never
 // copies subscription tokens off-machine (terminal auth is a remote
 // re-login flow, not a token copy).
 
@@ -78,7 +78,7 @@ func (e *acpJSONRPCError) Error() string {
 // acpRPCRequest / acpRPCResponse are the wire shapes. Params/Result are
 // handled as raw JSON so each method can decode its own typed payload. ACP
 // permits numeric *or string* JSON-RPC ids, so inbound ids stay raw until the
-// response dispatcher proves it is one of Yaver's numeric outbound ids.
+// response dispatcher proves it is one of AwakePC's numeric outbound ids.
 type acpRPCRequest struct {
 	JSONRPC string          `json:"jsonrpc"`
 	ID      int64           `json:"id"`
@@ -99,7 +99,7 @@ type acpRPCResponse struct {
 
 // acpRPCServerResponse is the client half of a server-initiated JSON-RPC
 // request. Keep the raw id verbatim: an ACP server is allowed to use a string
-// id even though Yaver's own outbound calls use monotonic numeric ids.
+// id even though AwakePC's own outbound calls use monotonic numeric ids.
 type acpRPCServerResponse struct {
 	JSONRPC string           `json:"jsonrpc"`
 	ID      json.RawMessage  `json:"id"`
@@ -266,7 +266,7 @@ type acpSetConfigOptionParams struct {
 }
 
 // acpContentBlock is one element of the session/prompt `prompt` ARRAY.
-// text + image are the ones Yaver needs (task prose + screenshot attachment);
+// text + image are the ones AwakePC needs (task prose + screenshot attachment);
 // audio / resource / resource_link exist in the spec but are not used here.
 type acpContentBlock struct {
 	Type     string `json:"type"` // "text" | "image"
@@ -316,8 +316,8 @@ type acpSessionSummary struct {
 // notification. `content` is deliberately raw JSON: ACP uses a *single*
 // ContentBlock object for agent_message_chunk, but uses an array of
 // ToolCallContent for tool_call(_update). Treating both as []ContentBlock was
-// a false green: Codex completed the edit while Yaver discarded every update.
-// Keep the wire union at this boundary and project it into Yaver's stable
+// a false green: Codex completed the edit while AwakePC discarded every update.
+// Keep the wire union at this boundary and project it into AwakePC's stable
 // presentation/raw lanes in task_acp.go.
 type acpSessionUpdate struct {
 	SessionID string `json:"sessionId"`
@@ -528,7 +528,7 @@ func (c *acpClient) answerServerRequest(id json.RawMessage, method string, param
 	result := json.RawMessage(`{}`)
 	var rpcErr *acpJSONRPCError
 	if c.onRequest == nil {
-		rpcErr = &acpJSONRPCError{Code: -32601, Message: "Yaver does not support this ACP client request"}
+		rpcErr = &acpJSONRPCError{Code: -32601, Message: "AwakePC does not support this ACP client request"}
 	} else {
 		result, rpcErr = c.onRequest(context.Background(), method, params)
 		if len(result) == 0 && rpcErr == nil {
@@ -627,7 +627,7 @@ func (c *acpClient) Initialize(ctx context.Context) (*acpInitializeResult, error
 			"_meta": map[string]any{"terminal_output": true},
 		}
 		// Do not claim form elicitation on a probe-only client. A task client
-		// with an interaction handler maps it to Yaver's cross-surface
+		// with an interaction handler maps it to AwakePC's cross-surface
 		// AgentQuestion flow and can actually answer it.
 		if c.onRequest != nil {
 			capabilities["elicitation"] = map[string]any{"form": map[string]any{}}

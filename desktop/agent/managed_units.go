@@ -15,7 +15,7 @@ import (
 // launchd LaunchAgents on macOS) that are DECOUPLED from the agent's own unit.
 //
 // This is what makes a companion long-running service reboot-durable on its
-// own: even if the Yaver agent is down, the OS supervisor keeps the service
+// own: even if the AwakePC agent is down, the OS supervisor keeps the service
 // running and restarts it on boot. Companion HTTP crons do NOT use this — they
 // ride the in-process scheduler which is re-armed when the agent's own unit
 // restarts it. Only `services[].durable: true` workers get their own unit.
@@ -117,7 +117,7 @@ func systemdUserUnitDir() (string, error) {
 func renderSystemdUserUnit(name, exec string, args []string, workDir string, env map[string]string) string {
 	var b strings.Builder
 	b.WriteString("[Unit]\n")
-	b.WriteString(fmt.Sprintf("Description=%s (Yaver companion service)\n", name))
+	b.WriteString(fmt.Sprintf("Description=%s (AwakePC companion service)\n", name))
 	b.WriteString("After=network-online.target\n")
 	b.WriteString("Wants=network-online.target\n\n")
 	b.WriteString("[Service]\n")

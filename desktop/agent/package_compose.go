@@ -187,7 +187,7 @@ func extractHost(raw string) string {
 func init() {
 	registerOpsVerb(opsVerbSpec{
 		Name: "package_compose",
-		Description: "Define a task LOOSELY in natural language; Yaver writes a concrete Task Package " +
+		Description: "Define a task LOOSELY in natural language; AwakePC writes a concrete Task Package " +
 			"(yaver.package.yaml), publishes it as a draft, and preflights it. Returns the generated manifest + " +
 			"the preflight verdict so you can review/edit before sharing. The composer infers sources (URLs), " +
 			"kind (collect vs operate), vantage geo, schedule, and consent from the goal. Owner-only.",

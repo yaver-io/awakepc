@@ -159,7 +159,7 @@ func buildAndroidClonePlan(req androidCloneProvisionRequest) (androidClonePlan, 
 			"Create a private ARM Hetzner server for this user's Android clone.",
 			"Install Docker, Android binder support, and pull the redroid image.",
 			"Run redroid_resource_status once the device appears online.",
-			"Build a warm Yaver Base image for fast future QA runs.",
+			"Build a warm AwakePC Base image for fast future QA runs.",
 		},
 	}, nil
 }
@@ -187,7 +187,7 @@ func safeHetznerResourceName(name string) bool {
 
 func androidCloneBootstrapScript(plan androidClonePlan) string {
 	return cloudBootstrapScript() + fmt.Sprintf(`
-# Yaver Android clone resource: Docker + binder + redroid.
+# AwakePC Android clone resource: Docker + binder + redroid.
 install -d -o yaver -g yaver -m 0755 %[1]s
 apt-get install -y -q kmod linux-modules-extra-$(uname -r) || apt-get install -y -q kmod || true
 modprobe binder_linux devices=binder,hwbinder,vndbinder || modprobe binder_linux || true

@@ -12,7 +12,7 @@ package main
 //
 // It is also the reason the composer takes per-turn hooks at all rather than a
 // second function prepending to the same prompt. Screen context is genuinely
-// per-turn (the screen changes); the Yaver preamble is genuinely per-session
+// per-turn (the screen changes); the AwakePC preamble is genuinely per-session
 // (the runner already read it). One composer, two lifetimes, no race — see
 // task_prompt_frame.go.
 //

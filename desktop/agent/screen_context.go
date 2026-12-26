@@ -227,7 +227,7 @@ func FormatScreenContextBlock(sc ScreenContext) string {
 	var sb strings.Builder
 	sb.WriteString("\n\n")
 	sb.WriteString(promptEchoSentinel)
-	sb.WriteString("\n[Screen the user is looking at — captured by Yaver from the live preview, not typed by the user]\n")
+	sb.WriteString("\n[Screen the user is looking at — captured by AwakePC from the live preview, not typed by the user]\n")
 	for _, p := range parts {
 		sb.WriteString(p)
 		sb.WriteString("\n")

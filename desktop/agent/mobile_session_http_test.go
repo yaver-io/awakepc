@@ -11,7 +11,7 @@ import (
 
 // /mobile/sessions + /mobile/insert are the surface that lets a
 // remote operator (CLI on yaver-test-ephemeral) trigger an
-// "Open in Yaver" on a paired phone. We exercise the handlers
+// "Open in AwakePC" on a paired phone. We exercise the handlers
 // directly so the test runs without a live BlackBox client.
 
 func newMobileTestServer(t *testing.T) *HTTPServer {

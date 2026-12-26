@@ -601,7 +601,7 @@ func ClassifyRunnerAuthFailure(output string) (string, string) {
 	// remedy attached.
 	//
 	// The right handler is model_support_ledger.go, which records the refusal
-	// and lets effectiveModelFor route to Yaver's current global default.
+	// and lets effectiveModelFor route to AwakePC's current global default.
 	// Deliberately NOT returning a runner here keeps the auth state honest.
 
 	// OpenCode — its failures name themselves.
@@ -1643,12 +1643,12 @@ func detectOpenCodeStatus(workDir string) RunnerRuntimeStatus {
 	// Anthropic explicitly forbids third-party apps from routing Claude.ai
 	// subscription OAuth credentials on behalf of users. If OpenCode is the
 	// only detected auth source and it points at Anthropic, make the dev use
-	// Yaver's direct Claude Code integration instead.
+	// AwakePC's direct Claude Code integration instead.
 	if hasAnthropicOAuth && !hasAnthropicAPI && !hasOpenAIOAuth && !hasOpenAIAPI && !hasLocalProvider {
 		status.Ready = false
 		status.AuthConfigured = true
 		status.AuthSource = authPath
-		status.Error = "OpenCode appears to be configured with Anthropic OAuth credentials. Anthropic does not allow third-party wrappers to route Claude.ai login on behalf of users. Use Yaver's direct `claude` runner instead, or configure OpenCode with an Anthropic API key."
+		status.Error = "OpenCode appears to be configured with Anthropic OAuth credentials. Anthropic does not allow third-party wrappers to route Claude.ai login on behalf of users. Use AwakePC's direct `claude` runner instead, or configure OpenCode with an Anthropic API key."
 		return status
 	}
 

@@ -52,7 +52,7 @@ type tmuxRunnerTarget struct {
 	CreateSession bool
 }
 
-// tmuxSessionNameMetadata is the canonical interpretation of Yaver-owned tmux
+// tmuxSessionNameMetadata is the canonical interpretation of AwakePC-owned tmux
 // names. Every producer/consumer uses this parser; mobile, web, and Convex get
 // structured fields and never maintain their own split-on-dash copies.
 type tmuxSessionNameMetadata struct {

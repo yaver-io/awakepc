@@ -149,7 +149,7 @@ ensure_agent() {
     fi
     sleep 0.25
   done
-  echo "Root Yaver agent did not become ready. Log: ${log_file}" >&2
+  echo "Root AwakePC agent did not become ready. Log: ${log_file}" >&2
   exit 1
 }
 

@@ -1,7 +1,7 @@
 package main
 
 // Generic external-MCP client: let a user register their own remote MCP servers
-// (e.g. a private yaver-bet on Hetzner) and use them THROUGH Yaver. The agent
+// (e.g. a private yaver-bet on Hetzner) and use them THROUGH AwakePC. The agent
 // becomes an MCP client — it lists each server's tools (namespaced
 // "<server>__<tool>"), merges them into this agent's tools/list, and forwards
 // tools/call to the right server. Nothing about the remote server is special-cased

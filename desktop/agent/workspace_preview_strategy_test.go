@@ -83,7 +83,7 @@ func TestYaverSelfDevelopmentKeepsReactNativeLanePlan(t *testing.T) {
 	if p.Primary != PreviewHermesBundle {
 		t.Fatalf("paired self-dev should exercise the real Hermes container, got %q", p.Primary)
 	}
-	if !strings.Contains(p.Reason, "native Back to Yaver") {
+	if !strings.Contains(p.Reason, "native Back to AwakePC") {
 		t.Fatalf("self-development must name the native escape owner, got: %s", p.Reason)
 	}
 	// A third-party RN app with a device still gets Hermes — the guard must be

@@ -207,7 +207,7 @@ describe('YaverFeedback', () => {
       expect(DeviceEventEmitter.emit).toHaveBeenCalledWith('yaverFeedback:dogfoodUsageRequested');
     });
 
-    it('starts with Yaver OAuth when the host has no session', async () => {
+    it('starts with AwakePC OAuth when the host has no session', async () => {
       YaverFeedback.init({ enabled: true });
       await YaverFeedback.beginDogfoodOnboarding({ appId: 'io.example.app', label: 'Example' });
       expect(DeviceEventEmitter.emit).toHaveBeenCalledWith('yaverFeedback:startLogin');
@@ -290,7 +290,7 @@ describe('YaverFeedback', () => {
         .toHaveBeenCalledWith(true, 'Dogfood Example');
     });
 
-    it('removes the shortcut when the phone is approved but Yaver is signed out', async () => {
+    it('removes the shortcut when the phone is approved but AwakePC is signed out', async () => {
       YaverFeedback.init({ bundleId: 'io.example.app', dogfood: {} });
       YaverFeedback.getConfig()!.dogfood!.appShortcut = true;
       jest.spyOn(YaverFeedback, 'getDogfoodAccess').mockResolvedValueOnce({
@@ -466,7 +466,7 @@ describe('YaverFeedback', () => {
       expect((NativeModules as any).YaverDogfoodGesture.setEnabled).toHaveBeenCalledWith(false, 1200);
     });
 
-    it('suppresses guest controls inside the Yaver split-view container', async () => {
+    it('suppresses guest controls inside the AwakePC split-view container', async () => {
       initActiveDogfood();
       (NativeModules as any).YaverInfo = { isYaver: true };
       const state = await YaverFeedback.syncDogfoodControlGesture();
@@ -495,7 +495,7 @@ describe('YaverFeedback', () => {
         hasBundle: jest.fn(async () => true),
         clearBundle: jest.fn(async () => true),
       };
-      await expect(YaverFeedback.exitDogfoodMode()).rejects.toThrow(/rebuilt with the current Yaver config plugin/);
+      await expect(YaverFeedback.exitDogfoodMode()).rejects.toThrow(/rebuilt with the current AwakePC config plugin/);
       expect(YaverFeedback.getDogfoodStatus().active).toBe(true);
       (NativeModules as any).YaverHotReload = current;
     });

@@ -13,7 +13,7 @@ const forbid = (path, pattern, reason) => {
   if (pattern.test(read(path))) failures.push(`${path}: ${reason}`);
 };
 
-// Yaver-operated Cloudflare code is a tombstone/router only. It must not grow
+// AwakePC-operated Cloudflare code is a tombstone/router only. It must not grow
 // body parsing, credentials, model/provider calls, or secret-bearing storage.
 for (const path of [...filesUnder("gateway/src"), "gateway/wrangler.toml"]) {
   forbid(path, /\b(?:OPENAI|ANTHROPIC|DEEPINFRA|OPENROUTER|ZAI|HCLOUD|GITHUB|GITLAB)_(?:API_)?(?:KEY|TOKEN|SECRET)\b/i,

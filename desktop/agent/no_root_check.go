@@ -3,12 +3,12 @@ package main
 // no_root_check.go — runtime safety guard against accidentally running
 // `yaver serve` as root.
 //
-// Why this matters: Yaver's entire normal runtime state lives under
+// Why this matters: AwakePC's entire normal runtime state lives under
 // $HOME/.yaver — config, vault, runner tokens, and local ledgers,
 // cached binaries. If a user one-shot `sudo yaver serve` (out of
 // confusion or copy-paste from a tutorial), those files get created
 // owned by root. The NEXT time the user runs `yaver` as themselves,
-// they hit permission-denied errors that look like Yaver bugs but
+// they hit permission-denied errors that look like AwakePC bugs but
 // are actually self-inflicted file-ownership drift.
 //
 // Contract (documented + enforced by this check):
@@ -70,13 +70,13 @@ func warnIfRunningAsRoot() bool {
 	fmt.Fprintln(os.Stderr, "")
 	fmt.Fprintln(os.Stderr, "  ⚠️  yaver is running as root (euid=0).")
 	fmt.Fprintln(os.Stderr, "")
-	fmt.Fprintln(os.Stderr, "  Yaver's normal runtime path does NOT need root. Files written")
+	fmt.Fprintln(os.Stderr, "  AwakePC's normal runtime path does NOT need root. Files written")
 	fmt.Fprintln(os.Stderr, "  to $HOME/.yaver will be owned by root, which breaks future")
 	fmt.Fprintln(os.Stderr, "  non-root invocations with permission-denied errors that look")
-	fmt.Fprintln(os.Stderr, "  like Yaver bugs but are actually file-ownership drift.")
+	fmt.Fprintln(os.Stderr, "  like AwakePC bugs but are actually file-ownership drift.")
 	fmt.Fprintln(os.Stderr, "")
 	fmt.Fprintln(os.Stderr, "  If you ran 'sudo yaver serve' by habit, Ctrl-C and re-run")
-	fmt.Fprintln(os.Stderr, "  without sudo. Yaver binds to ports >1024 and stores state in")
+	fmt.Fprintln(os.Stderr, "  without sudo. AwakePC binds to ports >1024 and stores state in")
 	fmt.Fprintln(os.Stderr, "  your home dir — root is never required for `serve`, `auth`,")
 	fmt.Fprintln(os.Stderr, "  `code`, `vault`, `wire push`, etc.")
 	fmt.Fprintln(os.Stderr, "")

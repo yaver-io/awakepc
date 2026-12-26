@@ -11,7 +11,7 @@ import (
 type mobileHermesDoctorInput struct {
 	// DeviceID routes the diagnosis to the box that HOLDS the project. Hermes
 	// doctoring inspects a checkout — which native modules it needs, and whether
-	// the Yaver container can host them — so the honest answer comes from the
+	// the AwakePC container can host them — so the honest answer comes from the
 	// machine with the code, not the one asking. See REMOTE_WORKER.md §A.
 	DeviceID             string            `json:"device_id,omitempty"`
 	Directory            string            `json:"directory"`
@@ -67,7 +67,7 @@ func mobileHermesDoctor(req mobileHermesDoctorInput) map[string]interface{} {
 	out["framework"] = framework
 
 	if framework != "expo" && framework != "react-native" {
-		addBlocker(fmt.Sprintf("Yaver phone reload uses the Hermes path for Expo and React Native projects; detected %q.", framework))
+		addBlocker(fmt.Sprintf("AwakePC phone reload uses the Hermes path for Expo and React Native projects; detected %q.", framework))
 		return out
 	}
 
@@ -83,7 +83,7 @@ func mobileHermesDoctor(req mobileHermesDoctorInput) map[string]interface{} {
 	missingTools := stringSliceFromInterface(status["missingTools"])
 	if len(missingTools) > 0 {
 		addBlocker("Missing local build tools: " + strings.Join(missingTools, ", ") + ".")
-		addAction("diagnose", "Run Yaver diagnostics to confirm host runtime and install guidance.")
+		addAction("diagnose", "Run AwakePC diagnostics to confirm host runtime and install guidance.")
 	}
 
 	depsInstalled, _ := status["dependenciesInstalled"].(bool)
@@ -95,7 +95,7 @@ func mobileHermesDoctor(req mobileHermesDoctorInput) map[string]interface{} {
 			addAction("mobile_project_prepare", "Install project or workspace dependencies before building the Hermes bundle.")
 		} else {
 			pm, _ := status["packageManager"].(string)
-			addBlocker(fmt.Sprintf("Dependencies are not installed and Yaver cannot auto-install them with %s on this machine.", pm))
+			addBlocker(fmt.Sprintf("Dependencies are not installed and AwakePC cannot auto-install them with %s on this machine.", pm))
 		}
 	}
 
@@ -121,7 +121,7 @@ func mobileHermesDoctor(req mobileHermesDoctorInput) map[string]interface{} {
 		//
 		// Missing module = WARNING: it throws only if the guest calls it unguarded.
 		if len(compat.Incompatible) > 0 {
-			addWarning("Native modules declared by the project are not in the Yaver phone runtime: " +
+			addWarning("Native modules declared by the project are not in the AwakePC phone runtime: " +
 				strings.Join(compat.Incompatible, ", ") +
 				". They throw only if called unguarded — a require() wrapped in try/catch renders a fallback and loads fine.")
 		}
@@ -131,13 +131,13 @@ func mobileHermesDoctor(req mobileHermesDoctorInput) map[string]interface{} {
 			addBlocker(fmt.Sprintf("%d native module version mismatch(es) at a likely-breaking boundary.", len(compat.VersionMismatches)))
 		}
 		if compat.ReactVersionMismatch != nil {
-			addBlocker("React version differs from the selected Yaver phone runtime family.")
+			addBlocker("React version differs from the selected AwakePC phone runtime family.")
 		}
 		if compat.ExpoVersionMismatch != nil {
-			addBlocker("Expo version differs from the selected Yaver phone runtime family.")
+			addBlocker("Expo version differs from the selected AwakePC phone runtime family.")
 		}
 		if compat.RNVersionMismatch != nil {
-			addBlocker("React Native version differs from the selected Yaver phone runtime family.")
+			addBlocker("React Native version differs from the selected AwakePC phone runtime family.")
 		}
 	} else {
 		addWarning("Native-module compatibility could not be checked: " + err.Error())
@@ -151,12 +151,12 @@ func mobileHermesDoctor(req mobileHermesDoctorInput) map[string]interface{} {
 	out["ok"] = out["readyToReloadPhone"]
 
 	if readyToBuild && buildState != "ready" {
-		addAction("mobile_project_build", "Compile the Hermes bundle Yaver mobile loads for phone reload.")
+		addAction("mobile_project_build", "Compile the Hermes bundle AwakePC mobile loads for phone reload.")
 	}
 	if readyToBuild && buildState == "ready" {
-		out["guidance"] = "Hermes bundle is compiled. Open Yaver mobile and reload this project; rebuild with mobile_project_build after source changes."
+		out["guidance"] = "Hermes bundle is compiled. Open AwakePC mobile and reload this project; rebuild with mobile_project_build after source changes."
 	} else {
-		out["guidance"] = "Resolve blockers and run the listed MCP tools in order, then reload from Yaver mobile."
+		out["guidance"] = "Resolve blockers and run the listed MCP tools in order, then reload from AwakePC mobile."
 	}
 
 	return out

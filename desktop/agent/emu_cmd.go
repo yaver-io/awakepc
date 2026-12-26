@@ -2,7 +2,7 @@ package main
 
 // `yaver emu <subcmd>` — headless mobile-app emulator.
 //
-// Replays the flows the Yaver mobile Hot Reload tab drives over HTTP
+// Replays the flows the AwakePC mobile Hot Reload tab drives over HTTP
 // so a developer can dogfood clone + dev-server start + live log
 // streaming + failure handling before committing / pushing / shipping
 // a build. Uses the same MobileClient library the real mobile app

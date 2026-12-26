@@ -1,9 +1,9 @@
-// YaverModeBadge.tsx — the polite "you're running inside Yaver" mark, for
+// YaverModeBadge.tsx — the polite "you're running inside AwakePC" mark, for
 // THIRD-PARTY apps.
 //
 // ── Why a third-party app needs this ────────────────────────────────────────
 //
-// When your app is pushed into Yaver's container as a Hermes bundle, it looks
+// When your app is pushed into AwakePC's container as a Hermes bundle, it looks
 // exactly like your installed build. Same icon, same launch, same everything —
 // except it is a development bundle from someone's branch. Testers have chased
 // "bugs" that were only unbuilt work, and have been unable to find their way
@@ -22,8 +22,8 @@
 //
 // ── What it is NOT ──────────────────────────────────────────────────────────
 //
-// It is NOT the escape. Yaver's container owns that: shake opens Yaver's own
-// overlay with "Back to Yaver". This badge only tells you the gesture exists.
+// It is NOT the escape. AwakePC's container owns that: shake opens AwakePC's own
+// overlay with "Back to AwakePC". This badge only tells you the gesture exists.
 // Making it the exit would put the way out inside the previewed app, which is
 // the trap the container's escape-ownership rules exist to prevent — the guest
 // could style over it, or unmount it, and the tester would be stuck.
@@ -31,8 +31,8 @@
 import React, { useEffect, useState } from 'react';
 import { Alert, Modal, NativeModules, Pressable, Text, View } from 'react-native';
 
-/** True only inside Yaver's container: the YaverInfo native module is
- *  registered by Yaver's app and by nothing else. Same probe ShakeDetector
+/** True only inside AwakePC's container: the YaverInfo native module is
+ *  registered by AwakePC's app and by nothing else. Same probe ShakeDetector
  *  and P2PClient use — one answer, not three. */
 function isInsideYaver(): boolean {
   try {
@@ -91,10 +91,10 @@ export interface YaverModeBadgeProps {
   /** Corner to sit in. Default bottom-left: bottom-right is where most apps
    *  put a FAB, and the badge must never compete with the app's own action. */
   position?: 'bottom-left' | 'bottom-right' | 'top-left' | 'top-right';
-  /** Render even outside Yaver. Development aid only — the badge is meaningless
+  /** Render even outside AwakePC. Development aid only — the badge is meaningless
    *  in a standalone build and would be wallpaper. */
   force?: boolean;
-  /** Account-scoped third-party Dogfood mode. Keeps the same Yaver Y mark but
+  /** Account-scoped third-party Dogfood mode. Keeps the same AwakePC Y mark but
    * changes the explanation and offers a confirmed exit to normal Feedback. */
   dogfood?: boolean;
   dogfoodLabel?: string;
@@ -138,7 +138,7 @@ export function YaverModeBadge({
         <Pressable
           onPress={() => setOpen(true)}
           accessibilityRole="button"
-          accessibilityLabel={dogfood ? `Exit ${dogfoodLabel} Dogfood mode` : 'Running inside Yaver'}
+          accessibilityLabel={dogfood ? `Exit ${dogfoodLabel} Dogfood mode` : 'Running inside AwakePC'}
           hitSlop={10}
           style={({ pressed }) => ({
             width: 22,
@@ -175,13 +175,13 @@ export function YaverModeBadge({
             <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
               <Text style={{ color: '#7C5CFF', fontSize: 15, fontWeight: '800' }}>Y</Text>
               <Text style={{ color: '#fff', fontSize: 15, fontWeight: '700' }}>
-                {dogfood ? `${dogfoodLabel} Dogfood mode` : 'Running inside Yaver'}
+                {dogfood ? `${dogfoodLabel} Dogfood mode` : 'Running inside AwakePC'}
               </Text>
             </View>
             <Text style={{ color: '#b6b6c0', fontSize: 13, lineHeight: 19 }}>
               {dogfood
-                ? 'This approved account is improving the app directly through Yaver. Tasks and re-render actions target this app instead of creating a feedback report.'
-                : 'This is a development build loaded into Yaver — not the version installed on this device. Anything unfinished here is work in progress, not a released bug.'}
+                ? 'This approved account is improving the app directly through AwakePC. Tasks and re-render actions target this app instead of creating a feedback report.'
+                : 'This is a development build loaded into AwakePC — not the version installed on this device. Anything unfinished here is work in progress, not a released bug.'}
             </Text>
             {dogfood ? (
               <Pressable
@@ -202,7 +202,7 @@ export function YaverModeBadge({
               </Pressable>
             ) : (
               <Text style={{ color: '#b6b6c0', fontSize: 13, lineHeight: 19 }}>
-                Shake the device to open Yaver's overlay, where "Back to Yaver" returns you to the installed app.
+                Shake the device to open AwakePC's overlay, where "Back to AwakePC" returns you to the installed app.
               </Text>
             )}
             {/* Polite means closeable. "for now", never "don't show again":

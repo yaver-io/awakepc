@@ -148,7 +148,7 @@ func planRemoteBoxRepair(obs remoteBoxObservation) []remoteBoxFinding {
 			Check:       "disk",
 			Severity:    "warning",
 			Detail:      fmt.Sprintf("root filesystem is %d%% full — builds, updates and dev servers will fail with errors that never name the disk", obs.DiskUsedPct),
-			Remedy:      "reclaim space on the box (caches, old agent binaries, node_modules); Yaver will not delete files it did not create",
+			Remedy:      "reclaim space on the box (caches, old agent binaries, node_modules); AwakePC will not delete files it did not create",
 			AutoFixable: false,
 			Reason:      ReasonCapabilityInsufficientDisk,
 		})

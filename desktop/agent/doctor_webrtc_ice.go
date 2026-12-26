@@ -11,7 +11,7 @@ package main
 //
 // The thing that decides that is ICE, and it was invisible. TURN can come from
 // either an explicit self-hosted configuration or the authenticated /ice broker
-// advertised by a configured Yaver relay. Without TURN the agent returns
+// advertised by a configured AwakePC relay. Without TURN the agent returns
 // STUN-only. Host + srflx
 // candidates succeed on a LAN and behind cone NAT, and fail on symmetric NAT and
 // CG-NAT, i.e. most cellular. A phone on LTE reaching a box at home is exactly

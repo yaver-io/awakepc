@@ -206,7 +206,7 @@ func (bm *BrowserManager) OpenSession(id string, headful bool) error {
 //
 // The proxy is how a collector adopts a chosen vantage / egress identity: route
 // a collector on this machine out through a proxy or peer the user controls so
-// the source sees that egress. Yaver only routes through egress the user owns or
+// the source sees that egress. AwakePC only routes through egress the user owns or
 // is entitled to use — never a rotating pool to defeat a block. See
 // docs/user-directed-data-collection-runtimes.md (Multi-Vantage / Egress).
 func (bm *BrowserManager) OpenSessionWithProxy(id string, headful bool, proxyURL string) error {
@@ -447,7 +447,7 @@ func (bm *BrowserManager) ListSessions() []BrowserSession {
 // CheckEgressIP navigates the session to an IP-echo endpoint and returns the
 // egress IP the source actually sees. When the session was opened with a proxy
 // this reflects the proxy's IP — i.e. the vantage's egress identity — which is
-// how Yaver reports "the egress it actually used". echoURL must return the
+// how AwakePC reports "the egress it actually used". echoURL must return the
 // caller's IP as its response body (e.g. https://api.ipify.org). The result is
 // cached on the session as vantage metadata. The IP is provenance, not a
 // normalized data field — keep it out of collected rows.

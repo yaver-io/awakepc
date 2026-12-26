@@ -1128,7 +1128,7 @@ func runCloseSessions(args []string) {
 		case a == "-h" || a == "--help":
 			fmt.Println(`yaver close-sessions --machine=<device>
 
-Kill all tmux sessions on a remote Yaver machine. This closes any Claude,
+Kill all tmux sessions on a remote AwakePC machine. This closes any Claude,
 Codex, OpenCode, shell, or manually-started tmux sessions on that box.`)
 			return
 		default:
@@ -1274,7 +1274,7 @@ the runner into the same subdir — so 'yaver %[1]s remote "fix the bug"' picks 
 your current repo on the primary box. Sync is pull-from-origin: the box works on
 the PUSHED branch, and you're warned if local changes aren't committed+pushed.
 
-Yaver-owned flags (everything else goes verbatim to %[1]s):
+AwakePC-owned flags (everything else goes verbatim to %[1]s):
   remote                   run on your primary device, in this project — first word only
   --machine, -m <device>   device alias / id / name / primary / secondary
   --yaver-sync             mirror this project onto --machine (implied by "remote")
@@ -1293,6 +1293,6 @@ permission/sandbox flags, or with --yaver-safe).
 
 Remote sessions run inside tmux on the target machine: a dropped connection
 leaves the runner alive; rerunning the same command reattaches. The same
-session can be adopted from the Yaver mobile app (tmux_adopt_session).
+session can be adopted from the AwakePC mobile app (tmux_adopt_session).
 `, runnerName)
 }

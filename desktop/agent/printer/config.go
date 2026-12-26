@@ -4,7 +4,7 @@ import "strings"
 
 // Config is the vault/file-backed definition of ONE printer cell, mirroring
 // arm.Config. A printer is wired by parameters — driver + address + the LAN
-// access code + serial — and Yaver drives it; no per-printer code beyond the
+// access code + serial — and AwakePC drives it; no per-printer code beyond the
 // driver. Stored encrypted in the vault (project "printer", name "config").
 //
 // AccessCode is a secret (the 8-digit LAN code from the printer screen) and

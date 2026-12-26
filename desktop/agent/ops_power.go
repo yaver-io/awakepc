@@ -22,7 +22,7 @@ func init() {
 	registerOpsVerb(opsVerbSpec{
 		Name: "infra_power",
 		Description: "Power-control a machine: report what power actions it can actually perform, " +
-			"reboot the host, restart the Yaver agent, or stop the agent. " +
+			"reboot the host, restart the AwakePC agent, or stop the agent. " +
 			"ALWAYS call action=report first — it is a read-only dry run that says, for THIS machine, " +
 			"which actions are possible, what each one would really do (a container 'reboot' is not a host " +
 			"reboot), the exact command that would run, and how long recovery should take. " +
@@ -36,7 +36,7 @@ func init() {
 					"enum": []string{"report", "host_reboot", "agent_restart", "agent_shutdown"},
 					"description": "report = read-only capability/dry-run, needs no confirm. " +
 						"host_reboot = power-cycle the machine. " +
-						"agent_restart = restart just the Yaver agent, machine stays up (the safe escape hatch when host_reboot is unavailable). " +
+						"agent_restart = restart just the AwakePC agent, machine stays up (the safe escape hatch when host_reboot is unavailable). " +
 						"agent_shutdown = stop the agent and leave it down.",
 				},
 				"confirm": map[string]interface{}{

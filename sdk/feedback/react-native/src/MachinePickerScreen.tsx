@@ -105,7 +105,7 @@ export const YaverMachinePickerScreen: React.FC<YaverMachinePickerProps> = ({
     // Do not hard-block selection just because the LAN /health probe
     // failed. The standalone SDK can still reach a healthy machine via
     // the normal selected-device discovery path (including relay), and
-    // the Yaver host path may already be proving the machine works.
+    // the AwakePC host path may already be proving the machine works.
     // Only treat the machine as unpickable when BOTH:
     //   1. Convex says it is offline, and
     //   2. the direct probe also failed.
@@ -160,7 +160,7 @@ export const YaverMachinePickerScreen: React.FC<YaverMachinePickerProps> = ({
       statusLine = 'Offline — start `yaver serve` on the machine';
     } else if (device.needsAuth) {
       statusLine =
-        'Needs pairing — open the Yaver app to adopt this machine';
+        'Needs pairing — open the AwakePC app to adopt this machine';
     } else if (explicitlyOffline) {
       statusLine = 'Online, but direct probe failed — relay / selected-machine path may still work';
     } else {

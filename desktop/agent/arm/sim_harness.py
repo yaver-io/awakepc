@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """yaver sim harness — a headless robot-arm simulator exposed over the same
-JSON-over-HTTP contract Yaver's bridge driver speaks, plus a rendered-frame
+JSON-over-HTTP contract AwakePC's bridge driver speaks, plus a rendered-frame
 endpoint so the existing camera/vision path shows the arm moving.
 
-Yaver SPAWNS this (it is embedded in the agent and extracted to ~/.yaver/sim),
+AwakePC SPAWNS this (it is embedded in the agent and extracted to ~/.yaver/sim),
 so users never run it by hand. Engine is PyBullet (zlib licence, pip-installable
 on x86 + ARM, GPU-free TinyRenderer for headless frames). A "mujoco" engine is a
 future drop-in behind the same HTTP contract.
@@ -24,7 +24,7 @@ Endpoints (all JSON unless noted; failures => {"ok": false, "error": ...}):
     POST /load    {model}        -> {ok, info}                 (swap robot)
     POST /raw     {cmd}          -> {ok, reply}
 
-Model load tokens (Yaver's SimSource):
+Model load tokens (AwakePC's SimSource):
     builtin:arm6        procedural 6-DOF arm — no asset, no download
     pybullet:<path>     a URDF bundled in pybullet_data (kuka_iiwa, franka_panda)
     desc:<name>         via robot_descriptions.py (ur5e, ur10e, iiwa14, gen3, ...)
@@ -456,7 +456,7 @@ class KinematicSim:
             from PIL import Image, ImageDraw
             img = Image.new("RGB", (w, h), (24, 28, 36))
             d = ImageDraw.Draw(img)
-            d.text((12, 10), "Yaver SIM (kinematic) — %s" % (self.model_name or "arm"), fill=(180, 200, 255))
+            d.text((12, 10), "AwakePC SIM (kinematic) — %s" % (self.model_name or "arm"), fill=(180, 200, 255))
             with self.lock:
                 joints = list(self.joints)
             y = 50

@@ -88,7 +88,7 @@ func TestBuildNative_RejectsNonHermesFramework(t *testing.T) {
 // the framework gate: a vanilla React (CRA / non-RN) project. The gate
 // must produce the same FRAMEWORK_NOT_SUPPORTED response as the Vite
 // case, with the detected framework name surfaced so the user knows
-// what got picked. This is the typical "user pointed Yaver at the
+// what got picked. This is the typical "user pointed AwakePC at the
 // wrong sub-project of a monorepo" foot-gun.
 func TestBuildNative_RejectsReactWebProject(t *testing.T) {
 	tmp := t.TempDir()

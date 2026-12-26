@@ -2,7 +2,7 @@ package main
 
 // screenlog.go — local-only "screen as a stream of images" black box.
 //
-// This is the Yaver reincarnation of the talos PC-monitor frame engine,
+// This is the AwakePC reincarnation of the talos PC-monitor frame engine,
 // with the trust model inverted: talos shipped JPEG frames to an org's
 // Hetzner Storage Box + Convex (employer surveillance); screenlog keeps
 // every byte on THIS machine, under ~/.yaver/screenlog/, and never
@@ -497,7 +497,7 @@ func startScreenlogGuarded(cfg ScreenlogConfig, title string, caller screenlogCa
 		if globalNotifyManager != nil {
 			globalNotifyManager.NotifyAgentEvent("Screen recording started remotely", detail)
 		}
-		defaultDesktopNotify("Yaver: screen recording started", "Started remotely by "+who)
+		defaultDesktopNotify("AwakePC: screen recording started", "Started remotely by "+who)
 	}
 	return sess, nil
 }

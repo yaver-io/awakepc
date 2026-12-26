@@ -2,7 +2,7 @@ package main
 
 // company_ai_local.go — air-gap / LAN-only control-plane seam.
 //
-// Yaver's company AI policy normally lives in hosted Convex and is read via
+// AwakePC's company AI policy normally lives in hosted Convex and is read via
 // /company-ai/resolve. An air-gapped or egress-restricted tenant can't reach
 // Convex, so this file lets the SAME policy live in a local file on the runtime
 // and be resolved + enforced entirely offline:

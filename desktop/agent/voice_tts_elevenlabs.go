@@ -4,7 +4,7 @@ package main
 //
 // Why ElevenLabs Flash: ~75ms TTFA, 32-language multilingual model, top
 // voice quality. Sits in the "premium voice / lowest latency" slot of
-// Yaver's TTS picker — pick this over Cartesia when voice character
+// AwakePC's TTS picker — pick this over Cartesia when voice character
 // matters more than raw model latency or per-character price.
 //
 // Wire format (stream-input):

@@ -98,7 +98,7 @@ func firstRegion(p ProvisionResult) string {
 // bootstrapRemoteHost SSHes into a fresh VPS as root, installs essentials,
 // clones the project, and starts `yaver serve`. Uses `sshpass` + root password
 // (Hetzner supplies one on provision). When bootstrap succeeds the remote host
-// is part of the user's Yaver mesh and can be managed from any other agent.
+// is part of the user's AwakePC mesh and can be managed from any other agent.
 func bootstrapRemoteHost(ip, rootPassword, projectDir, gitRepo string) ([]string, error) {
 	var steps []string
 	if rootPassword == "" {

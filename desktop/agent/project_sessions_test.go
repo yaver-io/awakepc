@@ -37,9 +37,9 @@ func TestValidGitRef(t *testing.T) {
 func TestProjectSessionLifecycleAndIsolation(t *testing.T) {
 	tempHome := t.TempDir()
 	t.Setenv("HOME", tempHome)
-	t.Setenv("GIT_AUTHOR_NAME", "Yaver Test")
+	t.Setenv("GIT_AUTHOR_NAME", "AwakePC Test")
 	t.Setenv("GIT_AUTHOR_EMAIL", "test@yaver.invalid")
-	t.Setenv("GIT_COMMITTER_NAME", "Yaver Test")
+	t.Setenv("GIT_COMMITTER_NAME", "AwakePC Test")
 	t.Setenv("GIT_COMMITTER_EMAIL", "test@yaver.invalid")
 
 	source := filepath.Join(tempHome, "source-project")
@@ -61,7 +61,7 @@ func TestProjectSessionLifecycleAndIsolation(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	projects := "# Yaver Local Context\n\n## Projects\n\n### " + source + "\n- Branch: main\n"
+	projects := "# AwakePC Local Context\n\n## Projects\n\n### " + source + "\n- Branch: main\n"
 	if err := os.WriteFile(filepath.Join(configDir, projectsFileName), []byte(projects), 0600); err != nil {
 		t.Fatal(err)
 	}
@@ -141,9 +141,9 @@ func TestConvergeManagedRepositoryFastForwardsPristineMain(t *testing.T) {
 	t.Setenv("YAVER_WORKSPACE_DIR", "")
 	t.Setenv("YAVER_REPOS_DIR", "")
 	t.Setenv("YAVER_WORKTREES_DIR", "")
-	t.Setenv("GIT_AUTHOR_NAME", "Yaver Test")
+	t.Setenv("GIT_AUTHOR_NAME", "AwakePC Test")
 	t.Setenv("GIT_AUTHOR_EMAIL", "test@yaver.invalid")
-	t.Setenv("GIT_COMMITTER_NAME", "Yaver Test")
+	t.Setenv("GIT_COMMITTER_NAME", "AwakePC Test")
 	t.Setenv("GIT_COMMITTER_EMAIL", "test@yaver.invalid")
 
 	remote := filepath.Join(home, "origin.git")

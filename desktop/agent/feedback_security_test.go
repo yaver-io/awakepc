@@ -3,7 +3,7 @@ package main
 // feedback_security_test.go — regression tests for C-7 (path traversal in
 // feedback file uploads) and the sanitizeFeedbackUploadName helper.
 //
-// The threat: a feedback-only guest (== anyone with a Yaver account who
+// The threat: a feedback-only guest (== anyone with a AwakePC account who
 // has been auto-invited via an app embedding the Feedback SDK) sends a
 // crafted POST /feedback with metadata.id="../../../tmp/x" and a multipart
 // part with Filename="payload". Without sanitization the agent writes

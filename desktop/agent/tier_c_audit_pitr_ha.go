@@ -176,7 +176,7 @@ func RestorePITR(projectDir, targetTimestamp string, confirm bool) map[string]in
 				"Start postgres — it replays WAL up to that timestamp and pauses",
 				"Promote with: SELECT pg_wal_replay_resume();",
 			},
-			"note": "Preview mode. Pass confirm=true to run. Yaver auto-snapshots first.",
+			"note": "Preview mode. Pass confirm=true to run. AwakePC auto-snapshots first.",
 		}
 	}
 

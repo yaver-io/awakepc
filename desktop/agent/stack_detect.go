@@ -2,7 +2,7 @@ package main
 
 // stack_detect.go — the canonical project-stack detector.
 //
-// Before this file, Yaver detected a project's framework/backend/hosting
+// Before this file, AwakePC detected a project's framework/backend/hosting
 // in six independent places, each with its own vocabulary (Next.js was
 // "nextjs", "next" AND "next.js"; Expo was "expo" and "react-native-expo"),
 // bridged by hand-written translation maps in devserver_kind.go. None of
@@ -139,7 +139,7 @@ type StackDetection struct {
 	Stack  string   `json:"stack,omitempty"`
 	Stacks []string `json:"stacks,omitempty"`
 	// Surfaces are product targets this project can plausibly build for.
-	// TestSurfaces are the Yaver preview/runtime surfaces that can exercise
+	// TestSurfaces are the AwakePC preview/runtime surfaces that can exercise
 	// them (browser, rn-hermes, simulator, emulator, webrtc). Both are
 	// explicit so mobile/web/watch/tv/car/vision UIs do not need to reverse
 	// engineer a stack string.
@@ -535,7 +535,7 @@ func (p pkgJSON) hasDep(name string) bool {
 // server in Chrome (WebRTC), with Hermes pushed to their OWN phone.
 //
 // Why this specific default, from docs/architecture/yaver-four-tier-deep-analysis.md §9:
-//   - RN + Hermes-push-to-a-real-phone is Yaver's differentiator, so the
+//   - RN + Hermes-push-to-a-real-phone is AwakePC's differentiator, so the
 //     opinionated path should be the one the product is best at.
 //   - It is LIGHTWEIGHT: browser preview means no emulator, no Redroid, no GPU.
 //     That is precisely what lets the default machine be 2c/4GB and the $29

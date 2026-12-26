@@ -3,7 +3,7 @@ package main
 // power_capability.go — what "reboot" actually MEANS on THIS machine.
 //
 // GCP and AWS put a Reset/Reboot button on every instance card because the
-// console owns the hypervisor: the button is always honourable. Yaver does not
+// console owns the hypervisor: the button is always honourable. AwakePC does not
 // own the machine — it is a user-space agent on someone else's box — so the
 // same button is a claim we have to earn, per machine, every time we render it.
 //
@@ -54,7 +54,7 @@ type PowerActionID string
 const (
 	// ActionHostReboot power-cycles the operating system. Everything dies.
 	ActionHostReboot PowerActionID = "host_reboot"
-	// ActionAgentRestart restarts only the Yaver agent process via the service
+	// ActionAgentRestart restarts only the AwakePC agent process via the service
 	// manager that owns it. The machine stays up; tasks and dev servers die.
 	ActionAgentRestart PowerActionID = "agent_restart"
 	// ActionAgentShutdown stops the agent and does not bring it back.
@@ -206,9 +206,9 @@ func hostRebootAction(f PowerFacts) PowerAction {
 
 	if f.GOOS != "darwin" && f.GOOS != "linux" {
 		a.Scope = ScopeNone
-		a.Means = fmt.Sprintf("Yaver cannot reboot a %s host.", f.GOOS)
+		a.Means = fmt.Sprintf("AwakePC cannot reboot a %s host.", f.GOOS)
 		a.Reason = fmt.Sprintf("Host reboot is implemented for macOS and Linux only; this agent reports GOOS=%s.", f.GOOS)
-		a.Remedy = "Reboot it from the operating system, or restart just the Yaver agent from here."
+		a.Remedy = "Reboot it from the operating system, or restart just the AwakePC agent from here."
 		return a
 	}
 
@@ -226,7 +226,7 @@ func hostRebootAction(f PowerFacts) PowerAction {
 			"This agent runs inside a %s container. There is no host to reboot from in here — a reboot command would at best stop this container, and cannot power-cycle the machine underneath it.", c)
 		a.Reason = fmt.Sprintf("Detected a %s container. Rebooting a container is not rebooting its host.", c)
 		a.Remedy = fmt.Sprintf(
-			"Restart the container from whatever runs it (e.g. `docker restart <name>`), or reboot the host itself. If this is a managed Yaver cloud machine, use pause/wake on the machine — that is VM lifecycle and is a different control from OS reboot.")
+			"Restart the container from whatever runs it (e.g. `docker restart <name>`), or reboot the host itself. If this is a managed AwakePC cloud machine, use pause/wake on the machine — that is VM lifecycle and is a different control from OS reboot.")
 		return a
 	}
 
@@ -236,8 +236,8 @@ func hostRebootAction(f PowerFacts) PowerAction {
 		a.Scope = ScopeNone
 		a.Means = fmt.Sprintf(
 			"This is a WSL%d distribution, not the Windows host. A reboot command here would at best restart the distribution, and would never reboot Windows.", f.WSLVersion)
-		a.Reason = fmt.Sprintf("Detected WSL%d. Yaver will not present a WSL distro restart as a machine reboot.", f.WSLVersion)
-		a.Remedy = "From Windows (PowerShell or cmd): `wsl.exe --shutdown`, then start the distro again. Or restart just the Yaver agent from here."
+		a.Reason = fmt.Sprintf("Detected WSL%d. AwakePC will not present a WSL distro restart as a machine reboot.", f.WSLVersion)
+		a.Remedy = "From Windows (PowerShell or cmd): `wsl.exe --shutdown`, then start the distro again. Or restart just the AwakePC agent from here."
 		return a
 	}
 
@@ -245,10 +245,10 @@ func hostRebootAction(f PowerFacts) PowerAction {
 	// non-root Linux install, and it is the one that is FIXABLE from here.
 	if !f.IsRoot && !f.PasswordlessSudo {
 		a.Reason = fmt.Sprintf(
-			"The Yaver agent runs as %s without passwordless sudo, so every reboot command it can issue will be refused.", user)
+			"The AwakePC agent runs as %s without passwordless sudo, so every reboot command it can issue will be refused.", user)
 		a.Means = "Would power-cycle this machine — but this agent does not have permission to do it."
 		a.Remedy = fmt.Sprintf(
-			"Grant reboot permission from Yaver (you supply your sudo password once and Yaver installs a minimal %s rule for the reboot binaries only), or run this on the box:\n%s",
+			"Grant reboot permission from AwakePC (you supply your sudo password once and AwakePC installs a minimal %s rule for the reboot binaries only), or run this on the box:\n%s",
 			rebootSudoersPath, sudoersRule(user))
 		return a
 	}
@@ -276,7 +276,7 @@ func hostRebootAction(f PowerFacts) PowerAction {
 func agentRestartAction(f PowerFacts) PowerAction {
 	a := PowerAction{
 		ID:          ActionAgentRestart,
-		Label:       "Restart Yaver agent",
+		Label:       "Restart AwakePC agent",
 		Destructive: true,
 		Scope:       ScopeAgent,
 		Loses:       agentRestartLoses(),
@@ -304,22 +304,22 @@ func agentRestartAction(f PowerFacts) PowerAction {
 				cmd = "sudo -n launchctl kickstart -k system/io.yaver.agent"
 			}
 			a.Command = cmd
-			a.Means = "Restarts the Yaver agent through launchd (boot-before-login daemon). The machine stays up; everything the agent was running dies and the agent comes straight back."
+			a.Means = "Restarts the AwakePC agent through launchd (boot-before-login daemon). The machine stays up; everything the agent was running dies and the agent comes straight back."
 		} else {
 			a.Command = fmt.Sprintf("launchctl kickstart -k gui/%d/io.yaver.agent", f.UID)
-			a.Means = "Restarts the Yaver agent through launchd. The machine stays up; everything the agent was running dies and the agent comes straight back."
+			a.Means = "Restarts the AwakePC agent through launchd. The machine stays up; everything the agent was running dies and the agent comes straight back."
 		}
 	case "systemd-user":
 		a.Available = true
 		a.Command = "systemctl --user restart yaver"
-		a.Means = "Restarts the Yaver agent through systemd. The machine stays up; everything the agent was running dies and the agent comes straight back."
+		a.Means = "Restarts the AwakePC agent through systemd. The machine stays up; everything the agent was running dies and the agent comes straight back."
 	case "systemd-system":
 		a.Available = true
 		a.Command = "sudo -n systemctl restart yaver"
 		if f.IsRoot {
 			a.Command = "systemctl restart yaver"
 		}
-		a.Means = "Restarts the Yaver agent through systemd. The machine stays up; everything the agent was running dies and the agent comes straight back."
+		a.Means = "Restarts the AwakePC agent through systemd. The machine stays up; everything the agent was running dies and the agent comes straight back."
 	default:
 		// No supervisor means nothing will bring the agent back. Stopping it
 		// here would take the box offline with no way in — exactly the stuck
@@ -335,12 +335,12 @@ func agentRestartAction(f PowerFacts) PowerAction {
 func agentShutdownAction(f PowerFacts) PowerAction {
 	a := PowerAction{
 		ID:          ActionAgentShutdown,
-		Label:       "Stop Yaver agent",
+		Label:       "Stop AwakePC agent",
 		Available:   true,
 		Destructive: true,
 		Scope:       ScopeAgent,
 		Loses:       agentRestartLoses(),
-		Means:       "Stops the Yaver agent. This machine goes offline in Yaver and does NOT come back until someone starts it again.",
+		Means:       "Stops the AwakePC agent. This machine goes offline in AwakePC and does NOT come back until someone starts it again.",
 	}
 	if f.ServiceManager == "" {
 		a.Remedy = "Nothing is supervising this agent, so it will stay down until someone runs `yaver serve` on the box in person."

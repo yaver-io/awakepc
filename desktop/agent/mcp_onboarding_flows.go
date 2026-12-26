@@ -44,7 +44,7 @@ func mcpYaverSelfHostOnboarding(args yaverSelfHostOnboardingArgs) map[string]int
 		},
 		"mobile": map[string]interface{}{
 			"goal": "Pair the phone as the control plane.",
-			"next": "Open Yaver on the phone, sign in with the same account, then select this machine from Devices. If the box is in bootstrap mode, use the displayed pair code/link.",
+			"next": "Open AwakePC on the phone, sign in with the same account, then select this machine from Devices. If the box is in bootstrap mode, use the displayed pair code/link.",
 		},
 		"repo": map[string]interface{}{
 			"requested": args.RepoQuery,
@@ -52,7 +52,7 @@ func mcpYaverSelfHostOnboarding(args yaverSelfHostOnboardingArgs) map[string]int
 		},
 		"runner": map[string]interface{}{
 			"requested": firstNonEmpty(args.Runner, "codex|claude-code|opencode"),
-			"next":      "Use `runner_auth_setup` only to install the selected native CLI. Then open an encrypted PTY on that endpoint and authenticate with the runner's own command; Yaver never receives or copies runner credentials.",
+			"next":      "Use `runner_auth_setup` only to install the selected native CLI. Then open an encrypted PTY on that endpoint and authenticate with the runner's own command; AwakePC never receives or copies runner credentials.",
 		},
 		"git": map[string]interface{}{
 			"providers": status.Providers,
@@ -63,7 +63,7 @@ func mcpYaverSelfHostOnboarding(args yaverSelfHostOnboardingArgs) map[string]int
 			{"tool": "yaver_onboard", "why": "show the legacy checklist for anything missing"},
 			{"tool": "machine_onboarding_status", "why": "inspect OpenAI/GitHub/GitLab readiness"},
 			{"tool": "code_repos", "why": "let the user pick an existing repo/project"},
-			{"tool": "code_repo_set", "why": "bind Yaver Code to the selected repo"},
+			{"tool": "code_repo_set", "why": "bind AwakePC Code to the selected repo"},
 			{"tool": "runner_auth_setup", "why": "install the selected native runner CLI; authentication remains inside its PTY"},
 		},
 	}
@@ -99,14 +99,14 @@ func mcpYaverManagedCloudOnboarding(args yaverManagedCloudOnboardingArgs) map[st
 		},
 		"cost_guardrail": map[string]interface{}{
 			"requires_explicit_acceptance": true,
-			"message":                      "Managed cloud may create a billable Yaver Hetzner machine. Call again with confirm_checkout=true and accept_cost=true only after the user explicitly approves the displayed cost/cap in the UI or chat.",
+			"message":                      "Managed cloud may create a billable AwakePC Hetzner machine. Call again with confirm_checkout=true and accept_cost=true only after the user explicitly approves the displayed cost/cap in the UI or chat.",
 		},
 		"current_status": status,
 		"integrations":   yaverIntegrationOnboardingGuide("managed-cloud"),
 		"post_purchase_onboarding": []map[string]interface{}{
 			{"step": "wait_for_machine", "tool": "yaver_managed_cloud_onboarding", "detail": "poll with confirm_checkout=false until a managed machine is listed"},
 			{"step": "sync_git", "tool": "git_push_creds", "detail": "push local GitHub/GitLab clone/deploy creds to the new managed box; tokens never go to Convex"},
-			{"step": "runner_auth", "tool": "runner_auth_setup + encrypted PTY", "detail": "install the native CLI, then let the owner run that CLI's own sign-in command; Yaver does not broker OAuth or import credentials"},
+			{"step": "runner_auth", "tool": "runner_auth_setup + encrypted PTY", "detail": "install the native CLI, then let the owner run that CLI's own sign-in command; AwakePC does not broker OAuth or import credentials"},
 			{"step": "select_repo", "tool": "code_repos + code_repo_set", "detail": "let the user choose which repo/app this box should own"},
 			{"step": "deploy", "tool": "code_deploy", "detail": "deploy the selected repo from the managed cloud target"},
 		},
@@ -144,7 +144,7 @@ func startOnboardingGitOAuth(provider string) map[string]interface{} {
 			"ok":       false,
 			"provider": provider,
 			"error":    err.Error(),
-			"fallback": "Ask the user to create a fine-grained PAT, then call machine_onboarding_apply with github_token/gitlab_token. Prefer Device Flow once a Yaver OAuth client id is configured.",
+			"fallback": "Ask the user to create a fine-grained PAT, then call machine_onboarding_apply with github_token/gitlab_token. Prefer Device Flow once a AwakePC OAuth client id is configured.",
 		}
 	}
 	return map[string]interface{}{
@@ -163,7 +163,7 @@ func startOnboardingGitOAuth(provider string) map[string]interface{} {
 func yaverIntegrationOnboardingGuide(runtime string) map[string]interface{} {
 	remoteNote := "For remote runtime use, connect on the target box or push credentials peer-to-peer; car/watch/TV never receive provider tokens."
 	if runtime == "self-hosted" {
-		remoteNote = "For self-hosted runtime use, connect on the machine that will execute the ops. Car/watch/TV only call Yaver verbs."
+		remoteNote = "For self-hosted runtime use, connect on the machine that will execute the ops. Car/watch/TV only call AwakePC verbs."
 	}
 	return map[string]interface{}{
 		"principle": remoteNote,
@@ -172,16 +172,16 @@ func yaverIntegrationOnboardingGuide(runtime string) map[string]interface{} {
 			{
 				"id":          "google",
 				"label":       "Google: Gmail, Calendar, Meet",
-				"connect":     "Configure Google/Gmail OAuth in Yaver email settings or gateway OAuth; authorize Gmail + Calendar scopes.",
+				"connect":     "Configure Google/Gmail OAuth in AwakePC email settings or gateway OAuth; authorize Gmail + Calendar scopes.",
 				"unlocks":     []string{"mail_search", "mail_unread", "meeting_next", "meeting_join_next"},
-				"remote_note": "Meet links come from Google Calendar conference data and open through the selected Yaver runtime.",
+				"remote_note": "Meet links come from Google Calendar conference data and open through the selected AwakePC runtime.",
 			},
 			{
 				"id":          "microsoft",
 				"label":       "Microsoft 365: Outlook mail, Calendar, Teams",
-				"connect":     "Configure Microsoft OAuth / Graph credentials in Yaver email settings or gateway OAuth.",
+				"connect":     "Configure Microsoft OAuth / Graph credentials in AwakePC email settings or gateway OAuth.",
 				"unlocks":     []string{"mail_search", "mail_unread", "meeting_next", "meeting_join_next"},
-				"remote_note": "Teams links come from Microsoft Graph calendar events and open through the selected Yaver runtime.",
+				"remote_note": "Teams links come from Microsoft Graph calendar events and open through the selected AwakePC runtime.",
 			},
 			{
 				"id":          "zoom",
@@ -207,9 +207,9 @@ func yaverIntegrationOnboardingGuide(runtime string) map[string]interface{} {
 		},
 		"recommended_sequence": []map[string]interface{}{
 			{"step": "pick_runtime", "detail": "Choose the box that should execute integrations from car/watch/TV."},
-			{"step": "connect_identity", "detail": "Run provider OAuth/device flow on that box, or push existing creds to it via Yaver peer-to-peer."},
+			{"step": "connect_identity", "detail": "Run provider OAuth/device flow on that box, or push existing creds to it via AwakePC peer-to-peer."},
 			{"step": "verify", "detail": "Call a read-only verb first: mail_unread, meeting_next, git_prs, or git_ci_status."},
-			{"step": "enable_voice", "detail": "Car/watch/TV commands call provider-neutral Yaver verbs, not raw provider APIs."},
+			{"step": "enable_voice", "detail": "Car/watch/TV commands call provider-neutral AwakePC verbs, not raw provider APIs."},
 		},
 	}
 }

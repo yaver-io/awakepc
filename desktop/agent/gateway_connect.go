@@ -147,7 +147,7 @@ func (pc *pendingConnect) serve() {
 		q := r.URL.Query()
 		if e := q.Get("error"); e != "" {
 			pc.deliver(connectCallback{err: fmt.Errorf("gateway: provider returned error %q: %s", e, q.Get("error_description"))})
-			writeConnectPage(w, "Authorization failed. You can close this tab and return to Yaver.")
+			writeConnectPage(w, "Authorization failed. You can close this tab and return to AwakePC.")
 			return
 		}
 		if q.Get("state") != pc.state {
@@ -163,7 +163,7 @@ func (pc *pendingConnect) serve() {
 			return
 		}
 		pc.deliver(connectCallback{code: code})
-		writeConnectPage(w, "Connected. You can close this tab and return to Yaver.")
+		writeConnectPage(w, "Connected. You can close this tab and return to AwakePC.")
 	})
 	srv := &http.Server{Handler: mux}
 	go func() { _ = srv.Serve(pc.listener) }()
@@ -206,7 +206,7 @@ func (pc *pendingConnect) close() {
 // writeConnectPage renders a minimal close-this-tab page for the redirect.
 func writeConnectPage(w http.ResponseWriter, msg string) {
 	w.Header().Set("Content-Type", "text/html; charset=utf-8")
-	_, _ = w.Write([]byte("<!doctype html><html><body style=\"font-family:system-ui;padding:2rem\"><h2>Yaver</h2><p>" + msg + "</p></body></html>"))
+	_, _ = w.Write([]byte("<!doctype html><html><body style=\"font-family:system-ui;padding:2rem\"><h2>AwakePC</h2><p>" + msg + "</p></body></html>"))
 }
 
 // gatewayConnectFinish completes the consent: it exchanges the authorization

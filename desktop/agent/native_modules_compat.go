@@ -100,7 +100,7 @@ func loadHostSDKManifest() (*sdkManifest, error) {
 	return cachedManifest, nil
 }
 
-// HostSupportedNativeModules returns the set of module names the Yaver mobile
+// HostSupportedNativeModules returns the set of module names the AwakePC mobile
 // super-host registers, sourced from the embedded SDK manifest. Read-only.
 func HostSupportedNativeModules() (map[string]bool, error) {
 	if _, err := loadHostSDKManifest(); err != nil {
@@ -180,7 +180,7 @@ var jsOnlyExact = map[string]bool{
 	"react-native-uuid":                 true,
 	"react-native-web":                  true,
 	"victory-native":                    true, // JS charting layer over react-native-svg
-	"yaver-feedback-react-native":       true, // app-side SDK/plugin; not required for Open in Yaver host loads
+	"yaver-feedback-react-native":       true, // app-side SDK/plugin; not required for Open in AwakePC host loads
 }
 
 func isLikelyNativeModule(workDir, name string) bool {

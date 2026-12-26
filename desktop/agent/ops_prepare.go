@@ -277,7 +277,7 @@ func opsPrepareHandler(c OpsContext, payload json.RawMessage) OpsResult {
 
 	// Step: Hermes bundle build + push — the mobile reload path.
 	// /dev/build-native produces the .hbc + assets, validates HBC
-	// magic + bytecode version, and the paired Yaver container loads
+	// magic + bytecode version, and the paired AwakePC container loads
 	// it via ExpoReactNativeFactory + RCTAppDependencyProvider. The
 	// "/insert <app>" broadcast tells the phone to navigate + pull.
 	if intent == "hermes" || intent == "both" {
@@ -334,7 +334,7 @@ func opsPrepareHandler(c OpsContext, payload json.RawMessage) OpsResult {
 		pushStep := prepareStep{
 			Action:  "push_to_paired_phone",
 			Cwd:     resolvedWorkDir,
-			Reason:  "after the Hermes bundle is ready, broadcast `/insert <slug>` so the paired Yaver container navigates to Hot Reload + pulls",
+			Reason:  "after the Hermes bundle is ready, broadcast `/insert <slug>` so the paired AwakePC container navigates to Hot Reload + pulls",
 			Command: "yaver insert <slug>   (or POST /blackbox/command-stream open_app)",
 		}
 		// Don't claim it's done — there's no reliable "is a phone

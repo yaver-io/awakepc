@@ -19,8 +19,8 @@ package main
 //
 // ── Why this belongs in the PRODUCT ────────────────────────────────────────
 //
-// Because it is not specific to that session, or to Go, or to Yaver's own
-// repo. Anyone developing with Yaver accumulates exactly this: node_modules
+// Because it is not specific to that session, or to Go, or to AwakePC's own
+// repo. Anyone developing with AwakePC accumulates exactly this: node_modules
 // trees, Xcode DerivedData, Gradle caches, npm/pnpm stores, Playwright
 // browsers, Docker layers. A remote box that fills up stops building and — the
 // part that actually hurts — reports the failure as whatever the compiler

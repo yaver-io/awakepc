@@ -28,7 +28,7 @@ func runNew(args []string) {
 		return
 	}
 
-	fmt.Println("Yaver New — fullstack project generator")
+	fmt.Println("AwakePC New — fullstack project generator")
 	fmt.Println("---------------------------------------")
 	fmt.Println("Press Enter to accept defaults. Good choices for a solo dev are pre-selected.")
 	fmt.Println()

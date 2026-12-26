@@ -19,15 +19,15 @@ func TestEscapeRoutes_IncludesBothDirections(t *testing.T) {
 		if r.ToTargetID == "yaver-cloud" {
 			intoYaver = true
 		}
-		if r.FromLabel == "Yaver" {
+		if r.FromLabel == "AwakePC" {
 			outOfYaver = true
 		}
 	}
 	if !intoYaver {
-		t.Error("catalog missing inbound routes (X → Yaver Cloud)")
+		t.Error("catalog missing inbound routes (X → AwakePC Cloud)")
 	}
 	if !outOfYaver {
-		t.Error("catalog missing outbound escape routes (Yaver → X)")
+		t.Error("catalog missing outbound escape routes (AwakePC → X)")
 	}
 }
 
@@ -44,14 +44,14 @@ func TestEscapeRoutes_FilterFrom(t *testing.T) {
 }
 
 func TestEscapeRoutes_FilterYaverAsSource(t *testing.T) {
-	// "yaver" is a friendly alias for SQLite-as-source (Yaver projects are
+	// "yaver" is a friendly alias for SQLite-as-source (AwakePC projects are
 	// SQLite-backed). Both label forms should match.
 	routes := EscapeRoutes("yaver", "")
 	if len(routes) == 0 {
-		t.Fatal("expected outbound Yaver routes")
+		t.Fatal("expected outbound AwakePC routes")
 	}
 	for _, r := range routes {
-		if r.FromLabel != "Yaver" {
+		if r.FromLabel != "AwakePC" {
 			t.Errorf("yaver filter returned non-Yaver route: %+v", r)
 		}
 	}
@@ -93,7 +93,7 @@ func TestEscapeRoutes_CatalogTargetIDsAreValid(t *testing.T) {
 }
 
 func TestEscapeRoutes_HighlightedCoversHeadlineCases(t *testing.T) {
-	// The pitch case: Convex/Supabase → Yaver Cloud should both be
+	// The pitch case: Convex/Supabase → AwakePC Cloud should both be
 	// highlighted so the mobile UI can bubble them up.
 	var convexInbound, supabaseInbound bool
 	for _, r := range escapeRouteCatalog {
@@ -107,7 +107,7 @@ func TestEscapeRoutes_HighlightedCoversHeadlineCases(t *testing.T) {
 		}
 	}
 	if !convexInbound || !supabaseInbound {
-		t.Errorf("expected Convex→Yaver + Supabase→Yaver highlighted (got convex=%v, supabase=%v)", convexInbound, supabaseInbound)
+		t.Errorf("expected Convex→AwakePC + Supabase→AwakePC highlighted (got convex=%v, supabase=%v)", convexInbound, supabaseInbound)
 	}
 }
 

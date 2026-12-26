@@ -206,10 +206,10 @@ Usage:
 
 Terminal mode:
   yaver code
-      Open the local Yaver terminal.
+      Open the local AwakePC terminal.
 
   yaver code --attach <alias|deviceId|deviceName>
-      Open the Yaver terminal on another machine you already own or can access.
+      Open the AwakePC terminal on another machine you already own or can access.
 
   yaver code --attach <device> --pty [--runner codex] [runner args...]
       Raw PTY wrap of the runner's OWN TUI on the remote machine (zero yaver
@@ -230,7 +230,7 @@ Remote one-shot mode:
   explicitly want the remote machine as the editing workspace.
 
 Flags:
-  --attach <device>      Attach to a remote Yaver machine by device ID or name
+  --attach <device>      Attach to a remote AwakePC machine by device ID or name
   --agent <runner>       Alias for --runner in terminal coding mode
   --runner <runner>      Runner override: claude, codex, or opencode
   --model <model>        Model override for the chosen runner
@@ -679,7 +679,7 @@ func collectCodeRepoContext(workDir string) string {
 	}
 
 	var lines []string
-	lines = append(lines, "Yaver code context:")
+	lines = append(lines, "AwakePC code context:")
 	lines = append(lines, "- Work dir: "+workDir)
 	if branch, err := gitOutput(workDir, "rev-parse", "--abbrev-ref", "HEAD"); err == nil && branch != "" {
 		lines = append(lines, "- Branch: "+branch)

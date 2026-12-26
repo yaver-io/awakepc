@@ -1,6 +1,6 @@
 package main
 
-// backend_pb.go — PocketBase backend manager for Yaver workspaces.
+// backend_pb.go — PocketBase backend manager for AwakePC workspaces.
 //
 // PocketBase is a single Go binary that bundles SQLite, auth, file storage,
 // and realtime subscriptions — a self-hosted Supabase alternative.

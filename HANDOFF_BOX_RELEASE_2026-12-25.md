@@ -14,7 +14,7 @@ ready to flash, so he can test with real hardware. No GitHub Actions for builds 
 1. **Go agent** (`desktop/agent`): `go build ./...` and the box tests
    (`go test -run 'TestAI|TestKeepUp|TestBox|TestEveryRecipe|TestGuests|TestRecipe|TestProcessList|TestPower' .`),
    then release binaries for linux arm64 (the box), linux amd64, macOS, Windows with the repo's own script.
-2. **Box image**: `scripts/build-pi-image.sh` + `hardware/yaver-box/install-box.sh`. The image must contain
+2. **Box image**: `scripts/build-pi-image.sh` + `hardware/awakepc-box/install-box.sh`. The image must contain
    `tesseract-ocr` (the box reads the PC's process list and the AI tool list from the picture) and start the
    agent with `YAVER_BOX=1`. If the script does not install it, add it and commit. Result: an image file and
    the exact flash command.

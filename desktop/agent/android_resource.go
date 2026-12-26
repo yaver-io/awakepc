@@ -170,7 +170,7 @@ func buildRedroidResourceStatus(p redroidResourceProbe) redroidResourceStatus {
 	switch {
 	case p.OS != "linux":
 		st.State = "unsupported_host"
-		st.Summary = "Redroid needs a Linux host with Android binder support. Use a managed Yaver Linux resource or a Linux box for this Android clone."
+		st.Summary = "Redroid needs a Linux host with Android binder support. Use a managed AwakePC Linux resource or a Linux box for this Android clone."
 		st.NextActions = []string{
 			"Use managed cloud or a Linux host for the dedicated Android clone.",
 			"Use a physical Android phone for home-hosting and real-device checks.",

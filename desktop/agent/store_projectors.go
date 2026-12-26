@@ -5,7 +5,7 @@ package main
 // Apple App Store Connect is almost fully API-driven (listing text, privacy,
 // age rating, screenshots). Google Play's listing text + images are API, but
 // Data Safety + content rating (IARC) are Console-only forms. So a projector
-// returns a PushPlan: the actions Yaver can PUSH via API, plus the ones a
+// returns a PushPlan: the actions AwakePC can PUSH via API, plus the ones a
 // human must submit in the Console (we draft the value + route to the page).
 //
 // Live push is gated on the user's creds in the vault (ASC .p8 / Play service
@@ -27,7 +27,7 @@ import (
 	"strings"
 )
 
-// PushAction is one field Yaver will set on a store (or route to Console).
+// PushAction is one field AwakePC will set on a store (or route to Console).
 type PushAction struct {
 	Field        string `json:"field"`
 	Automatable  bool   `json:"automatable"`            // true ⇒ API push; false ⇒ Console-only
@@ -173,7 +173,7 @@ func runListingPush(args []string) {
 			confirmed = true
 		case "-h", "--help":
 			fmt.Println("Usage: yaver listing push --store apple|google [--path DIR] [--project P] [--live] [--json]")
-			fmt.Println("  default   dry-run: which fields Yaver pushes via API vs Console-only (routed)")
+			fmt.Println("  default   dry-run: which fields AwakePC pushes via API vs Console-only (routed)")
 			fmt.Println("  --live    verify your store creds (vault) + connectivity, report readiness")
 			fmt.Println("  --apply   (guarded) attempt live writes — not enabled until test-verified")
 			return
@@ -198,7 +198,7 @@ func runListingPush(args []string) {
 		return
 	}
 	fmt.Printf("Push plan for %s — DRY RUN (no store creds applied)\n", plan.Store)
-	fmt.Printf("  %d field(s) Yaver pushes via API, %d need the Console:\n\n", plan.AutomatableCount, plan.ConsoleCount)
+	fmt.Printf("  %d field(s) AwakePC pushes via API, %d need the Console:\n\n", plan.AutomatableCount, plan.ConsoleCount)
 	for _, a := range plan.Actions {
 		if a.Automatable {
 			fmt.Printf("  ✓ %-18s → %s\n", a.Field, a.Endpoint)

@@ -3,7 +3,7 @@ package main
 // exclusive_claims.go — the one mechanism for "this machine has a resource only
 // ONE session may hold at a time".
 //
-// Yaver's shape is many projects and many people on one good machine. Two kinds
+// AwakePC's shape is many projects and many people on one good machine. Two kinds
 // of resource make that a correctness problem rather than a capacity problem,
 // and both failed the same way on the Mac mini on 2026-07-25:
 //

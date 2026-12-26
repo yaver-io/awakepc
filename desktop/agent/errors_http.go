@@ -114,7 +114,7 @@ func (s *HTTPServer) handleErrorsFix(w http.ResponseWriter, r *http.Request) {
 	if s.taskMgr == nil {
 		jsonReply(w, http.StatusServiceUnavailable, map[string]interface{}{
 			"ok": false, "code": "error.fix.runner_unavailable",
-			"error": "The coding task manager is unavailable on this agent. Restart the Yaver agent, then retry Fix with AI.",
+			"error": "The coding task manager is unavailable on this agent. Restart the AwakePC agent, then retry Fix with AI.",
 		})
 		return
 	}
@@ -151,7 +151,7 @@ func (s *HTTPServer) handleErrorsFix(w http.ResponseWriter, r *http.Request) {
 	task, err := s.taskMgr.CreateTaskWithOptions(
 		"Fix "+rec.Code,
 		"",
-		"", // empty model/runner deliberately inherit the Yaver global selection
+		"", // empty model/runner deliberately inherit the AwakePC global selection
 		"error-fix",
 		"",
 		"",

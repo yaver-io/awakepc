@@ -64,7 +64,7 @@ func runCron(args []string) {
 }
 
 func printCronUsage() {
-	fmt.Print(`Yaver cron — scheduled jobs on your own agent.
+	fmt.Print(`AwakePC cron — scheduled jobs on your own agent.
 
 Usage:
   yaver cron add <cron-expr> <command> [--label name] [--kind shell|task]

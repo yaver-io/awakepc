@@ -21,7 +21,7 @@ import (
 // an HTTP transport when the source and destination live in
 // different processes.
 //
-// Self-hosted and Yaver Cloud are the same tier — both run this same
+// Self-hosted and AwakePC Cloud are the same tier — both run this same
 // agent binary — so the agent has a single ProjectStore implementation
 // (AgentProjectStore, defined alongside phone_backend.go) that backs
 // both of them. The repo and phone-sandbox tiers each get their own

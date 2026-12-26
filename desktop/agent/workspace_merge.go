@@ -238,7 +238,7 @@ func ensureWorkspaceMergeBaseCommit(root string) error {
 	if _, err := workspaceGitOutput(root, "rev-parse", "--verify", "HEAD"); err == nil {
 		return nil
 	}
-	readme := "# Yaver Monorepo\n\nThis workspace was bootstrapped by `yaver workspace merge`.\n"
+	readme := "# AwakePC Monorepo\n\nThis workspace was bootstrapped by `yaver workspace merge`.\n"
 	if err := os.WriteFile(filepath.Join(root, "README.md"), []byte(readme), 0o644); err != nil {
 		return fmt.Errorf("write README.md: %w", err)
 	}
@@ -463,7 +463,7 @@ func writeWorkspaceMergeScaffold(root string, manifest *WorkspaceManifest) error
 
 	readmePath := filepath.Join(root, "README.md")
 	if _, err := os.Stat(readmePath); os.IsNotExist(err) {
-		readme := fmt.Sprintf("# %s\n\nYaver monorepo. Apps are declared in `%s`.\n", manifest.Name, WorkspaceManifestPath)
+		readme := fmt.Sprintf("# %s\n\nAwakePC monorepo. Apps are declared in `%s`.\n", manifest.Name, WorkspaceManifestPath)
 		if err := os.WriteFile(readmePath, []byte(readme), 0o644); err != nil {
 			return fmt.Errorf("write README.md: %w", err)
 		}
@@ -517,9 +517,9 @@ func workspaceGitOutput(dir string, args ...string) (string, error) {
 func workspaceGitCombined(dir string, args ...string) (string, error) {
 	cmd := osexec.Command("git", append([]string{"-C", dir}, args...)...)
 	cmd.Env = append(os.Environ(),
-		"GIT_AUTHOR_NAME=Yaver",
+		"GIT_AUTHOR_NAME=AwakePC",
 		"GIT_AUTHOR_EMAIL=yaver@example.invalid",
-		"GIT_COMMITTER_NAME=Yaver",
+		"GIT_COMMITTER_NAME=AwakePC",
 		"GIT_COMMITTER_EMAIL=yaver@example.invalid",
 	)
 	var stdout, stderr bytes.Buffer

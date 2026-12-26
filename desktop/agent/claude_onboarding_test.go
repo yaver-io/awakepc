@@ -21,7 +21,7 @@ func readClaudeConfig(t *testing.T, path string) map[string]any {
 }
 
 // A machine that has never run `claude` has no config at all. That is exactly
-// the box Yaver provisions, and the one whose TUI opened on a browser login.
+// the box AwakePC provisions, and the one whose TUI opened on a browser login.
 func TestEnsureClaudeOnboardingCreatesMarker(t *testing.T) {
 	home := t.TempDir()
 	if err := ensureClaudeOnboardingComplete(home); err != nil {

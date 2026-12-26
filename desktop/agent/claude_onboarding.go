@@ -6,7 +6,7 @@ package main
 // A valid credential is NOT sufficient to get a usable `claude` TUI. Claude
 // Code gates its wizard on `hasCompletedOnboarding` in ~/.claude.json, not on
 // whether it can authenticate. On a machine that has never run `claude`
-// interactively — which is every box Yaver provisions, and every box that
+// interactively — which is every box AwakePC provisions, and every box that
 // received its credential by mirror — the wizard runs anyway:
 //
 //	theme picker  →  "Select login method"  →  browser OAuth URL
@@ -21,7 +21,7 @@ package main
 // normal prompt. The theme step is gated by the same flag, so no theme needs to
 // be fabricated.
 //
-// We set the flag only where Yaver has just established that the runner IS
+// We set the flag only where AwakePC has just established that the runner IS
 // authenticated. Marking a signed-out box as onboarded would suppress the one
 // screen that could still help its owner.
 
@@ -139,11 +139,11 @@ func ensureClaudeOnboardingComplete(home string) error {
 // It fails silently rather than loudly, which is worse. autorun sends the task
 // instruction right after `tmux new-session`, so if the TUI is sitting on this
 // dialog the instruction gets typed INTO THE DIALOG — answering a safety
-// question with a paragraph of task text. Verified live: the worktree Yaver
+// question with a paragraph of task text. Verified live: the worktree AwakePC
 // creates for a run is never in `projects`, so every claude-seat autorun on a
 // fresh worktree hits this.
 //
-// Only ever sets the trust flag, and only for a directory Yaver itself just
+// Only ever sets the trust flag, and only for a directory AwakePC itself just
 // created or was pointed at. Never touches credentials, never enables a tool.
 func ensureClaudeFolderTrusted(home, workDir string) error {
 	workDir = strings.TrimSpace(workDir)

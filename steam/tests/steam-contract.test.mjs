@@ -36,4 +36,4 @@ for (const evidence of surface.evidence) assert.ok(fs.existsSync(path.join(root,
 for (const gate of ["steam_deck_controller_navigation", "deck_text_and_push_to_talk", "voice_privacy_and_permissions", "browser_and_hermes_render_closed_loop", "verified_browser_artifact_closed_loop"]) {
   assert.ok(surface.retailGates.includes(gate), `missing Steam retail gate ${gate}`);
 }
-console.log("ok — Yaver Steam depot boundaries and guarded upload");
+console.log("ok — AwakePC Steam depot boundaries and guarded upload");

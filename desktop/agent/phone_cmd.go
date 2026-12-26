@@ -186,7 +186,7 @@ func runPhoneImport(args []string) {
 
 // runPhonePush exports <slug> locally then POSTs to <target>/phone/projects/receive.
 // Target can be any reachable yaver serve agent — user's Mac/Pi/Linux/VPS,
-// or Yaver's Hetzner cloud. Uses the caller's saved auth token.
+// or AwakePC's Hetzner cloud. Uses the caller's saved auth token.
 func runPhonePush(args []string) {
 	fs := flag.NewFlagSet("phone push", flag.ExitOnError)
 	to := fs.String("to", "", "target base URL (required, e.g. https://relay.yaver.io/d/abc or https://cloud.yaver.io)")

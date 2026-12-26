@@ -7,7 +7,7 @@ package main
 // web + mobile + backend + DNS + OAuth + TestFlight + Play
 // Store scaffold, via a Q&A wizard that runs from CLI, HTTP,
 // or MCP. Defaults are opinionated toward the stack the dev
-// already ships (Cloudflare Workers + Next.js + Yaver backend +
+// already ships (Cloudflare Workers + Next.js + AwakePC backend +
 // Expo/RN + Apple/Google/Microsoft OAuth).
 //
 // The wizard is a pure state machine so every surface gets to
@@ -78,7 +78,7 @@ type WizardSession struct {
 // answer — no dotfile paths, no internal jargon.
 // wizardQuestions drives a monorepo-first scaffold. Defaults are
 // the stack a normie should get unless they explicitly ask otherwise:
-// React Native + TypeScript, Yaver Serverless, Yaver Git, and
+// React Native + TypeScript, AwakePC Serverless, AwakePC Git, and
 // optional Next.js/Cloudflare surfaces. Each surface
 // is opt-in so a "landing page only" project skips mobile, and a
 // pure mobile project skips web. The layout is always a monorepo
@@ -139,14 +139,14 @@ var wizardQuestions = []WizardQuestion{
 	// Which surfaces to scaffold — defaults = everything the dev's own stack needs.
 	{ID: "include_web", Kind: QBool, Prompt: "Include a web app (Next.js on Cloudflare)?", Default: "true"},
 	{ID: "include_mobile", Kind: QBool, Prompt: "Include a React Native + TypeScript app for iOS + Android?", Default: "true"},
-	{ID: "include_backend", Kind: QBool, Prompt: "Include Yaver Serverless backend?", Default: "true"},
+	{ID: "include_backend", Kind: QBool, Prompt: "Include AwakePC Serverless backend?", Default: "true"},
 	{ID: "include_landing", Kind: QBool, Prompt: "Include a marketing landing page?", Default: "true"},
 
 	// Stack — only asked when the surface is on. Conditional
 	// skipping happens in nextQuestion().
 	{ID: "web_framework", Kind: QChoice, Prompt: "Web framework", Choices: []string{"nextjs", "remix", "astro"}, Default: "nextjs"},
 	{ID: "web_host", Kind: QChoice, Prompt: "Host the web app on?", Choices: []string{"cloudflare", "vercel", "netlify", "self-host"}, Default: "cloudflare"},
-	{ID: "backend", Kind: QChoice, Prompt: "Backend platform", Help: "Default is Yaver Serverless (portable SQLite under the hood), not Convex.", Choices: []string{"sqlite", "postgres", "supabase", "convex", "pocketbase", "appwrite", "none"}, Default: "sqlite"},
+	{ID: "backend", Kind: QChoice, Prompt: "Backend platform", Help: "Default is AwakePC Serverless (portable SQLite under the hood), not Convex.", Choices: []string{"sqlite", "postgres", "supabase", "convex", "pocketbase", "appwrite", "none"}, Default: "sqlite"},
 	{ID: "mobile_stack", Kind: QChoice, Prompt: "Mobile stack", Help: "Default is React Native with TypeScript via Expo.", Choices: []string{"expo-rn", "native"}, Default: "expo-rn"},
 	{ID: "mobile_nav_style", Kind: QChoice, Prompt: "Primary mobile navigation", Help: "Bottom tabs are the default because they work well for thumb-first product flows.", Choices: []string{"bottom-tabs", "top-tabs", "drawer", "stack-only"}, Default: "bottom-tabs"},
 	{ID: "mobile_nav_count", Kind: QChoice, Prompt: "How many primary nav items?", Help: "3 to 5 is the comfortable range for bottom navigation.", Choices: []string{"3", "4", "5"}, Default: "4"},
@@ -207,7 +207,7 @@ var wizardQuestions = []WizardQuestion{
 	{ID: "legal_privacy_notes", Kind: QText, Prompt: "Extra privacy / compliance notes", Help: "Optional short notes like local-only processing, no third-party ads, or export-delete support.", Default: ""},
 
 	// Git remote — create + push the fresh monorepo.
-	{ID: "git_provider", Kind: QChoice, Prompt: "Where should Yaver keep this project?", Help: "Yaver Git keeps private managed history on your selected box. GitHub and GitLab create the project in your connected provider account.", Choices: []string{"yaver-git", "github", "gitlab"}, Default: "yaver-git"},
+	{ID: "git_provider", Kind: QChoice, Prompt: "Where should AwakePC keep this project?", Help: "AwakePC Git keeps private managed history on your selected box. GitHub and GitLab create the project in your connected provider account.", Choices: []string{"yaver-git", "github", "gitlab"}, Default: "yaver-git"},
 	{ID: "git_visibility", Kind: QChoice, Prompt: "Repo visibility", Choices: []string{"private", "public"}, Default: "private"},
 	{ID: "git_org", Kind: QText, Prompt: "GitHub org / GitLab group (blank = your personal account)", Default: ""},
 	{ID: "git_repo_name", Kind: QText, Prompt: "Repo name", Help: "Defaults to the slug you picked above.", Default: ""},
@@ -387,7 +387,7 @@ func nextQuestion(sess *WizardSession) *WizardQuestion {
 			sess.Answers[q.ID] = "none"
 			continue
 		}
-		// Yaver Git is a private managed repository and needs none of the
+		// AwakePC Git is a private managed repository and needs none of the
 		// external-host naming fields. Keep `none` as a compatibility value for
 		// older callers, but no current initializer offers it.
 		if (q.ID == "git_visibility" || q.ID == "git_org" || q.ID == "git_repo_name") &&
@@ -434,7 +434,7 @@ type ProjectGenerationResult struct {
 //	├── packages/
 //	│   └── shared/     ← shared TS types + utils
 //	├── backend/
-//	│   └── ...         ← Yaver backend manifest / backend-specific files (opt-in)
+//	│   └── ...         ← AwakePC backend manifest / backend-specific files (opt-in)
 //	├── scripts/
 //	├── .github/workflows/
 //	├── README.md
@@ -598,12 +598,12 @@ func GenerateProject(id, parentDir string) (*ProjectGenerationResult, error) {
 		if err := write("apps/mobile/app.json", expoAppJSON(a)); err != nil {
 			return nil, err
 		}
-		// A starter advertised as Yaver-powered must mount the SDK in the
+		// A starter advertised as AwakePC-powered must mount the SDK in the
 		// generated app, not merely mention a later setup command. Reuse the
 		// same deterministic wrapper and plugin writer as `yaver integrate` so
 		// scaffolded and existing Expo apps cannot drift into two contracts.
 		if err := addPluginToAppJSON(filepath.Join(dir, "apps/mobile/app.json")); err != nil {
-			return nil, fmt.Errorf("wire Yaver Expo plugin: %w", err)
+			return nil, fmt.Errorf("wire AwakePC Expo plugin: %w", err)
 		}
 		if err := write("apps/mobile/package.json", expoPackageJSON(a)); err != nil {
 			return nil, err
@@ -615,7 +615,7 @@ func GenerateProject(id, parentDir string) (*ProjectGenerationResult, error) {
 		integrationPath := filepath.Join(dir, "apps/mobile", yaverIntegrationFile)
 		appSource, _, err := patchExpoRootSource(expoAppTSX(a), appPath, integrationPath)
 		if err != nil {
-			return nil, fmt.Errorf("mount Yaver in generated Expo root: %w", err)
+			return nil, fmt.Errorf("mount AwakePC in generated Expo root: %w", err)
 		}
 		if err := write("apps/mobile/App.tsx", appSource); err != nil {
 			return nil, err
@@ -725,9 +725,9 @@ func GenerateProject(id, parentDir string) (*ProjectGenerationResult, error) {
 		if _, err := EnsureManagedGitForProject(dir, a["slug"], a["app_name"], &ManagedGitCreateOptions{
 			Enabled: true, Visibility: "private",
 		}); err != nil {
-			return nil, fmt.Errorf("initialize Yaver Git: %w", err)
+			return nil, fmt.Errorf("initialize AwakePC Git: %w", err)
 		}
-		pushResult = "Yaver Git · private managed history"
+		pushResult = "AwakePC Git · private managed history"
 	} else if a["git_provider"] != "" && a["git_provider"] != "none" {
 		if url, err := createRemoteRepo(a); err == nil {
 			if err := gitPushInitial(dir, url); err == nil {
@@ -1170,14 +1170,14 @@ func rootReadme(a map[string]string) string {
 	}
 	if a["include_backend"] == "true" {
 		if a["backend"] == "sqlite" {
-			stack = append(stack, "- **Backend** (`backend/`) — Yaver Serverless (portable SQLite first, promotable to your hardware or Yaver Cloud)")
+			stack = append(stack, "- **Backend** (`backend/`) — AwakePC Serverless (portable SQLite first, promotable to your hardware or AwakePC Cloud)")
 		} else {
 			stack = append(stack, fmt.Sprintf("- **Backend** (`backend/`) — %s", a["backend"]))
 		}
 	}
 	stack = append(stack, "- **Shared** (`packages/shared`) — cross-surface TS types + utils")
-	stack = append(stack, "- **Yaver Git** — local monorepo first, optional GitHub/GitLab mirror from the wizard")
-	stack = append(stack, "- **Yaver MCP / runner loop** — keep feature work in Yaver tasks so the coding runner has the product brief, repo, backend manifest, and mobile target in context")
+	stack = append(stack, "- **AwakePC Git** — local monorepo first, optional GitHub/GitLab mirror from the wizard")
+	stack = append(stack, "- **AwakePC MCP / runner loop** — keep feature work in AwakePC tasks so the coding runner has the product brief, repo, backend manifest, and mobile target in context")
 	productNotes := []string{
 		"Template: " + a["app_template"],
 		"Audience: " + nonEmpty(a["audience_type"], "consumers"),
@@ -1548,7 +1548,7 @@ func quickStartFor(a map[string]string) string {
 		lines = append(lines, "cd web && npm install && cd ..")
 	}
 	if a["backend"] == "sqlite" {
-		lines = append(lines, "Yaver backend: backend/schema.yaml + backend/auth.yaml + backend/seed.json")
+		lines = append(lines, "AwakePC backend: backend/schema.yaml + backend/auth.yaml + backend/seed.json")
 	}
 	if a["backend"] == "convex" {
 		lines = append(lines, "cd backend && npm install && npx convex dev && cd ..")
@@ -1655,7 +1655,7 @@ func buildSetupGuide(a map[string]string) string {
 	if a["oauth_email"] == "true" {
 		b.WriteString("### Email + password fallback\n\n")
 		if a["backend"] == "sqlite" {
-			b.WriteString("- No external signup; the starter ships a portable Yaver auth manifest and seed that can run phone-first or on your own hardware.\n\n")
+			b.WriteString("- No external signup; the starter ships a portable AwakePC auth manifest and seed that can run phone-first or on your own hardware.\n\n")
 		} else {
 			b.WriteString("- No external signup; wire email auth into the selected backend before first deploy.\n\n")
 		}
@@ -1732,7 +1732,7 @@ func manualNextSteps(a map[string]string) []string {
 		steps = append(steps, "Review the linked "+a["design_source"]+" reference and align the starter UI before generating more screens.")
 	}
 	if a["include_backend"] == "true" && a["backend"] == "sqlite" {
-		steps = append(steps, "Review backend/schema.yaml, backend/auth.yaml, and backend/seed.json to shape the Yaver backend before first prompt-driven build.")
+		steps = append(steps, "Review backend/schema.yaml, backend/auth.yaml, and backend/seed.json to shape the AwakePC backend before first prompt-driven build.")
 	}
 	if a["include_backend"] == "true" && a["backend"] == "convex" {
 		steps = append(steps, "Run `cd backend && npx convex dev` for local Convex during self-hosted vibing, then `cd backend && npx convex deploy --yes` when you want the hosted Convex backend.")
@@ -2190,7 +2190,7 @@ func convexPackageJSON(a map[string]string) string {
 }
 
 func yaverBackendReadme(a map[string]string) string {
-	return fmt.Sprintf("# %s backend\n\nYaver-native portable backend manifest.\n\n- `schema.yaml` defines the data model\n- `auth.yaml` defines the default personas\n- `seed.json` provides starter rows\n\nThis backend starts SQLite-first and is intended to move unchanged across:\n\n- phone\n- your hardware\n- Yaver Cloud\n\nGitHub, GitLab, OpenAI, Claude, Codex, Ollama, and similar tools are integrations around this backend, not the backend itself.\n", a["app_name"])
+	return fmt.Sprintf("# %s backend\n\nYaver-native portable backend manifest.\n\n- `schema.yaml` defines the data model\n- `auth.yaml` defines the default personas\n- `seed.json` provides starter rows\n\nThis backend starts SQLite-first and is intended to move unchanged across:\n\n- phone\n- your hardware\n- AwakePC Cloud\n\nGitHub, GitLab, OpenAI, Claude, Codex, Ollama, and similar tools are integrations around this backend, not the backend itself.\n", a["app_name"])
 }
 
 func yaverBackendSchema(a map[string]string) string {
@@ -2264,7 +2264,7 @@ func yaverBackendSeed(a map[string]string) string {
       "id": "welcome",
       "user_id": "owner",
       "title": "Welcome",
-      "body": "This starter backend is portable across phone, your hardware, and Yaver Cloud.",
+      "body": "This starter backend is portable across phone, your hardware, and AwakePC Cloud.",
       "created_at": "now"
     }
   ]

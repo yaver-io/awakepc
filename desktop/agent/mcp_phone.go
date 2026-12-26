@@ -15,7 +15,7 @@ func phoneProjectMCPTools() []map[string]interface{} {
 	return []map[string]interface{}{
 		{
 			"name":        "phone_project_list",
-			"description": "List all Yaver Serverless Mobile Workspace projects on this agent. Each project is SQLite-first under ~/.yaver/phone-projects/<slug>/ with a portable yaver.serverless.yaml; nothing moves off-machine until the user explicitly exports, pushes, or changes placement.",
+			"description": "List all AwakePC Serverless Mobile Workspace projects on this agent. Each project is SQLite-first under ~/.yaver/phone-projects/<slug>/ with a portable yaver.serverless.yaml; nothing moves off-machine until the user explicitly exports, pushes, or changes placement.",
 			"inputSchema": map[string]interface{}{"type": "object", "properties": map[string]interface{}{}},
 		},
 		{
@@ -25,7 +25,7 @@ func phoneProjectMCPTools() []map[string]interface{} {
 		},
 		{
 			"name":        "phone_project_create",
-			"description": "Create a portable SQLite-first Yaver Serverless Mobile Workspace project. Writes yaver.serverless.yaml, schema.yaml, auth.yaml, seed.json, and local.db under ~/.yaver/phone-projects/<slug>/. The manifest can later migrate to the user's own hardware or Yaver Cloud without changing the app contract.",
+			"description": "Create a portable SQLite-first AwakePC Serverless Mobile Workspace project. Writes yaver.serverless.yaml, schema.yaml, auth.yaml, seed.json, and local.db under ~/.yaver/phone-projects/<slug>/. The manifest can later migrate to the user's own hardware or AwakePC Cloud without changing the app contract.",
 			"inputSchema": map[string]interface{}{
 				"type":     "object",
 				"required": []string{"name"},
@@ -126,7 +126,7 @@ func phoneProjectMCPTools() []map[string]interface{} {
 				"properties": map[string]interface{}{
 					"slug":         map[string]interface{}{"type": "string"},
 					"include_data": map[string]interface{}{"type": "boolean", "description": "Include local.db so runtime rows survive import/push"},
-					"containerize": map[string]interface{}{"type": "boolean", "description": "Include Dockerfile/docker-compose/.env scaffold for own-cloud or Yaver Cloud deploy paths"},
+					"containerize": map[string]interface{}{"type": "boolean", "description": "Include Dockerfile/docker-compose/.env scaffold for own-cloud or AwakePC Cloud deploy paths"},
 				},
 			},
 		},
@@ -146,13 +146,13 @@ func phoneProjectMCPTools() []map[string]interface{} {
 		},
 		{
 			"name":        "phone_project_push",
-			"description": "Export a local phone project and push it to another reachable Yaver agent via /phone/projects/receive. Use this for explicit promotion to your dev machine, your own cloud host, or Yaver Cloud. Local source project remains local unless you choose otherwise.",
+			"description": "Export a local phone project and push it to another reachable AwakePC agent via /phone/projects/receive. Use this for explicit promotion to your dev machine, your own cloud host, or AwakePC Cloud. Local source project remains local unless you choose otherwise.",
 			"inputSchema": map[string]interface{}{
 				"type":     "object",
 				"required": []string{"slug", "target_base_url"},
 				"properties": map[string]interface{}{
 					"slug":              map[string]interface{}{"type": "string"},
-					"target_base_url":   map[string]interface{}{"type": "string", "description": "Remote Yaver agent base URL, e.g. https://cloud.yaver.io or https://relay.yaver.io/d/<device>"},
+					"target_base_url":   map[string]interface{}{"type": "string", "description": "Remote AwakePC agent base URL, e.g. https://cloud.yaver.io or https://relay.yaver.io/d/<device>"},
 					"target_auth_token": map[string]interface{}{"type": "string", "description": "Optional bearer token for the target. Defaults to local config auth token, then the current agent token if available."},
 					"target_slug":       map[string]interface{}{"type": "string", "description": "Optional slug override on the target"},
 					"on_conflict":       map[string]interface{}{"type": "string", "description": "reject | rename | overwrite", "enum": []string{"reject", "rename", "overwrite"}},
@@ -164,7 +164,7 @@ func phoneProjectMCPTools() []map[string]interface{} {
 		},
 		{
 			"name":        "phone_project_web_publish",
-			"description": "Preflight and publish a phone sandbox as a standards-based Home Screen web app. Optionally sets its display name, Yaver icon preset and palette. Returns a stable /apps/<slug>/ path; no TestFlight or Play submission occurs.",
+			"description": "Preflight and publish a phone sandbox as a standards-based Home Screen web app. Optionally sets its display name, AwakePC icon preset and palette. Returns a stable /apps/<slug>/ path; no TestFlight or Play submission occurs.",
 			"inputSchema": map[string]interface{}{
 				"type": "object", "required": []string{"slug"},
 				"properties": map[string]interface{}{
@@ -184,7 +184,7 @@ func phoneProjectMCPTools() []map[string]interface{} {
 		},
 		{
 			"name":        "phone_project_web_approve",
-			"description": "Approve a six-character connection code shown by a newly opened Home Screen shortcut. The shortcut receives a one-time, project-scoped token; it never receives the owner's Yaver token.",
+			"description": "Approve a six-character connection code shown by a newly opened Home Screen shortcut. The shortcut receives a one-time, project-scoped token; it never receives the owner's AwakePC token.",
 			"inputSchema": map[string]interface{}{"type": "object", "required": []string{"slug", "code"}, "properties": map[string]interface{}{"slug": map[string]interface{}{"type": "string"}, "code": map[string]interface{}{"type": "string"}}},
 		},
 		{
@@ -208,7 +208,7 @@ func phoneProjectMCPTools() []map[string]interface{} {
 		},
 		{
 			"name":        "phone_project_runtime_deploy",
-			"description": "High-level runtime deploy for a phone sandbox. Can connect provider accounts, promote to Convex Cloud or Cloudflare Workers, push to Yaver Cloud or a custom/self-hosted Yaver target, or do several of those in one call.",
+			"description": "High-level runtime deploy for a phone sandbox. Can connect provider accounts, promote to Convex Cloud or Cloudflare Workers, push to AwakePC Cloud or a custom/self-hosted AwakePC target, or do several of those in one call.",
 			"inputSchema": map[string]interface{}{
 				"type":     "object",
 				"required": []string{"slug"},
@@ -268,7 +268,7 @@ func dispatchPhoneMCP(s *HTTPServer, name string, arguments json.RawMessage) (bo
 			return true, mcpToolError(err.Error())
 		}
 		return true, mcpToolResult(fmt.Sprintf(
-			"Created Yaver Serverless Mobile Workspace %q (slug: %s, template: %s).\nDir: %s\nBackend: portable SQLite-first yaver.serverless.yaml.\nNext: phone_project_schema to vibe the schema or phone_project_promote to change placement.",
+			"Created AwakePC Serverless Mobile Workspace %q (slug: %s, template: %s).\nDir: %s\nBackend: portable SQLite-first yaver.serverless.yaml.\nNext: phone_project_schema to vibe the schema or phone_project_promote to change placement.",
 			p.Name, p.Slug, p.Template, p.Dir,
 		))
 

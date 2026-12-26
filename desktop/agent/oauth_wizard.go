@@ -1,6 +1,6 @@
 package main
 
-// oauth_wizard.go — OAuth provider setup wizard for Yaver workspaces.
+// oauth_wizard.go — OAuth provider setup wizard for AwakePC workspaces.
 //
 // Guides developers through setting up OAuth with Google, Apple,
 // Microsoft, and GitHub for their apps via step-by-step instructions.

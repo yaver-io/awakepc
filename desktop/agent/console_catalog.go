@@ -48,7 +48,7 @@ func catalogEntries() []CatalogEntry {
 		}, EnvTemplate: "DATABASE_URL=mysql://root:{MYSQL_ROOT_PASSWORD}@localhost:{port}/{MYSQL_DATABASE}"},
 		{ID: "mongo", Name: "MongoDB", Category: "databases", Description: "Document database", Tags: []string{"nosql", "document"}, Image: "mongo:7", DefaultPort: 27017, Memory: "1g", Fields: []CatalogField{}, EnvTemplate: "MONGODB_URI=mongodb://localhost:{port}"},
 
-		// Backend platforms (map to existing Yaver backend kinds)
+		// Backend platforms (map to existing AwakePC backend kinds)
 		{ID: "convex-local", Name: "Convex (local)", Category: "platforms", Description: "Reactive TypeScript backend with realtime queries", Tags: []string{"baas", "reactive"}, Image: "ghcr.io/get-convex/convex-backend:latest", DefaultPort: 3210, Memory: "1g", Dashboard: "convex", ServicePreset: "convex", Fields: []CatalogField{}, EnvTemplate: "CONVEX_SELF_HOSTED_URL=http://127.0.0.1:3210"},
 		{ID: "pocketbase", Name: "PocketBase", Category: "platforms", Description: "SQLite BaaS in a single binary", Tags: []string{"baas", "sqlite"}, Image: "ghcr.io/muchobien/pocketbase:latest", DefaultPort: 8090, Memory: "128m", Dashboard: "pocketbase", ServicePreset: "pocketbase", Fields: []CatalogField{}, EnvTemplate: "POCKETBASE_URL=http://127.0.0.1:{port}"},
 		{ID: "supabase-local", Name: "Supabase (local)", Category: "platforms", Description: "Full Postgres + Auth + Storage + Realtime stack", Tags: []string{"baas", "postgres"}, Memory: "4g", Dashboard: "supabase", Notes: "Launched via `supabase start` (CLI-driven, not plain Docker)"},

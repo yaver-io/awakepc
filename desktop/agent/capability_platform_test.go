@@ -5,7 +5,7 @@ import (
 	"testing"
 )
 
-// platformGrid is every GOOS/GOARCH a Yaver agent is actually distributed for
+// platformGrid is every GOOS/GOARCH a AwakePC agent is actually distributed for
 // (CLAUDE.md, "Distribution — npm only"), plus native windows, which is the one
 // the WSL2 constraints exist to name.
 var platformGrid = []struct{ goos, goarch string }{
@@ -198,7 +198,7 @@ func TestProducerRefusesAFixItsPlatformCannotRun(t *testing.T) {
 		t.Fatalf("Windows got an Install button whose install cannot work: %+v", gap.Fix)
 	}
 	if !strings.Contains(gap.Constraint, "WSL2") {
-		t.Errorf("the constraint must name Yaver's supported Windows path, got %q", gap.Constraint)
+		t.Errorf("the constraint must name AwakePC's supported Windows path, got %q", gap.Constraint)
 	}
 	if gap.Summary == "" {
 		t.Error("the machine-facing sentence must still be there")

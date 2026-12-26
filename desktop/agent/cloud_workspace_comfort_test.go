@@ -84,6 +84,6 @@ func TestCloudWorkspaceComfortNeverOverwritesUserFiles(t *testing.T) {
 		}
 	}
 	if cloudComfortFileExists(filepath.Join(home, ".vimrc")) {
-		t.Fatal("Yaver created a competing ~/.vimrc over user-owned ~/.vim/vimrc")
+		t.Fatal("AwakePC created a competing ~/.vimrc over user-owned ~/.vim/vimrc")
 	}
 }

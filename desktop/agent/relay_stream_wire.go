@@ -13,7 +13,7 @@ package main
 // still serializing the envelope, tripped iOS' Data stall detector
 // (0x67002), and cancelled the URLSession task with NSURLError -999.
 // On real-world relay hops (3G, slow Wi-Fi, etc.) this gets even
-// worse. The product depends on relay working — Yaver users self-host
+// worse. The product depends on relay working — AwakePC users self-host
 // agents at home and connect through the public relay.
 //
 // Wire format (one frame per HTTP response on a single QUIC stream):

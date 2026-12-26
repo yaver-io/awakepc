@@ -59,14 +59,14 @@ type SwitchTarget struct {
 
 func SwitchTargets() []SwitchTarget {
 	// Lean target set (2026-04-28). First-class deploy: Convex Cloud,
-	// Cloudflare Workers, Yaver Cloud. Export-only escape routes:
+	// Cloudflare Workers, AwakePC Cloud. Export-only escape routes:
 	// Supabase Cloud, Vercel. Mobile builds use the dedicated TestFlight
 	// / Play-internal flow in deploy_script_gen.go, not the switch
 	// engine, so they don't appear here.
 	return []SwitchTarget{
 		{ID: "convex-cloud", Label: "Convex Cloud", Family: FamilyConvex, Host: HostConvexCloud, Backend: BackendConvex, Description: "Managed Convex at convex.dev", Cost: "$0 free tier", RequiresAcct: true, AccountKey: "convex"},
 		{ID: "supabase-cloud", Label: "Supabase Cloud", Family: FamilyPostgres, Host: HostSupabaseCloud, Backend: BackendSupabase, Description: "Managed Supabase at supabase.com (export-only — escape route)", Cost: "$0 free tier", RequiresAcct: true, AccountKey: "supabase"},
-		{ID: "yaver-cloud", Label: "Yaver Cloud", Family: FamilyApp, Host: HostYaverCloud, Description: "Managed infrastructure", Cost: "$9/mo", RequiresAcct: true, AccountKey: "yaver"},
+		{ID: "yaver-cloud", Label: "AwakePC Cloud", Family: FamilyApp, Host: HostYaverCloud, Description: "Managed infrastructure", Cost: "$9/mo", RequiresAcct: true, AccountKey: "yaver"},
 		{ID: "vercel", Label: "Vercel", Family: FamilyApp, Host: HostVercel, Description: "Deploy app to Vercel (export-only — escape route)", Cost: "$0 hobby", RequiresAcct: true, AccountKey: "vercel"},
 		{ID: "cloudflare-workers", Label: "Cloudflare Workers", Family: FamilyApp, Host: HostCFWorkers, Description: "Deploy to CF Workers", Cost: "$0 free tier", RequiresAcct: true, AccountKey: "cloudflare"},
 	}

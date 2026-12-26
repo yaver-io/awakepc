@@ -60,7 +60,7 @@ targets:
       - path: ../tvos/YaverTV/YaverStore.swift
       - path: ../tvos/YaverTV/TaskRuntimePlan.swift
       - path: ../tvos/YaverTV/SessionClient.swift
-      # Boxless provider-direct Yaver Code is available on visionOS for chat
+      # Boxless provider-direct AwakePC Code is available on visionOS for chat
       # and deep audits. It never claims shell, Git, build, or render support.
       # Its API-key lane is backed by the same this-device-only Keychain vault
       # as tvOS. Keep the store shared too; including the client without its

@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 #
-# Bootstrap a user-owned Mac mini as a Yaver remote slave for Yaver/Talos
+# Bootstrap a user-owned Mac mini as an AwakePC remote slave for Yaver/Talos
 # development. This is deliberately Darwin-only and Codex-first: the box is a
 # build/simulator worker, not a GUI editor workstation.
 #
@@ -12,7 +12,7 @@
 #   CODEX_MODEL=gpt-5.5                 Codex default model written to config
 #   SKIP_XCODE_DOWNLOAD=1               Skip simulator runtime downloads
 #   REMOVE_GUI_EDITORS=1                brew-uninstall Cursor/VS Code if present
-#   HEADLESS_PERMANENT=1                Enable SSH, no-sleep power, and boot-before-login Yaver
+#   HEADLESS_PERMANENT=1                Enable SSH, no-sleep power, and boot-before-login AwakePC
 #   HEADLESS_KEYCHAIN=1                 Once-only local password entry for non-GUI codesign
 #   YAVER_PROJECTS="$HOME/Workspace/yaver.io $HOME/Workspace/talos"
 
@@ -196,7 +196,7 @@ configure_headless_permanence() {
 
   local yaver_bin
   yaver_bin="$(command -v yaver || true)"
-  [[ -n "$yaver_bin" ]] || fail "Yaver CLI is unavailable after installation"
+  [[ -n "$yaver_bin" ]] || fail "AwakePC CLI is unavailable after installation"
   # Preserve the invoking developer's home when root installs the system
   # LaunchDaemon. The daemon must run as this user and use this user's vault,
   # projects and logs—not /var/root.

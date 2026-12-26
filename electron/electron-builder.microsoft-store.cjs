@@ -1,7 +1,7 @@
 "use strict";
 
 // Microsoft Store package configuration. This is a full-trust packaged desktop
-// app containing the native x64 Yaver agent. It supports client, agent, and
+// app containing the native x64 AwakePC agent. It supports client, agent, and
 // combined use without bundling WSL. Partner Center signs and hosts the
 // accepted package, so these identity values are public metadata, not keys.
 const base = require("./package.json").build;

@@ -88,7 +88,7 @@ func runLaunch(args []string) {
 
 	opts := parseLaunchArgs(args)
 	if isExplicitCloudProvider(opts.Provider) && !operatorProviderOverrideEnabled() {
-		fmt.Fprintf(os.Stderr, "launch: provider selection is Yaver-managed. Use `yaver launch cloud`.\n")
+		fmt.Fprintf(os.Stderr, "launch: provider selection is AwakePC-managed. Use `yaver launch cloud`.\n")
 		os.Exit(1)
 	}
 	if err := prepareLaunch(&opts); err != nil {
@@ -318,7 +318,7 @@ runcmd:
 }
 
 // buildCloudInitUserDataWithInstall is the fallback used when no public
-// Yaver image exists for the provider (e.g. Hetzner, whose snapshots
+// AwakePC image exists for the provider (e.g. Hetzner, whose snapshots
 // aren't world-shareable). Same pending-auth-injection as the snapshot
 // path, plus: apt-installs Node + tmux, npm-installs yaver-cli (which
 // pulls the per-platform binary), creates a yaver user, and starts
@@ -360,7 +360,7 @@ write_files:
       #!/usr/bin/env bash
       set -euo pipefail
       if ! id yaver >/dev/null 2>&1; then
-        useradd --system --create-home --home-dir /home/yaver --shell /bin/bash --comment "Yaver agent" yaver
+        useradd --system --create-home --home-dir /home/yaver --shell /bin/bash --comment "AwakePC agent" yaver
       fi
       if ! command -v node >/dev/null 2>&1; then
         export DEBIAN_FRONTEND=noninteractive
@@ -433,14 +433,14 @@ func printLaunchUsage() {
 	fmt.Println(`Usage: yaver launch <cloud|ssh> [options]
 
 Provisions or adopts a Yaver-ready box. For cloud workspaces, provider
-selection is automatic: Yaver chooses backing capacity from policy, credits,
+selection is automatic: AwakePC chooses backing capacity from policy, credits,
 region health, and availability. Auth + the
 three coding runners (claude-code, codex, opencode) are mirrored from
 THIS device automatically — the new box comes up signed in to your
 subscriptions without any re-OAuth.
 
 Providers:
-  cloud              Yaver-managed automatic cloud selection
+  cloud              AwakePC-managed automatic cloud selection
   ssh user@host      Adopt an existing Linux box you can SSH to (NAS,
                      VPS, homelab, on-prem). No cloud image — installs the
                      agent in-place and registers it as your device.

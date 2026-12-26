@@ -18,15 +18,15 @@ import (
 // policy — two backends. This is Decision A in docs/yaver-ai-app-test-agent.md
 // §15: redroid is a first-class testkit Target, not a separate stack.
 //
-// When redroid.base is set, Boot restores a warm Yaver Base Image (studio P0)
-// and leaves it running — the fast path that skips cold boot + Yaver install.
+// When redroid.base is set, Boot restores a warm AwakePC Base Image (studio P0)
+// and leaves it running — the fast path that skips cold boot + AwakePC install.
 
 type redroidAndroidDriver struct {
 	surface     *studio.RedroidSurface
 	drv         studio.Driver
 	app         studio.App
 	apkPath     string
-	base        string // optional Yaver Base Image version to restore
+	base        string // optional AwakePC Base Image version to restore
 	snapshotDir string
 	keepBase    bool // restored from a warm base → don't tear down on Shutdown
 }

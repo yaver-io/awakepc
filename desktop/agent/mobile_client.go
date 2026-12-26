@@ -1,6 +1,6 @@
 package main
 
-// MobileClient mirrors the HTTP surface the Yaver mobile app's
+// MobileClient mirrors the HTTP surface the AwakePC mobile app's
 // `QuicClient` (mobile/src/lib/quic.ts) uses when it talks to a live
 // agent. Every method here corresponds 1:1 with a mobile-app method
 // so the two can evolve in lockstep:
@@ -297,7 +297,7 @@ type UnityRunResult struct {
 }
 
 // BuildNativeBundle hits POST /dev/build-native — the same call the
-// mobile Hot Reload "Open in Yaver" button makes. Agent runs
+// mobile Hot Reload "Open in AwakePC" button makes. Agent runs
 // metro+hermesc, validates the HBC header, writes the bundle, and
 // returns metadata the phone uses to fetch + load it.
 func (c *MobileClient) BuildNativeBundle(ctx context.Context, platform string) (*BuildNativeBundleResult, error) {

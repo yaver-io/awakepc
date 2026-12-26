@@ -14,7 +14,7 @@ package main
 //   Failed to compile application.
 //     → pubspec lists .env, the file isn't on THIS box (it's gitignored, so a
 //       fresh clone never has it). Create it or drop the entry. Nothing about
-//       Yaver, the relay, or the phone was wrong — but the phone was the only
+//       AwakePC, the relay, or the phone was wrong — but the phone was the only
 //       place the user was looking, and it said nothing.
 //
 //   SocketException: Failed to create server socket (OS Error: Address already
@@ -203,7 +203,7 @@ func compileErrorLines(tail []string) []string {
 // ─── missing toolchain ───────────────────────────────────────────────────────
 
 // frameworkInstallTarget maps a dev-server framework to the `yaver install`
-// plan that provides its toolchain, or "" when Yaver has no installer for it.
+// plan that provides its toolchain, or "" when AwakePC has no installer for it.
 //
 // Deliberately a lookup against the REAL plan table (metaInstallPlan), not a
 // hand-written list: a plan that is added or removed there must not leave this
@@ -242,7 +242,7 @@ func missingToolchainRemedy(framework string) string {
 	target := frameworkInstallTarget(framework)
 	if target == "" {
 		return fmt.Sprintf("the %s toolchain is not installed (or not on PATH) for the user the "+
-			"agent runs as, and Yaver has no installer for it. Install it on this machine, "+
+			"agent runs as, and AwakePC has no installer for it. Install it on this machine, "+
 			"then start the preview again.", label)
 	}
 	// Validate against BOTH tables `yaver install <name>` consults, in the same
@@ -256,7 +256,7 @@ func missingToolchainRemedy(framework string) string {
 			"agent runs as. Install it on this machine, then start the preview again.", label)
 	}
 	return fmt.Sprintf("the %s toolchain is not installed (or not on PATH) for the user the "+
-		"agent runs as — Yaver can install it here: run `yaver install %s` on this machine "+
+		"agent runs as — AwakePC can install it here: run `yaver install %s` on this machine "+
 		"(or use Install on the preview panel, which streams the download). Then start the "+
 		"preview again.", label, target)
 }

@@ -69,7 +69,7 @@ func seleniumMCPTools() []map[string]interface{} {
 		},
 		{
 			"name":        "selenium_fix",
-			"description": "Install a Chrome-for-Testing ChromeDriver matching the installed Chrome/Chromium major.minor.build into Yaver's owner-only cache, then verify it executes. Use when selenium_status reports missing, quarantined, or mismatched ChromeDriver.",
+			"description": "Install a Chrome-for-Testing ChromeDriver matching the installed Chrome/Chromium major.minor.build into AwakePC's owner-only cache, then verify it executes. Use when selenium_status reports missing, quarantined, or mismatched ChromeDriver.",
 			"inputSchema": map[string]interface{}{"type": "object", "properties": map[string]interface{}{}},
 		},
 		{
@@ -272,7 +272,7 @@ func seleniumReadiness() map[string]interface{} {
 	if remote != "" {
 		return map[string]interface{}{
 			"ok": true, "driver": "selenium", "remote_url_set": true,
-			"safety": "Yaver Selenium uses normal browser automation only. It must not bypass CAPTCHA, auth, paywalls, rate limits, or site access controls.",
+			"safety": "AwakePC Selenium uses normal browser automation only. It must not bypass CAPTCHA, auth, paywalls, rate limits, or site access controls.",
 		}
 	}
 	browserPath, browserVersion := installedChromeVersion()
@@ -319,7 +319,7 @@ func seleniumReadiness() map[string]interface{} {
 			"firefox": driverReadiness("firefox"),
 			"safari":  driverReadiness("safari"),
 		},
-		"safety": "Yaver Selenium uses normal browser automation only. It must not bypass CAPTCHA, auth, paywalls, rate limits, or site access controls.",
+		"safety": "AwakePC Selenium uses normal browser automation only. It must not bypass CAPTCHA, auth, paywalls, rate limits, or site access controls.",
 	}
 }
 

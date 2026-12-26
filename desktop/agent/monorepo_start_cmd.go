@@ -1,7 +1,7 @@
 package main
 
 // CLI: `yaver monorepo start` — interactive wizard that creates a
-// new Yaver monorepo project. Mirrors the in-app sandbox flow at
+// new AwakePC monorepo project. Mirrors the in-app sandbox flow at
 // mobile/app/phone-projects.tsx so a project created here lands in
 // the same place (~/.yaver/phone-projects/<slug>/) with the same
 // on-disk shape, ready to vibe with claude / codex / opencode and
@@ -32,7 +32,7 @@ func runMonorepoStart(args []string) {
 	_ = args
 	r := bufio.NewReader(os.Stdin)
 
-	fmt.Println("Yaver Monorepo Start")
+	fmt.Println("AwakePC Monorepo Start")
 	fmt.Println("--------------------")
 	fmt.Println("Same flow as the mobile sandbox. Press Enter to take the default for")
 	fmt.Println("any question. Type 'skip' on the first survey question to skip them all.")
@@ -51,7 +51,7 @@ func runMonorepoStart(args []string) {
 
 	// Step 2 — Git (optional)
 	fmt.Println("2. Git (optional)")
-	fmt.Println("   You can skip — Yaver works without git.")
+	fmt.Println("   You can skip — AwakePC works without git.")
 	gitMode := promptChoice(r, "Git", []string{"skip", "configure"}, "skip")
 	var gitProvider, repoVisibility, repoName string
 	if gitMode == "configure" {
@@ -61,14 +61,14 @@ func runMonorepoStart(args []string) {
 	}
 	fmt.Println()
 
-	// Step 3 — Coding location + runner. Yaver wraps Claude Code,
+	// Step 3 — Coding location + runner. AwakePC wraps Claude Code,
 	// Codex, and OpenCode; the wizard probes each runner's install +
 	// auth state on every machine connected to the user's account so
 	// the user can pick the right wrapper on the right host. The
 	// matrix mirrors what the mobile sandbox shows under
 	// `activeRunnerDevice?.runners` — same data, different surface.
 	fmt.Println("3. Who will code?")
-	fmt.Println("   Yaver supports Claude Code, Codex, and OpenCode. Probing your machines…")
+	fmt.Println("   AwakePC supports Claude Code, Codex, and OpenCode. Probing your machines…")
 	locations := probeRunnerLocations()
 	printRunnerLocationMatrix(locations)
 	locID := promptChoice(r, "Where", runnerLocationIDs(locations), "this")
@@ -157,7 +157,7 @@ func runMonorepoStart(args []string) {
 		fmt.Printf("  yaver code --runner %s\n", runner)
 	}
 	fmt.Println()
-	fmt.Println("It's also already in your mobile sandbox — open the Yaver app → Phone Backend.")
+	fmt.Println("It's also already in your mobile sandbox — open the AwakePC app → Phone Backend.")
 }
 
 // surveyQuestion mirrors one entry of SURVEY_QUESTIONS in the mobile

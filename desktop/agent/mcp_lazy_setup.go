@@ -68,7 +68,7 @@ type LazySetupResult struct {
 	Provider  string `json:"provider,omitempty"`
 	DeviceID  string `json:"device_id,omitempty"`
 
-	// DaemonServing reports whether the local Yaver agent is actually
+	// DaemonServing reports whether the local AwakePC agent is actually
 	// reachable on 127.0.0.1:18080 once Status == "signed_in". This is
 	// the #1 silent first-run failure: the token saves fine, but the
 	// best-effort `yaver serve` fork never came up (locked-down box,
@@ -95,7 +95,7 @@ type LazySetupResult struct {
 	// IntegrationSetup is an idempotent readiness plan for provider
 	// integrations used by MCP/remote-runtime/car/watch/TV. Connected
 	// providers are reported as ready and reused; missing providers include
-	// the exact setup action and Yaver verbs they unlock.
+	// the exact setup action and AwakePC verbs they unlock.
 	IntegrationSetup map[string]interface{} `json:"integration_setup"`
 
 	// Single sentence the AI can speak verbatim. Covers the current
@@ -114,7 +114,7 @@ func yaverLazySetup(ctx context.Context, waitSeconds int) (LazySetupResult, erro
 	out := LazySetupResult{}
 	out.MobileApp.IOS = "https://apps.apple.com/us/app/yaver-io/id6760467669"
 	out.MobileApp.Android = "https://play.google.com/store/apps/details?id=io.yaver.mobile"
-	out.MobileApp.Instruction = "Open the Yaver app on your phone and sign in with the same account. If it is not installed yet, use the official download link. Your dev machine will appear automatically."
+	out.MobileApp.Instruction = "Open the AwakePC app on your phone and sign in with the same account. If it is not installed yet, use the official download link. Your dev machine will appear automatically."
 	out.IntegrationSetup = yaverIntegrationSetupStatus()
 
 	// Fast path: already signed in.
@@ -131,7 +131,7 @@ func yaverLazySetup(ctx context.Context, waitSeconds int) (LazySetupResult, erro
 	if err != nil {
 		out.Status = "error"
 		out.Detail = "could not obtain a device-code URL: " + err.Error()
-		out.NextAction = "Yaver couldn't reach the sign-in backend. Check your internet connection and try again."
+		out.NextAction = "AwakePC couldn't reach the sign-in backend. Check your internet connection and try again."
 		return out, nil
 	}
 
@@ -140,7 +140,7 @@ func yaverLazySetup(ctx context.Context, waitSeconds int) (LazySetupResult, erro
 	out.UserCode = start.UserCode
 	out.DeviceCode = start.DeviceCode
 	out.ExpiresInSeconds = start.ExpiresIn
-	out.NextAction = "Tap this link on your phone to sign in: " + start.URL + "  (sign in with Apple, Google, or Microsoft — whichever account you want to use with Yaver). I'll keep checking; no need to come back and tell me, I'll see it."
+	out.NextAction = "Tap this link on your phone to sign in: " + start.URL + "  (sign in with Apple, Google, or Microsoft — whichever account you want to use with AwakePC). I'll keep checking; no need to come back and tell me, I'll see it."
 
 	if waitSeconds <= 0 {
 		return out, nil
@@ -214,12 +214,12 @@ func (out *LazySetupResult) applySignedIn(snap AuthStatusSnapshot) {
 	out.DaemonServing = serving
 
 	if serving {
-		out.NextAction = "Signed in as " + who + " and your dev machine is online. Open the Yaver mobile app with the same account. For Gmail, Teams, GitHub, GitLab, and other MCP integrations, use integration_setup: ready providers are reused and missing ones show connect actions."
+		out.NextAction = "Signed in as " + who + " and your dev machine is online. Open the AwakePC mobile app with the same account. For Gmail, Teams, GitHub, GitLab, and other MCP integrations, use integration_setup: ready providers are reused and missing ones show connect actions."
 		return
 	}
 
 	// Honest failure — do NOT claim all-set. This is gap #1 for normies.
-	out.NextAction = "Signed in as " + who + " — but the Yaver agent isn't running yet, so your phone won't be able to find this machine. Open a terminal and run `yaver serve` and leave it running, then open the Yaver mobile app and sign in with the same account."
+	out.NextAction = "Signed in as " + who + " — but the AwakePC agent isn't running yet, so your phone won't be able to find this machine. Open a terminal and run `yaver serve` and leave it running, then open the AwakePC mobile app and sign in with the same account."
 	out.Detail = "Auth token is saved, but the local agent is not answering on 127.0.0.1:18080. The post-auth daemon start was attempted and did not come up within 6s — common on locked-down, sandboxed, or permission-restricted machines. Fix: run `yaver serve` manually. Until then, mobile discovery and phone-driven tasks will not work."
 }
 

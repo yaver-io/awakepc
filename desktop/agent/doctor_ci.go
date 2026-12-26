@@ -203,13 +203,13 @@ func detectDarwinHeadlessPowerStatus() *headlessPowerStatus {
 		problems = append(problems, fmt.Sprintf("powernap=%s (expected 0)", strings.TrimSpace(v)))
 	}
 	if cfg, _ := LoadConfig(); shouldEnableHeadlessKeepAwake(cfg) {
-		problems = append(problems, "runtime keep-awake handled by Yaver while `yaver serve` runs")
+		problems = append(problems, "runtime keep-awake handled by AwakePC while `yaver serve` runs")
 	}
 	summary := fmt.Sprintf("sleep=%d, disksleep=%d, autorestart=%d", pmsetIntValue(values, "sleep"), pmsetIntValue(values, "disksleep"), pmsetIntValue(values, "autorestart"))
 	if len(problems) == 0 {
 		return &headlessPowerStatus{ok: true, summary: summary}
 	}
-	if len(problems) == 1 && strings.Contains(problems[0], "runtime keep-awake handled by Yaver") {
+	if len(problems) == 1 && strings.Contains(problems[0], "runtime keep-awake handled by AwakePC") {
 		return &headlessPowerStatus{ok: true, summary: summary, details: problems}
 	}
 	return &headlessPowerStatus{
@@ -243,7 +243,7 @@ func detectLinuxHeadlessPowerStatus() *headlessPowerStatus {
 		details = append(details, "auto-start service missing (run `yaver serve` once)")
 	}
 	if cfg, _ := LoadConfig(); shouldEnableHeadlessKeepAwake(cfg) {
-		details = append(details, "runtime keep-awake handled by Yaver while `yaver serve` runs")
+		details = append(details, "runtime keep-awake handled by AwakePC while `yaver serve` runs")
 	}
 	details = append(details, "Firmware auto-reboot after power loss is manual: "+autoBootManualURL)
 	return &headlessPowerStatus{

@@ -1,20 +1,20 @@
 package main
 
-// OpenAI Whisper batch STT — the default Yaver STT provider.
+// OpenAI Whisper batch STT — the default AwakePC STT provider.
 //
 // Why batch (vs. Deepgram's WS streaming): OpenAI's /v1/audio/transcriptions
 // endpoint takes a whole audio file and returns the transcript in one
 // HTTP response. There IS a `stream:true` flag for partial-token output
 // but it doesn't accept streaming AUDIO input — only streaming the
-// response side. So for Yaver's mic-→-Claude loop the simpler design
+// response side. So for AwakePC's mic-→-Claude loop the simpler design
 // is: buffer the audio chunks on our side, send one POST when the
 // client signals end-of-utterance, return the transcript once.
 //
 // Drop-in interface match with DeepgramSession so voice_http.go can
 // dispatch by provider with no extra plumbing.
 //
-// User of Yaver provides their own OpenAI API key in
-// ~/.yaver/config.json's voice.openai_api_key. Yaver itself does NOT
+// User of AwakePC provides their own OpenAI API key in
+// ~/.yaver/config.json's voice.openai_api_key. AwakePC itself does NOT
 // ship a default key; nothing OpenAI-billed goes to Convex.
 
 import (

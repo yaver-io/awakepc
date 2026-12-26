@@ -32,7 +32,7 @@ func runMicroservice(args []string) {
 }
 
 func microserviceUsage() {
-	fmt.Print(`yaver microservice — wrap a repo worker/service with Yaver.
+	fmt.Print(`yaver microservice — wrap a repo worker/service with AwakePC.
 
 This writes yaver.companion.yaml and can arm it as a reboot-durable service:
 systemd user unit on Linux, launchd LaunchAgent on macOS. MCP exposes the same

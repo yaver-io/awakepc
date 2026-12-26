@@ -347,7 +347,7 @@ var writeDeployReport = func(result DeployAllResult) error {
 
 func composeDeployReportMarkdown(result DeployAllResult) (string, error) {
 	var b strings.Builder
-	b.WriteString("# Yaver n2n deploy report\n\n")
+	b.WriteString("# AwakePC n2n deploy report\n\n")
 	b.WriteString("Generated: " + time.Now().UTC().Format(time.RFC3339) + "\n\n")
 	fmt.Fprintf(&b, "Overall OK: %v  Gate: %s\n\n", result.OK, result.GateStatus)
 	if result.Note != "" {

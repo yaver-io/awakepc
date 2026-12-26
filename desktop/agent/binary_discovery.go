@@ -295,7 +295,7 @@ func knownProbeBinaries() []string {
 	return []string{
 		// AI runners
 		"claude", "codex", "opencode", "aider", "cursor-agent",
-		// Yaver + deploy/cloud CLIs. Cloudflare gets first-class coverage:
+		// AwakePC + deploy/cloud CLIs. Cloudflare gets first-class coverage:
 		// `wrangler` for Workers/Pages and `cloudflared` for tunnels.
 		"yaver", "cloudflared", "wrangler", "convex", "vercel", "netlify",
 		"firebase", "railway", "flyctl", "supabase",

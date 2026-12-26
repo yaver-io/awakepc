@@ -15,7 +15,7 @@ import (
 
 // AutopilotManager orchestrates batch todo execution in an agent-agnostic way.
 //
-// Yaver owns the state — the AI agent (Claude, Aider, Codex, Ollama, etc.) is
+// AwakePC owns the state — the AI agent (Claude, Aider, Codex, Ollama, etc.) is
 // just a worker that gets fresh tasks with full context each turn. No --resume,
 // no session IDs, no agent-specific flags.
 //
@@ -24,7 +24,7 @@ import (
 // Flow:
 //   1. Mobile saves todos locally, detects agent is online, triggers autopilot.
 //   2. AutopilotManager creates a task with the full manifest.
-//   3. When the agent finishes, Yaver checks todolist state, builds a new task
+//   3. When the agent finishes, AwakePC checks todolist state, builds a new task
 //      with: "DONE: X, Y. REMAINING: A, B. Previous output summary: ..."
 //   4. Stall timer stops hung tasks after N minutes.
 //   5. Repeat until all items are done.

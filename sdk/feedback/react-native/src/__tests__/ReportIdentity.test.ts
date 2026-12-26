@@ -95,12 +95,12 @@ describe('resolveReportIdentity', () => {
     expect(identity.app.buildNumber).toBe('427');
   });
 
-  // Inside Yaver's container the ambient runtime IS Yaver. These are the
+  // Inside AwakePC's container the ambient runtime IS AwakePC. These are the
   // cases where getting it wrong routes a fix task into yaver.io and edits
   // the SDK instead of the app under test.
-  describe('inside the Yaver container (Hermes guest)', () => {
+  describe('inside the AwakePC container (Hermes guest)', () => {
     const YAVER_CONFIG = {
-      name: 'Yaver',
+      name: 'AwakePC',
       version: '1.99.306',
       ios: { bundleIdentifier: 'io.yaver.mobile' },
       android: { package: 'io.yaver.mobile' },
@@ -126,7 +126,7 @@ describe('resolveReportIdentity', () => {
       expect(identity.app.version).toBeUndefined();
     });
 
-    it('reports the guest project Yaver pinned', () => {
+    it('reports the guest project AwakePC pinned', () => {
       mockContainer({ inheritedGuestProjectName: 'talos / mobile' });
       const resolve = loadResolve();
 

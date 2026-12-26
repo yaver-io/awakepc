@@ -49,7 +49,7 @@ AwakePC client
 
 - Raspberry Pi 4/5 with supported power and storage.
 - UVC-compatible HDMI capture card.
-- M5Stack AtomS3U running Yaver-owned composite keyboard/mouse firmware. The
+- M5Stack AtomS3U running AwakePC-owned composite keyboard/mouse firmware. The
   earlier M5StickS3 name was a design error: AtomS3U is the supported M5Stack
   board with native USB OTG and a physical button.
 - HDMI cable from the controlled PC to the capture card.
@@ -160,7 +160,7 @@ Continuous video does not belong in durable task records.
 
 ### 1. AwakePC M5Stack AtomS3U firmware
 
-- [x] Build Yaver-owned composite keyboard/relative+absolute mouse firmware and identifiers.
+- [x] Build AwakePC-owned composite keyboard/relative+absolute mouse firmware and identifiers.
 - [x] Add physical arm/lock, USB/event status, nonce probe, leased session,
   watchdog release-all, dedupe, bounded queue, and text redaction.
 - [x] Add local device-specific SoftAP commissioning for the factory image.

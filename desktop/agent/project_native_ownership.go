@@ -8,7 +8,7 @@ package main
 //	sfmg / mobile             swift    ~/Workspace/sfmg          ← the REPO ROOT
 //
 // `~/Workspace/sfmg` is ONE Expo app — its package.json depends on `expo` and
-// `react-native`. Yaver reported it three times under two frameworks it does
+// `react-native`. AwakePC reported it three times under two frameworks it does
 // not develop in, and the swift entry claimed the repo root itself, so the
 // project the user actually works on was labelled with the wrong language.
 // Same for carrotbet. The Reload tab's "Available apps" list showed the same

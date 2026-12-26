@@ -1,7 +1,7 @@
 # hermesc binaries for yaver-cli
 
 Hermes bytecode compiler binaries matched to `react-native@0.81.5`
-(Hermes BC version 96, the version baked into the Yaver container app).
+(Hermes BC version 96, the version baked into the AwakePC container app).
 
 ## How this directory is populated
 

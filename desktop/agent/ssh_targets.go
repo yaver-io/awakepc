@@ -28,7 +28,7 @@ type SSHTarget struct {
 	Port         int    `json:"port,omitempty"`
 	IdentityFile string `json:"identity_file,omitempty"`
 	// FleetWorker opts this target into the master's local fleet inventory.
-	// It is reached only through SSH and needs no Yaver account token, Convex
+	// It is reached only through SSH and needs no AwakePC account token, Convex
 	// device row, relay registration, or listening agent port.
 	FleetWorker bool   `json:"fleet_worker,omitempty"`
 	WorkDir     string `json:"work_dir,omitempty"`

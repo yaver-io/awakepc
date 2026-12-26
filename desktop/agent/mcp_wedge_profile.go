@@ -1,7 +1,7 @@
 package main
 
-// mcp_wedge_profile.go — the ALLOWLIST that keeps Yaver's MCP surface pointed at
-// what Yaver is for: a remote runtime for AI software development, mobile-app
+// mcp_wedge_profile.go — the ALLOWLIST that keeps AwakePC's MCP surface pointed at
+// what AwakePC is for: a remote runtime for AI software development, mobile-app
 // and UI first.
 //
 // ── Why an allowlist, when mcp_core_profile.go already has a denylist ───────
@@ -14,7 +14,7 @@ package main
 // which is the only shape that stays lean without maintenance.
 //
 // It also had a hard cost. Measured 2026-07-26 on the owner's own Hetzner box:
-// Yaver advertised 1135 tools, z.ai/GLM rejects any request over 1000, so
+// AwakePC advertised 1135 tools, z.ai/GLM rejects any request over 1000, so
 // opencode failed with
 //
 //	Error: Parameter The number of tools cannot exceed 1000. is invalid.
@@ -50,7 +50,7 @@ var wedgeToolFamilies = map[string]bool{
 	// ── The grand-tool. One tool, ~20 verbs. Never droppable.
 	"ops": true,
 
-	// ── Yaver itself: auth, identity, devices, health, onboarding.
+	// ── AwakePC itself: auth, identity, devices, health, onboarding.
 	"yaver": true, "get": true, "config": true, "diagnose": true,
 	"account": true, "totp": true, "change": true, "forgot": true,
 	"oauth": true, "sdk": true, "session": true, "support": true,

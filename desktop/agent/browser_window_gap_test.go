@@ -50,7 +50,7 @@ func TestBrowserWindowLaunchErrorKeepsItsSentence(t *testing.T) {
 func TestBrowserWindowGapsDifferPerReason(t *testing.T) {
 	// A snap-confined browser must NEVER be offered an installer: one is already
 	// installed, so the button could not help and would teach the user that
-	// Yaver's buttons do not work.
+	// AwakePC's buttons do not work.
 	snap := browserWindowGap(ReasonBrowserWindowChromeSnapConfined)
 	if snap == nil {
 		t.Fatal("snap-confined must produce a gap")

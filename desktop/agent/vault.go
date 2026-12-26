@@ -1,10 +1,10 @@
 package main
 
-// vault.go — Yaver's on-device encrypted secret store. File format:
+// vault.go — AwakePC's on-device encrypted secret store. File format:
 //
 //   [salt(16B)][nonce(24B)][nacl_secretbox(JSON)]
 //
-// Key derived from passphrase (default: the Yaver auth token hashed via
+// Key derived from passphrase (default: the AwakePC auth token hashed via
 // DerivePassphraseFromToken) using Argon2id. The plaintext JSON is a sorted
 // slice of VaultEntry — v2 format. For backward compatibility we also
 // accept the v1 format (object keyed by name, no Project / DeviceID /
@@ -925,7 +925,7 @@ func (vs *VaultStore) ImportPlaintext(data []byte) (int, error) {
 	return len(entries), nil
 }
 
-// DerivePassphraseFromToken derives a vault passphrase from a Yaver auth
+// DerivePassphraseFromToken derives a vault passphrase from a AwakePC auth
 // token. This provides seamless vault unlock without the user needing a
 // separate passphrase.
 func DerivePassphraseFromToken(token string) string {

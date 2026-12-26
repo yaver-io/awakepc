@@ -1,7 +1,7 @@
 package main
 
 // ci_workflows.go — scaffolds GitHub Actions or GitLab CI workflow files pinned
-// to the Yaver self-hosted runner so the user's
+// to the AwakePC self-hosted runner so the user's
 // deploy pipelines (npm publish / TestFlight / Play internal / test) run on
 // THEIR hardware for $0 instead of GitHub's metered (and 10× macOS) minutes.
 // Pairs with ci_selfhosted_runner.go: register the runner, scaffold the
@@ -206,7 +206,7 @@ func scaffoldCIWorkflow(target, workDir string, write, overwrite bool) (relPath,
 
 // scaffoldCIWorkflowFor is forge-aware. GitLab files are emitted as isolated
 // include fragments under .gitlab/ so an existing .gitlab-ci.yml is never
-// parsed and rewritten by Yaver; the returned hint tells the caller the one
+// parsed and rewritten by AwakePC; the returned hint tells the caller the one
 // explicit include line to add.
 func scaffoldCIWorkflowFor(provider CIProvider, target, workDir string, write, overwrite bool) (relPath, content string, secrets []string, err error) {
 	tpl, ok := ciWorkflowTemplates()[strings.TrimSpace(target)]

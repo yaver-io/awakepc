@@ -79,7 +79,7 @@ func newBrowserInterceptor(sessionID string) (*browserInterceptor, error) {
 	urlFile := filepath.Join(dir, "captured-urls")
 
 	script := "#!/bin/sh\n" +
-		"# Yaver browser shim. Records the URL a runner CLI wants to open so the\n" +
+		"# AwakePC browser shim. Records the URL a runner CLI wants to open so the\n" +
 		"# user can complete the flow from another device, then exits 0 so the CLI\n" +
 		"# believes a browser launched and keeps waiting for its callback.\n" +
 		"for arg in \"$@\"; do\n" +

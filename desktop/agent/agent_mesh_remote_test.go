@@ -360,7 +360,7 @@ func TestDoRemoteAgentRequestFallsThroughOnNonJSON404(t *testing.T) {
 	}
 }
 
-// An empty 429 cannot have come from an agent handler: Yaver returns a JSON
+// An empty 429 cannot have come from an agent handler: AwakePC returns a JSON
 // envelope for every agent-side rate limit. This reproduces the mobile task
 // incident where a stale intermediary leg accepted task creation but then
 // returned empty 429s for task reads, hiding the healthy relay/direct leg.

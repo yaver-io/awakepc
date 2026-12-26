@@ -27,5 +27,5 @@ export function describeConnectionStatus(status?: string | null): string {
 // single string combining both pieces of information.
 export function describeActionError(err: unknown, connectionStatus?: string | null): string {
   const raw = err instanceof Error ? err.message : String(err);
-  return `${raw}\n\nYaver ${describeConnectionStatus(connectionStatus)}.`;
+  return `${raw}\n\nAwakePC ${describeConnectionStatus(connectionStatus)}.`;
 }

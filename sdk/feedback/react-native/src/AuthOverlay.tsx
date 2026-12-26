@@ -38,13 +38,13 @@ export const AuthOverlay: React.FC = () => {
       if (state.phase === 'denied' || state.phase === 'error') {
         Alert.alert(
           'Dogfood unavailable',
-          state.error || 'This Yaver account or device is not enabled for this app.',
+          state.error || 'This AwakePC account or device is not enabled for this app.',
         );
       }
     } catch (cause) {
       Alert.alert(
         'Dogfood unavailable',
-        cause instanceof Error ? cause.message : 'Yaver could not continue Dogfood setup.',
+        cause instanceof Error ? cause.message : 'AwakePC could not continue Dogfood setup.',
       );
     }
   }, []);

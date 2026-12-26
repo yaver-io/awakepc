@@ -339,7 +339,7 @@ function DeviceCard({
   const [detailsOpen, setDetailsOpenLocal] = useState(false);
   const [boxBusy, setBoxBusy] = useState(false);
 
-  // Up/down for a Yaver-hosted (managed) box — same Convex route the web uses.
+  // Up/down for an AwakePC-hosted (managed) box — same Convex route the web uses.
   // "stop" = snapshot + delete the server so billing halts; "start" = recreate
   // from the pause snapshot (~2-3 min). Entitlement/safety is server-side.
   const handlePauseResume = useCallback(
@@ -911,7 +911,7 @@ function DeviceCard({
               <Text style={[styles.pingBtnText, { color: c.accent, fontWeight: "700" }]}>{isWorker ? "Disable Worker" : "Enable Worker · OpenCode"}</Text>
             </Pressable>
           ) : null}
-          {/* Up/down for a Yaver-hosted (managed) box. Resume when paused/stopped,
+          {/* Up/down for an AwakePC-hosted (managed) box. Resume when paused/stopped,
               else Pause. Self-hosted boxes have no machineId ⇒ nothing here. */}
           {ENABLE_CLOUD_WORKSPACE_UI && device.machineId ? (
             device.machineStatus === "paused" ||
@@ -1315,7 +1315,7 @@ export default function DevicesScreen() {
           </View>
         )}
 
-        {/* Zero-touch: claim a Yaver-powered device by scanning its label QR
+        {/* Zero-touch: claim an AwakePC-powered device by scanning its label QR
             (DPP-style). Opens the camera scanner; the box self-credentials
             on its next boot. See app/provision-add.tsx. */}
         <Pressable

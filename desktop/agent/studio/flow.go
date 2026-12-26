@@ -110,7 +110,7 @@ type PermissionVideoSpec struct {
 }
 
 // UseCaseConfig parameterizes the narrative permission video. It is data-driven
-// so the same engine works for Yaver's own on-device coding agent and for any
+// so the same engine works for AwakePC's own on-device coding agent and for any
 // third-party app: the caller supplies the human description of the work, the
 // in-app affordances, and the on-screen/notification strings that prove the
 // task is genuinely running and then finishing.
@@ -343,7 +343,7 @@ func appLabel(spec PermissionVideoSpec) string {
 }
 
 // AccountSignInSteps turns an AccountSpec into best-effort UI steps. The default
-// here matches Yaver's auth screen (provider buttons + "Continue with Email").
+// here matches AwakePC's auth screen (provider buttons + "Continue with Email").
 // For other apps the caller overrides via NavSteps. When the provider needs a
 // verification code, AccountSpec.CodeSource is invoked; if it is nil the flow
 // stops at the code prompt and the caller must supply one (we never guess).

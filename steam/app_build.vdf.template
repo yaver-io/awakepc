@@ -1,7 +1,7 @@
 "appbuild"
 {
   "appid" "__APP_ID__"
-  "desc" "Yaver signed desktop release"
+  "desc" "AwakePC signed desktop release"
   "buildoutput" "output"
   "contentroot" "__CONTENT_ROOT__"
   "setlive" ""

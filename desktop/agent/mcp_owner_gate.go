@@ -1,7 +1,7 @@
 package main
 
 // mcp_owner_gate.go — owner-only visibility for the experimental hardware
-// cells. Yaver's default product surface is the AI coding / preview / deploy
+// cells. AwakePC's default product surface is the AI coding / preview / deploy
 // loop; the lab-hardware cells (robot arm, circuit sim, 3D printer, Apple TV /
 // capture) are owner-only so a normal user sees a simpler product.
 //
@@ -30,7 +30,7 @@ import (
 //
 // IoT/home read helpers (hue_/govee_/shelly_/sonos_/ha_/mqtt_) and EV lookup
 // tools stay public. Deploy/publish tools do not: a non-owner must never be
-// able to ship Yaver, publish MCP metadata, upload mobile builds, or mutate
+// able to ship AwakePC, publish MCP metadata, upload mobile builds, or mutate
 // Cloudflare/Convex by guessing an MCP tool name.
 var ownerOnlyToolPrefixes = []string{
 	"deploy_", // deploy_all, deploy_run/list/rollback

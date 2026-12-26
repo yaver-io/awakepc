@@ -16,7 +16,7 @@ import (
 )
 
 // ProjectProfile is the compact, cross-surface answer to "what is this
-// project and what can Yaver do with it?" It deliberately carries no secret
+// project and what can AwakePC do with it?" It deliberately carries no secret
 // values or external MCP credentials.
 type ProjectProfile struct {
 	WorkDir       string                `json:"workDir"`

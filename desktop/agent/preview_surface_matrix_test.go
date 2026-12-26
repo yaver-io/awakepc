@@ -1,6 +1,6 @@
 package main
 
-// preview_surface_matrix_test.go — the preview loop is the thing Yaver IS, so
+// preview_surface_matrix_test.go — the preview loop is the thing AwakePC IS, so
 // this pins it across every stack and every surface at once.
 //
 // Two whole classes of bug motivated this file, both found by auditing
@@ -89,7 +89,7 @@ func TestIsYaverSelfDevelopmentDir_ThirdPartyFixtureInsideTheRepoIsNotSelfDev(t 
 		"app.json":     `{"expo":{"slug":"todo-rn","ios":{"bundleIdentifier":"io.yaver.todorn"}}}`,
 	})
 	if IsYaverSelfDevelopmentDir(dir) {
-		t.Fatalf("third-party fixture under a yaver.io checkout was misdetected as Yaver itself — "+
+		t.Fatalf("third-party fixture under a yaver.io checkout was misdetected as AwakePC itself — "+
 			"self-development policy would be applied to a legitimate RN app (%s)", dir)
 	}
 }
@@ -120,7 +120,7 @@ func TestSelfDevelopmentHermesHasNativeEscapeOnBothMobilePlatforms(t *testing.T)
 	if err != nil {
 		t.Fatal(err)
 	}
-	if !strings.Contains(string(ios), "CoreMotion shake detector started") || !strings.Contains(string(ios), "Back to Yaver") {
+	if !strings.Contains(string(ios), "CoreMotion shake detector started") || !strings.Contains(string(ios), "Back to AwakePC") {
 		t.Fatal("iOS no longer proves a native guest escape")
 	}
 	if !strings.Contains(string(android), "unloadGuestAndRecreate") || !strings.Contains(string(android), "ACTION_RELOAD") {
@@ -236,7 +236,7 @@ func TestWearableStacksRouteToTheCorrectPlatformRuntime(t *testing.T) {
 	}
 }
 
-// ── Surface viewports: every surface Yaver ships must be expressible ───────
+// ── Surface viewports: every surface AwakePC ships must be expressible ───────
 
 func TestEveryShippedSurfaceResolvesAViewport(t *testing.T) {
 	// The surfaces named in CLAUDE.md's cross-surface parity rule.

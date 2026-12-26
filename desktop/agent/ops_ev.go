@@ -33,12 +33,12 @@ var evProviderCatalog = []evProviderInfo{
 func init() {
 	registerOpsVerb(opsVerbSpec{
 		Name:        "ev_provider_catalog",
-		Description: "List EV charging providers Yaver knows how to classify/launch in Turkey. Metadata only; does not start or stop charging.",
+		Description: "List EV charging providers AwakePC knows how to classify/launch in Turkey. Metadata only; does not start or stop charging.",
 		Schema:      atvSchema(map[string]interface{}{}),
 		Handler: func(c OpsContext, payload json.RawMessage) OpsResult {
 			return OpsResult{OK: true, Initial: map[string]interface{}{
 				"providers": evProviderCatalog,
-				"policy":    "Yaver launches/supervises real provider apps. SMS, payment, start, and stop require user approval.",
+				"policy":    "AwakePC launches/supervises real provider apps. SMS, payment, start, and stop require user approval.",
 			}}
 		},
 	})

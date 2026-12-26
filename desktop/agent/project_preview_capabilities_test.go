@@ -252,7 +252,7 @@ func TestHermesBuildForAnotherPlatformStillOffersCompile(t *testing.T) {
 	}
 }
 
-// ── Yaver self-development ─────────────────────────────────────────────────
+// ── AwakePC self-development ─────────────────────────────────────────────────
 
 func TestSelfDevelopmentOffersAllReactNativeLanes(t *testing.T) {
 	caps := capsFor(t, map[string]string{
@@ -263,7 +263,7 @@ func TestSelfDevelopmentOffersAllReactNativeLanes(t *testing.T) {
 		t.Fatalf("yaver-mobile not detected as self-development")
 	}
 	if !HermesOfferedFor(caps) {
-		t.Fatalf("Hermes missing for Yaver self-development: %+v", caps.Options)
+		t.Fatalf("Hermes missing for AwakePC self-development: %+v", caps.Options)
 	}
 	for _, option := range []string{PreviewOptionDevServer, PreviewOptionOpenNative, PreviewOptionRemoteRuntime} {
 		if !hasOption(caps, option) {
@@ -277,7 +277,7 @@ func TestSelfDevelopmentOffersAllReactNativeLanes(t *testing.T) {
 
 // Browser stays the light default even though Hermes and WebRTC are available;
 // the choice is explicit and no lane disappears merely because the project is
-// Yaver itself.
+// AwakePC itself.
 func TestSelfDevBrowserDefaultDoesNotHideOtherLanes(t *testing.T) {
 	dir := t.TempDir()
 	if err := os.WriteFile(filepath.Join(dir, "package.json"),

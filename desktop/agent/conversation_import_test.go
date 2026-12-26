@@ -21,7 +21,7 @@ func TestAnalyzeConversationImportFromPastedContent(t *testing.T) {
 			"suggestedName":"Thread Import",
 			"productGoal":"Let a user paste an AI conversation and start building from it.",
 			"userProblem":"They do not know how to translate a messy thread into a technical plan.",
-			"summary":"Analyze the thread, infer the implementation path, and expose the result in Yaver.",
+			"summary":"Analyze the thread, infer the implementation path, and expose the result in AwakePC.",
 			"researchTopics":["verify share page shapes","check MCP flow requirements"],
 			"surfaces":["mobile app","web dashboard","mcp console"],
 			"technicalPlan":["accept shared URL or pasted transcript","normalize content","generate structured technical brief"],

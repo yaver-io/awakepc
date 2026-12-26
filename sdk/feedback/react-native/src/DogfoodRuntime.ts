@@ -2,13 +2,13 @@
  * Embeddable Dogfood orchestration for React Native hosts.
  *
  * The SDK deliberately does not own the host's button, WebView, navigation, or
- * Yaver transport. It owns the failure-prone lifecycle underneath them:
+ * AwakePC transport. It owns the failure-prone lifecycle underneath them:
  * explicit trigger -> prepare -> start -> ready, bounded log retention,
  * generation-safe Retry, and deterministic cleanup of partial sessions.
  *
- * Yaver mobile uses this class for Yaver-on-Yaver. Third-party apps use the
+ * AwakePC mobile uses this class for Yaver-on-Yaver. Third-party apps use the
  * same class with their own project descriptor and a driver backed by
- * P2PClient (or another authenticated Yaver transport).
+ * P2PClient (or another authenticated AwakePC transport).
  */
 
 export type DogfoodLane = 'browser' | 'hermes' | 'webrtc';
@@ -56,7 +56,7 @@ export interface DogfoodLanePlan {
   options: DogfoodLaneOption[];
 }
 
-/** One framework-to-lane matrix for Yaver and third-party consumers. */
+/** One framework-to-lane matrix for AwakePC and third-party consumers. */
 export function dogfoodLaneOptions(
   framework: string,
   capabilities: {
@@ -115,7 +115,7 @@ export function defaultDogfoodLane(
 }
 
 /**
- * Resolve one ordered lane policy for Yaver and embedded SDK hosts.
+ * Resolve one ordered lane policy for AwakePC and embedded SDK hosts.
  *
  * Browser is the onboarding default for React Native/Expo/Flutter/web because
  * it is the cheapest reliable edit-refresh loop. Hermes and WebRTC remain

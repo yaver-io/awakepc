@@ -1,10 +1,10 @@
 package main
 
-// ops_machine.go — machine/PLC hijack verbs. These expose Yaver's machine
+// ops_machine.go — machine/PLC hijack verbs. These expose AwakePC's machine
 // package (desktop/agent/machine) as ops verbs so a remote Commander (Talos
 // over the mesh) can passively SNIFF a machine's Modbus bus, fetch registers,
 // have the AI UNDERSTAND them into a register Schematic, and SYNC that schematic
-// + telemetry to Talos. Yaver is the heavy worker; Talos is the thin record/UI.
+// + telemetry to Talos. AwakePC is the heavy worker; Talos is the thin record/UI.
 //
 // Security posture (mirrors ops_ghost.go):
 //   - Opt-in only: verbs refuse unless started with --machine (config.MachineEnabled).
@@ -12,7 +12,7 @@ package main
 //   - Owner-only: AllowCompanion is false on every verb.
 //   - Reads/sniffs are safe; machine_write is range-clamped + read-back verified
 //     and refuses high-risk values unless explicitly allowed. Safety stays
-//     hardwired on the machine — Yaver never touches safety functions.
+//     hardwired on the machine — AwakePC never touches safety functions.
 //   - Privacy: only structured register observations + the learned schematic are
 //     synced; no raw proprietary dumps (migration "structure-not-values" rule).
 

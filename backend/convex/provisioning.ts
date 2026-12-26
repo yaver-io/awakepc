@@ -1,5 +1,5 @@
 // provisioning.ts — zero-touch (DPP / WiFi-Easy-Connect-style) device
-// provisioning. The whole point: a Yaver-powered box (Talos edge node,
+// provisioning. The whole point: an AwakePC-powered box (Talos edge node,
 // "blackbox" RPi, any third-party hardware) can be flashed at the factory,
 // have its QR scanned by the buyer BEFORE it is ever powered on, and then
 // self-credential to that buyer's account on first boot — no human at the

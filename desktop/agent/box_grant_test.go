@@ -28,7 +28,7 @@ import (
 // The cases of docs/BOX_REMOTE_PATH.md 5.5 for the box. Real HTTP servers on
 // random ports: the box's main listener, the tunnel's own listener, and a
 // stand-in coordination service that checks the box's signature the way
-// signin/boxauth.go does. grantApp does what the Yaver app must do, so the box
+// signin/boxauth.go does. grantApp does what the AwakePC app must do, so the box
 // is tested from outside.
 
 // ── The stand-in coordination service ────────────────────────────────
@@ -237,7 +237,7 @@ func (b *grantBox) sign(g boxGrant) string {
 	return "v1." + body + "." + base64.RawURLEncoding.EncodeToString(ed25519.Sign(b.signKey, []byte("yaver-box-grant-v1."+body)))
 }
 
-// ── What the Yaver app does ──────────────────────────────────────────
+// ── What the AwakePC app does ──────────────────────────────────────────
 
 type grantApp struct {
 	b      *grantBox

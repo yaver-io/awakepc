@@ -30,7 +30,7 @@ func init() {
 	registerOpsVerb(opsVerbSpec{
 		Name: "storage_scan",
 		Description: "Scan this machine for reclaimable build caches (Xcode DerivedData, Gradle, " +
-			"CocoaPods, npm/yarn, Expo, Go build cache, Docker, Yaver task history), grouped by " +
+			"CocoaPods, npm/yarn, Expo, Go build cache, Docker, AwakePC task history), grouped by " +
 			"project. Read-only. Returns filesystem usage plus a plan of what could be freed. " +
 			"Every target is rebuildable — worst case for reclaiming one is a slower next build.",
 		Schema: map[string]interface{}{
@@ -86,7 +86,7 @@ func init() {
 	registerOpsVerb(opsVerbSpec{
 		Name: "proc_kill",
 		Description: "Kill a process by pid. DESTRUCTIVE: requires confirm:true. Refuses to kill the " +
-			"Yaver agent itself, its parent, or init — killing the agent from a remote surface would " +
+			"AwakePC agent itself, its parent, or init — killing the agent from a remote surface would " +
 			"sever the connection being used to kill it.",
 		Schema: map[string]interface{}{
 			"type": "object",

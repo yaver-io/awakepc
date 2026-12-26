@@ -60,7 +60,7 @@ func TestApplyRunnerAuthSetupLocalCodexInstallOnly(t *testing.T) {
 	if len(result.MCPConfigured) != 0 || len(result.VaultKeys) != 0 {
 		t.Fatalf("install-only setup must not modify MCP or credentials: %+v", result)
 	}
-	if !strings.Contains(result.Detail, "encrypted Yaver PTY") || !strings.Contains(result.Detail, "native codex sign-in") {
+	if !strings.Contains(result.Detail, "encrypted AwakePC PTY") || !strings.Contains(result.Detail, "native codex sign-in") {
 		t.Fatalf("expected native PTY guidance, got %q", result.Detail)
 	}
 }

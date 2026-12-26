@@ -73,7 +73,7 @@ func TestVoiceSpeak_ScopedDeliveryCarriesRenderOn(t *testing.T) {
 	defer tv.UnsubscribeCommands(ch)
 
 	got := runVoiceSpeak(mgr, voiceSpeakArgs{
-		Device: "tv-1", Text: "hello Yaver", Voice: "en-US-Neural", Rate: 1.1, RenderOn: "phone-42",
+		Device: "tv-1", Text: "hello AwakePC", Voice: "en-US-Neural", Rate: 1.1, RenderOn: "phone-42",
 	})
 	if got["ok"] != true || got["mode"] != "scoped" || got["reachedSession"] != true {
 		t.Fatalf("expected scoped delivery, got %+v", got)
@@ -83,7 +83,7 @@ func TestVoiceSpeak_ScopedDeliveryCarriesRenderOn(t *testing.T) {
 		if cmd.Command != "voice_speak" {
 			t.Fatalf("client received %q, want voice_speak", cmd.Command)
 		}
-		if cmd.Data["text"] != "hello Yaver" {
+		if cmd.Data["text"] != "hello AwakePC" {
 			t.Fatalf("text lost, got %+v", cmd.Data)
 		}
 		if cmd.Data["renderOn"] != "phone-42" {

@@ -616,7 +616,7 @@ func gateChallenge(ctx context.Context, conn *Connector, s *Screen, reason strin
 	res, err := gatewayGates.awaitHuman(ctx, GateRequest{
 		ConnectorID:   conn.ID,
 		Kind:          GateInteractive,
-		Prompt:        fmt.Sprintf("%q shows a verification challenge (%s). Solve it in the remote-view window — Yaver does not auto-solve challenges.", conn.ID, reason),
+		Prompt:        fmt.Sprintf("%q shows a verification challenge (%s). Solve it in the remote-view window — AwakePC does not auto-solve challenges.", conn.ID, reason),
 		ScreenshotRef: frameRef,
 		ViewRef:       "redroid:" + conn.ID,
 	})

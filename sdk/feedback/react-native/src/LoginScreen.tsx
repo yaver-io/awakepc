@@ -25,7 +25,7 @@ import {
 
 // ── ProviderLogo ─────────────────────────────────────────────────────
 //
-// Mirrors the Yaver mobile app's login screen — Apple, Google, GitHub,
+// Mirrors the AwakePC mobile app's login screen — Apple, Google, GitHub,
 // GitLab, Microsoft each get their brand mark next to the label.
 // Mobile uses `Ionicons` from `@expo/vector-icons`. We soft-require
 // the same package so apps that have it (every Expo app does) get
@@ -116,12 +116,12 @@ export interface YaverLoginScreenProps {
   onLoggedIn: (token: string) => void;
   /** Optional cancel button shown in header. */
   onCancel?: () => void;
-  /** Intent shown under the Yaver mark. Defaults to ordinary feedback. */
+  /** Intent shown under the AwakePC mark. Defaults to ordinary feedback. */
   subtitle?: string;
 }
 
 /**
- * Full-screen in-SDK login. Mirrors the Yaver mobile app login UX: native
+ * Full-screen in-SDK login. Mirrors the AwakePC mobile app login UX: native
  * Apple Sign-In on iOS, in-app browser OAuth for Google/GitHub/GitLab/
  * Microsoft (no codes, no leaving the app), and inline email/password.
  */
@@ -268,7 +268,7 @@ export const YaverLoginScreen: React.FC<YaverLoginScreenProps> = ({
           </View>
 
           <View style={styles.header}>
-            <Text style={styles.logo}>Yaver</Text>
+            <Text style={styles.logo}>AwakePC</Text>
             <Text style={styles.subtitle}>{subtitle}</Text>
           </View>
 

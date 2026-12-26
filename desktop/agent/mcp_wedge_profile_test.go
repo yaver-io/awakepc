@@ -6,7 +6,7 @@ import (
 )
 
 // The surface must fit inside a provider's tool cap. z.ai/GLM rejects >1000 and
-// Yaver was advertising 1135 — the owner's own box could not run opencode at all.
+// AwakePC was advertising 1135 — the owner's own box could not run opencode at all.
 func TestWedgeProfileFitsProviderCap(t *testing.T) {
 	s := &HTTPServer{}
 	os.Setenv("YAVER_MCP_PROFILE", "full")
@@ -24,7 +24,7 @@ func TestWedgeProfileFitsProviderCap(t *testing.T) {
 }
 
 // A lean surface that drops the wedge's OWN tools is worse than the flood: the
-// agent would conclude Yaver cannot render, cannot inspect a runner, cannot
+// agent would conclude AwakePC cannot render, cannot inspect a runner, cannot
 // push to a phone. These are the capabilities the profile exists to protect,
 // so they are asserted by name rather than trusted to the family allowlist.
 func TestWedgeProfileKeepsTheWedge(t *testing.T) {

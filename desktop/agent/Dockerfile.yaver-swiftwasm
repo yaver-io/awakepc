@@ -1,4 +1,4 @@
-# Yaver Cloud Workspace — SwiftWasm variant.
+# AwakePC Cloud Workspace — SwiftWasm variant.
 #
 # Adds the Swift + SwiftWasm + carton toolchain to a workspace so a Tokamak
 # project can be built and STREAMED from a Linux box over chrome-webrtc.
@@ -58,7 +58,7 @@
 FROM swift:6.3.0-jammy
 
 LABEL org.opencontainers.image.title="yaver-swiftwasm"
-LABEL org.opencontainers.image.description="Yaver workspace with Swift + SwiftWasm + carton for Tokamak previews"
+LABEL org.opencontainers.image.description="AwakePC workspace with Swift + SwiftWasm + carton for Tokamak previews"
 
 # Chromium renders the WASM bundle; the stream is WebRTC passthrough, not
 # encoding, which is why this still fits a modest box. fonts-liberation is not
@@ -159,6 +159,6 @@ RUN test -x /usr/local/bin/carton \
  || (echo "SWIFTWASM IMAGE INCOMPLETE — carton or swift missing" && exit 1)
 
 # No EXPOSE: reachability is outbound-registered through the relay, which is
-# both the transport Yaver already uses and the largest free abuse reduction.
+# both the transport AwakePC already uses and the largest free abuse reduction.
 ENTRYPOINT ["dumb-init", "--"]
 CMD ["yaver", "serve"]

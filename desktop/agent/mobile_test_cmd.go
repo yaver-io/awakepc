@@ -7,7 +7,7 @@ package main
 // (mobile-headless/ in this repo). We don't bundle a Node runtime
 // inside the Go binary, so this command just execs the npm-installed
 // binary. When it's missing, print a one-line install hint — the
-// user almost always has `npm` since they're using Yaver's mobile
+// user almost always has `npm` since they're using AwakePC's mobile
 // workflow anyway.
 
 import (

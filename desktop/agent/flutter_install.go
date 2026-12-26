@@ -22,7 +22,7 @@ import (
 )
 
 // flutterRoot is /opt/flutter on Linux + macOS. Matches the
-// bootstrap.sh layout for yaver-test-ephemeral. Yaver's PATH probes
+// bootstrap.sh layout for yaver-test-ephemeral. AwakePC's PATH probes
 // pick this up alongside system flutter when both exist.
 func flutterRoot() string {
 	if v := strings.TrimSpace(os.Getenv("FLUTTER_ROOT")); v != "" {

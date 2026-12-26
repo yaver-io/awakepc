@@ -90,7 +90,7 @@ func TestDogfoodSourceStatusReturnsAllCheckoutsAndSelectsBestDefault(t *testing.
 		t.Fatalf("named checkout was not selected as the default: %+v", status)
 	}
 	if len(status.Candidates) != 2 {
-		t.Fatalf("candidate inventory = %+v, want both Yaver checkouts", status.Candidates)
+		t.Fatalf("candidate inventory = %+v, want both AwakePC checkouts", status.Candidates)
 	}
 	if status.Candidates[0].Path != namedPath || status.Candidates[1].Path != validationPath {
 		t.Fatalf("candidate order = %+v, want named checkout before validation checkout", status.Candidates)

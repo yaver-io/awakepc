@@ -124,7 +124,7 @@ func windowsBYOProjectChecks(ctx context.Context, requested string) (string, []W
 	checks := []WindowsBYOCheck{windowsBYOCheck("project.boundary", windowsBYOPass, "PROJECT_SCOPE_PINNED", true, root, "")}
 	tmp, writeErr := os.CreateTemp(root, ".yaver-write-probe-*")
 	if writeErr != nil {
-		checks = append(checks, windowsBYOCheck("project.writable", windowsBYOFail, "PROJECT_NOT_WRITABLE", true, writeErr.Error(), "Grant the signed Yaver agent write access to this checkout."))
+		checks = append(checks, windowsBYOCheck("project.writable", windowsBYOFail, "PROJECT_NOT_WRITABLE", true, writeErr.Error(), "Grant the signed AwakePC agent write access to this checkout."))
 	} else {
 		probeName := tmp.Name()
 		closeErr := tmp.Close()

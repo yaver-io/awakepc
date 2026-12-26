@@ -15,7 +15,7 @@ import (
 	"time"
 )
 
-// RemoteMachine represents a headless dev machine managed by Yaver.
+// RemoteMachine represents a headless dev machine managed by AwakePC.
 // It may be a VPS, an old laptop, a Raspberry Pi, or any SSH-accessible host.
 type RemoteMachine struct {
 	ID           string    `json:"id"`
@@ -63,7 +63,7 @@ func NewRemoteManager() *RemoteManager {
 }
 
 // Setup performs first-time configuration of a remote machine via SSH.
-// It installs Docker, Node.js (via nvm), Git, and the Yaver agent binary,
+// It installs Docker, Node.js (via nvm), Git, and the AwakePC agent binary,
 // configures UFW firewall rules, sets timezone to UTC, and optionally
 // creates swap space when the host has less than 4 GB of RAM.
 // Returns a human-readable setup summary on success.
@@ -154,7 +154,7 @@ if ! command -v git &>/dev/null; then
 fi
 `)
 
-	// Yaver agent binary
+	// AwakePC agent binary
 	agentArch := arch
 	if agentArch == "arm64" {
 		agentArch = "arm64"
@@ -166,12 +166,12 @@ fi
 		platform, agentArch,
 	)
 	script.WriteString(fmt.Sprintf(`
-# Install Yaver agent if missing or outdated
-echo "[setup] Installing Yaver agent..."
+# Install AwakePC agent if missing or outdated
+echo "[setup] Installing AwakePC agent..."
 curl -fsSL "%s" -o /tmp/yaver-new
 chmod +x /tmp/yaver-new
 sudo mv /tmp/yaver-new /usr/local/bin/yaver
-echo "[setup] Yaver agent installed: $(yaver --version 2>/dev/null || echo unknown)"
+echo "[setup] AwakePC agent installed: $(yaver --version 2>/dev/null || echo unknown)"
 `, agentURL))
 
 	// Coding runners (claude / codex / opencode) + the codex Linux sandbox
@@ -490,10 +490,10 @@ fi
 // Provision no longer creates cloud servers on the user's behalf.
 //
 // Per the 2026-08-11 monetization decision (docs/audits/hetzner-access-and-
-// monetization-2026-08.md §0.2/§0.4): Yaver does not provision Hetzner /
+// monetization-2026-08.md §0.2/§0.4): AwakePC does not provision Hetzner /
 // DigitalOcean for users. Users self-host by installing yaver-cli on their
 // own machine (`npm install -g yaver-cli`), using their own relay, or
-// Tailscale. The managed path (Cloud Workspace, Relay Pro) is Yaver's own
+// Tailscale. The managed path (Cloud Workspace, Relay Pro) is AwakePC's own
 // infrastructure, provisioned server-side in Convex behind entitlement.
 func (m *RemoteManager) Provision(provider, size, region string) (string, error) {
 	switch strings.ToLower(provider) {
@@ -522,15 +522,15 @@ func (m *RemoteManager) Destroy(machineID string, confirm bool) (string, error) 
 	label := rm.Label
 	m.mu.Unlock()
 
-	// Automated provider deletion is removed (2026-08-11): Yaver does not
+	// Automated provider deletion is removed (2026-08-11): AwakePC does not
 	// manage user-owned cloud resources. The remote server must be removed
 	// manually; only the local config row is dropped here.
 	_ = instanceID
 	var detail string
 	if provider == "hetzner" {
-		detail = "delete the server manually from https://console.hetzner.cloud (Yaver no longer manages user cloud resources)"
+		detail = "delete the server manually from https://console.hetzner.cloud (AwakePC no longer manages user cloud resources)"
 	} else if provider == "digitalocean" {
-		detail = "delete the droplet manually from https://cloud.digitalocean.com (Yaver no longer manages user cloud resources)"
+		detail = "delete the droplet manually from https://cloud.digitalocean.com (AwakePC no longer manages user cloud resources)"
 	} else {
 		detail = fmt.Sprintf("provider %q — remove manually", provider)
 	}
@@ -601,7 +601,7 @@ func (m *RemoteManager) Snapshot(machineID string) (string, error) {
 	snapName := fmt.Sprintf("yaver-%s-%s", strings.ReplaceAll(label, " ", "-"),
 		time.Now().Format("2006-01-02T150405"))
 
-	// Provider-level snapshots are removed (2026-08-11): Yaver no longer
+	// Provider-level snapshots are removed (2026-08-11): AwakePC no longer
 	// manages user-owned cloud resources. Fallback: tar home directory to a
 	// local archive via SSH.
 	_ = instanceID
@@ -627,7 +627,7 @@ func (m *RemoteManager) Exec(machineID, command string) (string, error) {
 	rm, ok := m.machines[machineID]
 	if !ok {
 		m.mu.Unlock()
-		return "", fmt.Errorf("provisioned machine %q not found; for a Yaver mesh device from list_machines, use exec_command with device_id; remote_exec accepts IDs from remote_list", machineID)
+		return "", fmt.Errorf("provisioned machine %q not found; for a AwakePC mesh device from list_machines, use exec_command with device_id; remote_exec accepts IDs from remote_list", machineID)
 	}
 	host, user := rm.Host, rm.User
 	m.mu.Unlock()

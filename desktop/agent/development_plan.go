@@ -3,7 +3,7 @@ package main
 // development_plan.go is the canonical X/Y/Z contract:
 //
 //   X — the client surface the user is holding
-//   Y — the Yaver box that owns source, tools, builds, and capture
+//   Y — the AwakePC box that owns source, tools, builds, and capture
 //   Z — the product platform declared by the project manifest
 //
 // None of the axes imply another. A tvOS client can drive a Windows box that
@@ -286,7 +286,7 @@ func BuildDevelopmentPlan(ctx context.Context, req DevelopmentPlanRequest, machi
 		plan.RemoteBox = machineByID(machines, req.RemoteBoxID)
 		if plan.RemoteBox == nil {
 			plan.BuildReady, plan.RunReady = false, false
-			appendDevelopmentBlocker(&plan, DevelopmentPlanBlocker{Code: "REMOTE_BOX_NOT_FOUND", Layer: "box", Blocking: true, Message: "The selected remote box is not in this account's machine inventory.", Remedy: "Pair or select another Yaver box.", Route: "/devices"})
+			appendDevelopmentBlocker(&plan, DevelopmentPlanBlocker{Code: "REMOTE_BOX_NOT_FOUND", Layer: "box", Blocking: true, Message: "The selected remote box is not in this account's machine inventory.", Remedy: "Pair or select another AwakePC box.", Route: "/devices"})
 		}
 	} else {
 		for i := range machines {
@@ -299,7 +299,7 @@ func BuildDevelopmentPlan(ctx context.Context, req DevelopmentPlanRequest, machi
 	}
 	if plan.RemoteBox == nil && strings.TrimSpace(req.RemoteBoxID) == "" {
 		plan.BuildReady, plan.RunReady = false, false
-		appendDevelopmentBlocker(&plan, DevelopmentPlanBlocker{Code: "NO_ELIGIBLE_REMOTE_BOX", Layer: "box", Blocking: true, Message: "No online Yaver box satisfies this target's build requirements.", Remedy: "Pair a capable box or install the named toolchain on an existing box.", Route: "/devices"})
+		appendDevelopmentBlocker(&plan, DevelopmentPlanBlocker{Code: "NO_ELIGIBLE_REMOTE_BOX", Layer: "box", Blocking: true, Message: "No online AwakePC box satisfies this target's build requirements.", Remedy: "Pair a capable box or install the named toolchain on an existing box.", Route: "/devices"})
 	}
 	if box := plan.RemoteBox; box != nil {
 		if !box.IsOnline {

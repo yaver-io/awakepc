@@ -10,7 +10,7 @@
 // either (the beacon is same-subnet only). The box then sits there,
 // reachable over SSH, waiting for a human to type `yaver auth send`.
 //
-// SSH is the transport that doesn't depend on Yaver's auth state. This
+// SSH is the transport that doesn't depend on AwakePC's auth state. This
 // file uses it to drive the EXISTING pair window rather than inventing a
 // new protocol: a bootstrap agent already serves an unauthenticated
 // `/auth/pair/submit?code=<passkey>` on its own loopback, and publishes

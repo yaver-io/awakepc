@@ -1,13 +1,13 @@
 package main
 
-// mcp_billing.go — buyer-side billing MCP tools. Let a Yaver user, from their
+// mcp_billing.go — buyer-side billing MCP tools. Let a AwakePC user, from their
 // terminal coding agent, check their plan and get payment / manage links for
-// Yaver's own Relay Pro ($9) / Cloud Workspace ($29) plans. Thin wrappers over
+// AwakePC's own Relay Pro ($9) / Cloud Workspace ($29) plans. Thin wrappers over
 // the authed Convex /billing/* endpoints (the daemon already holds the user's
 // token).
 //
 // NOT the lemonsqueezy_* tools, which are SELLER-side (the user's OWN store).
-// These buy *Yaver itself*.
+// These buy *AwakePC itself*.
 //
 // Mis-bill safety: the server-side checkout maps product→variant and REQUIRES
 // a distinct LemonSqueezy variant for each paid product — if a variant isn't
@@ -42,7 +42,7 @@ func billingBaseURL() (base, token string) {
 func billingNotSignedIn() interface{} {
 	return mcpToolJSON(map[string]interface{}{
 		"signed_in":   false,
-		"next_action": "You're not signed in to Yaver yet. Run yaver_lazy_setup (or `yaver auth`) first, then check billing.",
+		"next_action": "You're not signed in to AwakePC yet. Run yaver_lazy_setup (or `yaver auth`) first, then check billing.",
 	})
 }
 
@@ -126,7 +126,7 @@ func mcpYaverBillingStatus() interface{} {
 		}
 		out["next_action"] = fmt.Sprintf("There is a payment problem on your subscription (%s) — your workspace is safely parked. Update your payment method via yaver_billing_manage.", status)
 	} else {
-		out["next_action"] = "No active Yaver plan. Use yaver_billing_checkout to subscribe — Relay Pro ($9/mo) or Cloud Workspace ($29/mo, BYO Claude/Codex/OpenCode)."
+		out["next_action"] = "No active AwakePC plan. Use yaver_billing_checkout to subscribe — Relay Pro ($9/mo) or Cloud Workspace ($29/mo, BYO Claude/Codex/OpenCode)."
 	}
 	return mcpToolJSON(out)
 }
@@ -178,12 +178,12 @@ func mcpYaverBillingCheckout(plan string) interface{} {
 			"price":       price,
 			"url":         result.URL,
 			"mode":        firstNonEmpty(result.Mode, "sandbox"),
-			"next_action": fmt.Sprintf("Open this link to subscribe to %s (%s): %s  — pay with the SAME email you signed into Yaver with, or the subscription won't attach to your account.", label, price, result.URL),
+			"next_action": fmt.Sprintf("Open this link to subscribe to %s (%s): %s  — pay with the SAME email you signed into AwakePC with, or the subscription won't attach to your account.", label, price, result.URL),
 		})
 	case http.StatusForbidden:
 		return mcpToolJSON(map[string]interface{}{
 			"available":   false,
-			"next_action": "Yaver Cloud plans aren't enabled on your account yet.",
+			"next_action": "AwakePC Cloud plans aren't enabled on your account yet.",
 		})
 	case http.StatusServiceUnavailable:
 		// Surface the server's message verbatim so the agent tells the human
@@ -203,7 +203,7 @@ func mcpYaverBillingCheckout(plan string) interface{} {
 
 // mcpYaverBillingManage returns where to update payment, change plan, or cancel.
 // Prefers the live LemonSqueezy customer-portal URL (/billing/portal); falls
-// back to the Yaver dashboard billing tab.
+// back to the AwakePC dashboard billing tab.
 func mcpYaverBillingManage() interface{} {
 	if _, token := billingBaseURL(); token == "" {
 		return billingNotSignedIn()

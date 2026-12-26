@@ -14,7 +14,7 @@ package main
 //                         published by a peer on the same userId)
 //
 // Chose HTTP over a bespoke QUIC frame because:
-//   - Every relay Yaver ships already speaks HTTP/SSE.
+//   - Every relay AwakePC ships already speaks HTTP/SSE.
 //   - Web + mobile clients can consume the exact same SSE stream
 //     directly when foregrounded, with no custom client logic
 //     (see /bus/events on the agent for that use case).

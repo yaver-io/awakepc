@@ -2,13 +2,13 @@
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
-HW="$ROOT/hardware/yaver-physical-kvm"
+HW="$ROOT/hardware/awakepc-physical-kvm"
 FW="$HW/firmware"
 VERSION="$(tr -d '[:space:]' < "$HW/VERSION")"
 OUT="${1:-$ROOT/dist/physical-kvm/v$VERSION}"
 
 grep -Fq -- "-DYAVER_KVM_VERSION=\\\"$VERSION\\\"" "$FW/platformio.ini" || {
-  echo "firmware build version does not match hardware/yaver-physical-kvm/VERSION ($VERSION)" >&2
+  echo "firmware build version does not match hardware/awakepc-physical-kvm/VERSION ($VERSION)" >&2
   exit 1
 }
 

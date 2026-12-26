@@ -13,7 +13,7 @@ import (
 // This intentionally starts with URL construction + runtime opening only. It
 // does not scrape YouTube/Twitch/Kick, does not require provider OAuth, and
 // does not pretend to control playback inside third-party apps. Car/watch/TV
-// can ask Yaver to open the official web/app URL on the chosen runtime.
+// can ask AwakePC to open the official web/app URL on the chosen runtime.
 
 type mediaOpenPayload struct {
 	Provider string `json:"provider,omitempty"` // auto | youtube | twitch | kick | vimeo | spotify | apple_music | web
@@ -122,7 +122,7 @@ func buildMediaOpenPlan(p mediaOpenPayload) (MediaOpenPlan, error) {
 		Surface:  surface,
 		Live:     p.Live,
 		Spoken:   mediaFoundSpeech(provider, query, p.Live),
-		Note:     "Opens the official provider URL on the selected Yaver runtime. Playback, login, chat, and subscriptions stay inside the provider app/browser.",
+		Note:     "Opens the official provider URL on the selected AwakePC runtime. Playback, login, chat, and subscriptions stay inside the provider app/browser.",
 	}
 	return plan, nil
 }

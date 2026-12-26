@@ -105,7 +105,7 @@ func TestUnknownPackageManagerGetsNoButton(t *testing.T) {
 	}
 	gap := DetectCapabilityGap(CapabilityGapContext{MissingTools: []string{"turbo-mega-pm"}})
 	if gap == nil {
-		t.Fatal("still a named gap — the user must learn WHAT is missing even when Yaver cannot fix it")
+		t.Fatal("still a named gap — the user must learn WHAT is missing even when AwakePC cannot fix it")
 	}
 	if gap.Fix != nil {
 		t.Fatalf("advertised %s %s for a tool with no recipe", gap.Fix.Method, gap.Fix.Path)

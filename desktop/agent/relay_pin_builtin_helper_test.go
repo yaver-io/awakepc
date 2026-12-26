@@ -19,7 +19,7 @@ func selfSignedDERForPinTest(t *testing.T) []byte {
 	}
 	tmpl := &x509.Certificate{
 		SerialNumber: big.NewInt(1),
-		Subject:      pkix.Name{Organization: []string{"Yaver Relay Test"}},
+		Subject:      pkix.Name{Organization: []string{"AwakePC Relay Test"}},
 		NotBefore:    time.Now().Add(-time.Hour),
 		NotAfter:     time.Now().Add(time.Hour),
 	}

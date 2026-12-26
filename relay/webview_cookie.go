@@ -46,7 +46,7 @@ package main
 //     rendered in the preview cannot exfiltrate it.
 //   - SameSite=None + Partitioned on TLS — RN-web embeds the relay in an
 //     iframe, so Lax would deliberately suppress the cookie. Partitioning
-//     binds it to the Yaver top-level site as well as the device path. Plain
+//     binds it to the AwakePC top-level site as well as the device path. Plain
 //     HTTP keeps Lax because browsers reject insecure SameSite=None cookies.
 //   - Secure when the request arrived over TLS.
 //   - Short TTL            — minutes, not a session. Long enough to load a page

@@ -54,7 +54,7 @@ func TestAutorunPromptEstablishesDeveloperOwnership(t *testing.T) {
 	for _, want := range []string{
 		"developer who owns it",    // who is asking
 		"belong to that developer", // whose machine and repo
-		"his own local tooling",    // what Yaver is in this picture
+		"his own local tooling",    // what AwakePC is in this picture
 		"pooled",                   // what this explicitly is not
 	} {
 		if !strings.Contains(lower, want) {

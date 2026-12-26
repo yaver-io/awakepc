@@ -15,7 +15,7 @@ func TestManagedUnitSystemdRender(t *testing.T) {
 		[]string{"server.js", "--port", "8788"}, "/srv/eback", env)
 
 	for _, want := range []string{
-		"Description=yaver-companion-eback-mailer (Yaver companion service)",
+		"Description=yaver-companion-eback-mailer (AwakePC companion service)",
 		"ExecStart=/usr/bin/node server.js --port 8788",
 		"WorkingDirectory=/srv/eback",
 		"Restart=always",

@@ -83,7 +83,7 @@ func runtimeTurnAckOutcome(e BlackBoxEvent) (state, detail string, ok bool) {
 		}
 		return "failed", reason, true
 	case msg == runtimeTurnAckUnsupportedMessage:
-		return "failed", "this build of Yaver has no native bundle loader; update the app", true
+		return "failed", "this build of AwakePC has no native bundle loader; update the app", true
 	default:
 		return "", "", false
 	}

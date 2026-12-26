@@ -64,7 +64,7 @@ func opsCertHandler(_ OpsContext, payload json.RawMessage) OpsResult {
 				"sudo certbot renew --cert-name " + p.Domain,
 				"acme.sh --renew -d " + p.Domain,
 			},
-			"hint": "automated renewal is delegated to the host's ACME client. certbot is the default on Yaver-managed relay deployments; acme.sh lives on self-hosted machines.",
+			"hint": "automated renewal is delegated to the host's ACME client. certbot is the default on AwakePC-managed relay deployments; acme.sh lives on self-hosted machines.",
 		}}
 	default:
 		return OpsResult{OK: false, Code: "bad_payload", Error: "unknown op: " + p.Op}

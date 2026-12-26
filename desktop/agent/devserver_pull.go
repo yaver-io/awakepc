@@ -116,7 +116,7 @@ func summarizeHotReloadPullResult(text string) string {
 }
 
 func hotReloadPullPrompt() string {
-	return strings.TrimSpace(`Prepare this repository for Yaver hot reload before the build starts.
+	return strings.TrimSpace(`Prepare this repository for AwakePC hot reload before the build starts.
 
 Goal: bring the current checkout up to date from its tracked upstream if, and only if, that is safe.
 

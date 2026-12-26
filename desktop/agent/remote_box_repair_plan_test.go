@@ -167,7 +167,7 @@ func TestPlanRemoteBoxRepair_DiskPressureWarnsButNeverDeletes(t *testing.T) {
 		t.Fatalf("severity = %q, want warning — the box still runs", got[0].Severity)
 	}
 	if got[0].AutoFixable {
-		t.Fatal("Yaver must not delete files it did not create")
+		t.Fatal("AwakePC must not delete files it did not create")
 	}
 	// 94% must stay quiet, or the warning becomes background noise.
 	obs.DiskUsedPct = 94

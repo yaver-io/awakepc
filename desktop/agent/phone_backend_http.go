@@ -479,7 +479,7 @@ func (s *HTTPServer) handlePhoneExport(w http.ResponseWriter, r *http.Request) {
 // handlePhoneReceive accepts a tgz bundle exported from another agent (mobile
 // app's own phone backend, or another yaver serve instance) and materialises
 // it here. Used by the mobile app when the developer taps "Deploy to my Mac"
-// or "Deploy to Yaver Cloud" — same endpoint, different target agent.
+// or "Deploy to AwakePC Cloud" — same endpoint, different target agent.
 //
 // Accepts two body shapes:
 //  1. multipart/form-data with a "bundle" file part and optional JSON fields
@@ -589,7 +589,7 @@ func (s *HTTPServer) handlePhoneReceive(w http.ResponseWriter, r *http.Request) 
 			send("error", phoneWebPublishFailure(err))
 			return
 		}
-		// Hosted-tier box: tell the phone this landed as a Yaver
+		// Hosted-tier box: tell the phone this landed as a AwakePC
 		// Serverless project. The client already knows the target base URL;
 		// keep the event placement-neutral and free of backend-vendor env.
 		send("hosted", map[string]interface{}{

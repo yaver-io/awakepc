@@ -30,17 +30,17 @@ type visionLocator struct {
 	model   string
 }
 
-// localOllamaV1 is Yaver's on-box local model server (OpenAI-compatible).
+// localOllamaV1 is AwakePC's on-box local model server (OpenAI-compatible).
 const localOllamaV1 = "http://localhost:11434/v1"
 
-// newVisionLocator resolves the grounding model through Yaver's underlying AI
+// newVisionLocator resolves the grounding model through AwakePC's underlying AI
 // infra, in priority order:
 //  1. explicit payload (baseUrl/apiKey/model) — the Talos driver picks.
 //  2. GHOST_VISION_* env.
-//  3. OPENAI_* env — this is what Yaver's runner/llm-settings layer injects for
+//  3. OPENAI_* env — this is what AwakePC's runner/llm-settings layer injects for
 //     the user's chosen provider (Claude Code / Codex / OpenRouter / gateway),
 //     so the ghost reuses the same configured AI with no extra creds.
-//  4. local Ollama (Yaver's on-box model server) as the on-prem default.
+//  4. local Ollama (AwakePC's on-box model server) as the on-prem default.
 //
 // This keeps the ghost provider-agnostic and lets a customer run fully local.
 func newVisionLocator(baseURL, apiKey, model string) (*visionLocator, error) {
@@ -71,7 +71,7 @@ func newVisionLocator(baseURL, apiKey, model string) (*visionLocator, error) {
 			}
 		}
 	}
-	// On-prem default: Yaver's local Ollama, so a fully local box still grounds.
+	// On-prem default: AwakePC's local Ollama, so a fully local box still grounds.
 	if baseURL == "" {
 		baseURL = localOllamaV1
 	}

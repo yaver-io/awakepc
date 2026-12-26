@@ -377,7 +377,7 @@ export interface Device {
    * the phone right now (e.g. Tailscale on cellular, Wi-Fi on same LAN).
    */
   lanIps?: string[];
-  /** Hosting provenance: "yaver-hosted" = Yaver-managed box (paid/adopted); "byo" = Yaver-provisioned on your own cloud account; "self-hosted" = your own box. */
+  /** Hosting provenance: "yaver-hosted" = AwakePC-managed box (paid/adopted); "byo" = Yaver-provisioned on your own cloud account; "self-hosted" = your own box. */
   hosting?: 'yaver-hosted' | 'byo' | 'self-hosted';
   managed?: boolean;
   /** cloudMachines._id for a managed box — drives up/down (pause/resume). */
@@ -2117,7 +2117,7 @@ export function DeviceProvider({ children }: { children: React.ReactNode }) {
   const handleRemoveDevice = useCallback(async (device: Device) => {
     if (!token) throw new Error("Not signed in");
     if (device.hosting === "yaver-hosted") {
-      throw new Error("This Yaver-hosted box must be decommissioned so its cloud resources and billing are removed too. Use Remove (decommission), not account removal.");
+      throw new Error("This AwakePC-hosted box must be decommissioned so its cloud resources and billing are removed too. Use Remove (decommission), not account removal.");
     }
     // Best-effort local uninstall. Offline/in-repair devices still get the
     // server tombstone below, so reachability can never block removal.

@@ -104,7 +104,7 @@ func TestSSHFleetPatchMaterializesIntoControllerWorktree(t *testing.T) {
 	runGit := func(args ...string) string {
 		t.Helper()
 		cmd := exec.Command("git", append([]string{"-C", repo}, args...)...)
-		cmd.Env = append(os.Environ(), "GIT_AUTHOR_NAME=Yaver Test", "GIT_AUTHOR_EMAIL=test@yaver.invalid", "GIT_COMMITTER_NAME=Yaver Test", "GIT_COMMITTER_EMAIL=test@yaver.invalid")
+		cmd.Env = append(os.Environ(), "GIT_AUTHOR_NAME=AwakePC Test", "GIT_AUTHOR_EMAIL=test@yaver.invalid", "GIT_COMMITTER_NAME=AwakePC Test", "GIT_COMMITTER_EMAIL=test@yaver.invalid")
 		out, err := cmd.CombinedOutput()
 		if err != nil {
 			t.Fatalf("git %v: %v (%s)", args, err, out)

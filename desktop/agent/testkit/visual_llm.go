@@ -30,7 +30,7 @@ import (
 //     OR in env vars (`MISTRAL_API_KEY`, `OPENAI_API_KEY`,
 //     `ANTHROPIC_API_KEY`).
 //   - The screenshot bytes are POSTed to the chosen provider directly
-//     from the agent on the dev's machine. No Yaver server is in the
+//     from the agent on the dev's machine. No AwakePC server is in the
 //     path. No telemetry.
 
 // VisionProvider is the LLM backend used for image inspection.

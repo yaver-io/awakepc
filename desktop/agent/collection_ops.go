@@ -1,8 +1,8 @@
 package main
 
 // collection_ops.go — generic, domain-agnostic MCP ops verbs for user-directed
-// data collection. These are owned by Yaver (the collection runtime); domain
-// adapters (Yaver Bet, ecommerce, QA, …) consume the resulting datasets but do
+// data collection. These are owned by AwakePC (the collection runtime); domain
+// adapters (AwakePC Bet, ecommerce, QA, …) consume the resulting datasets but do
 // not own the runtime. Nothing here is betting-specific.
 //
 // All state is local (collection_store.go); the privacy contract forbids

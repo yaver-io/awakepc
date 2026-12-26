@@ -1,6 +1,6 @@
 package main
 
-// workspace_default.go — single source of truth for Yaver-managed repository
+// workspace_default.go — single source of truth for AwakePC-managed repository
 // and development-worktree placement.
 //
 // Decision:
@@ -9,7 +9,7 @@ package main
 //   $HOME/Workspace/worktrees/<development> isolated development checkout
 //
 // Explicit paths are never rewritten. A self-hosted user can keep any existing
-// hierarchy; this convention applies only when Yaver chooses a destination.
+// hierarchy; this convention applies only when AwakePC chooses a destination.
 //
 // Rationale:
 //   - Existing installs under ~/Workspace remain discoverable; managed clones
@@ -40,7 +40,7 @@ import (
 )
 
 // DefaultWorkspaceDirName is the relative directory name under $HOME
-// where Yaver lands new clones / scaffolds by default. Capital W to
+// where AwakePC lands new clones / scaffolds by default. Capital W to
 // match the macOS/dev convention (Finder shows ~/Workspace, not
 // ~/workspace).
 const DefaultWorkspaceDirName = "Workspace"
@@ -84,7 +84,7 @@ func DefaultWorkspaceDir() (string, error) {
 	return dir, nil
 }
 
-// DefaultWorkspaceReposDir returns the parent used for repositories Yaver
+// DefaultWorkspaceReposDir returns the parent used for repositories AwakePC
 // clones or scaffolds when the caller did not choose a directory. Keeping this
 // separate from worktrees makes it possible to keep the checkout on its clean,
 // current default branch while every coding session gets an isolated tree.
@@ -99,7 +99,7 @@ func DefaultWorkspaceReposDir() (string, error) {
 	return ensureWorkspaceDirectory(filepath.Join(root, DefaultWorkspaceReposDirName))
 }
 
-// DefaultWorkspaceWorktreesDir returns the parent used for Yaver-managed
+// DefaultWorkspaceWorktreesDir returns the parent used for AwakePC-managed
 // development trees. The operator override is intentionally independent from
 // YAVER_WORKSPACE_DIR so large worktrees can live on another filesystem.
 func DefaultWorkspaceWorktreesDir() (string, error) {

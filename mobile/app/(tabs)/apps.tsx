@@ -1516,7 +1516,7 @@ export default function AppsScreen() {
         // Browser Reload = the browser lane. Serve the web target, never a
         // Hermes native bundle (Hermes needs the guest's native modules to
         // match the container — sfmg dies on expo-gl — has no meaning for
-        // Flutter, and is blocked for Yaver-self-dev).
+        // Flutter, and is blocked for AwakePC-self-dev).
         targetDeviceId: selectedTarget?.id,
         targetDeviceName: selectedTarget?.name,
         targetDeviceClass: selectedTarget?.deviceClass,

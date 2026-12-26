@@ -1,7 +1,7 @@
 package main
 
 // ops_store_submit.go — App Store *submission* verbs for the `ops` MCP
-// grand-tool. Until now Yaver could upload a build (testflight.go) and manage
+// grand-tool. Until now AwakePC could upload a build (testflight.go) and manage
 // TestFlight testers (appstoreconnect.go / ops_store.go), but the actual
 // App Store submission was modelled as a human Console job
 // (publish_status.go: "Console forms the human must submit"). These verbs
@@ -11,7 +11,7 @@ package main
 // Multi-tenant like every other store_* verb: each verb takes an optional
 // `project` and resolves that project's ASC key from its vault scope via
 // newASCClient(project) → resolveAppleASCCreds(project). A managed-cloud box
-// submits dev B's app with dev B's key, never Yaver's.
+// submits dev B's app with dev B's key, never AwakePC's.
 //
 // ─────────────────────────────────────────────────────────────────────────────
 // TWO GATES APPLE DOES NOT EXPOSE OVER THE API. Verified against the live API,

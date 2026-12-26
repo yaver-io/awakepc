@@ -167,8 +167,8 @@ func remoteDevPrepareNextActions(deviceID, repoPath string) []map[string]string 
 		{"tool": "code_status", "why": "Confirm the remote code-control workdir and runner state.", "example": fmt.Sprintf(`{"device_id":%q}`, deviceID)},
 		{"tool": "exec_command", "why": "Run quick checks on the remote machine without using local CPU.", "example": fmt.Sprintf(`{"device_id":%q,"work_dir":%q,"command":"git status --short && npm --version","timeout":120}`, deviceID, repoPath)},
 		{"tool": "mobile_project_prepare", "why": "Install dependencies on the remote clone before iOS/Android Hermes testing.", "example": fmt.Sprintf(`{"device_id":%q,"directory":%q}`, deviceID, repoPath)},
-		{"tool": "mobile_project_build", "why": "Build a Hermes bundle on the remote machine for Yaver mobile reload.", "example": fmt.Sprintf(`{"device_id":%q,"directory":%q,"platform":"android"}`, deviceID, repoPath)},
-		{"tool": "browser_open + browser_navigate", "why": "Use Yaver's browser automation for web smoke tests on the dev-machine browser.", "example": "Start the dev server on the remote clone, then navigate to its preview URL."},
+		{"tool": "mobile_project_build", "why": "Build a Hermes bundle on the remote machine for AwakePC mobile reload.", "example": fmt.Sprintf(`{"device_id":%q,"directory":%q,"platform":"android"}`, deviceID, repoPath)},
+		{"tool": "browser_open + browser_navigate", "why": "Use AwakePC's browser automation for web smoke tests on the dev-machine browser.", "example": "Start the dev server on the remote clone, then navigate to its preview URL."},
 	}
 	return actions
 }

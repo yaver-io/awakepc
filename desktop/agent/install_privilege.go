@@ -1,6 +1,6 @@
 package main
 
-// install_privilege.go — single source of truth for Yaver's install-time OS
+// install_privilege.go — single source of truth for AwakePC's install-time OS
 // user & privilege model. See docs/yaver-install-user-privilege-model.md.
 //
 // The goal: the agent can install/remove software and manage its own (and, in
@@ -36,7 +36,7 @@ const (
 	// may manage packages and arbitrary services. It still cannot `sudo rm`,
 	// `sudo cat /etc/shadow`, etc. — those simply aren't in the allowlist.
 	profileSelfHost privilegeProfile = iota
-	// profileOperator — a multi-tenant Yaver-operated fleet node. Tightly
+	// profileOperator — a multi-tenant AwakePC-operated fleet node. Tightly
 	// scoped: only the package + tenant-lifecycle + yaver/docker service
 	// commands the agent actually shells out to. Notably NOT arbitrary
 	// `systemctl` (can't stop sshd) and NOT `userdel` of a non-yv- user.
@@ -64,7 +64,7 @@ const (
 // `sudo -iu yaver`.
 func ensureYaverUserSnippet() string {
 	return fmt.Sprintf(
-		"id %s >/dev/null 2>&1 || useradd --system --create-home --home-dir %s --shell /bin/bash --comment 'Yaver agent' %s",
+		"id %s >/dev/null 2>&1 || useradd --system --create-home --home-dir %s --shell /bin/bash --comment 'AwakePC agent' %s",
 		yaverSystemUser, yaverSystemHome, yaverSystemUser,
 	)
 }
@@ -138,7 +138,7 @@ func yaverSudoersContent(p privilegeProfile) string {
 // explaining the model. aliasOrder fixes the grant ordering for stable tests.
 func sudoersFile(aliases [][2]string, rootAliasOrder []string, tenantAliasOrder []string) string {
 	var b strings.Builder
-	b.WriteString("# Managed by Yaver — see docs/yaver-install-user-privilege-model.md\n")
+	b.WriteString("# Managed by AwakePC — see docs/yaver-install-user-privilege-model.md\n")
 	b.WriteString("# Scoped grant (NOT NOPASSWD: ALL). The yaver user can install\n")
 	b.WriteString("# packages and manage the listed services; it CANNOT rm a home,\n")
 	b.WriteString("# read /etc/shadow, or stop unlisted services via sudo.\n")
@@ -208,7 +208,7 @@ func hardenedSystemUnit(yaverBin string, operator bool) string {
 		rwPaths = "/home /srv/yaver/tenants /var/lib/yaver /var/log/yaver"
 	}
 	return fmt.Sprintf(`[Unit]
-Description=Yaver Agent (dedicated %s user, hardened)
+Description=AwakePC Agent (dedicated %s user, hardened)
 After=network-online.target
 Wants=network-online.target
 %s
@@ -257,7 +257,7 @@ const (
 // 0750) to host the socket, and the helper itself locks the socket to 0660.
 func helperSystemUnit(yaverBin string) string {
 	return fmt.Sprintf(`[Unit]
-Description=Yaver privilege-separated root helper (validated RPC for the unprivileged agent)
+Description=AwakePC privilege-separated root helper (validated RPC for the unprivileged agent)
 After=network-online.target
 
 [Service]
@@ -375,7 +375,7 @@ func installSystemdSystemService(operator bool) {
 	}
 
 	fmt.Println()
-	fmt.Printf("Yaver agent installed as a hardened SYSTEM service running as the non-root '%s' user.\n", yaverSystemUser)
+	fmt.Printf("AwakePC agent installed as a hardened SYSTEM service running as the non-root '%s' user.\n", yaverSystemUser)
 	fmt.Println("  Status:  systemctl status yaver")
 	fmt.Println("  Logs:    journalctl -u yaver -f")
 	fmt.Println("  Stop:    systemctl stop yaver")

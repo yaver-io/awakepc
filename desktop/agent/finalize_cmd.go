@@ -74,7 +74,7 @@ func runFinalizeStart(args []string) error {
 		return err
 	}
 	fs := flag.NewFlagSet("finalize start", flag.ExitOnError)
-	machine := fs.String("machine", "", "remote Yaver machine to own the finalize run")
+	machine := fs.String("machine", "", "remote AwakePC machine to own the finalize run")
 	runner := fs.String("runner", "", "runner override: claude, codex, opencode, glm")
 	model := fs.String("model", "", "model override")
 	mode := fs.String("mode", "", "runner mode override")

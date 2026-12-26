@@ -204,7 +204,7 @@ func runRelease(args []string) {
 }
 
 func printReleaseUsage() {
-	fmt.Print(`Yaver self-hosted OTA — publish React Native JS bundles through your own relay.
+	fmt.Print(`AwakePC self-hosted OTA — publish React Native JS bundles through your own relay.
 
 Usage:
   yaver release publish [flags]            Compile + validate + store a new release
@@ -227,8 +227,8 @@ Publish flags:
   --notes <text>           Optional changelog notes stored in metadata
   --dry-run                Run the bundle + validate step but don't stash
 
-The bundle is compiled with Yaver's embedded hermesc (BC version
-matches the Yaver app), validated by ValidateHBC, and copied into
+The bundle is compiled with AwakePC's embedded hermesc (BC version
+matches the AwakePC app), validated by ValidateHBC, and copied into
 ~/.yaver/releases/<channel>/<semver>/bundle.hbc. End-user apps poll
 /releases/latest?channel=<name> through the P2P relay.
 `)

@@ -2,7 +2,7 @@
 //
 // When mesh/LAN are unreachable (locked-down production floor), the phone reaches
 // the Pi's AwakePC agent over Bluetooth LE: the Pi runs the GATT bridge
-// (hardware/yaver-edge-pi/ble-bridge/peripheral.py) which tunnels the agent's
+// (hardware/awakepc-edge-pi/ble-bridge/peripheral.py) which tunnels the agent's
 // HTTP/ops API. This module is the phone side of GATT_PROTOCOL.md: scan → connect
 // → chunked request/response → JSON. It forwards the phone's own AwakePC bearer, so
 // agent auth is identical to the IP path.

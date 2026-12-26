@@ -125,7 +125,7 @@ func saveTaskProof(p *TaskProof) error {
 //
 // bb may be nil (tests / no SDK sessions); when set, a feedback-linked
 // task pushes fix-proof-ready to connected SDK apps once the proof is
-// watchable, so a tester who never opens Yaver still gets the proof.
+// watchable, so a tester who never opens AwakePC still gets the proof.
 func BuildTaskProof(t *Task, bb *BlackBoxManager) {
 	if t == nil || !t.VideoEnabled {
 		return
@@ -273,7 +273,7 @@ func finishTaskProofAsync(t *Task, proof *TaskProof, bb *BlackBoxManager) {
 	})
 
 	// Feedback-SDK return lane: the tester who filed the bug gets the
-	// proof in THEIR app, without opening Yaver. Delivered count logged —
+	// proof in THEIR app, without opening AwakePC. Delivered count logged —
 	// zero listeners is a visible fact, not a silent ok (the
 	// launch-feedback false green, inverted).
 	if bb != nil && strings.TrimSpace(t.FeedbackID) != "" {

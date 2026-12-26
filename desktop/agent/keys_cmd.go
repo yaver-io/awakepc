@@ -246,7 +246,7 @@ func keysInitIOS(project, path string) {
 	_ = os.WriteFile(csrPath, []byte(csrPEM), 0600)
 	vaultSetWith(vs, project, "IOS_DIST_KEY_PEM", keyPEM, "signing-key")
 	fmt.Printf("✓ Generated iOS distribution key (in vault) + CSR: %s\n", csrPath)
-	fmt.Println("  Next: Yaver creates the distribution certificate from this CSR via the")
+	fmt.Println("  Next: AwakePC creates the distribution certificate from this CSR via the")
 	fmt.Println("  App Store Connect API once your ASC key is in the vault (see `yaver stores apple-asc-key`).")
 }
 

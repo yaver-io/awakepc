@@ -319,7 +319,7 @@ func startBrowserLaneTestServer(t *testing.T) (int, func()) {
 		_, _ = w.Write([]byte(`<!doctype html>
 <html>
 <head>
-  <title>Yaver Browser Lane Dogfood</title>
+  <title>AwakePC Browser Lane Dogfood</title>
   <script>window.__yaverFeedbackTransport = "in-app-sdk";</script>
   <style>
     html, body { margin: 0; min-height: 100%; font: 24px system-ui, sans-serif; }
@@ -330,7 +330,7 @@ func startBrowserLaneTestServer(t *testing.T) (int, func()) {
 </head>
 <body>
   <main>
-    <h1>Yaver browser control</h1>
+    <h1>AwakePC browser control</h1>
     <input id="feedback-note" autofocus aria-label="feedback note" />
   </main>
 </body>

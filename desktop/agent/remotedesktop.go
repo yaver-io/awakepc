@@ -167,7 +167,7 @@ func rdViewPolicyUpdateEnforce(pol RemoteDesktopPolicy, remote bool, requested *
 // box has enabled it at least once (ControlConsentSet). Pure — unit-tested.
 func rdControlPolicyUpdateEnforce(pol RemoteDesktopPolicy, remote bool, requested *bool) (bool, string) {
 	if requested != nil && *requested && remote && !pol.ControlConsentSet {
-		return false, "remote control must be enabled once on the target machine before it can be toggled remotely (System Settings on the box, or the Yaver desktop app / a local request)"
+		return false, "remote control must be enabled once on the target machine before it can be toggled remotely (System Settings on the box, or the AwakePC desktop app / a local request)"
 	}
 	return true, ""
 }

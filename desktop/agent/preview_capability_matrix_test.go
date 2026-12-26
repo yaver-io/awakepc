@@ -1,6 +1,6 @@
 package main
 
-// preview_capability_matrix_test.go — the closed loop for "can Yaver preview
+// preview_capability_matrix_test.go — the closed loop for "can AwakePC preview
 // this, here, and over what transport?"
 //
 // One table, every stack x both host platforms. It exists because the answer

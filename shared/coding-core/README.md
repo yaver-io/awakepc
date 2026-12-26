@@ -1,6 +1,6 @@
 # Shared coding runtime contract
 
-All Yaver surfaces use the same runtime vocabulary:
+All AwakePC surfaces use the same runtime vocabulary:
 
 - mobile: remote agent or local file/Git/LLM runtime;
 - web: remote/cloud client or constrained browser workspace;

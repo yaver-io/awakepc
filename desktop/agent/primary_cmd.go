@@ -353,7 +353,7 @@ func runPrimaryStop(ctx context.Context, args []string) {
 // primary box without opening the phone — handy for shooting a marketing
 // demo or auditing a fresh ARM64 / Pi after pairing.
 //
-// Both endpoints are auth'd by the Yaver session token alone — no
+// Both endpoints are auth'd by the AwakePC session token alone — no
 // coding-agent dependency. Boxes with neither claude nor codex installed
 // still surface projects identically.
 func runPrimaryProjects(ctx context.Context, args []string, mobileOnly bool) {
@@ -666,7 +666,7 @@ Usage:
                                   Open that native runner in the primary
                                   device's encrypted PTY; sign in there
   yaver primary signout [-y]      Sign the primary device out (clears its
-                                  Yaver auth token + marks it offline; the
+                                  AwakePC auth token + marks it offline; the
                                   agent stays running but enters
                                   yaver-auth-expired state). Prompts for
                                   confirmation unless -y is given.
@@ -689,7 +689,7 @@ Usage:
                                   and OpenCode start with their no-approval
                                   mode; pass --yaver-safe to opt out. Disconnect
                                   freely, then adopt/attach the tmux session
-                                  from another Yaver surface.
+                                  from another AwakePC surface.
   yaver primary set [deviceId|name|alias|self]
                                   Mark a device as primary. With NO arg (or
                                   'self' / 'me' / 'local' / '.') marks THIS
@@ -1055,7 +1055,7 @@ func runPrimaryClear(ctx context.Context) {
 }
 
 func primaryRunnerPassthroughArgs(extra []string) []string {
-	// Append the Yaver-owned invariants so a runner argument cannot redirect
+	// Append the AwakePC-owned invariants so a runner argument cannot redirect
 	// this shortcut away from the primary or silently resume stale state.
 	// --yaver-no-sync also makes this a remote-home launch, not an implicit
 	// clone/pull of whichever local checkout happened to contain the caller.

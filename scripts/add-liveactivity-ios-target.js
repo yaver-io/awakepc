@@ -3,7 +3,7 @@
  * add-liveactivity-ios-target.js — add the YaverActivity widget extension to
  * the committed mobile/ios/Yaver.xcodeproj/project.pbxproj.
  *
- * This is what puts Yaver on the CarPlay Dashboard. Per Apple's CarPlay
+ * This is what puts AwakePC on the CarPlay Dashboard. Per Apple's CarPlay
  * Developer Guide (June 2026): "Your app does not need to be a CarPlay app to
  * support widgets and Live Activities in CarPlay." No entitlement, no category
  * — a Live Activity declaring supplementalActivityFamilies([.small]) is
@@ -142,7 +142,7 @@ ensureAppSources();
 
 fs.writeFileSync(PROJ, proj.writeSync());
 console.log(`✓ added ${TARGET} widget extension → ${path.relative(process.cwd(), PROJ)}`);
-console.log("  CarPlay Dashboard Live Activity. Build the Yaver iOS scheme to embed it.");
+console.log("  CarPlay Dashboard Live Activity. Build the Yaver iOS scheme (the Xcode name) to embed it.");
 
 function stripQuotes(s) {
   return String(s || "").replace(/^"|"$/g, "");
@@ -246,7 +246,7 @@ function ensureAppSources() {
 
 /**
  * The main app's source group. Can't be looked up by name — the project has TWO
- * PBXGroups called "Yaver" — and xcode's addSourceFile() crashes when handed no
+ * PBXGroups called "AwakePC" — and xcode's addSourceFile() crashes when handed no
  * group at all (it falls back to a nonexistent "Plugins" group). So identify it
  * structurally: the group that contains AppDelegate.swift.
  */

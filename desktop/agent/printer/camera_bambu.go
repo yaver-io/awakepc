@@ -115,7 +115,7 @@ func (c *BambuCamera) Snapshot(ctx context.Context) ([]byte, error) {
 func (c *BambuCamera) Grab(ctx context.Context) ([]byte, error) { return c.Snapshot(ctx) }
 
 // StreamMJPEG opens the chamber stream and re-emits frames as
-// multipart/x-mixed-replace, matching every other Yaver camera. The caller sets
+// multipart/x-mixed-replace, matching every other AwakePC camera. The caller sets
 // Content-Type to "multipart/x-mixed-replace; boundary=" + robot.MJPEGBoundary.
 func (c *BambuCamera) StreamMJPEG(ctx context.Context, w io.Writer, flush func(), fps int) error {
 	conn, r, err := c.dial(ctx)

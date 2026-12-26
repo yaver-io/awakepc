@@ -79,7 +79,7 @@ func prepareCIRegistration(ctx context.Context, r CIRunnerRegistration) (CIRunne
 	if statErr != nil {
 		return CIRunnerRegistration{}, &ciPreflightFailure{
 			Code:    "ci_runner_storage_unmeasured",
-			Message: fmt.Sprintf("cannot measure free space on the CI runner volume at %s: %v — Yaver will not create a runner whose checkout volume has unknown capacity", configDir, statErr),
+			Message: fmt.Sprintf("cannot measure free space on the CI runner volume at %s: %v — AwakePC will not create a runner whose checkout volume has unknown capacity", configDir, statErr),
 		}
 	}
 	if err := validateCIRunnerDisk(fs); err != nil {
@@ -360,7 +360,7 @@ func createGitLabRunnerLeaseAt(ctx context.Context, apiBase string, reg CIRunner
 	form := url.Values{}
 	form.Set("runner_type", "project_type")
 	form.Set("project_id", project.ID)
-	form.Set("description", "Yaver ephemeral runner")
+	form.Set("description", "AwakePC ephemeral runner")
 	form.Set("paused", "false")
 	form.Set("locked", "true")
 	form.Set("run_untagged", "false")

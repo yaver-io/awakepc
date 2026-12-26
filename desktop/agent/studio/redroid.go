@@ -171,7 +171,7 @@ func (s *RedroidSurface) Provision(ctx context.Context) error {
 // EnsureReady provisions the surface only if it is not already booted, so a warm
 // base (a container left running by `yaver studio base up`) is REUSED instead of
 // torn down and rebuilt. A cold/absent container takes the full Provision path.
-// This is what lets the android-redroid test target attach to a warm Yaver Base
+// This is what lets the android-redroid test target attach to a warm AwakePC Base
 // Image in seconds rather than cold-booting every run.
 func (s *RedroidSurface) EnsureReady(ctx context.Context) error {
 	s.defaults()

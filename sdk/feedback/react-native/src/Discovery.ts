@@ -56,7 +56,7 @@ const LAN_SUBNETS = ['192.168.1', '192.168.0', '10.0.0', '10.0.1'];
 const LAN_HOST_SUFFIXES = [1, 2, 50, 100, 101, 200];
 
 /**
- * Device discovery for finding Yaver agents.
+ * Device discovery for finding AwakePC agents.
  *
  * **Convex is the primary source of truth.** The user's Convex account
  * has the freshest IP / port for each registered agent, updated every
@@ -216,7 +216,7 @@ export class YaverDiscovery {
       const target = pickTargetDevice(deduped, preferredDeviceId);
       if (!target) return null;
 
-      // Build the same candidate set the Yaver mobile app races on: the
+      // Build the same candidate set the AwakePC mobile app races on: the
       // primary `quicHost` plus every LAN IP reported in the latest
       // heartbeat (`localIps`). Multi-homed hosts commonly advertise
       // en0 + utun (tailscale) + docker0 etc.; probing all of them in
@@ -363,7 +363,7 @@ export class YaverDiscovery {
     }
   }
 
-  /** Probe a specific URL for a running Yaver agent (2.5 s timeout). */
+  /** Probe a specific URL for a running AwakePC agent (2.5 s timeout). */
   static async probe(url: string): Promise<DiscoveryResult | null> {
     const base = url.replace(/\/$/, '');
     const start = Date.now();

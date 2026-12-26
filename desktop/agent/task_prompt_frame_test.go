@@ -38,15 +38,15 @@ func TestFirstMessageCarriesThePreamble(t *testing.T) {
 	got := tm.composeTurnPrompt(task, "add a settings screen", promptFramePolicy{ArmPreamble: true})
 
 	for _, want := range []string{
-		"Yaver orchestration",               // yaver-action sentinel instructions (prefix)
-		"[Yaver task]",                      // compact agent-owned stream contract
-		"[Yaver run policy]",                // no-questions policy
-		"[Yaver — recurring / future work]", // scheduling contract
-		"[Yaver Agent Context]",             // dev-server transport rules
-		"add a settings screen",             // and the user's actual ask
+		"AwakePC orchestration",               // yaver-action sentinel instructions (prefix)
+		"[AwakePC task]",                      // compact agent-owned stream contract
+		"[AwakePC run policy]",                // no-questions policy
+		"[AwakePC — recurring / future work]", // scheduling contract
+		"[AwakePC Agent Context]",             // dev-server transport rules
+		"add a settings screen",               // and the user's actual ask
 	} {
 		if !strings.Contains(got, want) {
-			t.Errorf("first message is missing %q — a cold runner would not know it is inside Yaver", want)
+			t.Errorf("first message is missing %q — a cold runner would not know it is inside AwakePC", want)
 		}
 	}
 	if !strings.HasPrefix(got, YaverActionSystemPrompt) {
@@ -62,7 +62,7 @@ func TestFirstMessageCarriesSelectedProjectFrame(t *testing.T) {
 	got := tm.composeTurnPrompt(task, "run text-to-text tests", promptFramePolicy{ArmPreamble: true})
 
 	for _, want := range []string{
-		"[Yaver selected project]",
+		"[AwakePC selected project]",
 		"Project: medici.ai",
 		"Runner working directory: " + tm.workDir,
 	} {
@@ -117,12 +117,12 @@ func TestFollowUpIsTheUsersWordsVerbatim(t *testing.T) {
 	// Belt-and-braces: name the blocks explicitly, so a future block added to
 	// the armed frame cannot leak into a follow-up without failing here.
 	for _, banned := range []string{
-		"Yaver orchestration",
-		"[Yaver task]",
-		"[Yaver run policy]",
-		"[Yaver — recurring / future work]",
-		"[Yaver wrapper capabilities]",
-		"[Yaver Agent Context]",
+		"AwakePC orchestration",
+		"[AwakePC task]",
+		"[AwakePC run policy]",
+		"[AwakePC — recurring / future work]",
+		"[AwakePC wrapper capabilities]",
+		"[AwakePC Agent Context]",
 	} {
 		if strings.Contains(got, banned) {
 			t.Errorf("follow-up re-sent %q — the runner already read it on turn 1", banned)
@@ -180,7 +180,7 @@ func TestFollowUpAfterRunnerRestartReArms(t *testing.T) {
 	}
 
 	got := tm.composeTurnPrompt(task, "now make it red", promptFramePolicy{ArmPreamble: !carries})
-	if !strings.Contains(got, "[Yaver run policy]") {
+	if !strings.Contains(got, "[AwakePC run policy]") {
 		t.Error("a cold restart must be briefed like a first message — otherwise the runner answers a phone with desktop-shaped markdown and cannot drive the dev server")
 	}
 	if !strings.Contains(got, "now make it red") {
@@ -245,7 +245,7 @@ func TestChatModeNeverSeesCodingAgentFraming(t *testing.T) {
 	task.Source = "chat"
 
 	got := tm.composeTurnPrompt(task, "kaç fatura var", promptFramePolicy{ArmPreamble: true, ChatMode: "chat:whatsapp"})
-	if strings.Contains(got, "[Yaver run policy]") || strings.Contains(got, "[Yaver Agent Context]") {
+	if strings.Contains(got, "[AwakePC run policy]") || strings.Contains(got, "[AwakePC Agent Context]") {
 		t.Fatal("embedded chat leaked coding-agent framing to a non-technical end user")
 	}
 	if !strings.Contains(got, "WhatsApp") {

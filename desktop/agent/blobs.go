@@ -541,7 +541,7 @@ func runBlob(args []string) {
 }
 
 func printBlobUsage() {
-	fmt.Print(`Yaver blob — local object storage with HMAC-signed URLs.
+	fmt.Print(`AwakePC blob — local object storage with HMAC-signed URLs.
 
 Usage:
   yaver blob put <file> --bucket <b> --key <k> [--type <mime>]

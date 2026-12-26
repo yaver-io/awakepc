@@ -850,7 +850,7 @@ account) are unaffected — the SDK behaves exactly as it did before.
 
 If you need to opt out of the auto-suppression in a specific build (for
 example, to compare behaviour in a super-host smoke test), set
-`enabled: true` explicitly — the Yaver-host gate runs before the
+`enabled: true` explicitly — the AwakePC-host gate runs before the
 `enabled` flag is evaluated on purpose.
 
 ## Trigger Modes

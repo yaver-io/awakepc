@@ -39,7 +39,7 @@ apple_source_env_defaults() {
 apple_unlock_signing_keychains() {
   if [ -n "${YAVER_SIGNING_KEYCHAIN:-}" ]; then
     if [ ! -f "$YAVER_SIGNING_KEYCHAIN" ]; then
-      echo "ERROR: configured Yaver signing keychain does not exist: $YAVER_SIGNING_KEYCHAIN" >&2
+      echo "ERROR: configured AwakePC signing keychain does not exist: $YAVER_SIGNING_KEYCHAIN" >&2
       return 1
     fi
     if [ -z "${YAVER_SIGNING_KEYCHAIN_PASSWORD:-}" ]; then
@@ -159,7 +159,7 @@ apple_require_explicit_build_without_api_key() {
 
   if [ "$APPLE_XCODE_AUTH_MODE" = "xcode-account" ] && [ -z "$value" ]; then
     echo "ERROR: $variable_name is required when uploading through the signed-in Xcode account." >&2
-    echo "       Without an API key Yaver cannot query App Store Connect for the highest" >&2
+    echo "       Without an API key AwakePC cannot query App Store Connect for the highest" >&2
     echo "       existing build, and guessing can collide and consume an upload slot." >&2
     return 1
   fi

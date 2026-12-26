@@ -1,6 +1,6 @@
 "use client";
 
-// /add-device — claim a Yaver-powered device by its label QR (zero-touch /
+// /add-device — claim an AwakePC-powered device by its label QR (zero-touch /
 // DPP-style). The buyer scans the QR printed on a box (AwakePC edge node,
 // blackbox Pi, any third-party hardware) and becomes the owner; the box
 // self-credentials to this account on its next boot.

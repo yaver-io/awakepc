@@ -1,7 +1,7 @@
 package main
 
-// ev_charging.go — generic, public-safe EV-charging *discovery* for Yaver.
-// Exposed as three MCP tools so any AI agent connected to Yaver can find
+// ev_charging.go — generic, public-safe EV-charging *discovery* for AwakePC.
+// Exposed as three MCP tools so any AI agent connected to AwakePC can find
 // charging stations, list networks, and reference connector types without
 // each agent shipping its own integration:
 //
@@ -43,7 +43,7 @@ import (
 // and otherwise hit the public endpoint.
 const openChargeMapEndpoint = "https://api.openchargemap.io/v3/poi"
 
-// evContactUA is the honest client identity we send. Yaver identifies itself
+// evContactUA is the honest client identity we send. AwakePC identifies itself
 // and gives a contact URL so the operator can reach us — the opposite of
 // browser-spoofing to defeat bot detection.
 const evContactUA = "Yaver/1.0 (+https://yaver.io; EV charging discovery)"

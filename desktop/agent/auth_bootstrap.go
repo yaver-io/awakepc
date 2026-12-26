@@ -181,10 +181,10 @@ func forkBootstrapToBackground(httpPort int, workDir string) bool {
 		}
 	}
 	lf.Close()
-	fmt.Printf("Yaver agent started in bootstrap mode (PID %d, port %d).\n", cmd.Process.Pid, httpPort)
+	fmt.Printf("AwakePC agent started in bootstrap mode (PID %d, port %d).\n", cmd.Process.Pid, httpPort)
 	fmt.Println()
 	fmt.Println("This machine has no auth token yet. The agent is up and waiting.")
-	fmt.Println("Open the Yaver mobile app (already signed in) on the same Wi-Fi —")
+	fmt.Println("Open the AwakePC mobile app (already signed in) on the same Wi-Fi —")
 	fmt.Println("the box will appear as 'needs auth', tap it to pair.")
 	fmt.Println()
 	fmt.Println("  yaver status    Check pairing state")
@@ -198,10 +198,10 @@ func forkBootstrapToBackground(httpPort int, workDir string) bool {
 // caller as a regular `yaver serve`.
 func runBootstrapServe(httpPort int) {
 	fmt.Println()
-	fmt.Println("Yaver — bootstrap mode (no auth token yet)")
+	fmt.Println("AwakePC — bootstrap mode (no auth token yet)")
 	fmt.Println("------------------------------------------")
 	fmt.Println("Running a minimal pairing server on :", httpPort)
-	fmt.Println("The mobile Yaver app (on the same network) will detect this")
+	fmt.Println("The mobile AwakePC app (on the same network) will detect this")
 	fmt.Println("machine automatically and offer a one-tap pairing option.")
 	fmt.Println()
 
@@ -217,7 +217,7 @@ func runBootstrapServe(httpPort int) {
 	if provisionSeed != nil {
 		applyProvisionSeedToConfig(provisionSeed)
 		fmt.Println("Zero-touch provisioning seed found — this machine will")
-		fmt.Println("self-credential once its QR is claimed in the Yaver app.")
+		fmt.Println("self-credential once its QR is claimed in the AwakePC app.")
 		fmt.Println()
 	}
 
@@ -239,7 +239,7 @@ func runBootstrapServe(httpPort int) {
 	fmt.Println()
 	fmt.Println("Ways to pair this machine:")
 	fmt.Println()
-	fmt.Println("  1. Open the Yaver mobile app on the same Wi-Fi network.")
+	fmt.Println("  1. Open the AwakePC mobile app on the same Wi-Fi network.")
 	fmt.Println("     This machine will appear as 'needs auth' — tap to adopt.")
 	fmt.Println()
 	fmt.Println("  2. From any already-signed-in machine:")

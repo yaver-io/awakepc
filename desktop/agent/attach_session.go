@@ -1,17 +1,17 @@
 package main
 
-// attach_session.go — the credential for Attach Mode (Yaver rendering Yaver).
+// attach_session.go — the credential for Attach Mode (AwakePC rendering AwakePC).
 //
 // ── What Attach Mode is ──────────────────────────────────────────────────────
 //
-// The phone renders Yaver's OWN mobile app, served as RN-web from this box over
+// The phone renders AwakePC's OWN mobile app, served as RN-web from this box over
 // the browser lane, full-screen. You then vibe from Tasks against the same
 // checkout and the surface refreshes when the turn lands. The app you are
 // looking at is the app being edited.
 //
 // ── Why this file is not "seed the session token" ────────────────────────────
 //
-// The obvious implementation is to hand the attached WebView the user's Yaver
+// The obvious implementation is to hand the attached WebView the user's AwakePC
 // session bearer so the inner app is signed in. That is a bad trade, and it is
 // worth writing down because it will look tempting again:
 //
@@ -19,7 +19,7 @@ package main
 // serves whatever is in the checkout, which includes every transitive package
 // under node_modules. Put a session token in that page's localStorage and one
 // compromised dependency in the user's own repo can read it and POST it
-// anywhere. What leaks is not scoped to this box: a Yaver session is a 1-year
+// anywhere. What leaks is not scoped to this box: a AwakePC session is a 1-year
 // credential that refreshes on every heartbeat and authenticates the user
 // against Convex AND every other machine they own. "My dev branch pulled a bad
 // package" would escalate to account takeover.
@@ -44,10 +44,10 @@ package main
 // Preconditions, all checked at MINT time, deny by default:
 //
 //  1. the caller is the authenticated owner of this box (s.auth established
-//     the normal user bearer; no Yaver product-owner entitlement is required);
+//     the normal user bearer; no AwakePC product-owner entitlement is required);
 //  2. IsYaverSelfDevelopmentDir(workDir) is TRUE. This is the structural
 //     guarantee. Attach Mode's capability CANNOT be minted for a third-party
-//     project, because the mint refuses any workDir that is not Yaver's own
+//     project, because the mint refuses any workDir that is not AwakePC's own
 //     checkout. Not a documented promise — a precondition with a test that
 //     fails when it is removed.
 //
@@ -94,7 +94,7 @@ const (
 // attachSession is one live Attach Mode session on this box.
 type attachSession struct {
 	ID string
-	// WorkDir is Yaver's own checkout. Verified at mint time and pinned for
+	// WorkDir is AwakePC's own checkout. Verified at mint time and pinned for
 	// the life of the session — a capability must not follow the user to a
 	// different project.
 	WorkDir   string
@@ -219,7 +219,7 @@ func VerifyAttachCapability(token string, now time.Time) (*attachSession, bool) 
 
 // StartAttachSession creates a session for workDir.
 //
-// REFUSES any workDir that is not Yaver's own checkout. This is the guarantee
+// REFUSES any workDir that is not AwakePC's own checkout. This is the guarantee
 // that Attach Mode's capability can never generalize to a third-party preview,
 // and it is enforced here rather than at any call site so a future caller
 // inherits it.
@@ -230,7 +230,7 @@ func StartAttachSession(workDir, userID string, now time.Time) (*attachSession, 
 	}
 	if !IsYaverSelfDevelopmentDir(workDir) {
 		return nil, fmt.Errorf(
-			"attach: %s is not the Yaver checkout — Attach Mode renders Yaver's own app and "+
+			"attach: %s is not the AwakePC checkout — Attach Mode renders AwakePC's own app and "+
 				"its capability is never minted for another project", workDir)
 	}
 	buf := make([]byte, 16)

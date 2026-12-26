@@ -5,7 +5,7 @@ package main
 // The capability answer already existed behind the `ops` grand-tool
 // (ops_project_preview_options.go), which is reachable from MCP but not from a
 // surface that just wants to ask a question over plain HTTP. Attach Mode needs
-// exactly that: "is this directory Yaver's own checkout?", answered by the
+// exactly that: "is this directory AwakePC's own checkout?", answered by the
 // AGENT from the project's declared identity rather than by the phone guessing
 // from a path string.
 //

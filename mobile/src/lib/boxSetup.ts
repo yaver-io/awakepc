@@ -1,4 +1,4 @@
-// Talks to an AwakePC Box over Bluetooth during setup (hardware/yaver-box/README.md).
+// Talks to an AwakePC Box over Bluetooth during setup (hardware/awakepc-box/README.md).
 // No Bluetooth library in here: a BoxLink carries the frames, so tests can run
 // this against the real box program.
 import util from "tweetnacl-util";

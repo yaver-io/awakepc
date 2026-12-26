@@ -252,7 +252,7 @@ func TestDisplayProjectName_RepoFirstNestedApp(t *testing.T) {
 }
 
 func TestDisplayProjectName_RepoFirstRootMobileSubdir(t *testing.T) {
-	got := displayProjectName("/tmp/yaver.io", "mobile", "Yaver", "react-native", true, false)
+	got := displayProjectName("/tmp/yaver.io", "mobile", "AwakePC", "react-native", true, false)
 	if got != "yaver / mobile" {
 		t.Fatalf("got %q, want %q", got, "yaver / mobile")
 	}
@@ -347,7 +347,7 @@ func TestScanMobileProjects_DiscoversNestedFrameworksInsideYaverRepo(t *testing.
 
 	expoDir := filepath.Join(repo, "mobile")
 	writeManifestFile(t, filepath.Join(expoDir, "package.json"), `{"name":"yaver-mobile","dependencies":{"expo":"~54.0.0","react-native-web":"^0.20.0"}}`)
-	writeManifestFile(t, filepath.Join(expoDir, "app.json"), `{"expo":{"name":"Yaver Mobile"}}`)
+	writeManifestFile(t, filepath.Join(expoDir, "app.json"), `{"expo":{"name":"AwakePC Mobile"}}`)
 
 	rnDir := filepath.Join(repo, "apps", "todo-rn")
 	writeManifestFile(t, filepath.Join(rnDir, "package.json"), `{"name":"todo-rn","dependencies":{"react-native":"0.81.5"}}`)
@@ -415,7 +415,7 @@ func TestMobileCapableProjects_FiltersWebOnly(t *testing.T) {
 // TestScanMobileProjects_DemoShowcaseRenamesUnderYaverRepo guards the
 // Hot Reload list against the "yaver (todo-rn) / mobile" leak. Apps
 // under `<repo>/demo/{mobile,web}/<app>/` exist purely to demo the
-// Yaver Feedback SDK (the videos shoot RN Todo from inside Yaver
+// AwakePC Feedback SDK (the videos shoot RN Todo from inside AwakePC
 // hot-reload AND standalone, so the rendered name must read as a
 // discoverable showcase, not an internal subproject the user could
 // break by tapping). Without the showcase override every entry in
@@ -444,7 +444,7 @@ func TestScanMobileProjects_DemoShowcaseRenamesUnderYaverRepo(t *testing.T) {
 	// distinguish "yaver / mobile" from the showcases.
 	yaverMobile := filepath.Join(repo, "mobile")
 	writeManifestFile(t, filepath.Join(yaverMobile, "package.json"), `{"name":"yaver-mobile","dependencies":{"expo":"~54.0.0"}}`)
-	writeManifestFile(t, filepath.Join(yaverMobile, "app.json"), `{"expo":{"name":"Yaver"}}`)
+	writeManifestFile(t, filepath.Join(yaverMobile, "app.json"), `{"expo":{"name":"AwakePC"}}`)
 
 	projects := scanMobileProjects()
 	wantNameForPath := map[string]string{
@@ -687,7 +687,7 @@ targets:
     platform: iOS
     settings:
       base:
-        INFOPLIST_KEY_CFBundleDisplayName: "Yaver Todo Swift"
+        INFOPLIST_KEY_CFBundleDisplayName: "AwakePC Todo Swift"
 `)
 
 	kotlin := filepath.Join(workspace, "yaver-todo-kt")
@@ -696,7 +696,7 @@ targets:
 include(":app")`)
 	writeManifestFile(t, filepath.Join(kotlin, "build.gradle.kts"), `plugins { id("com.android.application") apply false }`)
 	writeManifestFile(t, filepath.Join(kotlin, "app", "build.gradle.kts"), `plugins { id("com.android.application") }`)
-	writeManifestFile(t, filepath.Join(kotlin, "app", "src", "main", "AndroidManifest.xml"), `<manifest><application android:label="Yaver Todo Kt"/></manifest>`)
+	writeManifestFile(t, filepath.Join(kotlin, "app", "src", "main", "AndroidManifest.xml"), `<manifest><application android:label="AwakePC Todo Kt"/></manifest>`)
 
 	projects := scanMobileProjects()
 

@@ -4,7 +4,7 @@ package mesh
 //
 // THE GAP THIS FILLS. relay/mesh.go is an opaque addressed pump: a frame from A
 // tagged dst=B is written to B's stream and the relay "never inspects" the
-// payload. It moves WireGuard bytes and nothing else. So two Yaver peers can
+// payload. It moves WireGuard bytes and nothing else. So two AwakePC peers can
 // always TALK through the relay and can never TELL EACH OTHER WHERE THEY ARE —
 // there is no channel on which a direct path could be negotiated, which is why
 // the only direct paths that work today are ones guessed from a heartbeat
@@ -142,10 +142,10 @@ func NewTxID(seed uint64) string {
 // overlay they share. That is a four-way question and the answer differs per
 // PAIR, not per host:
 //
-//   both on the same tailnet      -> use it; Yaver Mesh installs nothing
+//   both on the same tailnet      -> use it; AwakePC Mesh installs nothing
 //   only one on a tailnet         -> the tailnet cannot carry this pair -> relay,
 //                                    then upgrade to mesh/direct if we can
-//   neither, both run Yaver Mesh  -> Yaver Mesh
+//   neither, both run AwakePC Mesh  -> AwakePC Mesh
 //   both on the same third-party  -> use it, same rule as tailnet
 //
 // Both sides run the SAME function over the SAME two HELLOs, so they always
@@ -209,11 +209,11 @@ func (c TransportChoice) UseRelay() bool { return c.Via == "" }
 //
 // Deterministic and symmetric: same inputs, same answer on both ends.
 //
-// Order is deliberate. An incumbent third-party overlay wins over Yaver Mesh
-// whenever both peers are on the same one, because Yaver Mesh is a fallback
+// Order is deliberate. An incumbent third-party overlay wins over AwakePC Mesh
+// whenever both peers are on the same one, because AwakePC Mesh is a fallback
 // overlay and not a competitor — fighting an incumbent for a pair it already
 // carries is strictly worse than deferring, and it is how you break someone
-// else's VPN. Yaver Mesh is used exactly where nothing else reaches.
+// else's VPN. AwakePC Mesh is used exactly where nothing else reaches.
 func NegotiateTransport(self, peer HelloBody) TransportChoice {
 	shared := func(kind OverlayKind) (selfM, peerM *OverlayMembership) {
 		for i := range self.Overlays {

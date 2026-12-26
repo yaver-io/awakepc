@@ -1,11 +1,11 @@
 package mesh
 
 // device.go (Phase 1) — a thin wrapper over wireguard-go's userspace device +
-// TUN interface. This is where the optional Yaver Mesh actually carries IP
+// TUN interface. This is where the optional AwakePC Mesh actually carries IP
 // traffic. Creating the TUN and configuring addresses/routes requires elevated
 // privilege; the manager surfaces a clear error when it can't.
 //
-// WireGuard's UAPI speaks HEX-encoded keys, while the rest of Yaver (and `wg`
+// WireGuard's UAPI speaks HEX-encoded keys, while the rest of AwakePC (and `wg`
 // itself) stores base64. keyB64ToHex bridges the two so our base64 keys
 // interoperate with the userspace device.
 
@@ -25,7 +25,7 @@ const (
 	DefaultMTU = 1420
 	// DefaultListenPort is the UDP port the userspace device binds.
 	DefaultListenPort = 51820
-	// MeshSubnetCIDR is Yaver's overlay address space. Must match the allocator
+	// MeshSubnetCIDR is AwakePC's overlay address space. Must match the allocator
 	// in backend/convex/mesh.ts.
 	//
 	// CORRECTION (2026-07-18): this constant used to be documented as
@@ -34,7 +34,7 @@ const (
 	// long time, so the correction is recorded here rather than quietly edited:
 	//
 	//     Tailscale  100.64.0.0/10 = 100.64.0.0 .. 100.127.255.255
-	//     Yaver Mesh 100.96.0.0/12 = 100.96.0.0 .. 100.111.255.255
+	//     AwakePC Mesh 100.96.0.0/12 = 100.96.0.0 .. 100.111.255.255
 	//
 	// 100.96/12 is entirely CONTAINED in 100.64/10 (both are RFC 6598 CGNAT
 	// space). Observed consequence on a real host running both: Tailscale

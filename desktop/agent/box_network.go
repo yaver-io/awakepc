@@ -19,7 +19,7 @@ import (
 )
 
 const (
-	boxHotspotProfile = "yaver-hotspot" // names from hardware/yaver-box/yaver_box_setup.py
+	boxHotspotProfile = "yaver-hotspot" // names from hardware/awakepc-box/yaver_box_setup.py
 	boxPCProfile      = "yaver-pc"
 )
 

@@ -140,7 +140,7 @@ func runChangelog(args []string) {
 }
 
 func printChangelogUsage() {
-	fmt.Print(`Yaver changelog — self-hosted release notes.
+	fmt.Print(`AwakePC changelog — self-hosted release notes.
 
 Usage:
   yaver changelog add <version> <title> [--body <md>] [--tag fix] [--tag feature] [--channel production]
@@ -389,7 +389,7 @@ func (s *HTTPServer) handleChangelogAtom(w http.ResponseWriter, r *http.Request)
 	}
 	feed := atomFeed{
 		Xmlns:   "http://www.w3.org/2005/Atom",
-		Title:   "Yaver Changelog",
+		Title:   "AwakePC Changelog",
 		Updated: time.Now().UTC().Format(time.RFC3339),
 	}
 	for _, e := range entries {
@@ -446,7 +446,7 @@ const changelogTemplate = `<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Changelog — Yaver</title>
+<title>Changelog — AwakePC</title>
 <link rel="alternate" type="application/atom+xml" title="Changelog" href="/changelog.atom">
 <style>
   :root { color-scheme: light dark; }
@@ -490,7 +490,7 @@ const changelogTemplate = `<!doctype html>
 {{end}}
 
 <footer>
-  Powered by Yaver &middot; self-hosted, no vendor &middot; <a href="https://yaver.io">yaver.io</a>
+  Powered by AwakePC &middot; self-hosted, no vendor &middot; <a href="https://yaver.io">yaver.io</a>
 </footer>
 
 </body>

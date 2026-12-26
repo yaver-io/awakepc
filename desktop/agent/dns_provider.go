@@ -138,7 +138,7 @@ func (m *manualProvider) CreateRecord(zone string, rec DNSRecord) (string, bool,
 		note = fmt.Sprintf("Add this A record to point %s at the server.", zone)
 	}
 	if rec.Type == "CNAME" {
-		note = fmt.Sprintf("Add this CNAME to alias %s to the Yaver-managed hostname.", zone)
+		note = fmt.Sprintf("Add this CNAME to alias %s to the AwakePC-managed hostname.", zone)
 	}
 	return "", true, &DNSInstruction{Record: rec, Note: note}, nil
 }
@@ -146,6 +146,6 @@ func (m *manualProvider) CreateRecord(zone string, rec DNSRecord) (string, bool,
 func (m *manualProvider) DeleteRecord(_zone, _recordID string) (bool, *DNSInstruction, error) {
 	return true, &DNSInstruction{
 		Record: DNSRecord{},
-		Note:   "Remove the Yaver DNS records at your registrar to finish.",
+		Note:   "Remove the AwakePC DNS records at your registrar to finish.",
 	}, nil
 }

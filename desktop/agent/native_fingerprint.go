@@ -83,7 +83,7 @@ func ComputeNativeFingerprint(workDir string) NativeFingerprint {
 	sort.Strings(sorted)
 
 	// Also sweep ios/*/Info.plist — one per Xcode target and not at a fixed
-	// subpath because the target name (Yaver, Talos, SFMG …) varies.
+	// subpath because the target name (AwakePC, Talos, SFMG …) varies.
 	if infoPlists, err := filepath.Glob(filepath.Join(workDir, "ios", "*", "Info.plist")); err == nil {
 		for _, full := range infoPlists {
 			rel, _ := filepath.Rel(workDir, full)

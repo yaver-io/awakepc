@@ -1,5 +1,5 @@
 // VibeChatScreen — the converged chat UI for the standalone feedback
-// SDK. Mirrors Yaver mobile's Tasks tab + the in-Yaver native pane:
+// SDK. Mirrors AwakePC mobile's Tasks tab + the in-Yaver native pane:
 //
 //   1. User sees a live SSE transcript of agent stdout (PhaseStatusLine
 //      style "searching… / compiling…" while running, full markdown
@@ -775,7 +775,7 @@ export function VibeChatScreen({
 
   const confirmSignOut = useCallback(() => {
     if (!onSignOut) return;
-    Alert.alert('Sign out of Yaver?', 'Dogfood will require Yaver sign-in before Chat or Reload can be used again.', [
+    Alert.alert('Sign out of AwakePC?', 'Dogfood will require AwakePC sign-in before Chat or Reload can be used again.', [
       { text: 'Cancel', style: 'cancel' },
       { text: 'Sign out', style: 'destructive', onPress: () => { void onSignOut(); } },
     ]);
@@ -835,7 +835,7 @@ export function VibeChatScreen({
         {turns.length === 0 && status === 'idle' ? (
           <View style={styles.emptyChat}>
             <Text style={styles.emptyChatTitle}>What would you like to change?</Text>
-            <Text style={styles.emptyChatText}>Describe it naturally. Yaver will keep this conversation here.</Text>
+            <Text style={styles.emptyChatText}>Describe it naturally. AwakePC will keep this conversation here.</Text>
           </View>
         ) : null}
         <VibeConversationStatus status={status} presentation={presentation} pendingQuestion={pendingQuestion?.prompt} />
@@ -978,7 +978,7 @@ export function VibeChatScreen({
           </TouchableOpacity>
         </View></> : null}
         {onMinimize ? <TouchableOpacity style={styles.returnButton} onPress={onMinimize} accessibilityLabel="Return to app and keep Vibing running"><Text style={styles.returnButtonText}>Return to App</Text></TouchableOpacity> : null}
-        {onSignOut ? <TouchableOpacity style={styles.signOutButton} onPress={confirmSignOut} accessibilityLabel="Sign out of Yaver"><Text style={styles.signOutButtonText}>Sign out of Yaver</Text></TouchableOpacity> : null}
+        {onSignOut ? <TouchableOpacity style={styles.signOutButton} onPress={confirmSignOut} accessibilityLabel="Sign out of AwakePC"><Text style={styles.signOutButtonText}>Sign out of AwakePC</Text></TouchableOpacity> : null}
       </ScrollView>
 
       <View style={[styles.footer, activeTab !== 'chat' && styles.hidden]}>
@@ -1014,7 +1014,7 @@ export function VibeChatScreen({
           style={styles.input}
           value={followUp}
           onChangeText={setFollowUp}
-          placeholder={codingLocked ? 'Yaver is working…' : taskId ? 'Follow up…' : 'What would you like to change?'}
+          placeholder={codingLocked ? 'AwakePC is working…' : taskId ? 'Follow up…' : 'What would you like to change?'}
           placeholderTextColor="#666"
           editable={!codingLocked && !isResuming}
           multiline

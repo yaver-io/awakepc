@@ -237,7 +237,7 @@ func (s *HTTPServer) applyTaskModelControl(w http.ResponseWriter, r *http.Reques
 	if task.IsAdopted {
 		jsonReply(w, http.StatusConflict, map[string]interface{}{
 			"ok": false, "code": "adopted_runner_model_control_unavailable",
-			"error":   "This task is attached to an already-running terminal session. Yaver will not guess at terminal menu positions; choose the model in that runner's live Details view.",
+			"error":   "This task is attached to an already-running terminal session. AwakePC will not guess at terminal menu positions; choose the model in that runner's live Details view.",
 			"catalog": catalog,
 		})
 		return
@@ -297,7 +297,7 @@ func (s *HTTPServer) applyTaskExitControl(w http.ResponseWriter, task *Task, bod
 	s.taskMgr.mu.RUnlock()
 
 	// A settled turn is not the same thing as an exited conversation. Ready and
-	// review tasks deliberately retain the exact tmux seat Yaver created so a
+	// review tasks deliberately retain the exact tmux seat AwakePC created so a
 	// follow-up can reuse the runner. Probe that seat before reporting success:
 	// `/exit` must close the operation, not merely believe the task status.
 	if status != TaskStatusRunning && status != TaskStatusQueued && !hasLiveTmuxSeat {
@@ -379,7 +379,7 @@ func codexAppServerModels(parent context.Context) ([]runnerModelInfo, error) {
 	scanner.Buffer(make([]byte, 64*1024), 2*1024*1024)
 	if err := enc.Encode(map[string]interface{}{
 		"method": "initialize", "id": 1,
-		"params": map[string]interface{}{"clientInfo": map[string]string{"name": "yaver", "title": "Yaver", "version": "1"}},
+		"params": map[string]interface{}{"clientInfo": map[string]string{"name": "yaver", "title": "AwakePC", "version": "1"}},
 	}); err != nil {
 		return nil, err
 	}

@@ -22,7 +22,7 @@ import (
 // phone asking for a preview got a native iOS build it could never render, and
 // the failure that surfaced ("Failed to compile application.") described a lane
 // the user never chose. Flutter is DevServerKindWeb: it can never load into the
-// Yaver container, so "no platform" can only sensibly mean web.
+// AwakePC container, so "no platform" can only sensibly mean web.
 func TestFlutterDefaultsToWebNotANativeDevice(t *testing.T) {
 	dir := t.TempDir()
 	// Minimal Flutter project: pubspec + a web/ dir so the web-server path is

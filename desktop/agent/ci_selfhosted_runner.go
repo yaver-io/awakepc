@@ -1,8 +1,8 @@
 package main
 
 // ci_selfhosted_runner.go — Model 1 "self-hosted runner adapter": register a
-// Yaver box as a GitHub Actions / GitLab self-hosted runner so the user's
-// EXISTING workflows (`runs-on: [self-hosted, yaver]`) run on Yaver hardware
+// AwakePC box as a GitHub Actions / GitLab self-hosted runner so the user's
+// EXISTING workflows (`runs-on: [self-hosted, yaver]`) run on AwakePC hardware
 // and GitHub bills $0 for the minutes. The managed-cloud CI-absorption wedge —
 // see docs/yaver-managed-cloud-ci-absorption.md.
 //
@@ -20,7 +20,7 @@ package main
 // So: one job = one ephemeral runner = one isolated work dir = one RunnerRun.
 //
 // SECURITY. In Model 1, secrets live on GitHub's side — GitHub injects repo/org
-// Actions secrets into the job env at claim time, so Yaver's vault is NOT on
+// Actions secrets into the job env at claim time, so AwakePC's vault is NOT on
 // this path. That is exactly why isolation matters: those secrets land in the
 // job env in plaintext. `--ephemeral` + a fresh per-run work dir +
 // teardown-on-Finish (kill procs, wipe work dir) is the safety story; the
@@ -61,7 +61,7 @@ type CIRunWhere string
 
 const (
 	CIWhereOwn      CIRunWhere = "self-hosted"    // the user's own registered box — free
-	CIWhereOperator CIRunWhere = "operator-fleet" // Yaver-operated free public fleet — free
+	CIWhereOperator CIRunWhere = "operator-fleet" // AwakePC-operated free public fleet — free
 	CIWhereCloud    CIRunWhere = "yaver-cloud"    // Yaver-rented Hetzner / Mac colo — metered
 )
 
@@ -242,7 +242,7 @@ func normalizeCIRegistration(r CIRunnerRegistration) (CIRunnerRegistration, erro
 		return CIRunnerRegistration{}, fmt.Errorf("ci registration scope must be repo or org")
 	}
 	if r.Scope != "repo" {
-		return CIRunnerRegistration{}, fmt.Errorf("organization/group runners are disabled while Yaver enforces exact private-project scope; register each private repository separately")
+		return CIRunnerRegistration{}, fmt.Errorf("organization/group runners are disabled while AwakePC enforces exact private-project scope; register each private repository separately")
 	}
 	if r.Isolation == "" {
 		r.Isolation = CIIsolationContainer

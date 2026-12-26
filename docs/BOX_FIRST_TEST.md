@@ -1,7 +1,7 @@
 # AwakePC Box: first test on real hardware
 
 **Nothing here has run on a real box yet.** Written 25.12.2026 from the code and the two hardware
-READMEs (`hardware/yaver-box/README.md`, `hardware/yaver-physical-kvm/README.md`). When a step does
+READMEs (`hardware/awakepc-box/README.md`, `hardware/awakepc-physical-kvm/README.md`). When a step does
 not behave as written, the step or the code is wrong: write down which one, and what you saw.
 
 There is no ready box image to flash. `scripts/build-pi-image.sh` still builds the old Ubuntu
@@ -15,17 +15,17 @@ Raspberry Pi OS, as below.
 - M5Stack AtomS3U stick, flashed with the AwakePC stick firmware.
 - A phone with the AwakePC app that has the box screens (`app/pcs.tsx`, `app/add-box.tsx`).
 - Optional: 2 inch ST7789 screen, lock button, opto-isolator cable to the PC's power button,
-  second network adapter. Wiring table: `hardware/yaver-box/README.md`.
+  second network adapter. Wiring table: `hardware/awakepc-box/README.md`.
 
 ## 2. Build the box files (on the Mac)
 
 ```sh
 cd desktop/agent
 CGO_ENABLED=0 GOOS=linux GOARCH=arm64 go build -trimpath -ldflags="-s -w" \
-  -o ../../dist/yaver-box/yaver-agent-linux-arm64 .
+  -o ../../dist/awakepc-box/yaver-agent-linux-arm64 .
 cd ../..
-cp -R hardware/yaver-box hardware/yaver-physical-kvm dist/yaver-box/
-tar -C dist -czf dist/yaver-box-bundle.tgz yaver-box
+cp -R hardware/awakepc-box hardware/awakepc-physical-kvm dist/awakepc-box/
+tar -C dist -czf dist/awakepc-box-bundle.tgz awakepc-box
 ```
 
 Stick firmware (needs PlatformIO): `scripts/build-physical-kvm-release.sh`. Result:
@@ -70,10 +70,10 @@ the new one.
    Imager. In its settings turn on SSH and give it your Wi-Fi, so you can reach it the first time.
 2. Copy and install:
    ```sh
-   scp dist/yaver-box-bundle.tgz <user>@<pi>:
+   scp dist/awakepc-box-bundle.tgz <user>@<pi>:
    ssh <user>@<pi>
-   tar xzf yaver-box-bundle.tgz && cd yaver-box
-   sudo ./yaver-box/install-box.sh ./yaver-agent-linux-arm64
+   tar xzf awakepc-box-bundle.tgz && cd awakepc-box
+   sudo ./awakepc-box/install-box.sh ./yaver-agent-linux-arm64
    sudo reboot
    ```
 3. After the restart, run the checks of 3a step 4.
@@ -83,7 +83,7 @@ the new one.
 1. Flash the factory file at address `0x0`:
    `esptool.py --chip esp32s3 write_flash 0x0 yaver-kvm-atoms3u-<version>.factory.bin`
 2. Plug the stick into the PC. Plug the PC's HDMI into the capture card, the card into the box.
-3. Follow "First setup" in `hardware/yaver-physical-kvm/README.md` to pair stick and box, or
+3. Follow "First setup" in `hardware/awakepc-physical-kvm/README.md` to pair stick and box, or
    connect the stick cable (pins 7, 29, 9; never the 5 V wire).
 4. On the box: `yaver kvm doctor`.
 

@@ -1172,7 +1172,7 @@ function CarVoiceCodingScreen() {
       <AppScreenHeader title="Car Voice Coding" onBack={() => router.back()} />
       <ScrollView contentContainerStyle={{ padding: 16 }}>
         <View style={[card, { borderColor: c.accent }]}>
-          <Text style={{ color: c.textMuted, fontSize: 11 }}>Yaver-native car surface</Text>
+          <Text style={{ color: c.textMuted, fontSize: 11 }}>AwakePC-native car surface</Text>
           <Text style={{ color: c.textPrimary, fontSize: 15, fontWeight: "700", marginTop: 4 }}>
             {yaverNativeSurfaceSummary("car")}
           </Text>

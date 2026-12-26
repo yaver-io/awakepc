@@ -67,7 +67,7 @@ type HTTPServer struct {
 	boxRemoteOnce  sync.Once
 	boxRemoteState *boxRemote
 
-	// operatorMode marks this box as part of a Yaver-operated compute fleet.
+	// operatorMode marks this box as part of an AwakePC-operated compute fleet.
 	// It disables the paired-token owner fast-path so the operator principal
 	// remains the only owner-equivalent identity. Default false.
 	operatorMode bool
@@ -84,7 +84,7 @@ type HTTPServer struct {
 	vsrSessions *vsrSessionStore
 
 	taskMgr           *TaskManager
-	errorStore        *ErrorStore // nil uses the process-wide Yaver error ledger
+	errorStore        *ErrorStore // nil uses the process-wide AwakePC error ledger
 	projectSessions   *ProjectSessionManager
 	projectPreviewMgr *ProjectPreviewManager
 	validationMgr     *ProjectValidationManager
@@ -254,7 +254,7 @@ type HTTPServer struct {
 	// to mobile + web subscribers.
 	streams *LogStreamRegistry
 
-	// meshMgr owns the optional Yaver Mesh data plane (WireGuard overlay).
+	// meshMgr owns the optional AwakePC Mesh data plane (WireGuard overlay).
 	// nil until `yaver mesh up` / a serve-time restore brings it up; guarded
 	// by meshMu for construction races. meshDesiredStarted ensures only one
 	// desired-state convergence loop runs.
@@ -373,7 +373,7 @@ func (s *HTTPServer) Start(ctx context.Context) error {
 		s.finalizeMgr.Start(ctx)
 	}
 
-	// Managed-box idle keep-alive: on a Yaver-managed cloud box, report activity
+	// Managed-box idle keep-alive: on an AwakePC-managed cloud box, report activity
 	// while a runner/dev-server/task is live so the server-side idle sweep never
 	// snapshot+deletes the box mid-work. No-op off a managed box.
 	s.startMachineActivityMonitor()
@@ -401,14 +401,14 @@ func (s *HTTPServer) Start(ctx context.Context) error {
 	mux.HandleFunc("/health/deep", s.auth(s.handleHealthDeep))
 	mux.HandleFunc("/integrations/whatsapp/command", s.handleWhatsAppCommand)
 
-	// Attach Mode (Yaver rendering Yaver). /attach/start MINTS a capability and
+	// Attach Mode (AwakePC rendering AwakePC). /attach/start MINTS a capability and
 	// therefore requires normal user auth — s.auth, never attachOrAuth, or an
 	// attached page could mint itself a fresh capability forever. refresh/stop
 	// accept either the user's bearer or the capability, since the attached
 	// surface must be able to keep itself alive and to detach itself.
 	// See attach_session.go for why this is a capability and not the session.
 	// The capability answer over plain HTTP. Attach Mode uses it to have the
-	// AGENT confirm a directory is Yaver's own checkout (identity, not a path
+	// AGENT confirm a directory is AwakePC's own checkout (identity, not a path
 	// guess); every surface uses it to know which preview lanes exist.
 	mux.HandleFunc("/project/preview-capabilities", s.auth(s.handleProjectPreviewCapabilities))
 
@@ -474,7 +474,7 @@ func (s *HTTPServer) Start(ctx context.Context) error {
 	mux.HandleFunc("/project/start/status", s.auth(s.handleMobileWorkspaceStatus))
 	mux.HandleFunc("/project/start", s.auth(s.handleProjectStart))
 	// Runner sign-in deliberately has no HTTP surface. Users launch the native
-	// CLI in an encrypted Yaver PTY and authenticate there; Yaver never accepts,
+	// CLI in an encrypted AwakePC PTY and authenticate there; AwakePC never accepts,
 	// mirrors, stores, or replays runner OAuth material.
 	mux.HandleFunc("/runner-provider/preflight", s.authSDK(s.handleRunnerProviderPreflight))
 	mux.HandleFunc("/company-ai/resolve-local", s.authSDK(s.handleCompanyAIResolveLocal))
@@ -511,7 +511,7 @@ func (s *HTTPServer) Start(ctx context.Context) error {
 	mux.HandleFunc("/infra/services/action", s.auth(s.handleInfraServiceAction))
 	mux.HandleFunc("/infra/power", s.auth(s.handleInfraPower))
 	// Opt-in reboot permission: the owner supplies their sudo password once and
-	// Yaver installs a minimal sudoers rule (reboot binaries only). Never
+	// AwakePC installs a minimal sudoers rule (reboot binaries only). Never
 	// automatic, never stored — see infra_grant_reboot.go.
 	mux.HandleFunc("/infra/reboot-grant", s.auth(s.handleInfraRebootGrant))
 	mux.HandleFunc("/agent/clean", s.auth(s.handleClean))
@@ -1074,7 +1074,7 @@ func (s *HTTPServer) Start(ctx context.Context) error {
 	mux.HandleFunc("/dev/web-bundle/error", s.auth(s.handleWebBundleError)) // Owner — iframe reports JS error during init
 	// Standards-based browser shortcut releases. Build remains project-pinned
 	// under /dev/build-native; these routes preflight + snapshot the result for
-	// a dedicated HTTPS origin shared by Yaver and third-party SDK apps.
+	// a dedicated HTTPS origin shared by AwakePC and third-party SDK apps.
 	s.registerBrowserShortcutRoutes(mux)
 	mux.HandleFunc("/dev/", s.handleDevServerProxy) // No auth — serves proxied dev content for browser/webview preview surfaces
 	// Dogfood control plane. Prepare and runtime state require normal user auth;
@@ -1392,7 +1392,7 @@ func (s *HTTPServer) Start(ctx context.Context) error {
 	mux.HandleFunc("/storage/list", s.auth(s.handleStorageList))
 	mux.HandleFunc("/jobs/list", s.auth(s.handleJobsList))
 
-	// Yaver Console: Docker engine, live metrics, web terminal, catalog
+	// AwakePC Console: Docker engine, live metrics, web terminal, catalog
 	mux.HandleFunc("/console/containers", s.auth(s.handleConsoleContainers))
 	mux.HandleFunc("/console/containers/action", s.auth(s.handleConsoleContainerAction))
 	mux.HandleFunc("/console/containers/stats", s.auth(s.handleConsoleContainerStats))
@@ -1695,7 +1695,7 @@ func (s *HTTPServer) Start(ctx context.Context) error {
 	// diagnosis had to be done from phone screenshots, which show one end of the
 	// wire. That is how an 8 MB /tasks response spent a long time being
 	// misread as a dead network.
-	// boxOnly sits in front of every route, the preview hosts included: a Yaver
+	// boxOnly sits in front of every route, the preview hosts included: a AwakePC
 	// box answers the routes in box_routes.go and nothing else.
 	// boxRemoteGate sits right behind it: a request that came through the box's
 	// tunnel passes only with a grant and its proof (box_grant.go), whatever the
@@ -2487,7 +2487,7 @@ func (s *HTTPServer) authSDK(next http.HandlerFunc) http.HandlerFunc {
 			info := cached.(*cachedTokenInfo)
 			// Normal SDK tokens are long-lived and cached. Device Dogfood
 			// sessions are different: their installation can be revoked or
-			// superseded from Yaver Mobile at any moment, so a cached success
+			// superseded from AwakePC Mobile at any moment, so a cached success
 			// must never outlive the backend lifecycle row. Revalidate these on
 			// every operation; backend-backed Dogfood intentionally fails closed
 			// while offline.
@@ -4443,7 +4443,7 @@ func (s *HTTPServer) createTask(w http.ResponseWriter, r *http.Request) {
 		ReasoningEffort   string `json:"reasoningEffort,omitempty"`
 		Runner            string `json:"runner"`         // runner ID: "claude", "codex", "opencode" — empty uses default
 		Mode              string `json:"mode,omitempty"` // runner-specific subcommand: opencode "build" / "plan" / custom agent
-		// Goal arms Yaver goal-mode (opencode goal plugin): a persistent
+		// Goal arms AwakePC goal-mode (opencode goal plugin): a persistent
 		// objective the runner keeps working toward across turns instead of
 		// a one-shot task. Sent to opencode as a create_goal instruction.
 		Goal          string `json:"goal,omitempty"`
@@ -4465,10 +4465,10 @@ func (s *HTTPServer) createTask(w http.ResponseWriter, r *http.Request) {
 		Images             []ImageAttachment      `json:"images,omitempty"`
 		WorkDir            string                 `json:"workDir,omitempty"`
 		// MCPServers is the per-task external MCP allowlist. Empty means no
-		// external MCPs; Yaver's own MCP doorway remains available.
+		// external MCPs; AwakePC's own MCP doorway remains available.
 		MCPServers []string `json:"mcpServers,omitempty"`
 		// IncludeYaverMcp is opt-in for a NEW task. Omitted and false both
-		// mean no Yaver MCP doorway; a surface must send true after the user
+		// mean no AwakePC MCP doorway; a surface must send true after the user
 		// explicitly enables it (or enables its Use latest preference).
 		IncludeYaverMcp *bool              `json:"includeYaverMcp,omitempty"`
 		SliceContract   *TaskSliceContract `json:"sliceContract,omitempty"`
@@ -4601,7 +4601,7 @@ func (s *HTTPServer) createTask(w http.ResponseWriter, r *http.Request) {
 	}
 
 	// `title` stays EXACTLY what the user typed from here down. Everything
-	// Yaver wants the runner to know goes into `briefing`, which the task is
+	// AwakePC wants the runner to know goes into `briefing`, which the task is
 	// given as TaskCreateOptions.PromptText — a transport field with no
 	// counterpart on the wire DTO, so no surface can render it.
 	//
@@ -4888,7 +4888,7 @@ func (s *HTTPServer) handleTaskByID(w http.ResponseWriter, r *http.Request) {
 		s.handleTaskAnswer(w, r, taskID)
 	case "control":
 		// Typed runner controls. `/model` and `/exit` are native UI flows on
-		// every Yaver surface, never terminal text that clients must parse.
+		// every AwakePC surface, never terminal text that clients must parse.
 		s.handleTaskRunnerControl(w, r, taskID)
 	default:
 		if strings.HasPrefix(action, "verification/artifacts/") {
@@ -5723,7 +5723,7 @@ func (s *HTTPServer) handleDoctor(w http.ResponseWriter, r *http.Request) {
 	} else if ts != nil && ts.BackendState != "" {
 		addCheck("connectivity", "Tailscale daemon", "warn", "Installed but not usable: backend="+ts.BackendState+". Open Tailscale and sign in before using its registered address.")
 	} else {
-		addCheck("connectivity", "Tailscale daemon", "warn", "Tailscale is not installed or its daemon did not answer; Yaver will use relay/LAN instead.")
+		addCheck("connectivity", "Tailscale daemon", "warn", "Tailscale is not installed or its daemon did not answer; AwakePC will use relay/LAN instead.")
 	}
 	if finishOnBudget("connectivity") {
 		return
@@ -5731,25 +5731,25 @@ func (s *HTTPServer) handleDoctor(w http.ResponseWriter, r *http.Request) {
 
 	pol := loadRemoteDesktopPolicy()
 	if !ghost.Supported() {
-		addCheck("remote-access", "Yaver Remote Desktop", "fail", "Screen capture/input is not supported by this agent build on "+runtime.GOOS+".")
+		addCheck("remote-access", "AwakePC Remote Desktop", "fail", "Screen capture/input is not supported by this agent build on "+runtime.GOOS+".")
 	} else if !pol.ViewConsentSet {
-		addCheck("remote-access", "Yaver Remote Desktop", "warn", "Local screen-view consent has not been chosen. First consent cannot be granted remotely.")
+		addCheck("remote-access", "AwakePC Remote Desktop", "warn", "Local screen-view consent has not been chosen. First consent cannot be granted remotely.")
 	} else if !pol.ViewEnabled {
-		addCheck("remote-access", "Yaver Remote Desktop", "warn", "The local owner explicitly disabled screen view.")
+		addCheck("remote-access", "AwakePC Remote Desktop", "warn", "The local owner explicitly disabled screen view.")
 	} else if eng, ghostErr := s.ensureGhost(); ghostErr != nil {
-		addCheck("remote-access", "Yaver Remote Desktop", "fail", "Capture/input engine could not start: "+ghostErr.Error())
+		addCheck("remote-access", "AwakePC Remote Desktop", "fail", "Capture/input engine could not start: "+ghostErr.Error())
 	} else if displays, displayErr := eng.Screen.Displays(); displayErr != nil || len(displays) == 0 {
 		if displayErr != nil {
-			addCheck("remote-access", "Yaver Remote Desktop", "fail", "Display enumeration failed: "+displayErr.Error())
+			addCheck("remote-access", "AwakePC Remote Desktop", "fail", "Display enumeration failed: "+displayErr.Error())
 		} else {
-			addCheck("remote-access", "Yaver Remote Desktop", "fail", "No display is available to capture.")
+			addCheck("remote-access", "AwakePC Remote Desktop", "fail", "No display is available to capture.")
 		}
 	} else {
 		control := "view ready; control disabled"
 		if pol.ControlEnabled {
 			control = "view and control ready"
 		}
-		addCheck("remote-access", "Yaver Remote Desktop", "pass", fmt.Sprintf("%s across %d display(s).", control, len(displays)))
+		addCheck("remote-access", "AwakePC Remote Desktop", "pass", fmt.Sprintf("%s across %d display(s).", control, len(displays)))
 	}
 
 	// Hermes / Super-host
@@ -5767,7 +5767,7 @@ func (s *HTTPServer) handleDoctor(w http.ResponseWriter, r *http.Request) {
 		addCheck("hermes", "Embedded hermesc", "fail", err.Error())
 	}
 	if nodePath != "" && hermesReady {
-		addCheck("hermes", "Hermes reload path", "pass", "ready for React Native / Expo bundle reload into Yaver mobile")
+		addCheck("hermes", "Hermes reload path", "pass", "ready for React Native / Expo bundle reload into AwakePC mobile")
 	} else {
 		addCheck("hermes", "Hermes reload path", "warn", "run `yaver install mobile` to provision the Node runtime and verify hermesc")
 	}
@@ -6443,14 +6443,14 @@ func jsonError(w http.ResponseWriter, status int, msg string) {
 		"ok":    false,
 		"error": msg,
 	}
-	// Cloud-tenant mode: when the agent is deployed as a managed Yaver Cloud
+	// Cloud-tenant mode: when the agent is deployed as a managed AwakePC Cloud
 	// tenant (YAVER_CLOUD_TENANT=1 in its env), enrich 401/403 responses
 	// with a hint + checkout URL so mobile / CLI / web clients can guide
 	// the caller to complete checkout instead of showing a raw auth error.
 	// Apple-compliance: the mobile app is expected to display this hint
 	// but NOT auto-open checkoutUrl — that stays on web.
 	if (status == http.StatusUnauthorized || status == http.StatusForbidden) && os.Getenv("YAVER_CLOUD_TENANT") == "1" {
-		payload["hint"] = "Yaver Cloud tenant — push requires a valid Yaver session or an explicit override token"
+		payload["hint"] = "AwakePC Cloud tenant — push requires a valid AwakePC session or an explicit override token"
 		if u := os.Getenv("YAVER_CLOUD_CHECKOUT_URL"); u != "" {
 			payload["checkoutUrl"] = u
 		}
@@ -6465,7 +6465,7 @@ func jsonString(v interface{}) string {
 
 // ---------------------------------------------------------------------------
 // MCP (Model Context Protocol) — JSON-RPC 2.0 over HTTP
-// Allows AI agents like Claude to use Yaver as an MCP server.
+// Allows AI agents like Claude to use AwakePC as an MCP server.
 // ---------------------------------------------------------------------------
 
 type mcpRequest struct {
@@ -6668,9 +6668,9 @@ func (s *HTTPServer) handleMCPToolCallWithAddr(params json.RawMessage, clientAdd
 		"guest_leave", "guest_accept", "guest_config", "guest_usage",
 		"support_start", "support_status", "support_stop",
 		"chat_conversations", "chat_history", "chat_reply":
-		return mcpToolError("secondary-user access is not available in Yaver v1")
+		return mcpToolError("secondary-user access is not available in AwakePC v1")
 	case "project_test_grow":
-		return mcpToolError("automatic test growth has been removed from Yaver")
+		return mcpToolError("automatic test growth has been removed from AwakePC")
 	}
 
 	// Embedded starts and coverage probes can intentionally construct an HTTP
@@ -6687,7 +6687,7 @@ func (s *HTTPServer) handleMCPToolCallWithAddr(params json.RawMessage, clientAdd
 			"publish_plan", "publish_config_get", "list_directory", "tmux_list_sessions",
 			"git_sync_remote", "yaver_doctor", "development_doctor", "yaver_status",
 			"yaver_ping", "mobile_hermes_doctor", "pipeline_list", "session_list":
-			return mcpToolError("task manager unavailable — start the Yaver agent and retry")
+			return mcpToolError("task manager unavailable — start the AwakePC agent and retry")
 		}
 	}
 
@@ -6714,7 +6714,7 @@ func (s *HTTPServer) handleMCPToolCallWithAddr(params json.RawMessage, clientAdd
 			// (askModePreamble: file:line cites, explain-first, confirm
 			// gate) instead of a work run — the MCP "deep audit" frame.
 			AskMode bool `json:"ask_mode"`
-			// Goal arms Yaver goal-mode (opencode goal plugin): a persistent
+			// Goal arms AwakePC goal-mode (opencode goal plugin): a persistent
 			// objective the runner keeps working toward across turns.
 			Goal string `json:"goal,omitempty"`
 		}
@@ -7314,7 +7314,7 @@ func (s *HTTPServer) handleMCPToolCallWithAddr(params json.RawMessage, clientAdd
 		if args.Headless {
 			mode = "device-code"
 		}
-		return mcpToolResult(fmt.Sprintf("Starting Yaver auth factory-reset in the background (%s mode). This clears local auth state, refreshes the canonical backend URL, and reopens sign-in.", mode))
+		return mcpToolResult(fmt.Sprintf("Starting AwakePC auth factory-reset in the background (%s mode). This clears local auth state, refreshes the canonical backend URL, and reopens sign-in.", mode))
 
 	case "web_search":
 		var args struct {
@@ -12118,7 +12118,7 @@ func (s *HTTPServer) handleMCPToolCallWithAddr(params json.RawMessage, clientAdd
 		}
 		json.Unmarshal(call.Arguments, &a)
 		return mcpToolJSON(mcpAccountStatus(a.Provider))
-	// --- Yaver sign-in (headless OAuth) ---
+	// --- AwakePC sign-in (headless OAuth) ---
 	case "yaver_auth_status":
 		return mcpToolJSON(authStatusSnapshot())
 	case "yaver_auth_capabilities":
@@ -15657,7 +15657,7 @@ func (s *HTTPServer) handleMCPToolCallWithAddr(params json.RawMessage, clientAdd
 		}
 		json.Unmarshal(call.Arguments, &args)
 		if args.ContainerizeGuests != nil {
-			return mcpToolError("containerize_guests has been removed; Yaver accepts owner tasks only")
+			return mcpToolError("containerize_guests has been removed; AwakePC accepts owner tasks only")
 		}
 
 		// Validate network mode
@@ -18838,7 +18838,7 @@ func (s *HTTPServer) mcpDevelopmentDoctorFix(id string) interface{} {
 // mcpDoctor runs a doctor-like health check and returns results as text.
 func (s *HTTPServer) mcpDoctor() interface{} {
 	var sb strings.Builder
-	sb.WriteString(fmt.Sprintf("Yaver Doctor (v%s)\n\n", version))
+	sb.WriteString(fmt.Sprintf("AwakePC Doctor (v%s)\n\n", version))
 
 	ok, warn, fail := 0, 0, 0
 	check := func(name, status, detail string) {
@@ -19005,7 +19005,7 @@ func (s *HTTPServer) mcpDoctor() interface{} {
 // mcpStatus returns auth/agent/relay status information.
 func (s *HTTPServer) mcpStatus() interface{} {
 	var sb strings.Builder
-	sb.WriteString(fmt.Sprintf("Yaver v%s\n\n", version))
+	sb.WriteString(fmt.Sprintf("AwakePC v%s\n\n", version))
 
 	cfg, err := LoadConfig()
 	if err != nil {
@@ -19193,9 +19193,9 @@ func (s *HTTPServer) mcpProjectNewQuick(raw json.RawMessage) interface{} {
 	}
 	res.NextSteps = append([]string{
 		"Self-hosted first: `cd " + res.Directory + " && npm install && ./scripts/dev.sh`.",
-		"Web UI: `apps/web` is a Next.js Cloudflare app; mobile: `apps/mobile` is Expo React Native with Yaver Feedback/Vibing already mounted; backend: `backend/convex` is local Convex and cloud-deployable.",
-		"From Claude Code or Codex, keep working through MCP: run `mobile_project_prepare` on `apps/mobile`, then `mobile_project_build` for Yaver phone testing.",
-		"Managed cloud is the upgrade path, not the first requirement: call `yaver_managed_cloud_onboarding` only when the user wants an hourly Yaver cloud machine.",
+		"Web UI: `apps/web` is a Next.js Cloudflare app; mobile: `apps/mobile` is Expo React Native with AwakePC Feedback/Vibing already mounted; backend: `backend/convex` is local Convex and cloud-deployable.",
+		"From Claude Code or Codex, keep working through MCP: run `mobile_project_prepare` on `apps/mobile`, then `mobile_project_build` for AwakePC phone testing.",
+		"Managed cloud is the upgrade path, not the first requirement: call `yaver_managed_cloud_onboarding` only when the user wants an hourly AwakePC cloud machine.",
 	}, res.NextSteps...)
 	res.YaverOnboarding = map[string]interface{}{
 		"firstCapture": "self-hosted",
@@ -19203,14 +19203,14 @@ func (s *HTTPServer) mcpProjectNewQuick(raw json.RawMessage) interface{} {
 			"repo":    "monorepo",
 			"web":     "apps/web Next.js on Cloudflare",
 			"landing": "apps/landing static Cloudflare Pages",
-			"mobile":  "apps/mobile Expo React Native for iOS and Android, with Yaver Feedback/Vibing mounted",
+			"mobile":  "apps/mobile Expo React Native for iOS and Android, with AwakePC Feedback/Vibing mounted",
 			"backend": "backend/convex local dev and hosted Convex deploy",
 			"shared":  "packages/shared TypeScript",
 		},
 		"mcpLoop": []string{
 			"project_self_host_create creates the repo.",
 			"mobile_project_prepare installs mobile dependencies.",
-			"mobile_project_build builds the Hermes bundle for the Yaver phone app.",
+			"mobile_project_build builds the Hermes bundle for the AwakePC phone app.",
 			"deploy_run can ship Cloudflare, Convex, TestFlight, or Play later.",
 		},
 		"managedCloudUpsell": map[string]interface{}{
@@ -19265,7 +19265,7 @@ func firstNonEmptySlice[T any](vals ...[]T) []T {
 // walk the user through the gaps with specific CLI commands.
 func yaverOnboardChecklist() string {
 	var b strings.Builder
-	b.WriteString("Yaver onboarding checklist\n")
+	b.WriteString("AwakePC onboarding checklist\n")
 	b.WriteString("==========================\n\n")
 
 	cfg, _ := LoadConfig()
@@ -19309,7 +19309,7 @@ func yaverOnboardChecklist() string {
 	mark(emailOK, "Email provider wired (needed for forms/newsletter/mail)", "yaver email setup   (or use mail_onboard_start from mobile)")
 
 	// 5b. Provider integrations for MCP/remote-runtime surfaces. Optional for
-	// core Yaver, first-class for car/watch/TV/personal-agent workflows.
+	// core AwakePC, first-class for car/watch/TV/personal-agent workflows.
 	b.WriteString("\nIntegrations for MCP / car / watch / TV\n")
 	for _, item := range yaverInitialIntegrationChecklist(cfg, collectMachineOnboardingStatusPassive()) {
 		mark(item.Done, item.Label, item.Hint)
@@ -19459,7 +19459,7 @@ func yaverIntegrationSetupStatus() map[string]interface{} {
 	}
 	return map[string]interface{}{
 		"idempotent": true,
-		"principle":  "Yaver reuses existing OAuth/provider credentials on this runtime. It does not duplicate setup; missing providers include connect actions.",
+		"principle":  "AwakePC reuses existing OAuth/provider credentials on this runtime. It does not duplicate setup; missing providers include connect actions.",
 		"ready":      ready,
 		"total":      len(items),
 		"providers":  providers,
@@ -19473,7 +19473,7 @@ func yaverHelpText(topic string) string {
 		return `Tmux Session Adoption
 ═══════════════════
 
-Yaver can discover and adopt existing tmux sessions, making them visible and
+AwakePC can discover and adopt existing tmux sessions, making them visible and
 controllable from the mobile app. This is useful when you start an AI agent
 (Claude Code, Codex, opencode) in tmux and want to monitor/interact with
 it from your phone.
@@ -19481,7 +19481,7 @@ it from your phone.
 How it works:
 1. Start a tmux session: tmux new -s my-agent
 2. Run an AI agent inside it (e.g., claude, codex, opencode)
-3. Yaver detects it: yaver tmux list (or tmux_list_sessions MCP tool)
+3. AwakePC detects it: yaver tmux list (or tmux_list_sessions MCP tool)
 4. Adopt it: yaver tmux adopt my-agent (or tmux_adopt_session MCP tool)
 5. The session now appears as a task in the mobile app
 6. You can send input from mobile — it goes to tmux via send-keys
@@ -19489,11 +19489,11 @@ How it works:
 
 MCP Tools:
 - tmux_list_sessions: List all sessions with agent detection
-- tmux_adopt_session: Adopt a session as a Yaver task
+- tmux_adopt_session: Adopt a session as a AwakePC task
 - tmux_detach_session: Stop monitoring (session keeps running)
 - tmux_send_input: Send keyboard input to an adopted session
 
-Agent detection: Yaver inspects the process tree in each pane to identify
+Agent detection: AwakePC inspects the process tree in each pane to identify
 yaver's three first-class runners (claude, codex, opencode).`
 
 	case "relay":
@@ -19531,7 +19531,7 @@ Setup:
   2. Create a tunnel: cloudflared tunnel create yaver
   3. Route traffic: cloudflared tunnel route dns yaver yaver.example.com
   4. Run tunnel: cloudflared tunnel --url http://localhost:18080 run yaver
-  5. Add to Yaver: yaver tunnel add https://yaver.example.com
+  5. Add to AwakePC: yaver tunnel add https://yaver.example.com
 
 MCP Tools: tunnel_list, tunnel_add, tunnel_remove, tunnel_test
 
@@ -19542,7 +19542,7 @@ For CF Access (zero-trust):
 		return `Mobile App
 ══════════
 
-The Yaver mobile app (iOS/Android) lets you control AI coding agents from your phone.
+The AwakePC mobile app (iOS/Android) lets you control AI coding agents from your phone.
 
 Features:
 - Create tasks: send prompts to Claude Code, Codex, Aider, etc.
@@ -19564,7 +19564,7 @@ Network changes (WiFi ↔ cellular) are handled silently.`
 		return `MCP (Model Context Protocol)
 ════════════════════════════
 
-Yaver exposes an MCP server so AI agents can interact with it programmatically.
+AwakePC exposes an MCP server so AI agents can interact with it programmatically.
 
 Start MCP server:
   yaver mcp              # stdio mode (for Claude Code, etc.)
@@ -19590,10 +19590,10 @@ Use yaver_help with a topic for details on any category.`
 		return `AI Runners
 ══════════
 
-Yaver supports multiple AI coding agents. You can switch between them per-task
+AwakePC supports multiple AI coding agents. You can switch between them per-task
 or set a default.
 
-First-class runners (the only runners Yaver supports natively):
+First-class runners (the only runners AwakePC supports natively):
 - claude: Claude Code (default) — npm i -g @anthropic-ai/claude-code
 - codex: OpenAI Codex — npm i -g @openai/codex
 - opencode: opencode (BYOK any provider — Anthropic / OpenAI / OpenRouter / Ollama / GLM / ZAI / …) — curl -fsSL https://opencode.ai/install | bash
@@ -19627,7 +19627,7 @@ Adopted tasks are automatically re-adopted if the tmux session still exists.`
 		return `Authentication
 ══════════════
 
-Yaver uses OAuth via the web app for authentication.
+AwakePC uses OAuth via the web app for authentication.
 
   yaver auth          # Opens browser for sign-in (Apple/GitHub/Google/Microsoft)
   yaver auth --headless  # Device code flow for SSH/headless servers
@@ -19915,10 +19915,10 @@ Use yaver_help with any of these topics for setup:
   waitlist, docs, meetings, wizard`
 
 	default:
-		return `Yaver — your Mac mini runs every SaaS you were paying for
+		return `AwakePC — your Mac mini runs every SaaS you were paying for
 ══════════════════════════════════════════════════════════
 
-Yaver turns your powerful dev machine into the self-hosted
+AwakePC turns your powerful dev machine into the self-hosted
 replacement for the solo-dev SaaS stack. Works with any AI coding
 agent you're already paying for (Claude Code, Codex, Aider, Ollama).
 

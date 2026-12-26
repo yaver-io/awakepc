@@ -35,7 +35,7 @@ import (
 func resumeTransform(runner RunnerConfig, baseArgs []string, prompt, workDir, sessionID string) ([]string, bool) {
 	// Single oracle, shared with the prompt composer — see
 	// resumeCanCarryContext. The argv we build and the decision to re-arm the
-	// Yaver preamble MUST agree, or a cold process gets a bare follow-up and
+	// AwakePC preamble MUST agree, or a cold process gets a bare follow-up and
 	// no briefing.
 	if !resumeCanCarryContext(runner, sessionID) {
 		return baseArgs, false
@@ -140,7 +140,7 @@ func applyResumeRunnerSelection(runnerID string, args []string, model, reasoning
 }
 
 // resumeCanCarryContext answers the one question that decides both the resume
-// argv AND whether a follow-up must re-arm the Yaver preamble: will the process
+// argv AND whether a follow-up must re-arm the AwakePC preamble: will the process
 // we are about to spawn still hold the earlier turns of this conversation?
 //
 // It is deliberately a property of the RUNNER + what we captured, not of the
@@ -148,7 +148,7 @@ func applyResumeRunnerSelection(runnerID string, args []string, model, reasoning
 // difference is whether `claude --resume <id>` has an id to resume, and only
 // this layer knows that. When it returns false the next process starts COLD —
 // the same state as a crash restart, a runner switch, or a fork — and a cold
-// runner that never read the preamble does not know it is inside Yaver.
+// runner that never read the preamble does not know it is inside AwakePC.
 //
 // Per runner:
 //   - claude / codex: resume is id-addressed. No captured id, no context.

@@ -98,14 +98,14 @@ func promptHasExplicitProjectIntent(prompt string) bool {
 	return false
 }
 
-// yaverDevServerContext returns the Yaver dev server proxy instructions
+// yaverDevServerContext returns the AwakePC dev server proxy instructions
 // that are injected into every task prompt. This is hardcoded into the agent
 // binary — not dependent on any CLAUDE.md file in any directory.
 func yaverDevServerContext(workDir string) string {
 	project := DetectProjectInfo(workDir)
 
 	var sb strings.Builder
-	sb.WriteString("\n\n[Yaver Agent Context]\n")
+	sb.WriteString("\n\n[AwakePC Agent Context]\n")
 	sb.WriteString(fmt.Sprintf("Working directory: %s\n", workDir))
 
 	if project.Name != "" {
@@ -121,10 +121,10 @@ func yaverDevServerContext(workDir string) string {
 
 	sb.WriteString(`
 IMPORTANT — Dev Server Proxy Rules:
-The user is connecting from a mobile phone through the Yaver P2P channel.
+The user is connecting from a mobile phone through the AwakePC P2P channel.
 When they ask to "start", "load", "run", or "hot reload" an app on their phone:
 
-1. Use the Yaver dev server proxy — run this curl command:
+1. Use the AwakePC dev server proxy — run this curl command:
    curl -s -X POST http://localhost:18080/dev/start \
      -H "Content-Type: application/json" \
      -d '{"framework":"<auto>","workDir":"<project-path>"}'
@@ -136,12 +136,12 @@ When they ask to "start", "load", "run", or "hot reload" an app on their phone:
    in the JSON body. If omitted, the current phone remains the default target.
 
 2. The phone automatically detects the dev server and shows a green "Open App" banner.
-   For Expo / React Native, the user taps it and Yaver loads the Hermes bundle
+   For Expo / React Native, the user taps it and AwakePC loads the Hermes bundle
    natively inside the app. Browser/WebView preview is only for actual web projects.
 
 3. NEVER output exp:// URLs, QR codes, or tell the user to open Expo Go.
    NEVER tell the user to run terminal commands on their phone.
-   Everything flows through the Yaver P2P channel automatically.
+   Everything flows through the AwakePC P2P channel automatically.
 
 4. To trigger hot reload after fixing code:
    curl -s -X POST http://localhost:18080/dev/reload
@@ -171,7 +171,7 @@ When they ask to "start", "load", "run", or "hot reload" an app on their phone:
 	return sb.String()
 }
 
-// yaverWrapperCapabilityContext teaches terminal/MCP runners that Yaver is not
+// yaverWrapperCapabilityContext teaches terminal/MCP runners that AwakePC is not
 // just a generic shell: it can drive dev servers, Hermes reload, and web
 // previews on the current machine.
 func yaverWrapperCapabilityContext(workDir, source string) string {
@@ -183,18 +183,18 @@ func yaverWrapperCapabilityContext(workDir, source string) string {
 
 	return fmt.Sprintf(`
 
-[Yaver wrapper capabilities]
-You are running inside Yaver, not a generic terminal. Prefer Yaver-aware app/dev flows when the user asks to run, reload, preview, or inspect an app on %s.
+[AwakePC wrapper capabilities]
+You are running inside AwakePC, not a generic terminal. Prefer AwakePC-aware app/dev flows when the user asks to run, reload, preview, or inspect an app on %s.
 Working directory for these flows: %s
 
-If Yaver MCP tools are available inside the current runner, prefer them.
-Otherwise call the local Yaver agent over HTTP on this machine:
+If AwakePC MCP tools are available inside the current runner, prefer them.
+Otherwise call the local AwakePC agent over HTTP on this machine:
   http://localhost:18080
 
 Mobile / Hermes rules:
-- For React Native / Expo app serving, use Yaver's dev flow (mobile_project_status, mobile_project_build, ops reload, or /dev/start + /dev/status).
+- For React Native / Expo app serving, use AwakePC's dev flow (mobile_project_status, mobile_project_build, ops reload, or /dev/start + /dev/status).
 - Never tell the user to open Expo Go, scan a QR code, or use an exp:// URL.
-- After Yaver is serving the Hermes bundle successfully, tell the user plainly to open the Yaver app or tap Open App in Yaver.
+- After AwakePC is serving the Hermes bundle successfully, tell the user plainly to open the AwakePC app or tap Open App in AwakePC.
 - For a normal hot reload, use ops reload with mode=dev or POST /dev/reload.
 - For a fresh Hermes rebundle + push, use POST /dev/reload-app with the work dir and bundle mode when needed.
 
@@ -204,13 +204,13 @@ Web / WebView preview rules:
 - Use web_preview_reload or the web-preview reload action when the user asks for a refresh.
 - Use web_preview_stop or POST /dev/web-preview/stop to shut the preview down.
 - Finishing code is not permission to replace the user's current preview. Do not reload merely because files changed.
-- When your changes affect visible UI, call yaver_request_render once after the change is ready. Yaver turns that typed signal into a Render updates button by default, or may render automatically when the user enabled Auto-render Vibing mode. If the tool is unavailable, say "UI updates are ready" as a compatibility fallback.
+- When your changes affect visible UI, call yaver_request_render once after the change is ready. AwakePC turns that typed signal into a Render updates button by default, or may render automatically when the user enabled Auto-render Vibing mode. If the tool is unavailable, say "UI updates are ready" as a compatibility fallback.
 - When the task depends on browser-visible behaviour and the project has yaver-tests specs, call yaver_verify_task after the implementation is ready and before yaver_report_complete. Treat its browser result as evidence: if it fails, use the named feature and artifacts to repair the implementation and retry. Never describe a failed or missing report as verified.
 - For browser-visible work, use browser_targets and the browser_* tools as first-class development tools: reproduce and inspect in the project's configured default target, use named DOM selectors, record the session when proof/demo was requested, close it so the MP4 finalizes, then run deterministic verification. Firefox and real Safari keep the same browser_* grammar after browser_open selects them. Stop for CAPTCHA, 2FA, agreements, payment, legal declarations, or access blocks and use the human handoff rather than bypassing them.
 - If the user explicitly asks to reload, re-render, or refresh, execute that request once it is safe.
 
 Remote visual feedback:
-- If the user wants visual confirmation of what is rendering, use vibe_preview_start, vibe_preview_status, vibe_preview_snapshot, or related Yaver preview tools instead of asking them to guess.
+- If the user wants visual confirmation of what is rendering, use vibe_preview_start, vibe_preview_status, vibe_preview_snapshot, or related AwakePC preview tools instead of asking them to guess.
 `, workspaceLocation, workDir)
 }
 
@@ -235,7 +235,7 @@ Remote visual feedback:
 // pass "" when vault is unavailable.
 func noQuestionsPreamble(vaultHints string) string {
 	var sb strings.Builder
-	sb.WriteString("\n\n[Yaver run policy]\n")
+	sb.WriteString("\n\n[AwakePC run policy]\n")
 	sb.WriteString("The user started this vibing task to get an outcome: keep working autonomously until the requested work is complete. Do not stop to ask whether to continue, for routine clarification, or to pick options: inspect the project, use its existing conventions, choose the safest reasonable default, and proceed.\n")
 	sb.WriteString("Do not ask a question unless it is absolutely necessary: use the structured `yaver_ask_user` route only when no safe default exists for an irreversible, security-sensitive, paid, or customer-visible decision. Never leave a prose question in your response or terminal output. For credentials, check the vault instead of asking the user to paste a secret.\n")
 
@@ -286,11 +286,11 @@ Only call yaver_ask_user when proceeding would make an irreversible, security-se
 // in-process or busy-wait — confirm the cadence with the human once, then hand
 // the work to the scheduler via schedule_self. This is what gives non-Claude
 // runners the "should I run this periodically / at a time?" behaviour that the
-// Claude Code harness has natively; here it lives in Yaver's prompt assembly
+// Claude Code harness has natively; here it lives in AwakePC's prompt assembly
 // so it is portable across runners.
 func schedulingPreamble() string {
 	var sb strings.Builder
-	sb.WriteString("\n\n[Yaver — recurring / future work]\n")
+	sb.WriteString("\n\n[AwakePC — recurring / future work]\n")
 	sb.WriteString("If the request implies recurring or deferred work — monitoring, a daily/periodic report, \"keep an eye on\", \"remind me\", \"every N\", \"when X happens\", or anything that should run again later — do NOT loop in-process, busy-wait, or sleep. You are a short-lived process; the right tool is the scheduler.\n")
 	sb.WriteString("1. If the cadence is unclear, confirm it ONCE via `yaver_ask_user` (a `choice` with options like \"Run once now\", \"Every day\", \"Every hour\", \"At a specific time\"). Mention the rough cost of recurring runs if it's frequent.\n")
 	sb.WriteString("2. Then call `schedule_self` to register the continuation: pick one cadence (when / interval_minutes / cron), put everything the next run needs in `prompt`, and carry any state forward in `memo` (the next run is a fresh process with no memory of this turn). It runs on the same runner unless you pass `runner`.\n")
@@ -320,7 +320,7 @@ func schedulingPreamble() string {
 // question — here we WANT explain-first with a confirmation gate before acting.
 func askModePreamble() string {
 	var sb strings.Builder
-	sb.WriteString("\n\n[Yaver — ask mode]\n")
+	sb.WriteString("\n\n[AwakePC — ask mode]\n")
 	sb.WriteString("The user asked a QUESTION. Your job is to ANSWER it deeply and correctly against THIS repository — not to change anything by default.\n\n")
 	sb.WriteString("Grounding (required):\n")
 	sb.WriteString("- Read the actual code before answering. Grep, open files, follow the wiring. Never answer from memory or generic knowledge when the repo can tell you.\n")

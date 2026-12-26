@@ -117,7 +117,7 @@ type RelayServer struct {
 	pwUserIDs   map[string]string // password -> userId (short cache)
 	pwUserIDExp map[string]time.Time
 
-	// Yaver Mesh DERP relay — persistent per-device frame streams that forward
+	// AwakePC Mesh DERP relay — persistent per-device frame streams that forward
 	// WireGuard packets between peers that can't reach each other directly
 	// (symmetric NAT). Pass-through: the relay never decrypts payloads.
 	meshMu      sync.RWMutex
@@ -174,7 +174,7 @@ type validatedAccessMeta struct {
 	Expiry time.Time
 }
 
-// boxTicketPrefix marks a guest's ticket to one Yaver Box. It arrives in the
+// boxTicketPrefix marks a guest's ticket to one AwakePC Box. It arrives in the
 // password slot but is never a password: it opens the box screens of a single
 // device and must not reach any cache or route that means "the owner".
 const boxTicketPrefix = "ybt_"
@@ -3051,7 +3051,7 @@ func generateRelayTLS() (*tls.Config, error) {
 	serial, _ := rand.Int(rand.Reader, new(big.Int).Lsh(big.NewInt(1), 128))
 	tmpl := x509.Certificate{
 		SerialNumber: serial,
-		Subject:      pkix.Name{Organization: []string{"Yaver Relay"}},
+		Subject:      pkix.Name{Organization: []string{"AwakePC Relay"}},
 		NotBefore:    time.Now(),
 		NotAfter:     time.Now().Add(10 * 365 * 24 * time.Hour),
 		KeyUsage:     x509.KeyUsageDigitalSignature,

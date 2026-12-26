@@ -94,7 +94,7 @@ func printerConfigSave(c printer.Config) error {
 	b, _ := json.Marshal(c)
 	var vaultErr error
 	if vs, err := openVaultOptional(); err == nil {
-		vaultErr = vs.Set(VaultEntry{Project: printerVaultProject, Name: printerVaultConfigName, Category: "custom", Value: string(b), Notes: "Yaver printer cell config (driver + addr + serial; access code is a secret)"})
+		vaultErr = vs.Set(VaultEntry{Project: printerVaultProject, Name: printerVaultConfigName, Category: "custom", Value: string(b), Notes: "AwakePC printer cell config (driver + addr + serial; access code is a secret)"})
 	} else {
 		vaultErr = err
 	}

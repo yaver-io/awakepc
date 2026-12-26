@@ -1,6 +1,6 @@
 package main
 
-// lemonsqueezy.go — LemonSqueezy payment/subscription management for Yaver.
+// lemonsqueezy.go — LemonSqueezy payment/subscription management for AwakePC.
 //
 // LemonSqueezy is a merchant of record for SaaS products.
 // API base: https://api.lemonsqueezy.com/v1

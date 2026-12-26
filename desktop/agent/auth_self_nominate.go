@@ -115,7 +115,7 @@ func beginSelfNomination(convexURL string, s *HTTPServer) {
 		// line IS the route to fix: an operator with journalctl or `yaver logs`
 		// can read the code and approve from a phone that is already signed in.
 		log.Printf("[auth-rescue] this box's session is dead — approve code %s from any signed-in "+
-			"Yaver surface (phone: open the app; web: /auth/device) to sign it back in. "+
+			"AwakePC surface (phone: open the app; web: /auth/device) to sign it back in. "+
 			"No browser login needed on this machine.", dc.UserCode)
 
 		// Same polling loop `yaver auth --headless` uses; writes the token to

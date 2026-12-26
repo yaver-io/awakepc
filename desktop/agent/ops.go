@@ -4,7 +4,7 @@ package main
 // tools into a single `ops(machine, verb, payload)` surface. The
 // existing tools keep working; `ops` is additive, aimed at external
 // AI agents (Cursor, Claude Desktop, Aider, Codex, Goose) that want to
-// learn ONE schema and drive every Yaver capability through it.
+// learn ONE schema and drive every AwakePC capability through it.
 //
 // Verbs live in individual ops_<verb>.go files and register themselves
 // here via registerOpsVerb in their init(). The dispatcher picks the
@@ -85,7 +85,7 @@ type OpsContext struct {
 // family it unlocks. A token with one of these scopes is an ISOLATED service
 // credential: it can reach the named verbs and NOTHING else on the box (no
 // exec, no vault, no AI tasks) — even companion-safe verbs are denied. This
-// is how Yaver lets an external product (Talos, OCPP) drive one resource (the
+// is how AwakePC lets an external product (Talos, OCPP) drive one resource (the
 // circuit simulator) without exposing the rest of the owner's machine.
 var capabilityScopeVerbPrefix = map[string]string{
 	"circuit": "circuit_",

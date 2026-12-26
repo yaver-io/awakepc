@@ -1,7 +1,7 @@
 package main
 
-// websearch.go — provider-agnostic web search for Yaver. Exposed as the
-// `web_search` MCP tool so any AI agent connected to Yaver (Claude Code,
+// websearch.go — provider-agnostic web search for AwakePC. Exposed as the
+// `web_search` MCP tool so any AI agent connected to AwakePC (Claude Code,
 // Codex, Aider, etc.) can ground its output in current information
 // without each agent needing to ship its own search integration.
 //

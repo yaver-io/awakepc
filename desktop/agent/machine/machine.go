@@ -1,8 +1,8 @@
-// Package machine is Yaver's PLC/machine hijack capability: it talks to a
+// Package machine is AwakePC's PLC/machine hijack capability: it talks to a
 // wire-processing (or any) machine's controller over Modbus (RTU over a serial
 // bus, or TCP over Ethernet), passively SNIFFS the bus read-only, fetches
 // registers, and aggregates observations into a candidate register Schematic
-// that the AI layer can label. Yaver is the heavy worker (the "AI adapter /
+// that the AI layer can label. AwakePC is the heavy worker (the "AI adapter /
 // attacker"); Talos is the thin record/schema/UI plane.
 //
 // This package is LLM-free and dependency-free (pure Go + golang.org/x/sys for

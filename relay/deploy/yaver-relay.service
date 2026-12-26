@@ -20,7 +20,7 @@ StateDirectory=yaver-relay
 StateDirectoryMode=0700
 EnvironmentFile=-/etc/default/yaver-relay
 EnvironmentFile=-/etc/yaver-relay/relay.env
-# This unit is the canonical public Yaver relay configuration. Official mode
+# This unit is the canonical public AwakePC relay configuration. Official mode
 # supplies the Yaver-cloud Convex endpoint when no deployment-specific URL is
 # present, so authentication remains per-user and the relay never falls back
 # to an unauthenticated listener.

@@ -225,7 +225,7 @@ func createGoogleEvent(cfg *EmailConfig, e *EventType, b *Booking) (string, stri
 	}
 	body := map[string]interface{}{
 		"summary":     e.Title,
-		"description": fmt.Sprintf("%s\n\nBooked via Yaver meetings", e.Description),
+		"description": fmt.Sprintf("%s\n\nBooked via AwakePC meetings", e.Description),
 		"start":       map[string]interface{}{"dateTime": b.StartsAt.Format(time.RFC3339)},
 		"end":         map[string]interface{}{"dateTime": b.EndsAt.Format(time.RFC3339)},
 		"attendees":   []map[string]string{{"email": b.Email, "displayName": b.Name}},

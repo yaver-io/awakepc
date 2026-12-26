@@ -5,7 +5,7 @@ package main
 // window), JPEG-encodes at a few fps into a shared latest-frame, and serves it as
 // MJPEG (multipart/x-mixed-replace) + a single latest frame. The Talos web UI
 // proxies this so users can watch operations live. Heavy work (capture/encode)
-// is here in Yaver; Talos just embeds an <img>.
+// is here in AwakePC; Talos just embeds an <img>.
 
 import (
 	"bytes"

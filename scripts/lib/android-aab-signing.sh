@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 
 # Verify both that an Android App Bundle is signed and that its signer is the
-# public Yaver upload certificate. Google Play rejects unsigned bundles, but a
+# public AwakePC upload certificate. Google Play rejects unsigned bundles, but a
 # merely valid signature from the wrong key is also an unrecoverable release
 # error because version codes are immutable once accepted.
 yaver_verify_aab_signer() {
@@ -39,7 +39,7 @@ yaver_verify_aab_signer() {
   fi
   if [ "$(printf '%s' "$actual" | tr '[:lower:]' '[:upper:]')" != \
        "$(printf '%s' "$expected" | tr '[:lower:]' '[:upper:]')" ]; then
-    echo "ERROR: AAB signer does not match the configured Yaver upload certificate." >&2
+    echo "ERROR: AAB signer does not match the configured AwakePC upload certificate." >&2
     echo "  expected SHA256: $expected" >&2
     echo "  actual SHA256:   $actual" >&2
     return 1

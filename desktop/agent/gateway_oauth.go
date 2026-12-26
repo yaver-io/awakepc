@@ -32,7 +32,7 @@ import (
 	"time"
 )
 
-// gatewayContactUA is Yaver's honest client identity for gateway HTTP — it
+// gatewayContactUA is AwakePC's honest client identity for gateway HTTP — it
 // names itself and gives a contact URL, the opposite of browser-spoofing.
 const gatewayContactUA = "Yaver/1.0 (+https://yaver.io; personal agent gateway)"
 

@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-# Yaver's native clients do not embed third-party payment SDKs. Payments for
-# Yaver itself are handled outside the mobile/desktop binaries; the project
+# AwakePC's native clients do not embed third-party payment SDKs. Payments for
+# AwakePC itself are handled outside the mobile/desktop binaries; the project
 # wizard may still describe payment providers for apps the user is building.
 # Check package manifests and resolved native graphs so an unused dependency
 # cannot silently autolink into an App Store or Play Store artifact again.
@@ -22,7 +22,7 @@ for file in "${source_files[@]}"; do
   [ -f "$file" ] || continue
   if grep -Eiq '"(@stripe/stripe-react-native|stripe-ios|lemonsqueezy|lemon-squeezy|paddle-js|paddle-react-native|react-native-iap|react-native-purchases|react-native-purchases-ui)"[[:space:]]*:' "$file"; then
     echo "ERROR: native payment SDK dependency found in $file." >&2
-    echo "Yaver native artifacts must not embed Stripe, Lemon Squeezy, Paddle, or another third-party payment SDK." >&2
+    echo "AwakePC native artifacts must not embed Stripe, Lemon Squeezy, Paddle, or another third-party payment SDK." >&2
     exit 1
   fi
 done

@@ -1,6 +1,6 @@
 package main
 
-// launch_aws.go — provisions an EC2 instance from the public Yaver AMI.
+// launch_aws.go — provisions an EC2 instance from the public AwakePC AMI.
 // Uses the `aws` CLI; default region/creds resolution = same chain that
 // `aws configure` produces (env, profile, IAM role).
 
@@ -68,7 +68,7 @@ func launchAWS(ctx context.Context, opts *launchOptions) error {
 
 	if usingFallback {
 		fmt.Printf("Provisioning AWS instance %q (region=%s, type=%s, ubuntu-24.04-ami=%s + cloud-init install)...\n", name, region, instanceType, amiID)
-		fmt.Println("  No published Yaver AMI for this region/arch — first boot installs yaver-cli from npm.")
+		fmt.Println("  No published AwakePC AMI for this region/arch — first boot installs yaver-cli from npm.")
 	} else {
 		fmt.Printf("Provisioning AWS instance %q (region=%s, type=%s, ami=%s)...\n", name, region, instanceType, amiID)
 	}
@@ -157,14 +157,14 @@ func readAWSAMI(m *cloudImagesManifest, region, arch string) (string, error) {
 	}
 	regionMap, _ := amis[region].(map[string]any)
 	if regionMap == nil {
-		return "", fmt.Errorf("no Yaver AMIs published for region %q yet.\n"+
+		return "", fmt.Errorf("no AwakePC AMIs published for region %q yet.\n"+
 			"  Build + publish one:\n"+
 			"    AWS_REGION=%s ./scripts/build-cloud-image.sh --provider aws --arch %s\n"+
 			"  Or pick a region we've already published — see cloud-images.json", region, region, arch)
 	}
 	id, _ := regionMap[arch].(string)
 	if id == "" {
-		return "", fmt.Errorf("no Yaver AMI published for region=%s arch=%s yet.\n"+
+		return "", fmt.Errorf("no AwakePC AMI published for region=%s arch=%s yet.\n"+
 			"  AWS_REGION=%s ./scripts/build-cloud-image.sh --provider aws --arch %s", region, arch, region, arch)
 	}
 	return id, nil

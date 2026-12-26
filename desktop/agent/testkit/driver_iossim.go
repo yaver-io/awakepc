@@ -252,7 +252,7 @@ func CreateSimulatorForType(ctx context.Context, deviceType string) (string, err
 	if err != nil {
 		return "", err
 	}
-	name := "Yaver " + strings.TrimSpace(deviceType)
+	name := "AwakePC " + strings.TrimSpace(deviceType)
 	out, err := runCtx(ctx, "xcrun", "simctl", "create", name, spec.DeviceTypeID, spec.RuntimeID)
 	if err != nil {
 		return "", fmt.Errorf("simctl create %s: %w%s", name, err, commandOutputSuffix(out))

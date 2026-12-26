@@ -1,6 +1,6 @@
 package main
 
-// wipe_cmd.go — `yaver wipe`. Selective scrub of local Yaver state.
+// wipe_cmd.go — `yaver wipe`. Selective scrub of local AwakePC state.
 //
 // `yaver purge` (main.go::runPurge) already nukes ~/.yaver wholesale
 // — including the auth token — and forces the user back through the
@@ -21,7 +21,7 @@ package main
 //   yaver wipe --including-auth   — equivalent to `yaver purge`
 //
 // Always prompts for confirmation unless --yes is passed. Never
-// touches directories Yaver didn't create (we gate on a fixed
+// touches directories AwakePC didn't create (we gate on a fixed
 // allowlist below).
 
 import (
@@ -248,7 +248,7 @@ func printWipeUsage() {
 		keys = append(keys, k)
 	}
 	sort.Strings(keys)
-	fmt.Println(`yaver wipe — selective scrub of local Yaver state.
+	fmt.Println(`yaver wipe — selective scrub of local AwakePC state.
 
 Usage:
   yaver wipe <target> [<target> …] [--yes] [--including-auth]

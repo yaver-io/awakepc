@@ -150,5 +150,5 @@ export function yaverNativeSurfaceSummary(surface: YaverNativeSurface): string {
   if (playable) return `${playable}${companion.length ? " plus companion approvals" : ""}`;
   if (primary.length) return primary.map((app) => app.title).join(", ");
   if (companion.length) return `${companion.length} companion surface${companion.length === 1 ? "" : "s"}`;
-  return "No Yaver-native apps for this surface yet";
+  return "No AwakePC-native apps for this surface yet";
 }

@@ -114,9 +114,9 @@ type boxGrant struct {
 
 var (
 	errBoxRemoteOff     = boxDirectNo(http.StatusServiceUnavailable, "BOX_REMOTE_OFF", "this box cannot be used from outside its own network yet")
-	errBoxGrantMissing  = boxDirectNo(http.StatusUnauthorized, "BOX_GRANT_MISSING", "open the box in the Yaver app again")
+	errBoxGrantMissing  = boxDirectNo(http.StatusUnauthorized, "BOX_GRANT_MISSING", "open the box in the AwakePC app again")
 	errBoxGrantRefused  = boxDirectNo(http.StatusUnauthorized, "BOX_GRANT_REFUSED", "the box did not accept this request")
-	errBoxGrantExpired  = boxDirectNo(http.StatusUnauthorized, "BOX_GRANT_EXPIRED", "open the box in the Yaver app again")
+	errBoxGrantExpired  = boxDirectNo(http.StatusUnauthorized, "BOX_GRANT_EXPIRED", "open the box in the AwakePC app again")
 	errBoxGrantSignIn   = boxDirectNo(http.StatusUnauthorized, "BOX_REMOTE_SIGN_IN_REFUSED", "the box does not take a sign-in from outside its own network")
 	errBoxGrantRoute    = boxDirectNo(http.StatusForbidden, "BOX_GRANT_NOT_ALLOWED", "this is not possible from outside the box's own network")
 	errBoxGrantGuest    = boxDirectNo(http.StatusForbidden, "KVM_GUEST_NOT_ALLOWED", "only the owner of this box can do that")
@@ -124,7 +124,7 @@ var (
 	errBoxGrantOpen     = boxDirectNo(http.StatusUnauthorized, "BOX_GRANT_OPEN_AGAIN", "connect to the box again")
 	errBoxGrantProof    = boxDirectNo(http.StatusUnauthorized, "BOX_GRANT_PROOF", "the box did not accept this request")
 	errBoxGrantReplay   = boxDirectNo(http.StatusUnauthorized, "BOX_GRANT_REPLAY", "this request was already used")
-	errBoxGrantUnsealed = boxDirectNo(http.StatusBadRequest, "BOX_GRANT_UNSEALED", "update the Yaver app")
+	errBoxGrantUnsealed = boxDirectNo(http.StatusBadRequest, "BOX_GRANT_UNSEALED", "update the AwakePC app")
 	errBoxGrantStarting = boxDirectNo(http.StatusServiceUnavailable, "BOX_STARTING", "the box is still starting")
 )
 

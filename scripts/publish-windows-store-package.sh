@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Publish one immutable, signed Windows Store candidate to Yaver's existing R2
+# Publish one immutable, signed Windows Store candidate to AwakePC's existing R2
 # download origin. This script intentionally has no overwrite path.
 set -euo pipefail
 

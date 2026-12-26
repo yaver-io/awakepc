@@ -527,7 +527,7 @@ func infraHostReboot() (string, error) {
 	// command errors the user cannot act on.
 	if os.Geteuid() != 0 {
 		return "", fmt.Errorf(
-			"reboot needs root: the Yaver agent runs as %s and passwordless sudo is not configured on this machine. "+
+			"reboot needs root: the AwakePC agent runs as %s and passwordless sudo is not configured on this machine. "+
 				"Grant it with a sudoers rule (e.g. `%s ALL=(root) NOPASSWD: /sbin/shutdown, /bin/systemctl`), "+
 				"or run the agent as root. Underlying: %s",
 			currentUsername(), currentUsername(), strings.Join(errs, "; "))

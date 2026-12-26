@@ -9,7 +9,7 @@
  * prebuild, so its target is discarded by that checkout. The durable home for
  * the target is the committed pbxproj — which is what this script edits, so it
  * must be COMMITTED after running (then it survives prebuild like the custom
- * Yaver*.swift panes do). See docs/mesh-mobile-tunnel.md.
+ * AwakePC*.swift panes do). See docs/mesh-mobile-tunnel.md.
  *
  * Idempotent: re-running is a no-op once the target exists.
  *

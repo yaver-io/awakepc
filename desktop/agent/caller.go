@@ -7,7 +7,7 @@ import (
 
 // X-Yaver-Caller convention.
 //
-// Every Yaver client (mobile app, web dashboard, CLI, desktop Electron,
+// Every AwakePC client (mobile app, web dashboard, CLI, desktop Electron,
 // SDK feedback) SHOULD send `X-Yaver-Caller: <surface>/<version>` on every
 // agent-bound request. The agent threads this into:
 //
@@ -29,7 +29,7 @@ import (
 // Recognized surface prefixes (informational; new ones are accepted as
 // raw strings without rejection):
 //
-//   mobile-app/<v>     — the Yaver iOS / Android app
+//   mobile-app/<v>     — the AwakePC iOS / Android app
 //   web-dashboard/<v>  — yaver.io/dashboard
 //   cli/<v>            — `yaver` Go binary subcommands
 //   desktop/<v>        — Electron desktop app

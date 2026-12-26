@@ -1,5 +1,5 @@
 [Unit]
-Description=Monthly Yaver relay shared-password rotation
+Description=Monthly AwakePC relay shared-password rotation
 
 [Timer]
 OnCalendar=monthly

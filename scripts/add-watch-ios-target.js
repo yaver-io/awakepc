@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * add-watch-ios-target.js — add the Yaver watchOS companion target to the
+ * add-watch-ios-target.js — add the AwakePC watchOS companion target to the
  * committed mobile/ios/Yaver.xcodeproj/project.pbxproj.
  *
  * The phone bridge is injected by mobile/plugins/withWatchBridge.js, but
@@ -144,7 +144,7 @@ ensurePlainSSH(targetUuid);
 
 fs.writeFileSync(PROJ, proj.writeSync());
 console.log(`✓ added ${TARGET} watchOS companion target → ${path.relative(process.cwd(), PROJ)}`);
-console.log("  Next: build the Yaver iOS scheme; it now embeds YaverWatch.app under Watch/.");
+console.log("  Next: build the Yaver iOS scheme (the Xcode name); it now embeds YaverWatch.app under Watch/.");
 
 function stripQuotes(s) {
   return String(s || "").replace(/^"|"$/g, "");

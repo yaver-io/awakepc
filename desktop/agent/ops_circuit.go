@@ -1,6 +1,6 @@
 package main
 
-// ops_circuit.go — Yaver's electrical-circuit cell as native ops verbs, the
+// ops_circuit.go — AwakePC's electrical-circuit cell as native ops verbs, the
 // electrical sibling of ops_armcell.go / ops_robot.go. One parametric layer
 // imports a circuit (SPICE netlist, KiCad export, or an EPLAN/harness
 // connection list), simulates it with a dependency-free pure-Go MNA engine
@@ -133,7 +133,7 @@ func circuitConfigSaveFor(design string, c circuit.Config) error {
 	name := circuitSlotName(design)
 	var vaultErr error
 	if vs, err := openVaultOptional(); err == nil {
-		vaultErr = vs.Set(VaultEntry{Project: circuitVaultProject, Name: name, Category: "custom", Value: string(b), Notes: "Yaver circuit cell — design '" + designLabelOut(design) + "'"})
+		vaultErr = vs.Set(VaultEntry{Project: circuitVaultProject, Name: name, Category: "custom", Value: string(b), Notes: "AwakePC circuit cell — design '" + designLabelOut(design) + "'"})
 	} else {
 		vaultErr = err
 	}

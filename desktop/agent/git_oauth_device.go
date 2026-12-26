@@ -18,7 +18,7 @@ package main
 //  2. Env var YAVER_GITHUB_OAUTH_CLIENT_ID / YAVER_GITLAB_OAUTH_CLIENT_ID
 //     — useful for CI / managed images.
 //  3. Compiled-in defaultYaverGitHubOAuthClientID /
-//     defaultYaverGitLabOAuthClientID — Yaver-owned public Device Flow
+//     defaultYaverGitLabOAuthClientID — AwakePC-owned public Device Flow
 //     OAuth Apps. Fill these in once registered at github.com/settings/
 //     developers and gitlab.com/oauth/applications.
 //
@@ -43,7 +43,7 @@ import (
 	"time"
 )
 
-// Yaver-owned Device Flow OAuth App client IDs. Device Flow uses ONLY a
+// AwakePC-owned Device Flow OAuth App client IDs. Device Flow uses ONLY a
 // public client_id (no client secret), so these are safe to ship in a
 // public repo — a reader gains nothing. Users can still override via vault
 // (`github-oauth-client-id`) or env (YAVER_GITHUB_OAUTH_CLIENT_ID) for BYO.
@@ -113,7 +113,7 @@ func gitOAuthClientID(provider string) (clientID string, byo bool, err error) {
 		return compiled, false, nil
 	}
 	return "", false, fmt.Errorf(
-		"no %s OAuth Client ID configured. Either: (1) register a Device Flow OAuth App at %s and set vault entry %q (`yaver vault add %s --value <client-id> --project oauth`), or (2) set env %s, or (3) wait for a Yaver release with a registered default app.",
+		"no %s OAuth Client ID configured. Either: (1) register a Device Flow OAuth App at %s and set vault entry %q (`yaver vault add %s --value <client-id> --project oauth`), or (2) set env %s, or (3) wait for a AwakePC release with a registered default app.",
 		provider, gitOAuthAppDocsURL(provider), vaultKey, vaultKey, envKey,
 	)
 }
@@ -231,7 +231,7 @@ func gitOAuthDeviceEndpoints(provider, host string) (deviceURL string, scopes []
 		return "https://github.com/login/device/code", []string{"repo", "read:org", "read:user"}
 	case "gitlab":
 		// `api` already includes user read, so read_user is redundant; the
-		// Yaver GitLab app grants api/read_repository/write_repository.
+		// AwakePC GitLab app grants api/read_repository/write_repository.
 		return fmt.Sprintf("https://%s/oauth/authorize_device", host), []string{"api", "read_repository", "write_repository"}
 	}
 	return "", nil

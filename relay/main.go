@@ -54,7 +54,7 @@ func main() {
 }
 
 func printUsage() {
-	fmt.Print(`yaver-relay — P2P relay server for Yaver
+	fmt.Print(`yaver-relay — P2P relay server for AwakePC
 
 Usage:
   yaver-relay serve          Run the relay server (deploy on public VPS)
@@ -142,10 +142,10 @@ func runServe(args []string) {
 	if cURL == "" {
 		cURL = os.Getenv("CONVEX_URL")
 	}
-	// Optional opt-in to Yaver's production Convex deployment for
+	// Optional opt-in to AwakePC's production Convex deployment for
 	// per-user `__rp=` validation. ONLY public.yaver.io's official
 	// deployment should set this — self-hosted relays must not phone
-	// home to Yaver's backend. The official systemd unit
+	// home to AwakePC's backend. The official systemd unit
 	// (relay/deploy/yaver-relay.service) sets both this var AND an
 	// explicit Environment=CONVEX_URL=... so this fallback is just
 	// belt + suspenders. Self-hosters who clone this repo and run

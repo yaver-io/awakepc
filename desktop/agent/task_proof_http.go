@@ -3,7 +3,7 @@ package main
 // task_proof_http.go — serving the Task Proof package.
 //
 // Two doors to the same proof, because two different token scopes need it:
-//   GET /tasks/{id}/proof                — Yaver surfaces (owner/session auth,
+//   GET /tasks/{id}/proof                — AwakePC surfaces (owner/session auth,
 //                                          same wrapper as the rest of /tasks)
 //   GET /feedback/{fid}/fix-proof        — the feedback-SDK return lane. SDK
 //   GET /feedback/{fid}/fix-proof/video    tokens are scoped to /feedback/*

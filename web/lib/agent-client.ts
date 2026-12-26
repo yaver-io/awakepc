@@ -3773,7 +3773,7 @@ export class AgentClient {
     this.assertConnected();
     const { isRemoteRunnerOAuthEnabled } = await import("./releaseFeaturePolicy");
     if (!isRemoteRunnerOAuthEnabled()) {
-      return { ok: false, error: "Yaver-managed remote runner OAuth is disabled. Sign in locally on the runner machine." };
+      return { ok: false, error: "AwakePC-managed remote runner OAuth is disabled. Sign in locally on the runner machine." };
     }
     const base = target
       ? `${this.baseUrl}/peer/${encodeURIComponent(target)}/runner-auth/browser/start`

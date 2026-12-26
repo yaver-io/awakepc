@@ -3,7 +3,7 @@ package main
 // quic_listen_state.go — never advertise a transport we failed to bind.
 //
 // THE INCIDENT (ubuntu-4gb-hel1-1, measured 2026-08-04, ongoing since
-// 2026-07-27). That box runs the Yaver agent AND a `yaver-relay` server, and the
+// 2026-07-27). That box runs the AwakePC agent AND a `yaver-relay` server, and the
 // relay owns UDP 4433. So every agent start since 27 July logged
 //
 //	QUIC server error: listen udp: listen udp 0.0.0.0:4433: bind: address already in use
@@ -25,7 +25,7 @@ package main
 //      so Convex clears a stale address — so suppression is the SAFE path, not
 //      the risky one.
 //   2. NAME it. "address already in use" tells the reader nothing about which
-//      process, and the answer on this box is a Yaver component, which nobody
+//      process, and the answer on this box is a AwakePC component, which nobody
 //      would guess. The remedy differs completely from a stale-agent conflict:
 //      you do not kill the relay, you run the agent with --no-quic or move the
 //      relay's port.
@@ -111,7 +111,7 @@ func quicBindReason(port int, err error) string {
 	return fmt.Sprintf(
 		"UDP :%d is already held by another process, so this agent has NO direct-QUIC listener — "+
 			"phones and tablets must use the relay. Find the holder with `ss -lunp | grep :%d` "+
-			"(on a box that also runs a Yaver relay this is usually yaver-relay.service, which must "+
+			"(on a box that also runs a AwakePC relay this is usually yaver-relay.service, which must "+
 			"NOT be killed — give the relay a different --quic-port, or start the agent with --no-quic "+
 			"so it stops advertising a transport it does not have).",
 		port, port)

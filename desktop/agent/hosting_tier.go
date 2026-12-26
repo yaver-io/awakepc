@@ -1,23 +1,23 @@
 package main
 
-// hosting_tier.go — the authoritative distinction between how a Yaver box is
+// hosting_tier.go — the authoritative distinction between how a AwakePC box is
 // hosted, and the lifecycle policy that distinction implies. This is the "clear
-// distinction between self-hosted and managed" the product requires: Yaver may
+// distinction between self-hosted and managed" the product requires: AwakePC may
 // aggressively cut cost on boxes it provisioned, and must NEVER touch a box the
 // customer runs themselves.
 //
 // Three tiers (user decision 2026-07-11):
 //
-//	managed      — Yaver infra, customer pays Yaver (metered). A cloudMachines
-//	               row with origin != "self-hosted". Yaver owns the bill, so it
+//	managed      — AwakePC infra, customer pays AwakePC (metered). A cloudMachines
+//	               row with origin != "self-hosted". AwakePC owns the bill, so it
 //	               auto scale-to-zeros to cut the customer's cost.
-//	byo          — the customer's own cloud account, but Yaver provisioned the
+//	byo          — the customer's own cloud account, but AwakePC provisioned the
 //	               box and holds its snapshot/recreate path (a byoMachines row).
 //	               The customer pays the provider directly; scale-to-zero still
 //	               cuts THEIR bill, and CLAUDE.md requires it for any Hetzner
 //	               box. Flagged separately from managed in the UI.
 //	self-hosted  — the customer's own pre-existing machine that merely runs the
-//	               agent (no provisioning record). Yaver NEVER touches its power
+//	               agent (no provisioning record). AwakePC NEVER touches its power
 //	               state: no snapshot, no delete, no auto-anything. Hands off.
 //
 // SAFETY INVARIANT: when provenance is uncertain, classify as self-hosted. An
@@ -43,7 +43,7 @@ const (
 // rule is unit-tested in isolation.
 //
 //	hasManagedCloudRow — a cloudMachines row with origin != "self-hosted"
-//	hasByoRow          — a byoMachines row Yaver provisioned (not deleted)
+//	hasByoRow          — a byoMachines row AwakePC provisioned (not deleted)
 func classifyHostingTier(hasManagedCloudRow, hasByoRow bool) HostingTier {
 	switch {
 	case hasManagedCloudRow:
@@ -55,8 +55,8 @@ func classifyHostingTier(hasManagedCloudRow, hasByoRow bool) HostingTier {
 	}
 }
 
-// tierAllowsAutoLifecycle reports whether Yaver may auto-manage this box's power
-// (snapshot + scale-to-zero + wake). True for managed and byo — boxes Yaver
+// tierAllowsAutoLifecycle reports whether AwakePC may auto-manage this box's power
+// (snapshot + scale-to-zero + wake). True for managed and byo — boxes AwakePC
 // provisioned and can recreate. NEVER true for self-hosted.
 func tierAllowsAutoLifecycle(t HostingTier) bool {
 	return t == HostingManaged || t == HostingBYO
@@ -67,7 +67,7 @@ func tierAllowsAutoLifecycle(t HostingTier) bool {
 // join as devices.listMyDevices (managed cloudMachines → byo byoMachines →
 // self-hosted). Fails safe to self-hosted on any uncertainty (nil cfg, no
 // deviceId, endpoint error, unknown tier) so the auto-lifecycle can never act
-// on a box we can't positively confirm Yaver provisioned.
+// on a box we can't positively confirm AwakePC provisioned.
 func resolveLocalHostingTier(cfg *Config) HostingTier {
 	if cfg == nil || strings.TrimSpace(cfg.DeviceID) == "" {
 		return HostingSelfHosted

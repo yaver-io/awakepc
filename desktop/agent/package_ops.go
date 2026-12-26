@@ -1,6 +1,6 @@
 package main
 
-// package_ops.go — owner-only MCP/ops verbs for Yaver Task Packages: author,
+// package_ops.go — owner-only MCP/ops verbs for AwakePC Task Packages: author,
 // publish, run once (incl. MCP-over-MCP), and inspect.
 // Domain-agnostic; verticals (yaver-bet, fintech, …) are use cases.
 // See docs/yaver-task-packages.md.
@@ -43,7 +43,7 @@ func init() {
 		Name: "package_run",
 		Description: "Run a Task Package ONCE on this runtime and return the result. Executes declarative " +
 			"fetch sources and MCP-over-MCP bindings (call another MCP server — e.g. your yaver-bet MCP — or a " +
-			"local Yaver verb). Results are stored vantage-tagged in the collection store. ACTING-tier packages " +
+			"local AwakePC verb). Results are stored vantage-tagged in the collection store. ACTING-tier packages " +
 			"(operate/agent) require confirm=true. Owner-only.",
 		Schema: ghostJSONSchema(map[string]interface{}{
 			"name":    map[string]interface{}{"type": "string"},

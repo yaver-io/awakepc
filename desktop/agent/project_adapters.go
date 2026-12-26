@@ -2,7 +2,7 @@ package main
 
 // project_adapters.go — project-scoped MCP/adapter policy.
 //
-// The agent's built-in Yaver MCP stays small. A project may declare the
+// The agent's built-in AwakePC MCP stays small. A project may declare the
 // external adapters it needs in .yaver/project.yaml, but the declaration only
 // names adapters. The endpoint, auth token, and installation state remain
 // local to the agent. Required adapters are added to a task at launch;

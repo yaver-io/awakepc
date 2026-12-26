@@ -13,7 +13,7 @@ import (
 // and moves files onto that host. It is the seam that makes the Studio capture
 // layer work identically on:
 //
-//   - a Yaver-managed-cloud farm box, where the agent runs ON the host →
+//   - an AwakePC-managed-cloud farm box, where the agent runs ON the host →
 //     LocalRunner (commands run in-process, files are already local), and
 //   - an on-prem box the owner controls, reached over SSH/relay → SSHRunner
 //     (commands run via `ssh host …`, files copied via `scp`).

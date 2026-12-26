@@ -11,9 +11,9 @@ package main
 //
 // Real charge control is proprietary. A concrete ChargeController (e.g. an
 // OCPP back-office adapter, or a Talos-network bridge) is registered from a
-// PRIVATE overlay that imports Yaver, or runs out-of-process and talks to
+// PRIVATE overlay that imports AwakePC, or runs out-of-process and talks to
 // the agent over the mesh. Such drivers MUST NEVER live in this open-source
-// repo. Yaver compiles and is fully useful (discovery via ev_charging) with
+// repo. AwakePC compiles and is fully useful (discovery via ev_charging) with
 // zero knowledge of any control plane — the seam below is the only contract
 // a private overlay needs.
 // ──────────────────────────────────────────────────────────────────────────

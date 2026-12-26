@@ -89,7 +89,7 @@ func androidApkCall(method, path string, body map[string]interface{}) {
 }
 
 func androidServeUsage() {
-	fmt.Print(`Yaver Android — serve your Android app for install without the Play Store
+	fmt.Print(`AwakePC Android — serve your Android app for install without the Play Store
 
 Usage:
   yaver android serve   --apk app.apk [--app NAME] [--package com.x.y] [--port 8000]

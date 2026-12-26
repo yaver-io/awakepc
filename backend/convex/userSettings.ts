@@ -1049,7 +1049,7 @@ export const set = internalMutation({
     machineRolesForProject: v.optional(machineRolesValidator),
     runtimeProjectCatalogForDevice: v.optional(runtimeProjectCatalogValidator),
     mcpCatalogForDevice: v.optional(mcpCatalogValidator),
-    // Per-subsystem managed: true (Yaver-hosted) | false (user-hosted)
+    // Per-subsystem managed: true (AwakePC-hosted) | false (user-hosted)
     // | null (unset → use legacy default). Clients send only the
     // subsystem(s) they're changing; unspecified keys retain their
     // existing value. Null on any key clears that subsystem.

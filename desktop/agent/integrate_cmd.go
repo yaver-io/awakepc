@@ -93,9 +93,9 @@ func runIntegrate(args []string) {
 	if *asJSON {
 		_ = json.NewEncoder(os.Stdout).Encode(result)
 	} else if err != nil {
-		fmt.Fprintf(os.Stderr, "Yaver integration failed: %v\n", err)
+		fmt.Fprintf(os.Stderr, "AwakePC integration failed: %v\n", err)
 	} else {
-		fmt.Fprintln(os.Stdout, "\nYaver integration ready.")
+		fmt.Fprintln(os.Stdout, "\nAwakePC integration ready.")
 		fmt.Fprintf(os.Stdout, "  Root: %s\n", result.RootFile)
 		fmt.Fprintf(os.Stdout, "  Verify: %s\n", strings.Join(result.Verification, ", "))
 	}
@@ -174,7 +174,7 @@ func integrateProject(opts projectIntegrationOptions, out io.Writer) (projectInt
 	})
 
 	if !opts.SkipInstall {
-		fmt.Fprintf(out, "Installing Expo-compatible Yaver dependencies with %s...\n", result.PackageManager)
+		fmt.Fprintf(out, "Installing Expo-compatible AwakePC dependencies with %s...\n", result.PackageManager)
 		if err := installExpoIntegrationPackages(absDir, result.PackageManager, out); err != nil {
 			return result, err
 		}
@@ -272,7 +272,7 @@ func installExpoIntegrationPackages(dir, packageManager string, out io.Writer) e
 		args = append(args, "--npm")
 	}
 	if err := runIntegrationCommand(dir, out, expoBin, args...); err != nil {
-		return fmt.Errorf("install Expo-compatible Yaver dependencies: %w", err)
+		return fmt.Errorf("install Expo-compatible AwakePC dependencies: %w", err)
 	}
 	return nil
 }

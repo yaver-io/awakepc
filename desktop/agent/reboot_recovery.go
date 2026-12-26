@@ -129,7 +129,7 @@ func RebootProgressFor(p RebootProbe) RebootProgress {
 		prog.Detail = fmt.Sprintf(
 			"It has been %s and the expected return was about %s. A reboot can legitimately take longer (disk check, FileVault, a slow BIOS), so this is not proof anything is wrong.",
 			humanizeRebootSeconds(p.ElapsedSeconds), humanizeRebootSeconds(eta))
-		prog.Remedy = "Yaver will keep watching. If it stays down: check the machine has power and network, and that the Yaver agent is set to start on boot (`yaver serve` installs the launchd/systemd unit)."
+		prog.Remedy = "AwakePC will keep watching. If it stays down: check the machine has power and network, and that the AwakePC agent is set to start on boot (`yaver serve` installs the launchd/systemd unit)."
 		return prog
 	}
 

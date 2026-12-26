@@ -2,7 +2,7 @@ package main
 
 // gateway_appsync.go — app provisioning + SYNC onto a device node.
 //
-// The user lists the apps they want once (a desired NodeAppSet) and Yaver
+// The user lists the apps they want once (a desired NodeAppSet) and AwakePC
 // installs them all — no one-by-one manual install. This is the provisioning
 // half of docs §13 ("App sync / provisioning"): get the right apps ONTO the
 // device node so the gateway broker (gateway_redroid.go) can later log into each

@@ -14,7 +14,7 @@ import (
 )
 
 // ObjectStorage describes a connected S3-compatible bucket. Zero-config mode
-// defaults to the local MinIO that Yaver's services preset spins up.
+// defaults to the local MinIO that AwakePC's services preset spins up.
 type ObjectStorage struct {
 	Endpoint  string `json:"endpoint"`
 	Bucket    string `json:"bucket"`
@@ -51,7 +51,7 @@ func applyS3Auth(req *http.Request, s ObjectStorage, body []byte) {
 	signSigV4(req, s.AccessKey, s.SecretKey, region, "s3", body)
 }
 
-// defaultLocalStorage points at Yaver's local MinIO preset.
+// defaultLocalStorage points at AwakePC's local MinIO preset.
 func defaultLocalStorage(bucket string) ObjectStorage {
 	if bucket == "" {
 		bucket = "yaver"

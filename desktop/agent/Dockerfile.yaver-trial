@@ -1,4 +1,4 @@
-# Yaver Trial — the image a zero-friction trial box runs.
+# AwakePC Trial — the image a zero-friction trial box runs.
 #
 # WHY A SEPARATE IMAGE FROM yaver-cloud
 #
@@ -29,7 +29,7 @@
 #
 # The build context is desktop/agent, same as Dockerfile.yaver-cloud.
 
-# ── Stage 1: build the Yaver agent from source ───────────────────────────────
+# ── Stage 1: build the AwakePC agent from source ───────────────────────────────
 FROM golang:1.23-bookworm AS agent
 WORKDIR /src
 COPY go.mod go.sum ./
@@ -66,7 +66,7 @@ RUN npm install --ignore-scripts yaver-feedback-react-native || true
 # ── Stage 3: the runtime ─────────────────────────────────────────────────────
 FROM node:20-bookworm-slim
 LABEL org.opencontainers.image.title="yaver-trial"
-LABEL org.opencontainers.image.description="Zero-friction Yaver trial: baked RN sample + headless Chromium"
+LABEL org.opencontainers.image.description="Zero-friction AwakePC trial: baked RN sample + headless Chromium"
 
 # Chromium renders the RN web target; the stream is WebRTC passthrough, not
 # encoding, which is why 2 cores is enough. fonts-liberation is not optional —
@@ -85,7 +85,7 @@ USER yaver
 WORKDIR /home/yaver
 
 # Path matches trial_bootstrap.go's expectation. Hardcoding a path is normally
-# a bug in this codebase (Yaver is not single-user) — this is an image WE build
+# a bug in this codebase (AwakePC is not single-user) — this is an image WE build
 # for a machine that lives 60 minutes, so there is no other user to break.
 COPY --from=sample --chown=yaver:yaver /sample/app /home/yaver/todo-rn
 COPY --from=agent --chown=yaver:yaver /out/yaver /usr/local/bin/yaver
@@ -107,7 +107,7 @@ RUN test -f /home/yaver/todo-rn/package.json \
  || (echo "TRIAL IMAGE INCOMPLETE — sample, node_modules or chromium missing" && exit 1)
 
 # No EXPOSE. The trial box has NO inbound ports: reachability is
-# outbound-registered through the relay, which is both the transport Yaver
+# outbound-registered through the relay, which is both the transport AwakePC
 # already uses and the single biggest abuse reduction available for free.
 ENTRYPOINT ["dumb-init", "--"]
 CMD ["yaver", "serve"]

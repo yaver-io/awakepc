@@ -1,6 +1,6 @@
 package main
 
-// ops_mobile_test_open.go — the "open the Yaver mobile app for testing" verb.
+// ops_mobile_test_open.go — the "open the AwakePC mobile app for testing" verb.
 //
 // WHY (2026-08-09, user call): an agent (Claude/Codex/opencode via MCP) that
 // wants to test a React Native app needs a one-call verb, not a four-step recipe
@@ -47,7 +47,7 @@ func init() {
 		Description: "Inspect a React Native/Expo app at a REAL mobile viewport without physical access to the host. " +
 			"mode=overview (default) discovers Expo Router screens, renders them headlessly in an iPhone device context, " +
 			"and returns screenshots, visible text, and browser errors. mode=open is an explicit headed human session; " +
-			"mode=verify runs the Yaver-specific headless closed-loop assertion that the " +
+			"mode=verify runs the AwakePC-specific headless closed-loop assertion that the " +
 			"task-detail LiveConsoleSection rendered the streamed opencode console. Never substitute a narrowed " +
 			"desktop Chrome window for the mobile app — RN-web renders a different component tree without the device " +
 			"context. Overview never falls back to a physical phone or asks for interaction on the remote host.",
@@ -56,10 +56,10 @@ func init() {
 			"properties": map[string]interface{}{
 				"mode": map[string]interface{}{
 					"type": "string", "enum": []string{"overview", "open", "verify"},
-					"description": "overview = fully headless screen inventory (default). open = explicit headed human session. verify = Yaver headless closed-loop assertion.",
+					"description": "overview = fully headless screen inventory (default). open = explicit headed human session. verify = AwakePC headless closed-loop assertion.",
 				},
 				"workDir": map[string]interface{}{
-					"type": "string", "description": "React Native/Expo project root. Defaults to the agent work-dir; for the Yaver monorepo, mobile/ is selected automatically.",
+					"type": "string", "description": "React Native/Expo project root. Defaults to the agent work-dir; for the AwakePC monorepo, mobile/ is selected automatically.",
 				},
 				"profile": map[string]interface{}{
 					"type":        "string",
@@ -139,7 +139,7 @@ func opsMobileTestOpenHandler(c OpsContext, payload json.RawMessage) OpsResult {
 		}
 		if info, err := os.Stat(filepath.Join(e2eDir, needed)); err != nil || info.IsDir() {
 			return OpsResult{OK: false, Code: "not_found",
-				Error: fmt.Sprintf("e2e/%s not found under %q — this explicit mode needs a Yaver source checkout", needed, repoRoot)}
+				Error: fmt.Sprintf("e2e/%s not found under %q — this explicit mode needs a AwakePC source checkout", needed, repoRoot)}
 		}
 	}
 
@@ -172,7 +172,7 @@ func opsMobileTestOpenHandler(c OpsContext, payload json.RawMessage) OpsResult {
 				Error: "headless mobile overview cannot start while the remote host is under critical resource pressure",
 				Initial: map[string]interface{}{
 					"resources": fresh, "physicalAccessRequired": false,
-					"remedy": "wait for Yaver's resource warden to shed optional load, then retry this same headless overview",
+					"remedy": "wait for AwakePC's resource warden to shed optional load, then retry this same headless overview",
 				}}
 		}
 	}

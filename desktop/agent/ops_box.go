@@ -1,13 +1,13 @@
 package main
 
-// ops_box.go — control-plane helpers for the Yaver Connector Box (the hardware
-// facade in hardware/yaver-connector-box/). These verbs talk the box's line
+// ops_box.go — control-plane helpers for the AwakePC Connector Box (the hardware
+// facade in hardware/awakepc-connector-box/). These verbs talk the box's line
 // control protocol over its SoftAP control port (:8347) and verify the bus
 // end-to-end through its Modbus-TCP gateway (:502), so the app can offer a
 // frictionless "one-tap connect" (auto A/B polarity + termination) and a
 // software self-test — no PuTTY, no guessing which wire is A.
 //
-// The box is a facade, not a PC (no Yaver on the box). All intelligence stays
+// The box is a facade, not a PC (no AwakePC on the box). All intelligence stays
 // here on the phone/agent. Owner-only; gated behind --netcapture (the box is the
 // hardware for the wire-observe story).
 
@@ -50,7 +50,7 @@ func boxGate(c OpsContext) *OpsResult {
 func init() {
 	registerOpsVerb(opsVerbSpec{
 		Name:        "box_profiles",
-		Description: "List Yaver Box industrial-IoT profiles: Kalkan/OCPP, optional Talos/tedge interop, Ender/Marlin robotics, Fairino cobot, factory machine/robotics cells, Modbus/RS485, and observe-only legacy machines.",
+		Description: "List AwakePC Box industrial-IoT profiles: Kalkan/OCPP, optional Talos/tedge interop, Ender/Marlin robotics, Fairino cobot, factory machine/robotics cells, Modbus/RS485, and observe-only legacy machines.",
 		Schema: ghostJSONSchema(map[string]interface{}{
 			"domain": map[string]interface{}{"type": "string", "description": "optional filter: rs485|energy|manufacturing|robotics"},
 		}),
@@ -59,7 +59,7 @@ func init() {
 	})
 	registerOpsVerb(opsVerbSpec{
 		Name:        "box_profile_plan",
-		Description: "Return the ordered setup/discovery/run plan for a Yaver Box industrial-IoT profile, mapped onto existing box_*, machine_*, gcode_*, and robot_* ops verbs with optional Talos/tedge ownership.",
+		Description: "Return the ordered setup/discovery/run plan for a AwakePC Box industrial-IoT profile, mapped onto existing box_*, machine_*, gcode_*, and robot_* ops verbs with optional Talos/tedge ownership.",
 		Schema: ghostJSONSchema(map[string]interface{}{
 			"profile": map[string]interface{}{"type": "string", "description": "profile id or alias, e.g. kalkan, ocpp, talos, jcwelec, cst18d, yh8030h, robotics"},
 		}, "profile"),
@@ -68,7 +68,7 @@ func init() {
 	})
 	registerOpsVerb(opsVerbSpec{
 		Name:        "box_bom",
-		Description: "Return recommended Yaver Box Lite/Pro/Max BOM targets with platform options, required industrial interfaces, and approximate USD cost ranges.",
+		Description: "Return recommended AwakePC Box Lite/Pro/Max BOM targets with platform options, required industrial interfaces, and approximate USD cost ranges.",
 		Schema: ghostJSONSchema(map[string]interface{}{
 			"sku": map[string]interface{}{"type": "string", "description": "optional filter: lite|pro|max|reference|china"},
 		}),
@@ -77,7 +77,7 @@ func init() {
 	})
 	registerOpsVerb(opsVerbSpec{
 		Name:        "box_status",
-		Description: "Query a Yaver Connector Box over its SoftAP control port: firmware/identity (INFO) + live power/sensor telemetry (SENSE). Default control=192.168.4.1:8347.",
+		Description: "Query a AwakePC Connector Box over its SoftAP control port: firmware/identity (INFO) + live power/sensor telemetry (SENSE). Default control=192.168.4.1:8347.",
 		Schema: ghostJSONSchema(map[string]interface{}{
 			"control": map[string]interface{}{"type": "string", "description": "host:port of the box control port (default 192.168.4.1:8347)"},
 		}),
@@ -123,14 +123,14 @@ func init() {
 	})
 	registerOpsVerb(opsVerbSpec{
 		Name:           "box_tedge_status",
-		Description:    "Query Talos tedge mode status and port ownership on the local Yaver Box. Returns which tedge instances are running, their serial/camera paths, and whether Yaver can safely use them.",
+		Description:    "Query Talos tedge mode status and port ownership on the local AwakePC Box. Returns which tedge instances are running, their serial/camera paths, and whether AwakePC can safely use them.",
 		Schema:         ghostJSONSchema(map[string]interface{}{}),
 		Handler:        boxTedgeStatusHandler,
 		AllowCompanion: false,
 	})
 	registerOpsVerb(opsVerbSpec{
 		Name:        "box_software_mode",
-		Description: "Set the software mode of the Yaver Box: Yaver-only, Talos-only (with optional mode), or interop mode. Controls which runtime owns the machine/robot hardware and how conflicts are handled.",
+		Description: "Set the software mode of the AwakePC Box: AwakePC-only, Talos-only (with optional mode), or interop mode. Controls which runtime owns the machine/robot hardware and how conflicts are handled.",
 		Schema: ghostJSONSchema(map[string]interface{}{
 			"mode": map[string]interface{}{"type": "string", "description": "yaver-only|talos-only|interop"},
 		}),
@@ -197,7 +197,7 @@ func boxProfileCatalog() []boxProfile {
 			Aliases: []string{"connector", "rs485", "modbus"},
 			Label:   "Modbus Edge Box",
 			Domain:  "rs485",
-			Summary: "Industrial IoT gateway for unknown RS485/Modbus machines: identify the box, auto-resolve A/B and termination, then read or wrap the bus through Modbus-TCP and Yaver ops.",
+			Summary: "Industrial IoT gateway for unknown RS485/Modbus machines: identify the box, auto-resolve A/B and termination, then read or wrap the bus through Modbus-TCP and AwakePC ops.",
 			Hardware: []string{
 				"ESP32/CM/RevolutionPi-class edge control plane",
 				"isolated RS485 transceiver",
@@ -226,7 +226,7 @@ func boxProfileCatalog() []boxProfile {
 			Aliases: []string{"talos", "screwdriver", "screw", "assembly"},
 			Label:   "Talos Screwdriver Cell",
 			Domain:  "robotics",
-			Summary: "Industrial IoT robotics node that can run as a Yaver robot cell, a Talos/tedge screwdriver cell, or an interoperable setup: camera observe, taught approach path, Ender/Marlin or bridge motion, torque/height verification, IO, and recipe handoff.",
+			Summary: "Industrial IoT robotics node that can run as a AwakePC robot cell, a Talos/tedge screwdriver cell, or an interoperable setup: camera observe, taught approach path, Ender/Marlin or bridge motion, torque/height verification, IO, and recipe handoff.",
 			Hardware: []string{
 				"Ender/Marlin Cartesian, bridge backend, or screwdriver-only profile",
 				"camera and optional torque companion",
@@ -241,7 +241,7 @@ func boxProfileCatalog() []boxProfile {
 			Aliases: []string{"ender", "ender-pro", "ender3", "ender-3", "marlin", "cartesian"},
 			Label:   "Ender/Marlin Robotics Cell",
 			Domain:  "robotics",
-			Summary: "Fast robotics path using a Creality Ender/Marlin-class Cartesian machine as the motion backend for screwdriver, jig, camera, and G-code experiments; works through Yaver gcode/robot ops alone or through Talos tedge@ender.",
+			Summary: "Fast robotics path using a Creality Ender/Marlin-class Cartesian machine as the motion backend for screwdriver, jig, camera, and G-code experiments; works through AwakePC gcode/robot ops alone or through Talos tedge@ender.",
 			Hardware: []string{
 				"USB serial connection to Marlin controller",
 				"USB camera",
@@ -286,7 +286,7 @@ func boxProfileCatalog() []boxProfile {
 			Aliases: []string{"jcwelec", "jcw", "cst18d", "cut-strip"},
 			Label:   "JCW CST18D Wire Machine",
 			Domain:  "manufacturing",
-			Summary: "Wire cut/strip machine wrapper: passively learn Modbus traffic, build a tag map, then view/read/submit bounded jobs through the machine driver layer; Yaver machine ops and Talos tedge@cst18d can use the same hardware path independently.",
+			Summary: "Wire cut/strip machine wrapper: passively learn Modbus traffic, build a tag map, then view/read/submit bounded jobs through the machine driver layer; AwakePC machine ops and Talos tedge@cst18d can use the same hardware path independently.",
 			Hardware: []string{
 				"passive RS485 tap or box Modbus gateway",
 				"optional HMI camera for screen-only validation",
@@ -344,7 +344,7 @@ func boxBOMCatalog() []boxBOM {
 	return []boxBOM{
 		{
 			SKU:      "lite",
-			Label:    "Yaver Box Lite",
+			Label:    "AwakePC Box Lite",
 			Purpose:  "Low-cost industrial IoT gateway for one machine, meter cabinet, charger site, or small robotics fixture.",
 			Platform: []string{"Raspberry Pi CM5 4-8GB", "Banana Pi/ArmSoM RK3576 after validation"},
 			Parts: []boxBOMItem{
@@ -362,7 +362,7 @@ func boxBOMCatalog() []boxBOM {
 		},
 		{
 			SKU:      "pro",
-			Label:    "Yaver Box Pro",
+			Label:    "AwakePC Box Pro",
 			Purpose:  "Default field/developer box: enough IO for OCPP, machine retrofits, Talos screwdriver cells, and remote support.",
 			Platform: []string{"Raspberry Pi CM5 8-16GB", "Orange Pi/Radxa RK3588S China track", "Seeed reComputer R1100-style gateway"},
 			Parts: []boxBOMItem{
@@ -377,12 +377,12 @@ func boxBOMCatalog() []boxBOM {
 			},
 			TotalLowUSD:  565,
 			TotalHighUSD: 1590,
-			UseFor:       []string{"Yaver Box main prototype", "Kalkan/OCPP load balancing", "optional Talos/tedge screwdriver sidecar", "Ender/Marlin robotics", "Fairino cobot supervision", "factory/JCW/YH machine wrapper", "multi-port Modbus lab"},
+			UseFor:       []string{"AwakePC Box main prototype", "Kalkan/OCPP load balancing", "optional Talos/tedge screwdriver sidecar", "Ender/Marlin robotics", "Fairino cobot supervision", "factory/JCW/YH machine wrapper", "multi-port Modbus lab"},
 			Risks:        []string{"cost can creep through enclosure/harnesses", "RK3588S BSP must pass soak tests before field promise"},
 		},
 		{
 			SKU:      "max",
-			Label:    "Yaver Box Max",
+			Label:    "AwakePC Box Max",
 			Purpose:  "Over-capable internal bench/lab box for learning which interfaces matter before custom hardware.",
 			Platform: []string{"Raspberry Pi CM5 16GB", "RK3588S 16GB", "x86 N100/N305 industrial mini PC"},
 			Parts: []boxBOMItem{
@@ -395,7 +395,7 @@ func boxBOMCatalog() []boxBOM {
 			},
 			TotalLowUSD:  890,
 			TotalHighUSD: 2670,
-			UseFor:       []string{"internal Yaver Box Max", "robotics vision", "optional Talos/OCPP development", "customer reproduction lab", "protocol capture and reverse engineering"},
+			UseFor:       []string{"internal AwakePC Box Max", "robotics vision", "optional Talos/OCPP development", "customer reproduction lab", "protocol capture and reverse engineering"},
 			Risks:        []string{"not a production BOM", "large and expensive by design", "avoid turning every optional module into a required feature"},
 		},
 		{
@@ -411,12 +411,12 @@ func boxBOMCatalog() []boxBOM {
 			TotalLowUSD:  260,
 			TotalHighUSD: 1400,
 			UseFor:       []string{"customer demo", "Kalkan/OCPP cabinet", "industrial benchmark", "software portability target"},
-			Risks:        []string{"less Yaver hardware differentiation", "vendor expansion modules can be expensive"},
+			Risks:        []string{"less AwakePC hardware differentiation", "vendor expansion modules can be expensive"},
 		},
 		{
 			SKU:      "china",
 			Label:    "China Performance Track",
-			Purpose:  "Cost/performance validation track for sellable Yaver Box hardware once the Yaver image is stable.",
+			Purpose:  "Cost/performance validation track for sellable AwakePC Box hardware once the AwakePC image is stable.",
 			Platform: []string{"Orange Pi CM5 RK3588S", "Radxa CM5 RK3588S/RK358x", "Banana Pi BPI-CM5 Pro RK3576"},
 			Parts: []boxBOMItem{
 				{Category: "compute", Item: "Orange Pi/Radxa RK3588S 8-16GB module", LowUSD: 70, HighUSD: 160, Notes: "public reports/listings put Orange Pi CM5 class around this band"},
@@ -463,7 +463,7 @@ func boxPlanForProfile(profile boxProfile) []boxPlanStep {
 		return []boxPlanStep{
 			{ID: "bench", Title: "Box and meter bench check", Purpose: "Prove the RS485/control path before touching a live charger site.", Ops: []string{"box_selftest", "box_autoconnect"}, Safety: "read meter registers only"},
 			{ID: "discover", Title: "Discover meters and chargers", Purpose: "Scan meter registers, then hand charger discovery to the OCPP/Kalkan stack.", Ops: []string{"machine_scan_registers", "machine_connect"}, Requires: []string{"../ocpp/kalkan scanner"}, Safety: "do not issue charger limits until meter values are trusted"},
-			{ID: "model", Title: "Wrap energy state", Purpose: "Expose site current, phase load, charger state, and limits as machine tags for the Yaver console.", Ops: []string{"machine_browse", "machine_read_tags"}, Requires: []string{"meter tag map"}},
+			{ID: "model", Title: "Wrap energy state", Purpose: "Expose site current, phase load, charger state, and limits as machine tags for the AwakePC console.", Ops: []string{"machine_browse", "machine_read_tags"}, Requires: []string{"meter tag map"}},
 			{ID: "control", Title: "Bounded load control", Purpose: "Apply site-current limits through the charger controller after read-back/telemetry validation.", Ops: []string{"machine_write_tags"}, Requires: []string{"OCPP charger session"}, Safety: "confirm=true and Kalkan-side current bounds"},
 		}
 	case "talos-screwdriver-cell":
@@ -482,15 +482,15 @@ func boxPlanForProfile(profile boxProfile) []boxPlanStep {
 		}
 	case "fairino-cobot-cell":
 		return []boxPlanStep{
-			{ID: "network", Title: "Reach Fairino controller", Purpose: "Put Yaver Box on the robot/controller network and verify API/session reachability.", Ops: []string{"machine_connect", "machine_state"}, Requires: []string{"Fairino controller IP/API"}, Safety: "robot controller safety mode remains primary"},
-			{ID: "profile", Title: "Load cobot profile", Purpose: "Map joints/tool/camera into the Yaver robot abstraction for supervised operation.", Ops: []string{"robot_profiles", "robot_config_set", "robot_status"}, Requires: []string{"Fairino backend or bridge"}, Safety: "reduced-speed teach mode first"},
+			{ID: "network", Title: "Reach Fairino controller", Purpose: "Put AwakePC Box on the robot/controller network and verify API/session reachability.", Ops: []string{"machine_connect", "machine_state"}, Requires: []string{"Fairino controller IP/API"}, Safety: "robot controller safety mode remains primary"},
+			{ID: "profile", Title: "Load cobot profile", Purpose: "Map joints/tool/camera into the AwakePC robot abstraction for supervised operation.", Ops: []string{"robot_profiles", "robot_config_set", "robot_status"}, Requires: []string{"Fairino backend or bridge"}, Safety: "reduced-speed teach mode first"},
 			{ID: "vision", Title: "Verify cell view", Purpose: "Capture camera/HMI state before any motion or tool IO.", Ops: []string{"robot_snapshot"}, Safety: "no blind motion"},
 			{ID: "operate", Title: "Run bounded cobot program", Purpose: "Execute taught motions/tool actions only after profile bounds and operator approval.", Ops: []string{"robot_run", "robot_status"}, Safety: "tool IO and live motion require explicit profile/confirm gate"},
 		}
 	case "robotics-machine-cell":
 		return []boxPlanStep{
 			{ID: "machine-observe", Title: "Observe machine bus", Purpose: "Sniff or scan RS485/Modbus while correlating values with operator-known changes.", Ops: []string{"machine_ports", "machine_sniff_start", "machine_sniff_status", "machine_sniff_stop", "machine_understand"}, Safety: "read-only discovery first"},
-			{ID: "wrap", Title: "Wrap machine API", Purpose: "Expose the learned machine as stable tags for Talos jobs and Yaver console.", Ops: []string{"machine_connect", "machine_browse", "machine_read_tags"}, Requires: []string{"reviewed schematic/tag map"}, Safety: "writes disabled until safe ranges exist"},
+			{ID: "wrap", Title: "Wrap machine API", Purpose: "Expose the learned machine as stable tags for Talos jobs and AwakePC console.", Ops: []string{"machine_connect", "machine_browse", "machine_read_tags"}, Requires: []string{"reviewed schematic/tag map"}, Safety: "writes disabled until safe ranges exist"},
 			{ID: "robotics", Title: "Attach robotics assist", Purpose: "Add Ender/Fairino/screwdriver/camera assistance to the same cell profile.", Ops: []string{"robot_status", "robot_snapshot", "robot_config_set", "robot_run"}, Requires: []string{"Talos work-order/fixture context"}, Safety: "local robot bounds and physical e-stop"},
 			{ID: "job", Title: "Submit bounded job", Purpose: "Run Talos-driven machine/robot job only after read-back and operator confirmation.", Ops: []string{"machine_submit_job", "robot_run"}, Safety: "confirm=true, read-back verify, no safety PLC replacement"},
 		}
@@ -498,7 +498,7 @@ func boxPlanForProfile(profile boxProfile) []boxPlanStep {
 		return []boxPlanStep{
 			{ID: "observe", Title: "Passive observe", Purpose: "Sniff Modbus/serial traffic while an operator changes known parameters.", Ops: []string{"machine_ports", "machine_sniff_start", "machine_sniff_status", "machine_sniff_stop"}, Safety: "no writes during discovery"},
 			{ID: "understand", Title: "Infer register map", Purpose: "Convert observations into a schematic/tag map that can be reviewed.", Ops: []string{"machine_understand"}, Requires: []string{"annotated parameter changes"}},
-			{ID: "wrap", Title: "Wrap as machine driver", Purpose: "Register the learned schematic as a Yaver machine for browse/read/watch.", Ops: []string{"machine_connect", "machine_browse", "machine_read_tags"}, Safety: "read-only until safe ranges are set"},
+			{ID: "wrap", Title: "Wrap as machine driver", Purpose: "Register the learned schematic as a AwakePC machine for browse/read/watch.", Ops: []string{"machine_connect", "machine_browse", "machine_read_tags"}, Safety: "read-only until safe ranges are set"},
 			{ID: "job", Title: "Submit bounded jobs", Purpose: "Send recipes only after the tag map has safe ranges and read-back works.", Ops: []string{"machine_submit_job"}, Safety: "confirm=true, bounds-check, read-back verify"},
 		}
 	case "robotics-bench":
@@ -540,8 +540,8 @@ func boxProfilesHandler(c OpsContext, payload json.RawMessage) OpsResult {
 		profiles = filtered
 	}
 	return OpsResult{OK: true, Initial: map[string]interface{}{
-		"positioning":      "Yaver Box is an industrial IoT edge box: Modbus/RS485, machine APIs, energy/OCPP, robotics/IO, and Yaver mesh/ops on top.",
-		"interoperability": "Yaver and Talos are peer projects: Yaver Box must run Yaver-alone, Talos/tedge-alone, or interop mode through explicit port ownership and stable hardware paths.",
+		"positioning":      "AwakePC Box is an industrial IoT edge box: Modbus/RS485, machine APIs, energy/OCPP, robotics/IO, and AwakePC mesh/ops on top.",
+		"interoperability": "AwakePC and Talos are peer projects: AwakePC Box must run AwakePC-alone, Talos/tedge-alone, or interop mode through explicit port ownership and stable hardware paths.",
 		"profiles":         profiles,
 	}}
 }
@@ -574,7 +574,7 @@ func boxBOMHandler(c OpsContext, payload json.RawMessage) OpsResult {
 	if strings.TrimSpace(p.SKU) != "" {
 		bom, ok := findBoxBOM(p.SKU)
 		if !ok {
-			return OpsResult{OK: false, Code: "not_found", Error: "unknown Yaver Box BOM sku " + strings.TrimSpace(p.SKU)}
+			return OpsResult{OK: false, Code: "not_found", Error: "unknown AwakePC Box BOM sku " + strings.TrimSpace(p.SKU)}
 		}
 		return OpsResult{OK: true, Initial: map[string]interface{}{
 			"recommendation": recommendation,
@@ -1086,7 +1086,7 @@ func boxTedgeStatusHandler(c OpsContext, payload json.RawMessage) OpsResult {
 		}
 	}
 
-	// Check if Yaver agent is running (simplified check)
+	// Check if AwakePC agent is running (simplified check)
 	yaverAgentRunning, _ := bash("pgrep -f 'yaver.*agent' > /dev/null && echo 'running' || echo 'stopped'")
 	yaverRunning = strings.Contains(yaverAgentRunning, "running")
 
@@ -1106,7 +1106,7 @@ func boxTedgeStatusHandler(c OpsContext, payload json.RawMessage) OpsResult {
 	}
 }
 
-// boxSoftwareModeHandler sets the overall software mode of the Yaver Box.
+// boxSoftwareModeHandler sets the overall software mode of the AwakePC Box.
 // This controls which runtime owns machine/robot hardware and how conflicts are handled.
 func boxSoftwareModeHandler(c OpsContext, payload json.RawMessage) OpsResult {
 	var p struct {
@@ -1133,7 +1133,7 @@ func boxSoftwareModeHandler(c OpsContext, payload json.RawMessage) OpsResult {
 	}
 
 	// In a real implementation, this would:
-	// 1. Write to a persistent config file (/etc/yaver-box/mode.json or similar)
+	// 1. Write to a persistent config file (/etc/awakepc-box/mode.json or similar)
 	// 2. Stop/start services based on the mode
 	// 3. Update systemd targets or service dependencies
 	// 4. Return the previous mode for rollback capability
@@ -1154,9 +1154,9 @@ func boxSoftwareModeHandler(c OpsContext, payload json.RawMessage) OpsResult {
 	// Mode-specific actions
 	switch mode {
 	case "yaver-only":
-		result.Message += "; Yaver runtime owns all machine/robot hardware, tedge services disabled"
+		result.Message += "; AwakePC runtime owns all machine/robot hardware, tedge services disabled"
 	case "talos-only":
-		result.Message += "; Talos/tedge runtime owns all hardware, Yaver services disabled"
+		result.Message += "; Talos/tedge runtime owns all hardware, AwakePC services disabled"
 	case "interop":
 		result.Message += "; Both runtimes enabled with explicit port ownership handoff protocol"
 	}

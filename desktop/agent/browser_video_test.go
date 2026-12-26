@@ -26,7 +26,7 @@ func TestBrowserVideoRecorder_E2E(t *testing.T) {
 	// A tiny self-contained page that visibly changes, so the recording has
 	// motion to encode (not a single static frame).
 	const pageHTML = `<!doctype html><html><head><meta charset=utf-8>
-<title>Yaver Recorder Test</title>
+<title>AwakePC Recorder Test</title>
 <style>body{font:48px system-ui;margin:0;display:grid;place-items:center;height:100vh}</style></head>
 <body><div id=c>0</div>
 <script>let n=0;setInterval(()=>{n++;document.getElementById('c').textContent=n;

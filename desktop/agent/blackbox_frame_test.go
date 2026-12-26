@@ -41,7 +41,7 @@ func TestCaptureDeviceScreenshotWaitsForFreshFrame(t *testing.T) {
 	if err != nil {
 		t.Fatalf("NewBlackBoxManager: %v", err)
 	}
-	dev := mgr.GetOrCreateSession("dev-A", "ios", "Yaver")
+	dev := mgr.GetOrCreateSession("dev-A", "ios", "AwakePC")
 	ch := dev.SubscribeCommands()
 	defer dev.UnsubscribeCommands(ch)
 
@@ -72,7 +72,7 @@ func TestCaptureDeviceScreenshotNoListener(t *testing.T) {
 	if err != nil {
 		t.Fatalf("NewBlackBoxManager: %v", err)
 	}
-	mgr.GetOrCreateSession("dev-silent", "ios", "Yaver") // registered, not holding the stream
+	mgr.GetOrCreateSession("dev-silent", "ios", "AwakePC") // registered, not holding the stream
 	_, code, errStr := captureDeviceScreenshot(mgr, "dev-silent", 500)
 	if errStr == "" || code != "no_listener" {
 		t.Fatalf("expected no_listener when nothing is listening, got code=%q err=%q", code, errStr)

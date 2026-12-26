@@ -11,7 +11,7 @@ import (
 )
 
 // Cloudflare DNS helper — the minimum surface needed for the phone-first
-// "point my custom domain at Yaver Cloud" UX (PHONE_EXPORT_PIPELINE.md
+// "point my custom domain at AwakePC Cloud" UX (PHONE_EXPORT_PIPELINE.md
 // §Handoff 1.5). User pastes a scoped API token (Zone:DNS:Edit), we list
 // their zones, let them pick one, create/delete records. No OAuth — CF
 // doesn't support OAuth-for-API-key and their scoped tokens are the
@@ -157,7 +157,7 @@ func (c *CloudflareClient) VerifyToken() (*CloudflareTokenStatus, error) {
 
 // ListZones returns every zone the token can read. Paginated — CF returns
 // up to 50 per page by default, we walk up to 10 pages (500 zones is more
-// than any real Yaver user has).
+// than any real AwakePC user has).
 func (c *CloudflareClient) ListZones() ([]CloudflareZone, error) {
 	var out []CloudflareZone
 	for page := 1; page <= 10; page++ {
@@ -208,7 +208,7 @@ func (c *CloudflareClient) ListRecords(zoneID string) ([]CloudflareRecord, error
 	return out, nil
 }
 
-// CreateRecord creates a DNS record. The minimal happy path for Yaver's
+// CreateRecord creates a DNS record. The minimal happy path for AwakePC's
 // "custom domain" flow is {type:"CNAME", name:"myapp.example.com",
 // content:"cloud.yaver.io", proxied:true}.
 func (c *CloudflareClient) CreateRecord(zoneID string, input CloudflareRecordInput) (*CloudflareRecord, error) {

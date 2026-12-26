@@ -83,7 +83,7 @@ func TestMCPSelfHostedProjectCreateGeneratesFullMonorepo(t *testing.T) {
 		t.Fatalf("default Android package missing:\n%s", mobileApp)
 	}
 	if !strings.Contains(string(mobileApp), `"yaver-feedback-react-native"`) {
-		t.Fatalf("generated Expo app does not register the Yaver config plugin:\n%s", mobileApp)
+		t.Fatalf("generated Expo app does not register the AwakePC config plugin:\n%s", mobileApp)
 	}
 
 	mobilePackage, err := os.ReadFile(filepath.Join(generated.Directory, "apps/mobile/package.json"))
@@ -91,14 +91,14 @@ func TestMCPSelfHostedProjectCreateGeneratesFullMonorepo(t *testing.T) {
 		t.Fatal(err)
 	}
 	if !strings.Contains(string(mobilePackage), `"yaver-feedback-react-native"`) {
-		t.Fatalf("generated Expo app does not depend on the Yaver SDK:\n%s", mobilePackage)
+		t.Fatalf("generated Expo app does not depend on the AwakePC SDK:\n%s", mobilePackage)
 	}
 	mobileRoot, err := os.ReadFile(filepath.Join(generated.Directory, "apps/mobile/App.tsx"))
 	if err != nil {
 		t.Fatal(err)
 	}
 	if !strings.Contains(string(mobileRoot), "export default withYaverFeedback(App);") {
-		t.Fatalf("generated Expo root does not mount the Yaver SDK:\n%s", mobileRoot)
+		t.Fatalf("generated Expo root does not mount the AwakePC SDK:\n%s", mobileRoot)
 	}
 	yaverRoot, err := os.ReadFile(filepath.Join(generated.Directory, "apps/mobile/yaver/YaverFeedbackRoot.tsx"))
 	if err != nil {
@@ -106,7 +106,7 @@ func TestMCPSelfHostedProjectCreateGeneratesFullMonorepo(t *testing.T) {
 	}
 	for _, want := range []string{"initExpo();", "<FeedbackModal />"} {
 		if !strings.Contains(string(yaverRoot), want) {
-			t.Fatalf("generated Yaver root missing %q:\n%s", want, yaverRoot)
+			t.Fatalf("generated AwakePC root missing %q:\n%s", want, yaverRoot)
 		}
 	}
 
@@ -133,7 +133,7 @@ func TestMCPSelfHostedProjectCreateGeneratesFullMonorepo(t *testing.T) {
 		IncludeClient: true,
 	})
 	if err != nil {
-		t.Fatalf("fresh Yaver starter rejected deterministic OpenRouter integration: %v", err)
+		t.Fatalf("fresh AwakePC starter rejected deterministic OpenRouter integration: %v", err)
 	}
 	if !openRouter.OK || openRouter.Transport != "http-sse-pass-through" {
 		t.Fatalf("unexpected OpenRouter integration result: %#v", openRouter)

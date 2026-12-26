@@ -114,16 +114,16 @@ function unrefTimer(timer: ReturnType<typeof setTimeout>): void {
   }
 }
 
-// Is this JS runtime the Yaver mobile app's super-host bridge? The
-// YaverInfo native module is only registered inside Yaver's container
+// Is this JS runtime the AwakePC mobile app's super-host bridge? The
+// YaverInfo native module is only registered inside AwakePC's container
 // (mobile/ios/Yaver/YaverInfo.{swift,m} + Android counterpart); a
 // standalone app bundled by its own developer has no such module.
-// When the SDK is loaded through Yaver's Hermes-push guest runtime we
+// When the SDK is loaded through AwakePC's Hermes-push guest runtime we
 // run in HOST MODE: dormant by default (no shake detector, no auto
-// BlackBox, no QuickActionIcon — Yaver's host shell owns those), but
-// we DO register a DeviceEventEmitter listener so Yaver's overlay can
+// BlackBox, no QuickActionIcon — AwakePC's host shell owns those), but
+// we DO register a DeviceEventEmitter listener so AwakePC's overlay can
 // flip the SDK live at runtime. When the user shakes inside the guest
-// app and taps "Feedback" on the Yaver overlay, AppDelegate dispatches
+// app and taps "Feedback" on the AwakePC overlay, AppDelegate dispatches
 // `yaverFeedback:startReport` into this bridge; the listener wakes the
 // SDK and opens the modal in-place over the running guest UI.
 function isRunningInsideYaverHost(): boolean {
@@ -136,24 +136,24 @@ function isRunningInsideYaverHost(): boolean {
 
 // Two distinct compile-time modes for a guest app like sfmg / talos:
 //
-//   YAVER_HOST_MODE  — bundled by Yaver's agent (/dev/build-native) for
-//                      loading inside Yaver mobile. SDK code is in the
+//   YAVER_HOST_MODE  — bundled by AwakePC's agent (/dev/build-native) for
+//                      loading inside AwakePC mobile. SDK code is in the
 //                      bundle but boots PASSIVE: no shake detector, no
-//                      auto-BlackBox, no container UI. Yaver's host
+//                      auto-BlackBox, no container UI. AwakePC's host
 //                      overlay owns the shake gesture; when the user
-//                      taps "Feedback" on Yaver's overlay, AppDelegate
+//                      taps "Feedback" on AwakePC's overlay, AppDelegate
 //                      dispatches yaverFeedback:hostActivate into this
 //                      bridge and the SDK runtime-flips active for a
 //                      single feedback session.
 //
 //   YAVER_SDK_MODE   — sfmg's own standalone TestFlight / Play Store
-//                      build, with the Yaver SDK embedded. SDK boots
-//                      active: shake → modal directly, no Yaver host
+//                      build, with the AwakePC SDK embedded. SDK boots
+//                      active: shake → modal directly, no AwakePC host
 //                      involved. Default for normal `expo build`.
 //
 // Both can be forced at build time via process.env. When neither is
 // set, fall back to runtime detection: if the YaverInfo native module
-// exists (we're inside Yaver), assume HOST_MODE; else SDK_MODE. This
+// exists (we're inside AwakePC), assume HOST_MODE; else SDK_MODE. This
 // keeps older bundles (built before the agent learned to set the env)
 // working unchanged.
 const YAVER_HOST_MODE_BUILD = (() => {
@@ -180,14 +180,14 @@ const IS_HOST_MODE =
 let hostActivated = false;
 
 // Host-activation listener. Always registered when in HOST mode so a
-// Yaver overlay tap can wake the SDK even before the guest's
+// AwakePC overlay tap can wake the SDK even before the guest's
 // YaverFeedback.init() runs. AppDelegate (mobile/ios/Yaver/AppDelegate.
 // swift::handleFeedbackTap) sends `yaverFeedback:startReport` into the
 // guest bridge when the user picks Feedback on the shake overlay.
 //
 // Activation flow:
-//   1. Try Yaver's existing bearer (NativeModules.YaverInfo.
-//      inheritedAuthToken, populated by Yaver mobile's auth.ts on
+//   1. Try AwakePC's existing bearer (NativeModules.YaverInfo.
+//      inheritedAuthToken, populated by AwakePC mobile's auth.ts on
 //      sign-in). Validate against /auth/validate before trusting.
 //   2. If valid: setAuthToken + open feedback modal in-place (the
 //      modal already supports hot reload, screenshot, vibing chat).
@@ -376,7 +376,7 @@ let firstShakeFired = false;
 const flagCache: Map<string, { value: unknown; at: number }> = new Map();
 
 /**
- * Main entry point for the Yaver Feedback SDK.
+ * Main entry point for the AwakePC Feedback SDK.
  * Call `YaverFeedback.init()` once at app startup.
  */
 export class YaverFeedback {
@@ -419,7 +419,7 @@ export class YaverFeedback {
    * If no `agentUrl` is provided, the SDK will attempt auto-discovery
    * via `YaverDiscovery` on the first `startReport()` call.
    */
-  /** The runtime lane, when running on web inside a Yaver preview WebView. */
+  /** The runtime lane, when running on web inside a AwakePC preview WebView. */
   static detectWebLane(): 'browser' | 'webrtc' | null {
     try {
       if (Platform.OS !== 'web' || typeof window === 'undefined') return null;
@@ -447,7 +447,7 @@ export class YaverFeedback {
       const btn = doc.createElement('div');
       btn.id = 'yaver-feedback-btn';
       btn.textContent = 'Y';
-      btn.title = 'Yaver Feedback — drag to move · tap to report';
+      btn.title = 'AwakePC Feedback — drag to move · tap to report';
       btn.style.cssText =
         'position:fixed;bottom:20px;right:20px;width:44px;height:44px;border-radius:50%;' +
         'background:#6366f1;color:#fff;display:flex;align-items:center;justify-content:center;' +
@@ -484,7 +484,7 @@ export class YaverFeedback {
       };
       btn.addEventListener('pointerup', end);
       btn.addEventListener('pointercancel', end);
-      // Also answer the host's forwarded shake (Yaver injects yaver-feedback:launch).
+      // Also answer the host's forwarded shake (AwakePC injects yaver-feedback:launch).
       const launch = () => { try { void YaverFeedback.startReport(); } catch { /* noop */ } };
       window.addEventListener('yaver-feedback:launch', launch as EventListener);
       (window as unknown as { __yaverFeedbackLaunch?: () => void }).__yaverFeedbackLaunch = launch;
@@ -504,10 +504,10 @@ export class YaverFeedback {
       renderDeviceId: cfg.renderDeviceId || cfg.codingDeviceId || cfg.preferredDeviceId,
     };
     if (IS_HOST_MODE) {
-      // sfmg / talos / etc. running inside Yaver mobile (compile-time
+      // sfmg / talos / etc. running inside AwakePC mobile (compile-time
       // YAVER_HOST_MODE or runtime-detected). Store config so a later
       // host activation (yaverFeedback:startReport from AppDelegate)
-      // can open the modal — but skip the side effects Yaver's host
+      // can open the modal — but skip the side effects AwakePC's host
       // shell owns: shake detector, auto-BlackBox, QuickActionIcon.
       enabled = false;
       // Configure auth endpoints + strict-native-auth even in passive
@@ -642,11 +642,11 @@ export class YaverFeedback {
     YaverFeedback.stopShakeDetector();
     YaverFeedback.syncShakeDetector();
 
-    // Browser lane (RN-web inside Yaver's fullScreen WebView preview): the
-    // native shake module doesn't exist on web, and Yaver's own container
+    // Browser lane (RN-web inside AwakePC's fullScreen WebView preview): the
+    // native shake module doesn't exist on web, and AwakePC's own container
     // overlay is OCCLUDED behind the WebView modal on iOS. So mount an
     // occlusion-proof DRAGGABLE DOM icon INSIDE the WebView — same pattern as
-    // yaver-feedback-web. Lane is stamped by Yaver via
+    // yaver-feedback-web. Lane is stamped by AwakePC via
     // window.__yaverLane='browser' (mobile PREVIEW_LANE_SCRIPT). See
     // docs/audits/feedback-sdk-lanes-audit-2026-07-28.md.
     if (enabled) YaverFeedback.mountBrowserLaneIcon();
@@ -1137,7 +1137,7 @@ export class YaverFeedback {
     const label = typeof shortcut === 'object' && shortcut.label
       ? shortcut.label
       : `Dogfood ${config?.dogfood?.label || config?.projectName || ''}`.trim();
-    // Product contract: both a valid full Yaver account AND this phone's
+    // Product contract: both a valid full AwakePC account AND this phone's
     // backend-approved app installation are required. Neither factor alone
     // advertises the developer surface.
     await native.setDogfoodShortcut(visible, label || 'Dogfood');
@@ -1147,7 +1147,7 @@ export class YaverFeedback {
   /** Capability-gated in-app Dogfood controls. Every exact installation
    * starts with Y and keeps it after onboarding unless the user explicitly
    * hides it in Dogfood Settings. A supported standalone app may select a
-   * passive three-finger hold; missing native support keeps Y. Yaver's
+   * passive three-finger hold; missing native support keeps Y. AwakePC's
    * own container suppresses both because its split preview/chat UI owns them. */
   static async syncDogfoodControlGesture(
     syncOptions: DogfoodControlSyncOptions = {},
@@ -1238,7 +1238,7 @@ export class YaverFeedback {
       if (syncOptions.requirePersistence) {
         const token = config?.authToken || await getToken();
         if (!token || !access.installationId) {
-          throw new Error('A full Yaver session is required to save Dogfood settings.');
+          throw new Error('A full AwakePC session is required to save Dogfood settings.');
         }
         const persisted = await setDogfoodControlPreference({
           appId: access.appId,
@@ -1250,7 +1250,7 @@ export class YaverFeedback {
           gesturePlatform: Platform.OS,
           controlOnboardingSeen: onboardingSeen,
         });
-        if (!persisted) throw new Error('Could not save this Dogfood control preference to Yaver.');
+        if (!persisted) throw new Error('Could not save this Dogfood control preference to AwakePC.');
         await cacheDogfoodControlPresentation('minimized-y', preferenceScope);
         if (onboardingSeen) await setDogfoodControlOnboardingSeen(true, preferenceScope);
       }
@@ -1281,7 +1281,7 @@ export class YaverFeedback {
       const token = config?.authToken || await getToken();
       if (syncOptions.requirePersistence && (!token || !access.installationId)) {
         await native.setEnabled(false, durationMs).catch(() => undefined);
-        throw new Error('A full Yaver session is required to save Dogfood settings.');
+        throw new Error('A full AwakePC session is required to save Dogfood settings.');
       }
       if (token && access.installationId) {
         const needsPersistence =
@@ -1302,7 +1302,7 @@ export class YaverFeedback {
           });
           if (!persisted && syncOptions.requirePersistence) {
             await native.setEnabled(false, durationMs).catch(() => undefined);
-            throw new Error('Could not save this Dogfood control preference to Yaver.');
+            throw new Error('Could not save this Dogfood control preference to AwakePC.');
           }
           if (persisted) {
             await cacheDogfoodControlPresentation(presentation, preferenceScope);
@@ -1319,7 +1319,7 @@ export class YaverFeedback {
       if (syncOptions.requirePersistence) {
         throw error instanceof Error
           ? error
-          : new Error('Could not save this Dogfood control preference to Yaver.');
+          : new Error('Could not save this Dogfood control preference to AwakePC.');
       }
       return {
         ...base,
@@ -1335,7 +1335,7 @@ export class YaverFeedback {
   }
 
   /** Complete first-run onboarding or change the later control preference.
-   * Convex is authoritative and keyed by full Yaver user + app + installation;
+   * Convex is authoritative and keyed by full AwakePC user + app + installation;
    * the local value is only a cold-start cache. */
   static async setDogfoodControlPresentation(
     presentation: DogfoodControlPresentation,
@@ -1359,7 +1359,7 @@ export class YaverFeedback {
     return cached || resolveDogfoodUsageMode(config?.dogfood?.usageMode);
   }
 
-  /** Change visible Dogfood controls only after full Yaver OAuth and exact
+  /** Change visible Dogfood controls only after full AwakePC OAuth and exact
    * installation approval. The Go agent independently authenticates every
    * reload/chat request; this preference grants no capability. */
   static async setDogfoodUsageMode(mode: DogfoodUsageMode): Promise<DogfoodUsageMode> {
@@ -1368,7 +1368,7 @@ export class YaverFeedback {
     const access = await YaverFeedback.getDogfoodAccess();
     if (!access.yaverAuthenticated) {
       YaverFeedback.showLogin();
-      throw new Error('Sign in to Yaver before changing Dogfood mode.');
+      throw new Error('Sign in to AwakePC before changing Dogfood mode.');
     }
     if (!access.authorized || !access.installationId) {
       throw new Error('This app installation must be approved for Dogfood first.');
@@ -1388,7 +1388,7 @@ export class YaverFeedback {
     const access = await YaverFeedback.getDogfoodAccess();
     if (!access.yaverAuthenticated) {
       YaverFeedback.showLogin();
-      throw new Error('Sign in to Yaver before changing Dogfood settings.');
+      throw new Error('Sign in to AwakePC before changing Dogfood settings.');
     }
     if (!access.authorized || !access.installationId) {
       throw new Error('This app installation must be approved for Dogfood first.');
@@ -1571,7 +1571,7 @@ export class YaverFeedback {
     await YaverFeedback.hydrateSession();
     if (!config?.authToken) {
       YaverFeedback.showLogin();
-      throw new Error('Sign in to Yaver before requesting Fast Reload.');
+      throw new Error('Sign in to AwakePC before requesting Fast Reload.');
     }
     if (!config.preferredDeviceId) {
       YaverFeedback.showMachinePicker();
@@ -1642,7 +1642,7 @@ export class YaverFeedback {
     await YaverFeedback.hydrateSession();
     const access = await YaverFeedback.getDogfoodAccess();
     if (!access.yaverAuthenticated || !access.authorized) {
-      throw new Error('Yaver OAuth and an approved Dogfood installation are required.');
+      throw new Error('AwakePC OAuth and an approved Dogfood installation are required.');
     }
     let client = YaverFeedback.getRenderP2PClient();
     if (!client && await YaverFeedback.reconnect()) client = YaverFeedback.getRenderP2PClient();
@@ -1701,7 +1701,7 @@ export class YaverFeedback {
     if (config?.dogfood) Object.assign(config.dogfood, selection);
     const access = await YaverFeedback.getDogfoodAccess();
     if (!access.yaverAuthenticated || !access.authorized) {
-      throw new Error('Yaver OAuth and an approved Dogfood installation are required.');
+      throw new Error('AwakePC OAuth and an approved Dogfood installation are required.');
     }
     const appId = access.appId || config?.dogfood?.appId || config?.bundleId || '';
     if (!appId) throw new Error('Dogfood app identity is missing.');
@@ -1760,13 +1760,13 @@ export class YaverFeedback {
       const state: DogfoodFlowState = {
         phase: 'error',
         appId,
-        error: cause instanceof Error ? cause.message : 'Yaver could not verify Dogfood access.',
+        error: cause instanceof Error ? cause.message : 'AwakePC could not verify Dogfood access.',
       };
       publishDogfoodFlow(state);
       return state;
     }
     // A device key is a second factor for this installation, never a
-    // replacement for a real Yaver account. Narrow installation sessions and
+    // replacement for a real AwakePC account. Narrow installation sessions and
     // stale/invalid cached tokens both return authenticated=false here.
     if (!account.authenticated) {
       const state: DogfoodFlowState = { phase: 'auth-required', appId };
@@ -1778,7 +1778,7 @@ export class YaverFeedback {
       const state: DogfoodFlowState = {
         phase: 'denied',
         appId,
-        error: 'The app owner has not enabled Dogfood for this Yaver account.',
+        error: 'The app owner has not enabled Dogfood for this AwakePC account.',
       };
       publishDogfoodFlow(state);
       return state;
@@ -2178,7 +2178,7 @@ export class YaverFeedback {
   }
 
   /** One-call account-bound Dogfood bootstrap for third-party apps. The host
-   * app needs no auth backend of its own: SDK OAuth supplies the full Yaver
+   * app needs no auth backend of its own: SDK OAuth supplies the full AwakePC
    * account, then this creates/proves the installation key. Owner approval
    * binds that account + appId + phone key before a scoped session is minted. */
   static async enableDeviceDogfood(options: DeviceDogfoodOptions): Promise<EnableDogfoodResult> {
@@ -2215,7 +2215,7 @@ export class YaverFeedback {
         installationStatus: status === 'active' && session ? 'active' : status === 'unregistered' ? 'pending' : status,
         label: options.label,
       };
-      // A normal full Yaver OAuth session remains authoritative for the
+      // A normal full AwakePC OAuth session remains authoritative for the
       // runtime wizard. The narrow installation token is intentionally never
       // promoted into account auth.
     }
@@ -2259,7 +2259,7 @@ export class YaverFeedback {
         } else if (typeof hotLoader?.clearBundle === 'function') {
           const { DevSettings } = require('react-native');
           if (typeof DevSettings?.reload !== 'function') {
-            throw new Error('Exit Dogfood requires this app to be rebuilt with the current Yaver config plugin before it can return without a cold launch.');
+            throw new Error('Exit Dogfood requires this app to be rebuilt with the current AwakePC config plugin before it can return without a cold launch.');
           }
           restoreInstalledApp = async () => {
             await hotLoader.clearBundle();
@@ -2323,8 +2323,8 @@ export class YaverFeedback {
   }
 
   /**
-   * Returns a pass-through error handler that records the error in Yaver's
-   * buffer and then calls `next`. Use this to insert Yaver into your
+   * Returns a pass-through error handler that records the error in AwakePC's
+   * buffer and then calls `next`. Use this to insert AwakePC into your
    * existing error handler chain without replacing anything.
    *
    * @example
@@ -2482,7 +2482,7 @@ export class YaverFeedback {
 
   /**
    * Export this app's verified checkout as an installable browser shortcut.
-   * Yaver Mobile calls the same BrowserShortcutController directly through its
+   * AwakePC Mobile calls the same BrowserShortcutController directly through its
    * selected-device adapter; third-party apps such as SFMG get this one-call
    * facade after YaverFeedback.init(). The SDK token must explicitly include
    * `browser-shortcut` and be pinned to this checkout's project slug; ordinary
@@ -2498,7 +2498,7 @@ export class YaverFeedback {
     if (!client) {
       const blocked: BrowserShortcutSnapshot = {
         phase: 'blocked', progress: 0, code: 'BROWSER_SHORTCUT_BOX_OFFLINE',
-        message: 'The selected Yaver machine is not connected.',
+        message: 'The selected AwakePC machine is not connected.',
         remedy: 'Reconnect or choose a reachable machine before exporting.',
       };
       onSnapshot?.(blocked);
@@ -2520,7 +2520,7 @@ export class YaverFeedback {
     await YaverFeedback.hydrateSession();
     let client = YaverFeedback.getRenderP2PClient();
     if (!client && await YaverFeedback.reconnect()) client = YaverFeedback.getRenderP2PClient();
-    if (!client) return { ok: false, error: 'The selected Yaver machine is not connected.' };
+    if (!client) return { ok: false, error: 'The selected AwakePC machine is not connected.' };
     return client.approveBrowserShortcutEnrollment(appId, code);
   }
 
@@ -2727,7 +2727,7 @@ export class YaverFeedback {
   /**
    * Default reload handler. Tries three strategies in order:
    *
-   * 1. **YaverBundleLoader** — running inside Yaver's native container.
+   * 1. **YaverBundleLoader** — running inside AwakePC's native container.
    *    Pulls fresh Hermes bundle from agent and reloads the RN bridge.
    *
    * 2. **YaverHotReload** — standalone app with feedback SDK's native module
@@ -2760,7 +2760,7 @@ export class YaverFeedback {
   /**
    * Core bundle reload logic. Tries native loaders in order:
    *
-   * 1. YaverBundleLoader (Yaver container — full validation + bridge reload)
+   * 1. YaverBundleLoader (AwakePC container — full validation + bridge reload)
    * 2. YaverHotReload (SDK's own native module — download + bridge reload)
    * 3. DevSettings.reload() (Metro dev server fallback)
    */
@@ -2770,7 +2770,7 @@ export class YaverFeedback {
   ): void {
     const { NativeModules } = require('react-native');
 
-    // Strategy 1: YaverBundleLoader (running inside Yaver container)
+    // Strategy 1: YaverBundleLoader (running inside AwakePC container)
     if (NativeModules.YaverBundleLoader) {
       NativeModules.YaverBundleLoader.loadBundle(bundleUrl, 'main', headers)
         .catch((err: Error) => {

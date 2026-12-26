@@ -1,6 +1,6 @@
 package main
 
-// ops_machine_driver.go — the "Yaver for machines" driver verbs: connect a
+// ops_machine_driver.go — the "AwakePC for machines" driver verbs: connect a
 // machine behind a uniform Driver, then VIEW (browse), WATCH (list/state/read),
 // and CONTROL (write/recall/submit_job — gated) it over the mesh by deviceId.
 // This is the generalization of the robot_* verbs to heterogeneous machines

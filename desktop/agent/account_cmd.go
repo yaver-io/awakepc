@@ -5,7 +5,7 @@ package main
 // Mirrors what the web SettingsView / mobile Settings / MCP auth-linking
 // tools expose. Useful when the user is at a terminal (no GUI handy) and
 // wants to inspect or modify which sign-in methods are linked to their
-// Yaver account, or fold two Yaver accounts together.
+// AwakePC account, or fold two AwakePC accounts together.
 //
 // Shape:
 //
@@ -207,7 +207,7 @@ func runAccountMerge(ctx context.Context, args []string) {
 		}
 		fmt.Println()
 		fmt.Printf("Merge request created. Target account: %s\n\n", result.TargetEmail)
-		fmt.Println("Open this URL in a browser where the OTHER Yaver account is signed in:")
+		fmt.Println("Open this URL in a browser where the OTHER AwakePC account is signed in:")
 		fmt.Printf("\n  %s\n\n", result.ApprovalURL)
 		fmt.Printf("Expires: %s\n", time.UnixMilli(result.ExpiresAtMs).Format(time.RFC1123))
 		fmt.Println()

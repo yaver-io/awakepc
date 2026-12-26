@@ -38,7 +38,7 @@ func TestACPMCPTaskContextRespectsToolScope(t *testing.T) {
 		for _, server := range servers {
 			if server.Name == "yaver" {
 				if !include {
-					t.Fatal("Yaver MCP appeared despite deselection")
+					t.Fatal("AwakePC MCP appeared despite deselection")
 				}
 				continue
 			}

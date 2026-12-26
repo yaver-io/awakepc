@@ -33,7 +33,7 @@ yaver_android_limit_ninja_jobs() {
     real="${ninja}.yaver-real"
     if grep -q '^# yaver-android-ninja-low-memory-v2$' "$ninja" 2>/dev/null; then
       [ -x "$real" ] || {
-        echo "ERROR: Yaver Ninja wrapper has no executable SDK binary: $real" >&2
+        echo "ERROR: AwakePC Ninja wrapper has no executable SDK binary: $real" >&2
         return 2
       }
       continue
@@ -41,13 +41,13 @@ yaver_android_limit_ninja_jobs() {
     local upgrade_wrapper=0
     if grep -q '^# yaver-android-ninja-low-memory$' "$ninja" 2>/dev/null; then
       [ -x "$real" ] || {
-        echo "ERROR: Yaver Ninja wrapper has no executable SDK binary: $real" >&2
+        echo "ERROR: AwakePC Ninja wrapper has no executable SDK binary: $real" >&2
         return 2
       }
       upgrade_wrapper=1
     elif [ -e "$real" ]; then
       echo "ERROR: refusing to replace unrecognized Ninja while $real exists." >&2
-      echo "Reinstall the SDK CMake package, then retry the Yaver Android build." >&2
+      echo "Reinstall the SDK CMake package, then retry the AwakePC Android build." >&2
       return 2
     fi
 

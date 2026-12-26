@@ -236,7 +236,7 @@ func validateOutboundHandoff(c OpsContext, request endpointHandoffRequest) OpsRe
 		return OpsResult{OK: false, Code: "handoff_directory_unavailable", Error: "could not verify the receiving phone with the same-account handoff directory: " + err.Error()}
 	}
 	if !registered {
-		return OpsResult{OK: false, Code: "handoff_binding_failed", Error: "the receiving phone key is not registered to this Yaver account"}
+		return OpsResult{OK: false, Code: "handoff_binding_failed", Error: "the receiving phone key is not registered to this AwakePC account"}
 	}
 	return OpsResult{OK: true}
 }
@@ -329,7 +329,7 @@ func opsCredentialHandoffOffer(c OpsContext, raw json.RawMessage) OpsResult {
 		return OpsResult{OK: false, Code: "handoff_directory_unavailable", Error: "could not verify the receiving phone with the same-account handoff directory: " + err.Error()}
 	}
 	if !registered {
-		return OpsResult{OK: false, Code: "handoff_binding_failed", Error: "the receiving phone key is not registered to this Yaver account"}
+		return OpsResult{OK: false, Code: "handoff_binding_failed", Error: "the receiving phone key is not registered to this AwakePC account"}
 	}
 	recipientBytes, err := base64.StdEncoding.DecodeString(request.TargetPublicKey)
 	if err != nil || len(recipientBytes) != 32 {
@@ -417,7 +417,7 @@ func credentialHandoffReceiverRegistered(ctx context.Context, convexURL, token s
 
 func opsCredentialHandoffAccept(c OpsContext, raw json.RawMessage) OpsResult {
 	if c.RequestHeaders.Get("X-Yaver-Via-Relay") == "1" {
-		return OpsResult{OK: false, Code: "secure_transport_required", Error: "credential handoff requires a direct or Yaver Mesh encrypted connection"}
+		return OpsResult{OK: false, Code: "secure_transport_required", Error: "credential handoff requires a direct or AwakePC Mesh encrypted connection"}
 	}
 	var env endpointHandoffEnvelope
 	if json.Unmarshal(raw, &env) != nil || env.Version != 1 || env.Type != "yaver-credential-envelope" {

@@ -1,8 +1,8 @@
-// Package ghost is Yaver's cross-OS "UI ghost": a small library that drives a
+// Package ghost is AwakePC's cross-OS "UI ghost": a small library that drives a
 // desktop GUI the way a human clerk would — capture the screen, locate a target
 // (optionally via a vision model), then move/click/type. It is the heavy lifting
 // behind the "drive a legacy ERP's own GUI instead of buying its write-API
-// license" use case; callers (e.g. Talos over the Yaver mesh) supply the intent
+// license" use case; callers (e.g. Talos over the AwakePC mesh) supply the intent
 // and the business-side verification, this package supplies the hands and eyes.
 //
 // Design:
@@ -13,7 +13,7 @@
 //     agent keeps building with CGO_ENABLED=0.
 //   - Vision grounding is injected via the Locator interface (see vision.go) so
 //     this package carries no LLM/provider dependency — the agent wires it to
-//     Yaver's first-class AI runners (Claude Code / Codex / OpenRouter / local).
+//     AwakePC's first-class AI runners (Claude Code / Codex / OpenRouter / local).
 package ghost
 
 import (

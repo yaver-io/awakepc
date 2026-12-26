@@ -31,7 +31,7 @@ type ScaleStatus struct {
 	Recommendations []ScaleRecommendation
 }
 
-// ScaleManager analyses and adjusts scaling for a deployed Yaver workspace.
+// ScaleManager analyses and adjusts scaling for a deployed AwakePC workspace.
 type ScaleManager struct {
 	mu      sync.Mutex
 	workDir string

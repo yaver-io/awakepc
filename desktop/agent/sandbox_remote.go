@@ -390,7 +390,7 @@ func newOpenCodeSandboxRunner(selection sandboxRunnerSelection) sandboxRunnerFn 
 }
 
 // newSandboxRunner runs the same first-class CLI the user selected for normal
-// Yaver tasks, but against a throwaway workspace. The returned diff is the only
+// AwakePC tasks, but against a throwaway workspace. The returned diff is the only
 // data applied to the phone-local source tree.
 func newSandboxRunner(selection sandboxRunnerSelection) sandboxRunnerFn {
 	return func(ctx context.Context, workDir, prompt string) (sandboxRunMeta, error) {

@@ -138,7 +138,7 @@ type CapabilityGap struct {
 
 	// AIFix is the LAST-RESORT route: hand this failure to a coding agent.
 	//
-	// Offered only when no deterministic fixer exists. "Fix in Yaver" costs an
+	// Offered only when no deterministic fixer exists. "Fix in AwakePC" costs an
 	// LLM run; POST /install/flutter costs one command, so spending the former
 	// on a class that has the latter is the most expensive possible answer to
 	// the cheapest possible question. Fix (deterministic) always wins; AIFix is
@@ -337,7 +337,7 @@ func looksLikeMissingExecutable(errText string) bool {
 // for every other failure shape (not signed in, incompatible model, workDir
 // not writable, permission denied): those are real failures with real, and
 // DIFFERENT, remedies, and offering an install for them teaches the user that
-// Yaver's buttons do not work.
+// AwakePC's buttons do not work.
 func DetectTaskCapabilityGap(runnerCommand, errText string) *CapabilityGap {
 	if gap := DetectCapabilityGap(CapabilityGapContext{Err: errText}); gap != nil {
 		return gap
@@ -421,12 +421,12 @@ func capabilityGapForMissingTools(tools []string) *CapabilityGap {
 	if !canInstallMissingTool(tools) || endpoint == "" {
 		// WebDriverAgent is a named Apple-only control dependency, not an
 		// arbitrary executable. The generic "install it yourself" dead end hid
-		// the two Yaver routes that actually work when the current host cannot
+		// the two AwakePC routes that actually work when the current host cannot
 		// provide it: select a Mac as primary, or use the WebRTC native-preview
 		// lane. Keep this before the generic constraint so every surface gets a
 		// concrete route instead of an unactionable acronym.
 		if len(tools) == 1 && strings.EqualFold(primary, "wda") {
-			gap.Constraint = "WebDriverAgent is unavailable on this machine. Point Yaver at a Mac with Xcode using `yaver primary set <device>`, or use the WebRTC native-preview lane instead."
+			gap.Constraint = "WebDriverAgent is unavailable on this machine. Point AwakePC at a Mac with Xcode using `yaver primary set <device>`, or use the WebRTC native-preview lane instead."
 			gap.Detail = gap.Constraint
 			return gap
 		}
@@ -434,7 +434,7 @@ func capabilityGapForMissingTools(tools []string) *CapabilityGap {
 		// the user can do instead. A gap with no Fix and no Constraint is a
 		// dead end with a sentence.
 		gap.Constraint = fmt.Sprintf(
-			"Yaver has no install recipe for %s on this machine, so there is nothing to tap here. "+
+			"AwakePC has no install recipe for %s on this machine, so there is nothing to tap here. "+
 				"Install it on the box yourself (GET /install/list shows everything the agent can "+
 				"provision), then start the preview again.",
 			strings.Join(tools, ", "))
@@ -447,7 +447,7 @@ func capabilityGapForMissingTools(tools []string) *CapabilityGap {
 		// The endpoint resolved but its stream name did not — refuse to
 		// advertise a button whose progress the user could not watch.
 		gap.Constraint = fmt.Sprintf(
-			"Yaver resolved an installer for %s but could not name its progress stream, so the "+
+			"AwakePC resolved an installer for %s but could not name its progress stream, so the "+
 				"install would run invisibly. Run `yaver install %s` on the box instead.",
 			strings.Join(tools, ", "), primary)
 		gap.Detail = gap.Constraint
@@ -479,7 +479,7 @@ func capabilityGapForMissingTools(tools []string) *CapabilityGap {
 		Retry:  true,
 	}
 	gap.Detail = fmt.Sprintf(
-		"Yaver can install it here, no sudo needed. The download streams into this panel, and "+
+		"AwakePC can install it here, no sudo needed. The download streams into this panel, and "+
 			"the preview starts by itself when it finishes. Same thing from a terminal: "+
 			"`yaver install %s`.", endpointTool)
 
@@ -514,7 +514,7 @@ func joinEstimate(parts ...string) string {
 }
 
 // capabilityGapSummary is the sentence the user reads. Deliberately about the
-// MACHINE, not about Yaver: "Flutter isn't installed on this machine" is a
+// MACHINE, not about AwakePC: "Flutter isn't installed on this machine" is a
 // fact the user can act on; "exec flutter: executable file not found in $PATH"
 // is a fact only a developer can.
 func capabilityGapSummary(tools []string) string {
@@ -563,7 +563,7 @@ func aiFixRoute(runner, title, prompt string) *GapFix {
 // compileFailureGap turns "your app failed to compile" into a NAMED cause with
 // the only route that can actually help: a coding agent.
 //
-// WHY THIS ONE GETS AIFix AND MOST GAPS DO NOT. Yaver has a deterministic fixer
+// WHY THIS ONE GETS AIFix AND MOST GAPS DO NOT. AwakePC has a deterministic fixer
 // for a missing toolchain (install it), for a full disk (reclaim), for a held
 // preview lock (stop it). It has none for `The class 'IconData' can't be
 // extended outside of its library` — that is the USER'S SOURCE, and no command
@@ -593,7 +593,7 @@ func compileFailureGap(framework, detail string, installedRunners []string) *Cap
 		// The dev server is FINE — saying so stops the user restarting a healthy
 		// process, which is the first thing anyone tries when a preview is blank.
 		Constraint: "The dev server is running; the project's own source does not compile. " +
-			"Yaver has no command that fixes source code, so this is not something the agent can repair for you.",
+			"AwakePC has no command that fixes source code, so this is not something the agent can repair for you.",
 	}
 	// Preserve the user's installed/configured runner order. The hosted
 	// DeepSeek lane is a fallback, never a reason to bypass a usable primary

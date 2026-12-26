@@ -1,4 +1,4 @@
-# Yaver Sandbox — containerized environment for guest and host task execution.
+# AwakePC Sandbox — containerized environment for guest and host task execution.
 # Pre-installs Claude Code + common dev tools for fast task startup.
 #
 # Build:  docker build -f Dockerfile.sandbox -t yaver-sandbox .

@@ -49,7 +49,7 @@ export default function RemoteSSHEnrollment({connectionId}:{connectionId:string}
   <Pressable accessibilityRole="button" disabled={busy} onPress={()=>void run("enroll")}><Text style={{color:c.accent}}>{busy?"Remote setup running…":"Sign this remote into AwakePC"}</Text></Pressable>
   {request && <Text style={{color:c.textPrimary}}>Approve {request.info.machineName || "this device"} ({request.info.platform || "unknown platform"})? Match code {request.code} on the requesting device. It will receive its own AwakePC session.</Text>}
   {!!link && <Pressable accessibilityRole="button" disabled={approving} onPress={()=>void approve()}><Text style={{color:c.accent}}>{request?"Confirm remote sign-in":"Review remote sign-in"}</Text></Pressable>}
-  {output.includes("AwakePC is not installed") && <Pressable accessibilityRole="button" disabled={busy} onPress={()=>void run("installYaver")}><Text style={{color:c.accent}}>Install AwakePC on this remote</Text></Pressable>}
+  {/(AwakePC|Yaver) is not installed/.test(output) && <Pressable accessibilityRole="button" disabled={busy} onPress={()=>void run("installYaver")}><Text style={{color:c.accent}}>Install AwakePC on this remote</Text></Pressable>}
   {!!output && <ScrollView style={{maxHeight:160}}><Text selectable style={{fontFamily:"monospace",fontSize:12,color:c.textPrimary}}>{output}</Text></ScrollView>}
   {!!error && <Text accessibilityRole="alert" style={{color:c.error}}>{error}</Text>}
  </View>;

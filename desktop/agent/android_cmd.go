@@ -144,7 +144,7 @@ func runAndroidList(args []string) {
 }
 
 // runAndroidVisible is a debug helper that dumps the raw `adb mdns
-// services` view through Yaver's parser. Useful when pairing fails and
+// services` view through AwakePC's parser. Useful when pairing fails and
 // you want to know whether adb sees the device at all.
 func runAndroidVisible(args []string) {
 	jsonOut := false

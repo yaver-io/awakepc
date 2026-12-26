@@ -8,7 +8,7 @@ import (
 	"testing"
 )
 
-// TestServeLocalServerlessTarget runs a REAL Yaver Serverless target (the actual
+// TestServeLocalServerlessTarget runs a REAL AwakePC Serverless target (the actual
 // agent phone + data handlers, real auth wrapper, real CORS) on :18099 for the
 // zero-to-hero demo/video. Gated by YAVER_LOCAL_TARGET so normal test runs skip
 // it. It blocks until killed. Reads the owner identity from /tmp/sbx-acct.json

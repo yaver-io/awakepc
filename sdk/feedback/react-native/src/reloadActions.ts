@@ -1,4 +1,4 @@
-// ─── Reload actions — the ONE decision seam every Yaver feedback SDK mirrors ──
+// ─── Reload actions — the ONE decision seam every AwakePC feedback SDK mirrors ──
 //
 // The in-app overlay offers the developer a way to reload the app they are
 // looking at, without leaving it. This file answers the three questions that
@@ -168,7 +168,7 @@ export function reloadActions(
   } else if (!snap.running) {
     blocked =
       `No dev server is running on ${machine}. ` +
-      'Start one from the Yaver app, or run `yaver dev start` there.';
+      'Start one from the AwakePC app, or run `yaver dev start` there.';
   }
 
   const actions: ReloadAction[] = [

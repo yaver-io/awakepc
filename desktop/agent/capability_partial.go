@@ -43,7 +43,7 @@ package main
 //
 // WHAT IT WILL NEVER DELETE. Only paths a row's Partials() declares, only under
 // a root the same row's Root() names, and never a directory containing a .git
-// (someone's checkout) or a filesystem root. The install roots are Yaver-owned
+// (someone's checkout) or a filesystem root. The install roots are AwakePC-owned
 // by construction (~/.yaver/runtimes/…, ~/flutter, /opt/flutter), but "by
 // construction" is exactly the assumption that deletes a repo once, so the
 // checks are explicit — see partialRemovalAllowed.
@@ -224,7 +224,7 @@ func beginToolInstall(tool, root string, usable func() bool, progress func(strin
 		if info, err := os.Stat(root); err == nil && info.IsDir() && !installTreeIsComplete(root, usable) {
 			if err := partialRemovalAllowed(root); err != nil {
 				note := fmt.Sprintf(
-					"A previous %s install left a partial tree at %s and Yaver will not remove it "+
+					"A previous %s install left a partial tree at %s and AwakePC will not remove it "+
 						"automatically (%v). Delete it yourself, then retry.", tool, root, err)
 				logf(note)
 				return note
@@ -279,7 +279,7 @@ func partialInstallSummary(tool string, st partialInstallState) string {
 		return ""
 	}
 	return fmt.Sprintf(
-		"A previous %s install was interrupted and left a partial tree at %s. Yaver will remove it and "+
+		"A previous %s install was interrupted and left a partial tree at %s. AwakePC will remove it and "+
 			"start clean — that is why this is offering an install again rather than saying it is already there.",
 		capabilityDisplayName(tool), st.Root)
 }

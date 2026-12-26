@@ -92,7 +92,7 @@ describe('BrowserShortcutController', () => {
 });
 
 describe('suggestBrowserShortcutOrigin', () => {
-  test('never suggests an IP preview, path URL, or shared Yaver origin', () => {
+  test('never suggests an IP preview, path URL, or shared AwakePC origin', () => {
     expect(suggestBrowserShortcutOrigin([
       'http://192.168.1.10:18080',
       'https://192.168.1.10',

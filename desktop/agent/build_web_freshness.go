@@ -5,7 +5,7 @@ package main
 // Without this, opening the dashboard "Web App" tab loads whatever
 // /dev/web-bundle/ has on disk, regardless of how stale it is relative
 // to the source tree. If the user pushed code from another machine
-// (or pulled changes via `git pull` outside Yaver), the iframe keeps
+// (or pulled changes via `git pull` outside AwakePC), the iframe keeps
 // rendering the old bundle until someone explicitly clicks Rebuild.
 //
 // The guard fires only on the *index* request (/dev/web-bundle/ or any
@@ -296,7 +296,7 @@ func (s *HTTPServer) triggerWebBundleRebuildAsync(info WebBundleInfo) bool {
 var webRebuildingPageTmpl = template.Must(template.New("rebuilding").Parse(`<!doctype html>
 <html><head>
 <meta charset="utf-8">
-<title>Yaver — rebuilding bundle</title>
+<title>AwakePC — rebuilding bundle</title>
 <style>
   body{margin:0;background:#0b0d12;color:#e8eaed;font:14px/1.5 -apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif;display:flex;align-items:center;justify-content:center;height:100vh}
   .card{max-width:420px;text-align:center;padding:24px}

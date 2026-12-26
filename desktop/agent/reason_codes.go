@@ -3,7 +3,7 @@ package main
 const (
 	// ReasonBoxNeedsYesInApp is "this would turn the PC off, stop a program,
 	// start a tool that asks no permission questions, or could erase a disk, so
-	// it waits for the owner's yes in the Yaver app". Returned by the box's PC
+	// it waits for the owner's yes in the AwakePC app". Returned by the box's PC
 	// tools (box_mcp.go) to the owner's AI tool. Not retryable by the caller,
 	// and no argument of a tool call is ever the yes: an AI client could send
 	// it itself.
@@ -52,7 +52,7 @@ const (
 	ReasonBuildNativeFailed              = "build.native.failed"
 	// ReasonBuildCompileFailed is "the dev server is up and the project's own
 	// source does not compile". Distinct from the build.* codes above, which are
-	// about Yaver's build steps: this one is the USER'S code, so there is no
+	// about AwakePC's build steps: this one is the USER'S code, so there is no
 	// deterministic fixer and it is the canonical AIFix case.
 	ReasonBuildCompileFailed               = "build.compile_failed"
 	ReasonDeployTestFlightXcodeMissing     = "deploy.testflight.xcode_missing"
@@ -97,13 +97,13 @@ const (
 	// there is no route the surface could offer.
 	ReasonTaskPromptMissing = "task.prompt_missing"
 	// ReasonTaskInterruptedByAgentRestart is "the runner did not choose to
-	// stop; the owning Yaver process exited while the task was live". This is
+	// stop; the owning AwakePC process exited while the task was live". This is
 	// deliberately a failed state, not a historical stopped state: after the
 	// 2026-08-16 OpenCode stream-parser panic, systemd restarted the agent and
 	// every surface saw only `stopped` with no reason even though the task had
 	// already edited the project. The in-place route is the task's Retry action.
 	ReasonTaskInterruptedByAgentRestart = "task.interrupted_by_agent_restart"
-	// ReasonTaskRunnerSeatLost means a persisted task named an exact Yaver-owned
+	// ReasonTaskRunnerSeatLost means a persisted task named an exact AwakePC-owned
 	// tmux seat, but the operation-level startup probe could not find it. This is
 	// not completion and not user-requested Stop; partial edits may remain.
 	ReasonTaskRunnerSeatLost = "task.runner_seat_lost"
@@ -128,7 +128,7 @@ const (
 	// targetUrl it was told to capture — nothing is serving there". The
 	// DETECTION is Chrome's own navigate failure (net::ERR_CONNECTION_REFUSED),
 	// but only when the address refuses to connect; a page that loads and
-	// errors is a different class (the user's code, not Yaver's).
+	// errors is a different class (the user's code, not AwakePC's).
 	//
 	// Named because of what shipped without it (2026-08-10, ubuntu-4gb-hel1-1):
 	// the device card said "Connected" while /dev/status answered serving:false,

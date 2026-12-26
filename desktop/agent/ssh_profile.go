@@ -2,7 +2,7 @@ package main
 
 // ssh_profile.go — safe, Convex-backed interactive shell preferences.
 //
-// The profile is deliberately structured. Yaver stores a shell choice and a
+// The profile is deliberately structured. AwakePC stores a shell choice and a
 // tmux session name, never an arbitrary command to execute on login. This gives
 // users a persistent "make this box feel like my machine" setup without making
 // a stolen web/Convex session a deferred remote-code-execution channel.
@@ -64,12 +64,12 @@ func sshProfileLaunchCommand(profile *SSHProfile) string {
 	parts := []string{"yaver_shell=${SHELL:-/bin/sh}"}
 	if wanted != "" {
 		parts = append(parts,
-			"if command -v "+wanted+" >/dev/null 2>&1; then yaver_shell=$(command -v "+wanted+"); else printf '\\nYaver: "+wanted+" is not installed; continuing with %s. Install: yaver install "+wanted+"\\n' \"$yaver_shell\" >&2; fi",
+			"if command -v "+wanted+" >/dev/null 2>&1; then yaver_shell=$(command -v "+wanted+"); else printf '\\nAwakePC: "+wanted+" is not installed; continuing with %s. Install: yaver install "+wanted+"\\n' \"$yaver_shell\" >&2; fi",
 		)
 	}
 	if p.Tmux {
 		parts = append(parts,
-			"if command -v tmux >/dev/null 2>&1; then exec tmux new-session -A -s "+p.TmuxSession+" \"$yaver_shell -l\"; else printf '\\nYaver: tmux is not installed; continuing without persistence. Install: yaver install tmux\\n' >&2; fi",
+			"if command -v tmux >/dev/null 2>&1; then exec tmux new-session -A -s "+p.TmuxSession+" \"$yaver_shell -l\"; else printf '\\nAwakePC: tmux is not installed; continuing without persistence. Install: yaver install tmux\\n' >&2; fi",
 		)
 	}
 	parts = append(parts, "exec \"$yaver_shell\" -l")

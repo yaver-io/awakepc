@@ -332,7 +332,7 @@ func ChromeInstallHint() string {
 	case "linux":
 		return fmt.Sprintf("Install it with:\n%s", chromeAptScript)
 	case "windows":
-		return "Microsoft Edge normally comes with Windows. Repair Edge in Windows Settings → Apps, or install Google Chrome, then tap Try again in Yaver."
+		return "Microsoft Edge normally comes with Windows. Repair Edge in Windows Settings → Apps, or install Google Chrome, then tap Try again in AwakePC."
 	}
 	return "Install Google Chrome from https://www.google.com/chrome/"
 }

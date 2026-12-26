@@ -82,7 +82,7 @@ type openCodeConfigPatch struct {
 	PlanModel    *string `json:"planModel,omitempty"`
 	// Providers is an optional list of provider upserts. Each entry
 	// either creates a new provider in opencode.json or merges into an
-	// existing one. Common use case: pointing a remote Yaver machine
+	// existing one. Common use case: pointing a remote AwakePC machine
 	// at its own Tailscale-reachable Ollama instance — pass
 	// {id: "ollama", baseUrl: "http://100.x.x.x:11434", models: {...}}
 	// from the dashboard and the agent rewrites the provider section
@@ -380,7 +380,7 @@ func openCodeAgentsFromConfig(cfg map[string]any) []OpenCodeAgentSummary {
 	if node, ok := cfg["agent"].(map[string]any); ok {
 		collect(node)
 	}
-	// Legacy `mode.<name>` shape — Yaver keeps reading it for users
+	// Legacy `mode.<name>` shape — AwakePC keeps reading it for users
 	// who haven't migrated. Builtins win on collision.
 	if node, ok := cfg["mode"].(map[string]any); ok {
 		for name, raw := range node {

@@ -1,6 +1,6 @@
 package main
 
-// package_test.go — real-server tests for Yaver Task Packages. No mocks; the
+// package_test.go — real-server tests for AwakePC Task Packages. No mocks; the
 // MCP-over-MCP test stands up an actual JSON-RPC-over-HTTP MCP server (the shape
 // a yaver-bet MCP exposes) and proves a package can call it and capture the
 // result. Egress is stubbed via pkgDetectEgress so tests stay hermetic.
@@ -152,7 +152,7 @@ func TestPackageRunMCPOverMCP(t *testing.T) {
 	}
 }
 
-// TestPackageRunLocalVerbMCP proves MCP-over-MCP can also compose a LOCAL Yaver
+// TestPackageRunLocalVerbMCP proves MCP-over-MCP can also compose a LOCAL AwakePC
 // ops verb (not just a remote server).
 func TestPackageRunLocalVerbMCP(t *testing.T) {
 	resetPackageStoreForTest("")

@@ -93,7 +93,7 @@ func parseDuration(s string) (time.Duration, error) {
 }
 
 func printSdkTokenUsage() {
-	fmt.Print(`Manage SDK tokens for the Yaver Feedback SDK.
+	fmt.Print(`Manage SDK tokens for the AwakePC Feedback SDK.
 
 SDK tokens are independent from your CLI session — CLI reauth does not
 invalidate them. Tokens are scoped to specific endpoints and can be

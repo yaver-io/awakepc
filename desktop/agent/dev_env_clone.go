@@ -216,13 +216,13 @@ func buildDevEnvironmentClonePlan(ctx context.Context, s *HTTPServer, req DevEnv
 			addStep("remote_setup", "Bootstrap SSH host", "pending", req.Target.SSHUser+"@"+req.Target.SSHHost)
 			if req.TargetDeviceID == "" {
 				plan.ManualSteps = append(plan.ManualSteps, "After SSH setup completes, run yaver auth/serve on the host or wait for the provisioned agent to appear, then rerun with targetDeviceId.")
-				addStep("target_device", "Wait for Yaver device id", "warning", "SSH setup can install Yaver, but clone phases need a registered target device id")
+				addStep("target_device", "Wait for AwakePC device id", "warning", "SSH setup can install AwakePC, but clone phases need a registered target device id")
 			}
 		}
 	case "managed-cloud":
 		addStep("managed_cloud", "Provision managed cloud", "pending", firstNonEmpty(req.Target.ManagedCloudMachineID, "existing billing flow"))
 		if req.TargetDeviceID == "" {
-			plan.ManualSteps = append(plan.ManualSteps, "Complete managed-cloud provisioning and rerun after the cloud machine reports a Yaver device id.")
+			plan.ManualSteps = append(plan.ManualSteps, "Complete managed-cloud provisioning and rerun after the cloud machine reports a AwakePC device id.")
 			addStep("target_device", "Wait for cloud device id", "warning", "clone phases need targetDeviceId")
 		}
 	default:
@@ -473,7 +473,7 @@ func runDevEnvironmentCloneJob(s *HTTPServer, job *DevEnvironmentCloneJob) {
 			appendDevEnvironmentCloneStep(job, DevEnvironmentCloneStep{ID: "remote_setup", Title: "Bootstrap SSH host", Status: "skipped", Detail: "dry run"})
 		}
 		if req.TargetDeviceID == "" {
-			appendDevEnvironmentCloneStep(job, DevEnvironmentCloneStep{ID: "target_device", Title: "Wait for Yaver device id", Status: "warning", Detail: "rerun with targetDeviceId after the SSH host registers"})
+			appendDevEnvironmentCloneStep(job, DevEnvironmentCloneStep{ID: "target_device", Title: "Wait for AwakePC device id", Status: "warning", Detail: "rerun with targetDeviceId after the SSH host registers"})
 			updateDevEnvironmentCloneJob(job, "completed", "")
 			return
 		}

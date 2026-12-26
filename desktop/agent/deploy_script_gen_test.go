@@ -115,13 +115,13 @@ func TestGenerateDeployScriptPlaystore(t *testing.T) {
 		t.Error("missing Play uploader must fail, not report a build-only success")
 	}
 	if strings.Contains(script, "../../../keys/yaver-upload.keystore") {
-		t.Error("generic Play template must not use Yaver's own keystore path")
+		t.Error("generic Play template must not use AwakePC's own keystore path")
 	}
 }
 
 func TestGenerateDeployScriptPlaystoreMultiTenant(t *testing.T) {
 	// A CUSTOMER's Play deploy must target THEIR OWN package (read from
-	// gradle) + track via env — never Yaver's hardcoded io.yaver.mobile.
+	// gradle) + track via env — never AwakePC's hardcoded io.yaver.mobile.
 	script, err := GenerateDeployScript(DeployScriptSpec{
 		App: "customerapp", Stack: "react-native-expo", Target: "playstore", Path: "/tmp/customerapp",
 	})

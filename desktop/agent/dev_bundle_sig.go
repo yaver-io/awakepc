@@ -227,7 +227,7 @@ func signedNativeBundleURLs(s *HTTPServer) (string, string) {
 // Authorization: Bearer header that the agent recognizes as a
 // known owner or SDK token. Used as an
 // alternative authorisation path for /dev/native-bundle so the
-// Feedback SDK + Yaver mobile app can keep their existing auth'd
+// Feedback SDK + AwakePC mobile app can keep their existing auth'd
 // fetch flow without needing the signed-URL dance.
 //
 // We deliberately do NOT validate against Convex here (that would
@@ -310,7 +310,7 @@ func isLoopbackRequest(r *http.Request) bool {
 	if isRelayBridged(r) {
 		return false
 	}
-	// Nor is anyone on a Yaver box: its tunnel connects from 127.0.0.1
+	// Nor is anyone on a AwakePC box: its tunnel connects from 127.0.0.1
 	// (box_grant.go), so there a loopback peer may be a stranger.
 	if isYaverBox() {
 		return false

@@ -115,7 +115,7 @@ func DispatchYaverAction(verb, args, taskID string) {
 // The instruction omits less-load-bearing examples on purpose; keeping
 // it terse makes it less likely to be paraphrased away by aggressive
 // system-prompt summarisation in claude-code's context manager.
-const YaverActionSystemPrompt = `Yaver orchestration: this conversation is running inside Yaver, which can talk directly to the user's paired mobile phone. If the user asks to reload, open, or serve a project on their phone (e.g. "reload sfmg", "open carrotbet on phone"), emit exactly one line in your reply:
+const YaverActionSystemPrompt = `AwakePC orchestration: this conversation is running inside AwakePC, which can talk directly to the user's paired mobile phone. If the user asks to reload, open, or serve a project on their phone (e.g. "reload sfmg", "open carrotbet on phone"), emit exactly one line in your reply:
 
 <<yaver-action: reload <slug>>>
 

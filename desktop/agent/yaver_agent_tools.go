@@ -94,7 +94,7 @@ func runnerLabel(id string) string {
 }
 
 // buildYaverAgentDeviceAudit assembles the audit response from
-// existing Yaver helpers. Called by the HTTP handler and by tests.
+// existing AwakePC helpers. Called by the HTTP handler and by tests.
 func (s *HTTPServer) buildYaverAgentDeviceAudit(workDir string) YaverAgentDeviceAudit {
 	lc := s.lifecycleInfo()
 	out := YaverAgentDeviceAudit{
@@ -204,15 +204,15 @@ func recommendNextActions(audit YaverAgentDeviceAudit) []YaverAgentRecommendatio
 	out := []YaverAgentRecommendation{}
 
 	if audit.NeedsAuth {
-		title := "Yaver is not authenticated on this device"
-		body := "The agent is running but no Yaver session is active. " +
+		title := "AwakePC is not authenticated on this device"
+		body := "The agent is running but no AwakePC session is active. " +
 			"Sign in here first; runner auth comes after."
 		switch audit.LifecycleState {
 		case string(AgentLifecycleBootstrap):
-			body = "This device is in bootstrap mode — it has no Yaver " +
+			body = "This device is in bootstrap mode — it has no AwakePC " +
 				"session yet. Pair it from the phone or run `yaver auth`."
 		case string(AgentLifecycleAuthExpired):
-			body = "This device's Yaver token expired or was wiped. " +
+			body = "This device's AwakePC token expired or was wiped. " +
 				"Trigger a headless re-auth and complete it on your phone browser."
 		}
 		out = append(out, YaverAgentRecommendation{
@@ -233,7 +233,7 @@ func recommendNextActions(audit YaverAgentDeviceAudit) []YaverAgentRecommendatio
 				Target:   "vault",
 				Severity: "warn",
 				Title:    "Vault is locked",
-				Body:     "The encrypted Yaver vault exists but could not be opened. Re-auth or provide the vault passphrase before first use.",
+				Body:     "The encrypted AwakePC vault exists but could not be opened. Re-auth or provide the vault passphrase before first use.",
 				Action:   "yaver.start_auth",
 			})
 		case "git":
@@ -287,7 +287,7 @@ func recommendNextActions(audit YaverAgentDeviceAudit) []YaverAgentRecommendatio
 			Kind:     "configured",
 			Severity: "info",
 			Title:    "All set",
-			Body:     "Yaver and at least one runner are authenticated on this device.",
+			Body:     "AwakePC and at least one runner are authenticated on this device.",
 		})
 	}
 	return out

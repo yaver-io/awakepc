@@ -454,7 +454,7 @@ final class YaverStore: ObservableObject {
         }
         let decodedBoxes = (try? JSONDecoder().decode([BoxTarget].self, from: Data(storedBoxesJSON.utf8))) ?? []
         // Remove legacy hosted-compute selections persisted by older builds.
-        // A Yaver-managed row carried both fields; manually added/BYO machines
+        // An AwakePC-managed row carried both fields; manually added/BYO machines
         // carry neither and remain available, including a user's own VPS.
         boxes = decodedBoxes.filter { !(($0.managed ?? false) && $0.machineId?.isEmpty == false) }
         // Fail closed until the live session refresh proves owner preview

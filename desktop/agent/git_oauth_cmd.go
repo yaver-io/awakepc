@@ -32,7 +32,7 @@ func runGitOAuth(args []string) {
 		timeout  int
 	)
 	fs.StringVar(&host, "host", "", "Provider host (defaults to github.com or gitlab.com)")
-	fs.StringVar(&device, "device", "", "Owned remote device id/alias to run the flow on: BYO Hetzner, Yaver-managed cloud, or another paired runtime (default: this machine)")
+	fs.StringVar(&device, "device", "", "Owned remote device id/alias to run the flow on: BYO Hetzner, AwakePC-managed cloud, or another paired runtime (default: this machine)")
 	fs.BoolVar(&openBrwr, "open", false, "Try to open the verification URL in the local browser")
 	fs.BoolVar(&outJSON, "json", false, "Emit a JSON summary instead of waiting interactively")
 	fs.IntVar(&timeout, "timeout", 600, "Seconds to wait for the user to approve before giving up")

@@ -234,7 +234,7 @@ func AcceptMirrorPayload(_ context.Context, payload MirrorAcceptPayload) (Mirror
 	//
 	// This is the exact anti-pattern the published Codex CI/VPS guidance warns about
 	// ("every run overwrites the refreshed auth.json with the original, increasingly
-	// stale secret"), and Yaver shipped it as the recommended path. Mirroring is a
+	// stale secret"), and AwakePC shipped it as the recommended path. Mirroring is a
 	// BOOTSTRAP for a box that has no credential — not a sync.
 	if err := guardCodexMirrorOverwrite(runner, dest, data, payload.Force); err != nil {
 		return MirrorResult{}, err

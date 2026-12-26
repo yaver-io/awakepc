@@ -22,7 +22,7 @@ type RelayExposeEntry struct {
 }
 
 // RelayExposeManager manages relay-based subdomain expose registrations.
-// Unlike ExposeManager (which uses cloudflared/bore/SSH), this uses the Yaver QUIC relay.
+// Unlike ExposeManager (which uses cloudflared/bore/SSH), this uses the AwakePC QUIC relay.
 type RelayExposeManager struct {
 	mu       sync.Mutex
 	entries  map[string]*RelayExposeEntry // subdomain -> entry

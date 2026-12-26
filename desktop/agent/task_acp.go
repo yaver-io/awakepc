@@ -103,7 +103,7 @@ func (tm *TaskManager) tryStartRunnerACP(ctx context.Context, task *Task, prompt
 				// Tool output is diagnostic terminal evidence, not assistant prose.
 				// Codex sends incremental terminal bytes in `_meta`; other ACP
 				// adapters commonly expose a final rawOutput or structured diff.
-				// All forms flow to the one capped raw lane that every Yaver client
+				// All forms flow to the one capped raw lane that every AwakePC client
 				// already renders with ANSI/diff support.
 				for _, evidence := range acpToolEvidence(update.Update.RawInput, update.Update.RawOutput, update.Update.Content, update.Update.Meta) {
 					outputMu.Lock()
@@ -305,7 +305,7 @@ func (tm *TaskManager) runRunnerACPPrompt(ctx context.Context, client *acpClient
 			task.Failure = nil
 			task.Status = TaskStatusQueued
 			task.FinishedAt = nil
-			notice := fmt.Sprintf("\nModel %s was rejected by this account. Retrying once with Yaver default %s", refusedModel, fallback.Model)
+			notice := fmt.Sprintf("\nModel %s was rejected by this account. Retrying once with AwakePC default %s", refusedModel, fallback.Model)
 			if task.ReasoningEffort != "" {
 				notice += " · " + task.ReasoningEffort
 			}
@@ -317,7 +317,7 @@ func (tm *TaskManager) runRunnerACPPrompt(ctx context.Context, client *acpClient
 			}
 			tm.persist()
 			tm.mu.Unlock()
-			log.Printf("[task %s] ACP model %q rejected — retrying once with Yaver default %q", task.ID, refusedModel, fallback.Model)
+			log.Printf("[task %s] ACP model %q rejected — retrying once with AwakePC default %q", task.ID, refusedModel, fallback.Model)
 			if restartErr := tm.startProcess(task); restartErr != nil {
 				tm.mu.Lock()
 				task.Status = TaskStatusFailed
@@ -351,7 +351,7 @@ func (tm *TaskManager) runRunnerACPPrompt(ctx context.Context, client *acpClient
 		log.Printf("[task %s] OpenCode ACP prompt failed: %v", task.ID, promptErr)
 	case isEmptyRunnerReply(task.Output, task.ResultText):
 		task.Status = TaskStatusFailed
-		task.ResultText = "The runner ACP lane completed without producing a reply. Retry on the CLI compatibility lane or run Yaver Doctor to probe the runner."
+		task.ResultText = "The runner ACP lane completed without producing a reply. Retry on the CLI compatibility lane or run AwakePC Doctor to probe the runner."
 		task.Output = task.ResultText
 	default:
 		task.Status = taskSuccessStatus(task)

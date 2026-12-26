@@ -172,7 +172,7 @@ func rotateAWSAccessKey(r *ProviderRotateResult, opts map[string]string) *Provid
 	r.NewSecret = newSecret
 	r.Details = map[string]string{"accessKeyId": newKey, "username": username}
 	r.ManualSteps = []string{
-		"Update Yaver's stored AWS creds: yaver account_connect aws accessKey=" + newKey + " secretKey=...",
+		"Update AwakePC's stored AWS creds: yaver account_connect aws accessKey=" + newKey + " secretKey=...",
 		"After verifying the new key works, deactivate the old key via IAM console or `aws iam update-access-key --status Inactive --access-key-id <OLD>`",
 	}
 	return r

@@ -73,7 +73,7 @@ func init() {
 	})
 	registerOpsVerb(opsVerbSpec{
 		Name:        "screen_watch",
-		Description: "Open a URL (YouTube / a video / a web app) in THIS box's desktop browser and return the live screen-stream URL, so you can watch a remote box (e.g. magara) on your phone. Drive playback further with the browser_* / open_url tools or just watch. Payload {url}. Agnostic: Yaver streams whatever the screen shows as-is (DRM video like Netflix/Gain/Exxen may render black — streamed as-is). You are responsible for the content and the right to stream it.",
+		Description: "Open a URL (YouTube / a video / a web app) in THIS box's desktop browser and return the live screen-stream URL, so you can watch a remote box (e.g. magara) on your phone. Drive playback further with the browser_* / open_url tools or just watch. Payload {url}. Agnostic: AwakePC streams whatever the screen shows as-is (DRM video like Netflix/Gain/Exxen may render black — streamed as-is). You are responsible for the content and the right to stream it.",
 		Schema: atvSchema(map[string]interface{}{
 			"url": map[string]interface{}{"type": "string", "description": "http(s) URL to open on the box"},
 		}),

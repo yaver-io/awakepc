@@ -20,7 +20,7 @@ import (
 // A serverless project (Convex / Supabase / Cloudflare Workers) declares its
 // always-on tail in an on-device `yaver.companion.yaml`: HTTP crons, long-
 // running workers, and an optional AI-wrapper service. The engine compiles each
-// element onto a primitive Yaver already ships:
+// element onto a primitive AwakePC already ships:
 //
 //   crons[] (HTTP)      -> ScheduledTask in Verb-mode firing companion_http
 //   services[] durable  -> ServicesManager binary service + a per-service OS unit

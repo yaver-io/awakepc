@@ -202,7 +202,7 @@ func evaluateCapabilityResources(tool string, h machineHeadroom) capabilityResou
 		verdict.Level = capabilityResourceInsufficient
 		verdict.Refusal = fmt.Sprintf(
 			"%s needs about %s to install and %s of headroom to keep this machine usable — %s has %s free. "+
-				"Yaver will not start a download it cannot finish: filling this disk would take the box "+
+				"AwakePC will not start a download it cannot finish: filling this disk would take the box "+
 				"offline mid-install, and a machine with no free space cannot even log why it stopped.",
 			capabilityDisplayName(tool), humanBytesDG(install), humanBytesDG(capabilityDiskFloorBytes),
 			h.Path, humanBytesDG(h.FreeBytes))
@@ -261,7 +261,7 @@ func capabilityReclaimFix(res *CapabilityResource) *GapFix {
 			Method: "GET",
 			Path:   "/storage/scan",
 			Field:  "confirm",
-			Prompt: "Review every path and size first. Yaver only ever proposes caches and build " +
+			Prompt: "Review every path and size first. AwakePC only ever proposes caches and build " +
 				"artifacts it can prove are regenerable — never source, never a directory containing a " +
 				"git repository, never anything outside your home directory.",
 		},

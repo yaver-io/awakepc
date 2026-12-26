@@ -2,8 +2,8 @@ package main
 
 import "testing"
 
-// Yaver's pragmatic defaults: RN/Flutter → browser (fast), Kotlin → emulator,
-// Swift → simulator. User-overridable, but these are what Yaver picks unasked.
+// AwakePC's pragmatic defaults: RN/Flutter → browser (fast), Kotlin → emulator,
+// Swift → simulator. User-overridable, but these are what AwakePC picks unasked.
 func TestDefaultStreamingSurface(t *testing.T) {
 	cases := map[string]StreamingSurface{
 		"expo": SurfaceBrowser, "react-native": SurfaceBrowser, "flutter": SurfaceBrowser,

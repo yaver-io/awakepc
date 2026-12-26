@@ -272,7 +272,7 @@ func executionModeForFramework(framework string) ProjectExecutionMode {
 	switch strings.ToLower(strings.TrimSpace(framework)) {
 	case "expo", "react-native":
 		// Hermes hot-reload only — never WebRTC. RN apps load as guest
-		// bundles into the Yaver mobile super-host. See
+		// bundles into the AwakePC mobile super-host. See
 		// docs/native-webrtc-web-streaming.md §13.
 		return ExecutionModeRNHermes
 	case "next", "nextjs", "vite", "react", "firebase", "supabase", "convex", "yaver-serverless":
@@ -339,9 +339,9 @@ func runtimeHostClassForAndroid() string {
 // frameworkStreamsRNViaSimulator reports whether an RN/Expo project can ALSO be
 // run in a real simulator/emulator and streamed over WebRTC — the alternative to
 // Hermes push. Hermes stays the PRIMARY surface for RN (fast bytecode reload into
-// the Yaver container); this path exists for when you want the guest app running
-// standalone in a booted simulator — e.g. to exercise native modules the Yaver
-// host lacks (the expo-gl class), or to test the app's OWN Yaver Feedback SDK
+// the AwakePC container); this path exists for when you want the guest app running
+// standalone in a booted simulator — e.g. to exercise native modules the AwakePC
+// host lacks (the expo-gl class), or to test the app's OWN AwakePC Feedback SDK
 // (react-native), which the Hermes container deliberately suppresses. In a real
 // simulator that SDK is live, so shake-to-feedback works natively.
 // StreamingSurface is how a guest app is run+streamed for the WebRTC vibe loop.
@@ -360,9 +360,9 @@ const (
 	SurfaceSimulator StreamingSurface = "simulator"
 )
 
-// defaultStreamingSurface is Yaver's PRAGMATIC default per framework — fastest
+// defaultStreamingSurface is AwakePC's PRAGMATIC default per framework — fastest
 // path that still shows the real app. The user can override it in settings
-// (streamingSurfaceOverride), but these are what Yaver picks unasked:
+// (streamingSurfaceOverride), but these are what AwakePC picks unasked:
 //
 //	RN / Flutter → browser   (fastest; RN-Web / Flutter-Web)
 //	Kotlin       → emulator  (native Android, no browser option)
@@ -381,7 +381,7 @@ func defaultStreamingSurface(framework string) StreamingSurface {
 }
 
 // streamingSurfaceOptions lists every surface a framework CAN use, default first,
-// so the UI shows the Yaver default prominently and the alternatives in settings.
+// so the UI shows the AwakePC default prominently and the alternatives in settings.
 func streamingSurfaceOptions(framework string) []StreamingSurface {
 	fw := strings.ToLower(strings.TrimSpace(framework))
 	switch fw {
@@ -401,7 +401,7 @@ func streamingSurfaceOptions(framework string) []StreamingSurface {
 }
 
 // resolveStreamingSurface applies a user override if it's valid for the
-// framework, else falls back to the Yaver default. Empty override → default.
+// framework, else falls back to the AwakePC default. Empty override → default.
 func resolveStreamingSurface(framework, override string) StreamingSurface {
 	want := StreamingSurface(strings.ToLower(strings.TrimSpace(override)))
 	if want != "" {
@@ -577,9 +577,9 @@ func remoteRuntimeCapabilitiesForProject(workDir, framework string) RemoteRuntim
 		FeedbackSDKCompatible: mode == ExecutionModeNativeWebRTC || rnSim || webBrowser,
 		FeedbackSDKNote: func() string {
 			if rnSim {
-				return "Feedback flows client→server: the phone owns shake detection (it already has ShakeDetector), and in a WebRTC session a shake sends the `shake` session command to the remote box, which injects a hardware shake into the simulator (simctl for iOS, adb sensor for Android). The project app's own Yaver Feedback SDK — live in the real simulator — then fires its overlay inside the sim, and that overlay streams back to the phone over the same WebRTC video. Yaver can also push a launch-feedback control message down the events channel to trigger it directly."
+				return "Feedback flows client→server: the phone owns shake detection (it already has ShakeDetector), and in a WebRTC session a shake sends the `shake` session command to the remote box, which injects a hardware shake into the simulator (simctl for iOS, adb sensor for Android). The project app's own AwakePC Feedback SDK — live in the real simulator — then fires its overlay inside the sim, and that overlay streams back to the phone over the same WebRTC video. AwakePC can also push a launch-feedback control message down the events channel to trigger it directly."
 			}
-			return "Remote runtime is intended to coexist with Yaver Feedback SDK instrumentation in native apps; session transport and feedback transport remain separate."
+			return "Remote runtime is intended to coexist with AwakePC Feedback SDK instrumentation in native apps; session transport and feedback transport remain separate."
 		}(),
 		// FeedbackSurface tells the client HOW feedback is captured for this
 		// session: "client-shake-remote-sim" = the viewer sends a shake/control
@@ -1203,7 +1203,7 @@ func (m *RemoteRuntimeManager) CreateWith(workDir, framework, targetID, transpor
 	}
 	if transportMode == "relay-jpeg-poll" {
 		frameTransport = "relay-jpeg-poll-v1"
-		note = "Remote runtime session created in relay mode. Frames will be fetched over Yaver relay-compatible HTTP."
+		note = "Remote runtime session created in relay mode. Frames will be fetched over AwakePC relay-compatible HTTP."
 	}
 	session := RemoteRuntimeSession{
 		ID:                    fmt.Sprintf("rr_%d", time.Now().UTC().UnixNano()),
@@ -1681,7 +1681,7 @@ func (s *HTTPServer) buildAndLaunchRNInSimulator(ctx context.Context, session Re
 }
 
 // buildAndLaunchTVOSApp is the native Dogfood lane for Apple TV. A tvOS
-// viewer must run Yaver's actual SwiftUI tvOS target on the render Mac, not an
+// viewer must run AwakePC's actual SwiftUI tvOS target on the render Mac, not an
 // iPhone RN build and not a browser-window substitute. The session has already
 // claimed and booted the exact simulator UDID, so build/install/launch stays on
 // that device and the existing WebRTC control lease owns all input.
@@ -2537,9 +2537,9 @@ func (s *HTTPServer) handleRemoteRuntimeSessionCommand(w http.ResponseWriter, r 
 		})
 	case "shake":
 		// Client→server feedback trigger. The viewer (phone shake or a web
-		// "Shake" button — works with or without the Yaver mobile app) sends
+		// "Shake" button — works with or without the AwakePC mobile app) sends
 		// this; the agent injects a hardware shake into the remote simulator so
-		// the guest app's OWN Yaver Feedback SDK — live and standalone in the
+		// the guest app's OWN AwakePC Feedback SDK — live and standalone in the
 		// real sim — fires its overlay, which streams back over the same WebRTC
 		// video. Also emits a feedback-launch-request on the events channel so a
 		// viewer-side overlay (or an SDK subscribed to it) can trigger even if the
@@ -2599,7 +2599,7 @@ func runGuestUnsupportedReason(targetID string) string {
 }
 
 // injectSimulatorShake sends a hardware shake gesture to the session's booted
-// simulator/emulator so the guest app's motion-based shake detector (the Yaver
+// simulator/emulator so the guest app's motion-based shake detector (the AwakePC
 // Feedback SDK's accelerometer path) fires. Best-effort and platform-specific:
 //   - iOS simulator: the Simulator app's Device ▸ Shake menu, driven via
 //     osascript (there is no `simctl shake` verb).

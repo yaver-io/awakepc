@@ -291,7 +291,7 @@ func TestHandleTaskForkExplicitNoMCPDoesNotInheritParentTools(t *testing.T) {
 		t.Fatalf("explicit No MCP inherited parent tools: %v", child.MCPServers)
 	}
 	if child.IncludeYaverMcp {
-		t.Fatal("explicit No MCP unexpectedly included Yaver MCP")
+		t.Fatal("explicit No MCP unexpectedly included AwakePC MCP")
 	}
 }
 
@@ -301,7 +301,7 @@ func TestMCPDoorwayDefaultsAndForkInheritance(t *testing.T) {
 	}
 	enabled := true
 	if !includeYaverMCPForNewTask(&enabled) {
-		t.Fatal("explicit Yaver MCP opt-in was ignored")
+		t.Fatal("explicit AwakePC MCP opt-in was ignored")
 	}
 	if includeYaverMCPForFork(nil, false) {
 		t.Fatal("fork with omitted choice did not inherit parent's disabled scope")

@@ -1,10 +1,10 @@
 package mesh
 
 // peerroutes.go — install a /32 per peer instead of claiming the whole mesh
-// subnet, so Yaver Mesh can coexist with an incumbent VPN instead of standing
+// subnet, so AwakePC Mesh can coexist with an incumbent VPN instead of standing
 // down whenever one exists.
 //
-// THE PROBLEM. Yaver Mesh routes 100.96.0.0/12, which is entirely inside
+// THE PROBLEM. AwakePC Mesh routes 100.96.0.0/12, which is entirely inside
 // Tailscale's 100.64.0.0/10. Tailscale installs one route for its whole /10, so
 // the /12 cannot be claimed without fighting it — and mesh correctly refuses to
 // start rather than break someone else's VPN. Correct, and catastrophic in
@@ -33,10 +33,10 @@ import (
 	"sync"
 )
 
-// PeerRoute is one peer we have decided to carry over Yaver Mesh.
+// PeerRoute is one peer we have decided to carry over AwakePC Mesh.
 type PeerRoute struct {
 	DeviceID string
-	MeshIP   string // the peer's address on the Yaver Mesh overlay
+	MeshIP   string // the peer's address on the AwakePC Mesh overlay
 }
 
 // PeerRouteTable reconciles the set of installed /32s against the set we want.

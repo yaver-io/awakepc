@@ -102,7 +102,7 @@ func TestAnalyzeMissingService(t *testing.T) {
 
 func TestGenerateJustificationSpecialUse(t *testing.T) {
 	f, _ := analyzeAndroidManifestReader(strings.NewReader(specialUseManifest), "FOREGROUND_SERVICE_SPECIAL_USE")
-	j := GenerateJustification(f, "Yaver", "an on-device coding agent and a local Linux environment")
+	j := GenerateJustification(f, "AwakePC", "an on-device coding agent and a local Linux environment")
 	if len(j.Warnings) != 0 {
 		t.Errorf("well-formed manifest should produce no warnings, got %v", j.Warnings)
 	}

@@ -275,7 +275,7 @@ function installLinuxAppImage(downloaded) {
   fs.mkdirSync(binDir, { recursive: true });
   try {
     const stat = fs.lstatSync(link);
-    if (!stat.isSymbolicLink()) throw new Error(`${link} already exists and is not a Yaver-managed symlink.`);
+    if (!stat.isSymbolicLink()) throw new Error(`${link} already exists and is not an AwakePC-managed symlink.`);
     const priorTarget = path.resolve(path.dirname(link), fs.readlinkSync(link));
     if (!priorTarget.startsWith(root + path.sep) && priorTarget !== target) {
       throw new Error(`${link} points outside the AwakePC install directory; refusing to replace it.`);

@@ -1,6 +1,6 @@
 package machine
 
-// driver.go — the universal machine-wrapper seam ("Yaver for machines").
+// driver.go — the universal machine-wrapper seam ("AwakePC for machines").
 //
 // Driver is the generalization of robot.Backend to heterogeneous shop-floor
 // machines: a Modbus crimp press, an OPC-UA cut-strip line, an S7 PLC, an MQTT

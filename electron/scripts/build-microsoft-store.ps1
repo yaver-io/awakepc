@@ -47,7 +47,7 @@ if ($RunPreflight -and $PreflightReport) { $arguments.ReportPath = $PreflightRep
 & (Join-Path $repo "electron\store\assert-microsoft-store-package.ps1") @arguments
 
 # Partner Center permanently remembers whether a published device-family lane
-# used a bundle. Yaver's live Windows Desktop lane was introduced as a bundle,
+# used a bundle. AwakePC's live Windows Desktop lane was introduced as a bundle,
 # so every later submission must remain a real MakeAppx bundle even when it
 # contains only the x64 package. A renamed zip/appxupload is not a bundle.
 $makeAppx = Get-Command makeappx.exe -ErrorAction SilentlyContinue

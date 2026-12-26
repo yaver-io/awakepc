@@ -9,13 +9,13 @@ import (
 func init() {
 	registerOpsVerb(opsVerbSpec{
 		Name:        "machine_repair",
-		Description: "Attempt a deterministic repair for an owned machine. restart_agent asks this connected agent to use the backup SSH/mesh channel to restart the target's Yaver agent, then clients should re-run machine_doctor or machine_roles_doctor. Owner-only, bounded and idempotent.",
+		Description: "Attempt a deterministic repair for an owned machine. restart_agent asks this connected agent to use the backup SSH/mesh channel to restart the target's AwakePC agent, then clients should re-run machine_doctor or machine_roles_doctor. Owner-only, bounded and idempotent.",
 		Schema: ghostJSONSchema(map[string]interface{}{
 			"deviceId": map[string]interface{}{"type": "string", "description": "Target deviceId to repair."},
 			"device":   map[string]interface{}{"type": "string", "description": "Alias, name, or deviceId to repair."},
 			"action": map[string]interface{}{
 				"type":        "string",
-				"description": "restart_agent (default) restarts the target Yaver agent through an online peer's SSH path.",
+				"description": "restart_agent (default) restarts the target AwakePC agent through an online peer's SSH path.",
 				"enum":        []string{"restart_agent"},
 			},
 		}),
@@ -87,13 +87,13 @@ func machineRepairHandler(c OpsContext, payload json.RawMessage) OpsResult {
 		return OpsResult{OK: false, Code: rep.Code, Error: "no SSH target is configured for " + name, Initial: rep}
 	case strings.Contains(strings.ToLower(outcome), "host key verification failed"):
 		rep.Code = "ssh_host_key"
-		return OpsResult{OK: false, Code: rep.Code, Error: "backup SSH channel was blocked by host-key verification; Yaver now uses StrictHostKeyChecking=accept-new for first-contact recovery, but this running agent needs that update", Initial: rep}
+		return OpsResult{OK: false, Code: rep.Code, Error: "backup SSH channel was blocked by host-key verification; AwakePC now uses StrictHostKeyChecking=accept-new for first-contact recovery, but this running agent needs that update", Initial: rep}
 	case strings.Contains(strings.ToLower(outcome), "permission denied") || strings.Contains(strings.ToLower(outcome), "too many authentication failures"):
 		rep.Code = "ssh_auth_failed"
-		return OpsResult{OK: false, Code: rep.Code, Error: "backup SSH reached the target but the target did not trust this watchdog's SSH key; pair the Yaver-managed backup key while the target agent is healthy, or install this watchdog's public key on the target", Initial: rep}
+		return OpsResult{OK: false, Code: rep.Code, Error: "backup SSH reached the target but the target did not trust this watchdog's SSH key; pair the AwakePC-managed backup key while the target agent is healthy, or install this watchdog's public key on the target", Initial: rep}
 	case strings.Contains(strings.ToLower(outcome), "exec request failed") || strings.Contains(strings.ToLower(outcome), "shell request failed"):
 		rep.Code = "ssh_session_refused"
-		return OpsResult{OK: false, Code: rep.Code, Error: "SSH authenticated but the target refused exec/shell sessions; enable the Yaver forced-command/control channel or Remote Login exec for the target account", Initial: rep}
+		return OpsResult{OK: false, Code: rep.Code, Error: "SSH authenticated but the target refused exec/shell sessions; enable the AwakePC forced-command/control channel or Remote Login exec for the target account", Initial: rep}
 	case strings.HasPrefix(outcome, "failed:"):
 		rep.Code = "ssh_failed"
 		return OpsResult{OK: false, Code: rep.Code, Error: outcome, Initial: rep}

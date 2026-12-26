@@ -5,7 +5,7 @@ package main
 //
 // Every test here owns its HOME (t.Setenv + t.TempDir). That is not boilerplate: a
 // test in this package once called authLogout() against the real ~/.yaver and signed
-// the developer out of Yaver mid-session. Anything touching a credential path owns
+// the developer out of AwakePC mid-session. Anything touching a credential path owns
 // its home, always.
 //
 // The suite is built around NEGATIVE CONTROLS — for each guard there is a test that
@@ -594,7 +594,7 @@ func TestMissingCredentialAtAgentPathDoesNotBlockTheTurn(t *testing.T) {
 	}
 }
 
-// A runner with no refresh lineage Yaver can drive must pass straight through.
+// A runner with no refresh lineage AwakePC can drive must pass straight through.
 func TestNonCodexRunnersArePassThrough(t *testing.T) {
 	for _, id := range []string{"claude", "opencode", ""} {
 		if got := ensureRunnerCredentialFreshForTurn(context.Background(), id); !got.Healthy() {

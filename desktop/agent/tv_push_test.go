@@ -8,7 +8,7 @@ import (
 )
 
 // writeTVProject fabricates a .xcodeproj whose pbxproj declares tvOS, the same
-// signal Xcode uses and one a third-party project sets without knowing Yaver
+// signal Xcode uses and one a third-party project sets without knowing AwakePC
 // exists.
 func writeTVProject(t *testing.T, dir, name string, tvOS bool) string {
 	t.Helper()
@@ -84,7 +84,7 @@ func TestDetectTVProjectIgnoresNonTVOS(t *testing.T) {
 	}
 }
 
-// Yaver's own dogfood layout: a monorepo root with the TV app in ./tvos.
+// AwakePC's own dogfood layout: a monorepo root with the TV app in ./tvos.
 // Standing at the repo root means "this repo's TV app", not "nothing here" —
 // the same reason `yaver wire push` descends into ./mobile.
 func TestDetectTVProjectDescendsIntoConventionalSubdir(t *testing.T) {

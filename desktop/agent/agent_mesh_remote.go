@@ -52,7 +52,7 @@ func transportKindRank(kind string) int {
 	case "same-lan":
 		return 0
 	case "mesh":
-		// Yaver Mesh overlay: encrypted, roams across networks, and (once
+		// AwakePC Mesh overlay: encrypted, roams across networks, and (once
 		// H2/DERP is up) survives NAT + relay outages. Preferred over tailscale
 		// and every non-LAN transport. Only present when our own mesh is up
 		// (buildRemoteAgentCandidates drops mesh candidates otherwise).
@@ -931,7 +931,7 @@ func doRemoteAgentRequest(ctx context.Context, candidates []RemoteAgentCandidate
 			continue
 		}
 		// Treat 404 with a non-JSON body as a transport failure — the
-		// Yaver agent always answers JSON, so an HTML / text response
+		// AwakePC agent always answers JSON, so an HTML / text response
 		// means the request never reached the agent. Most common cause:
 		// the per-device public-endpoint URL (`<id>.yaver.io`) routing
 		// terminates at Cloudflare with a stock 404 HTML page when the
@@ -945,10 +945,10 @@ func doRemoteAgentRequest(ctx context.Context, candidates []RemoteAgentCandidate
 			if len(snippet) > 120 {
 				snippet = snippet[:120] + "…"
 			}
-			errs = append(errs, fmt.Sprintf("%s: HTTP 404 with non-JSON body (likely not a Yaver agent): %s", candidate.BaseURL, snippet))
+			errs = append(errs, fmt.Sprintf("%s: HTTP 404 with non-JSON body (likely not a AwakePC agent): %s", candidate.BaseURL, snippet))
 			continue
 		}
-		// A real Yaver endpoint always writes a JSON envelope, including for
+		// A real AwakePC endpoint always writes a JSON envelope, including for
 		// admission and rate-limit failures. An empty 429 therefore came from an
 		// intermediary (the relay / a stale public edge), not from the selected
 		// box. Treating it as a reached agent pinned the remote-client cache to
@@ -958,7 +958,7 @@ func doRemoteAgentRequest(ctx context.Context, candidates []RemoteAgentCandidate
 		// the empty response proves the request was not handled by an agent.
 		if resp.StatusCode == http.StatusTooManyRequests && len(bytes.TrimSpace(raw)) == 0 {
 			recordRemoteAgentFailure(candidate.DeviceID, candidate.BaseURL, time.Now())
-			errs = append(errs, fmt.Sprintf("%s: HTTP 429 with an empty body (intermediary rate limit, not a Yaver agent)", candidate.BaseURL))
+			errs = append(errs, fmt.Sprintf("%s: HTTP 429 with an empty body (intermediary rate limit, not a AwakePC agent)", candidate.BaseURL))
 			continue
 		}
 		// A relay-credential refusal means the request NEVER REACHED THE AGENT.
@@ -998,7 +998,7 @@ func doRemoteAgentRequest(ctx context.Context, candidates []RemoteAgentCandidate
 }
 
 // looksLikeJSON heuristically decides whether a 404 body came from a
-// Yaver agent (which always answers JSON, even on errors) or from an
+// AwakePC agent (which always answers JSON, even on errors) or from an
 // upstream HTTP layer (Cloudflare's stock 404 page, Vercel's
 // DEPLOYMENT_NOT_FOUND, etc.). Used by doRemoteAgentRequest to detect
 // dead public-endpoint URLs and fall through to the next candidate.

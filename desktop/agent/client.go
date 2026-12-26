@@ -39,7 +39,7 @@ func applyTerminalTransportHeaders(req *http.Request, opts TerminalClientOptions
 	}
 }
 
-// RunClient connects to a remote Yaver agent over QUIC and provides an
+// RunClient connects to a remote AwakePC agent over QUIC and provides an
 // interactive terminal to submit tasks and stream output.
 func RunClient(ctx context.Context, host string, port int, token string, opts TerminalClientOptions) error {
 	addr := fmt.Sprintf("%s:%d", host, port)
@@ -357,7 +357,7 @@ func clientContinueTask(ctx context.Context, conn quic.Connection, taskID, input
 	return scanner.Err()
 }
 
-// RunClientHTTP connects to a remote Yaver agent over HTTP (via relay or direct)
+// RunClientHTTP connects to a remote AwakePC agent over HTTP (via relay or direct)
 // and provides the same interactive terminal as RunClient.
 func RunClientHTTP(ctx context.Context, baseURL string, token string, opts TerminalClientOptions) error {
 	log.Printf("Connecting via HTTP to %s...", baseURL)

@@ -142,7 +142,7 @@ func TestStrandedDownloadsAreClearedAndNarrowlyMatched(t *testing.T) {
 		t.Errorf("the stranded flutter archive was not found in %v", found)
 	}
 	if sawInnocent {
-		t.Fatal("the debris glob matched a file Yaver did not download — that glob deletes user data")
+		t.Fatal("the debris glob matched a file AwakePC did not download — that glob deletes user data")
 	}
 
 	beginToolInstall("flutter", "", nil, nil)

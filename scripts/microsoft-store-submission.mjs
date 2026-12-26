@@ -148,7 +148,7 @@ await storeRequest(token, sellerId, `${base}/packages`, "PUT", {
     packageUrl: manifest.installerUrl,
     languages: manifest.languages,
     architectures: manifest.architectures,
-    // Microsoft defines this as "needs no switch". Yaver needs /S, so false.
+    // Microsoft defines this as "needs no switch". AwakePC needs /S, so false.
     isSilentInstall: false,
     installerParameters: manifest.installerParameters,
     genericDocUrl: manifest.installerReturnCodeDocumentationUrl,

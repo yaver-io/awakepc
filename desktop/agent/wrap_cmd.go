@@ -2,7 +2,7 @@ package main
 
 // wrap_cmd.go — `yaver wrap <runner>` launches one of yaver's three
 // first-class coding runners (claude / codex / opencode) interactively in
-// the current directory with its yolo flag, after registering Yaver as an
+// the current directory with its yolo flag, after registering AwakePC as an
 // MCP server inside that runner. The user lands in the runner's own TUI
 // with every yaver_* MCP tool available.
 //
@@ -72,10 +72,10 @@ func runWrap(args []string) {
 		os.Exit(1)
 	}
 
-	// Register Yaver as an MCP server inside the runner (idempotent — the
+	// Register AwakePC as an MCP server inside the runner (idempotent — the
 	// setup* helpers no-op when it's already configured).
 	yaverPath := findYaverBinary()
-	fmt.Printf("▸ ensuring Yaver MCP in %s…\n", cfg.Name)
+	fmt.Printf("▸ ensuring AwakePC MCP in %s…\n", cfg.Name)
 	switch runnerID {
 	case "claude":
 		setupClaudeCode(yaverPath, false)
@@ -108,14 +108,14 @@ func runWrap(args []string) {
 }
 
 func printWrapUsage() {
-	fmt.Print("yaver wrap — launch a coding runner wrapped by Yaver (MCP attached)\n\n" +
+	fmt.Print("yaver wrap — launch a coding runner wrapped by AwakePC (MCP attached)\n\n" +
 		"Usage:\n" +
 		"  yaver wrap claude     Launch Claude Code in this directory (yolo)\n" +
 		"  yaver wrap codex      Launch OpenAI Codex in this directory (yolo)\n" +
 		"  yaver wrap opencode   Launch opencode in this directory (yolo)\n\n" +
 		"Anything after the runner is passed straight through, e.g.\n" +
 		"  yaver wrap codex --model gpt-5.4\n\n" +
-		"Yaver is registered as an MCP server inside the runner first, so every\n" +
+		"AwakePC is registered as an MCP server inside the runner first, so every\n" +
 		"yaver_* tool is available from inside the session. Auth uses whatever\n" +
 		"subscription the runner already has (Claude Max / ChatGPT Plus).\n")
 }

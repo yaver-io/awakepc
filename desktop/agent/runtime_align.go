@@ -16,7 +16,7 @@ import (
 
 // RuntimeAlignmentReport summarises an attempt to align a guest project's
 // React / React-Native / Expo versions to a host runtime family that the
-// Yaver mobile binary actually has compiled in. The agent runs alignment
+// AwakePC mobile binary actually has compiled in. The agent runs alignment
 // before bundling so that the resulting Hermes bytecode is ABI-compatible
 // with the device — this is what previously required the user to manually
 // edit package.json on the test box and re-run npm install.
@@ -595,7 +595,7 @@ func tailBytes(b []byte, max int) string {
 }
 
 // NativeModulesAlignmentReport summarises an attempt to pin per-native-module
-// versions in a guest project to whatever Yaver's mobile host has compiled
+// versions in a guest project to whatever AwakePC's mobile host has compiled
 // in. Sibling to RuntimeAlignmentReport but driven by the post-bundle compat
 // report's flagged mismatches (e.g. expo-mail-composer 15.0.8 → host 55.0.13)
 // rather than the runtime-family triple.

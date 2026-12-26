@@ -97,7 +97,7 @@ func mobilePlatformMatrix(root string) mobilePlatformMatrixReport {
 				StoreTarget: "playstore", DeployTarget: "android-tv", Script: "scripts/deploy-android-tv.sh", QueueTargets: []string{"android-tv"},
 				Validation:    []string{"autotest-cdp", "autotest-selenium", "android-tv-emulator", "android-device"},
 				Notes:         []string{"Verifies Leanback launcher metadata, builds the shared Play AAB, and can upload to Play internal testing."},
-				PortalActions: []string{"In Play Console, ensure the Android TV form factor is enabled for the Yaver app listing."},
+				PortalActions: []string{"In Play Console, ensure the Android TV form factor is enabled for the AwakePC app listing."},
 				NextSteps:     []string{"Run mobile_platform_deploy target=android-tv upload=false before the first store upload."},
 			}),
 			surface(mobilePlatformSurface{
@@ -133,7 +133,7 @@ func mobilePlatformMatrix(root string) mobilePlatformMatrixReport {
 				StoreTarget: "app-store-connect", DeployTarget: "tvos", Script: "scripts/deploy-tvos.sh", QueueTargets: []string{"tvos"},
 				Validation:    []string{"autotest-cdp", "autotest-selenium", "tvos-simulator"},
 				Notes:         []string{"Builds the standalone tvOS app; upload requires the Apple TV bundle and App Store Connect signing path to be configured."},
-				PortalActions: []string{"In App Store Connect, add the tvOS platform for the existing Yaver app record and ensure the bundle ID matches the tvOS Xcode target.", "Create or let Xcode manage a tvOS App Store provisioning profile for the target."},
+				PortalActions: []string{"In App Store Connect, add the tvOS platform for the existing AwakePC app record and ensure the bundle ID matches the tvOS Xcode target.", "Create or let Xcode manage a tvOS App Store provisioning profile for the target."},
 				NextSteps:     []string{"Run mobile_platform_deploy target=tvos upload=false on a Mac before creating TestFlight metadata."},
 			}),
 			surface(mobilePlatformSurface{

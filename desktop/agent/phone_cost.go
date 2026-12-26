@@ -14,7 +14,7 @@ import (
 //    128 MB request_body cap stays the outer ceiling.
 // 2. Cost transparency. Mobile asks for a cost hint before opening the
 //    deploy confirm so the user sees "free" / "$0 on CF free tier" /
-//    "~$0.001/MB on Yaver Cloud over quota" up-front. No metering yet —
+//    "~$0.001/MB on AwakePC Cloud over quota" up-front. No metering yet —
 //    that's a follow-up — just advisory text.
 
 // PhoneDeployBudget is the hard byte-cap on export + receive. Used by both
@@ -50,15 +50,15 @@ func PhoneDeployCostHints() []PhoneDeployCostHint {
 		},
 		{
 			TargetKind: "dev-hw",
-			Label:      "Your Dev Machine (another Yaver agent you own)",
+			Label:      "Your Dev Machine (another AwakePC agent you own)",
 			Free:       "free — your own hardware",
 			Overage:    "whatever your ISP / host charges",
 			Budget:     fmt.Sprintf("%d MB bundle cap (configurable)", PhoneDeployBudgetBytes/(1024*1024)),
-			Advice:     "Goes over the relay you're already paying for (or free Yaver relay). No per-deploy fee.",
+			Advice:     "Goes over the relay you're already paying for (or free AwakePC relay). No per-deploy fee.",
 		},
 		{
 			TargetKind: "yaver-cloud",
-			Label:      "Yaver Cloud",
+			Label:      "AwakePC Cloud",
 			Free:       "included in your plan (CPU $49/mo or GPU $449/mo)",
 			Overage:    "n/a — plans are flat, no metering",
 			Budget:     fmt.Sprintf("%d MB bundle cap (configurable)", PhoneDeployBudgetBytes/(1024*1024)),
@@ -77,7 +77,7 @@ func PhoneDeployCostHints() []PhoneDeployCostHint {
 			Label:      "Custom base URL",
 			Free:       "depends on your host",
 			Overage:    "depends on your host",
-			Budget:     fmt.Sprintf("%d MB bundle cap enforced by Yaver", PhoneDeployBudgetBytes/(1024*1024)),
+			Budget:     fmt.Sprintf("%d MB bundle cap enforced by AwakePC", PhoneDeployBudgetBytes/(1024*1024)),
 			Advice:     "You chose the host, you own the bill.",
 		},
 	}

@@ -3,7 +3,7 @@ package main
 // ops_camera.go — security-camera connector (docs/yaver-single-kumanda.md §10b).
 // Yaver-as-local-hub: register an own IP camera by its RTSP URL (Hikvision and
 // most cams are RTSP/ONVIF-open), then pull snapshots via ffmpeg — REUSING the
-// capture.go ffmpeg path. A spare phone running the Yaver app is also a camera
+// capture.go ffmpeg path. A spare phone running the AwakePC app is also a camera
 // node (the robot_camera / ExternalCamera push path); this verb family covers
 // the RTSP/ONVIF side.
 //

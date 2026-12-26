@@ -13,13 +13,13 @@ package main
 // $SSH_ORIGINAL_COMMAND. We map it through a strict WHITELIST to a single
 // loopback call against this box's own agent HTTP (127.0.0.1:18080), reusing
 // every existing handler + its auth. The channel therefore exposes exactly the
-// Yaver verbs (health/status/tasks/projects/tmux/doctor), nothing else:
+// AwakePC verbs (health/status/tasks/projects/tmux/doctor), nothing else:
 //
 //   - unknown verb            → rejected (no passthrough, no shell)
 //   - path/arg with traversal → rejected
 //   - only loopback           → the SSH pipe never reaches anything but 127.0.0.1
 //
-// This is the "SSH is the pipe, Yaver identity is the authority, forced-command
+// This is the "SSH is the pipe, AwakePC identity is the authority, forced-command
 // is the cage" design. The whitelist (sshSessionRoute) is a pure function so the
 // security contract is unit-tested without a live SSH server or agent.
 

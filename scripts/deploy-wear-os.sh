@@ -143,7 +143,7 @@ echo "  versionCode: $VERSION_CODE"
 echo "  versionName: $VERSION_NAME"
 
 # Google Play requires dedicated form-factor tracks. Although current generic
-# API docs call the internal alias "qa", the live Yaver app reports its
+# API docs call the internal alias "qa", the live AwakePC app reports its
 # operation-backed track as wear:internal (measured 2026-08-22).
 if [ "$UPLOAD" = "1" ]; then
   PLAY_STORE_KEY_FILE="${PLAY_STORE_KEY_FILE:-$ROOT/keys/google-play-service-account.json}" \

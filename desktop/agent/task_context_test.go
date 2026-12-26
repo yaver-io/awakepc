@@ -34,8 +34,8 @@ func TestYaverDevServerContextIncludesProject(t *testing.T) {
 
 func TestYaverWrapperCapabilityContextForTerminal(t *testing.T) {
 	ctx := yaverWrapperCapabilityContext("/tmp/test-project", terminalLocalTaskSource)
-	if !strings.Contains(ctx, "open the Yaver app") {
-		t.Fatal("expected Hermes guidance to mention opening the Yaver app")
+	if !strings.Contains(ctx, "open the AwakePC app") {
+		t.Fatal("expected Hermes guidance to mention opening the AwakePC app")
 	}
 	if !strings.Contains(ctx, "iframeUrl") || !strings.Contains(ctx, "webUrl") {
 		t.Fatal("expected web preview URL guidance in wrapper context")

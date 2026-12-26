@@ -25,7 +25,7 @@ func forwardYaverReportComplete(rawArgs json.RawMessage) interface{} {
 	}
 	taskID := strings.TrimSpace(os.Getenv("YAVER_TASK_ID"))
 	if taskID == "" {
-		return mcpToolError("yaver_report_complete is only available inside a Yaver task (YAVER_TASK_ID not set)")
+		return mcpToolError("yaver_report_complete is only available inside a AwakePC task (YAVER_TASK_ID not set)")
 	}
 	cfg, err := LoadConfig()
 	if err != nil || cfg == nil || strings.TrimSpace(cfg.AuthToken) == "" {
@@ -52,6 +52,6 @@ func forwardYaverReportComplete(rawArgs json.RawMessage) interface{} {
 	return mcpToolJSON(map[string]interface{}{
 		"recorded": true,
 		"taskId":   taskID,
-		"hint":     "finish the current turn normally; Yaver will enter Review only if it exits successfully",
+		"hint":     "finish the current turn normally; AwakePC will enter Review only if it exits successfully",
 	})
 }

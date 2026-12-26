@@ -24,7 +24,7 @@ describe('Dogfood Settings and Usage contract', () => {
     expect(usage).toContain("DeviceEventEmitter.emit('yaverFeedback:dogfoodNewChatRequested'");
     expect(usage).toContain('if (state.authorized)');
     expect(usage).not.toContain('DogfoodSettings');
-    expect(usage).not.toContain('Update Yaver agent');
+    expect(usage).not.toContain('Update AwakePC agent');
     expect(usage).not.toContain('Back to native app');
     expect(usage).not.toContain('Session setup');
     expect(usage).toContain('getDogfoodEntryIconHidden');
@@ -34,7 +34,7 @@ describe('Dogfood Settings and Usage contract', () => {
     expect(usage).not.toContain("{'🧪'}");
   });
 
-  it('keeps standalone SDK apps and Yaver-hosted containers on one Y-menu agreement', () => {
+  it('keeps standalone SDK apps and AwakePC-hosted containers on one Y-menu agreement', () => {
     const feedback = readFileSync(join(__dirname, '../YaverFeedback.ts'), 'utf8');
     const modal = readFileSync(join(__dirname, '../FeedbackModal.tsx'), 'utf8');
     const controls = readFileSync(join(__dirname, '../DogfoodQuickControls.tsx'), 'utf8');
@@ -66,14 +66,14 @@ describe('Dogfood Settings and Usage contract', () => {
 
   it('states that both choices use OAuth and installation approval', () => {
     const settings = readFileSync(join(__dirname, '../DogfoodSettings.tsx'), 'utf8');
-    expect(settings).toContain('full Yaver OAuth account and approved installation');
+    expect(settings).toContain('full AwakePC OAuth account and approved installation');
     expect(settings).toContain("accessibilityLabel=\"Dogfood Settings\"");
     expect(settings).toContain("{'🧪'}");
     expect(settings).toContain('Chat Only');
     expect(settings).toContain('Reload Only');
     expect(settings).toContain('Reload + Chat');
     expect(settings).toContain('Configure box, runner, checkout & lane');
-    expect(settings).toContain('Sign out of Yaver');
+    expect(settings).toContain('Sign out of AwakePC');
     expect(settings).toContain('Version unavailable');
     expect(settings).toContain('Dogfood mode');
     expect(settings).toContain('Native mode');

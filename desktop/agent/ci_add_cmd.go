@@ -1,7 +1,7 @@
 package main
 
 // `yaver ci add <target>` — scaffolds a GitHub Actions workflow into a
-// third-party project so the developer gets Yaver CI with the same
+// third-party project so the developer gets AwakePC CI with the same
 // single install they use locally:
 //
 //     npm install -g yaver-cli
@@ -44,7 +44,7 @@ var ciTargets = []ciTarget{
 		nextSteps: []string{
 			"Commit .github/workflows/yaver-hermes.yml",
 			"Open a PR — the workflow runs `yaver push doctor --strict` on the project",
-			"Failing runs mean the project drifted from the Yaver SDK manifest; update deps or handle missing modules with NativeModules.YaverInfo checks",
+			"Failing runs mean the project drifted from the AwakePC SDK manifest; update deps or handle missing modules with NativeModules.YaverInfo checks",
 		},
 	},
 	{
@@ -239,7 +239,7 @@ func requireGitRepo(dir string) string {
 // against the project. The runner installs yaver-cli from npm so CI and
 // the laptop share a single install.
 func hermesWorkflow(dir string) string {
-	return `name: Yaver Hermes CI
+	return `name: AwakePC Hermes CI
 
 on:
   pull_request:
@@ -260,10 +260,10 @@ jobs:
       - name: Install project deps
         run: npm ci || npm install
 
-      - name: Install Yaver (umbrella)
+      - name: Install AwakePC (umbrella)
         run: npm install -g yaver-cli
 
-      - name: Yaver compatibility gate
+      - name: AwakePC compatibility gate
         run: yaver push doctor --strict
 `
 }
@@ -271,7 +271,7 @@ jobs:
 // feedbackWorkflow runs lint/typecheck and asserts the feedback SDK is
 // actually wired in. Same umbrella install.
 func feedbackWorkflow(dir string) string {
-	return `name: Yaver Feedback CI
+	return `name: AwakePC Feedback CI
 
 on:
   pull_request:
@@ -292,7 +292,7 @@ jobs:
       - name: Install project deps
         run: npm ci || npm install
 
-      - name: Install Yaver (umbrella)
+      - name: Install AwakePC (umbrella)
         run: npm install -g yaver-cli
 
       - name: Assert Feedback SDK is installed
@@ -320,7 +320,7 @@ jobs:
 }
 
 func publishRunnerWorkflow(dir string) string {
-	return `name: Yaver Publish Runner
+	return `name: AwakePC Publish Runner
 
 on:
   workflow_dispatch:
@@ -358,10 +358,10 @@ jobs:
         with:
           node-version: '22'
 
-      - name: Install Yaver CLI
+      - name: Install AwakePC CLI
         run: npm install -g yaver-cli
 
-      - name: Publish via Yaver
+      - name: Publish via AwakePC
         run: yaver publish run --target "${{ inputs.target }}"
 `
 }
@@ -370,7 +370,7 @@ jobs:
 // push and uploads the artifact to the GitHub release. Clients then
 // fetch the release asset and push it to devices.
 func pushToDeviceWorkflow(dir string) string {
-	return `name: Yaver Push-to-Device Bundle
+	return `name: AwakePC Push-to-Device Bundle
 
 on:
   push:
@@ -391,7 +391,7 @@ jobs:
       - name: Install project deps
         run: npm ci || npm install
 
-      - name: Install Yaver (umbrella)
+      - name: Install AwakePC (umbrella)
         run: npm install -g yaver-cli
 
       - name: Compatibility gate

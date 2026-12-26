@@ -16,7 +16,7 @@ package main
 // from mobile Settings or `yaver voice setup` works here with no extra
 // wiring. No agent restart — keys are read at session open.
 //
-// Audio capture is intentionally shelled out to ffmpeg (already a Yaver
+// Audio capture is intentionally shelled out to ffmpeg (already a AwakePC
 // dependency for media) rather than cgo CoreAudio: zero new native deps,
 // works the same on macOS/Linux, and the mic permission prompt is owned
 // by ffmpeg/the OS.

@@ -18,7 +18,7 @@ package main
 //     session, and their proxy settings — none of which we want to
 //     reimplement.
 //   - Otherwise we speak REST directly using a token from the existing
-//     detect chain (gh auth token → env → git credential fill → Yaver's
+//     detect chain (gh auth token → env → git credential fill → AwakePC's
 //     stores). Headless boxes rarely have gh installed; they must still
 //     be able to invite a collaborator.
 //
@@ -146,7 +146,7 @@ func resolveForgeHost(host string, kind ForgeKind) (ForgeHost, error) {
 			fh.APIBase = "https://" + host + "/api/v3"
 		}
 		// Respect the same env var gh honors, so a box already configured
-		// for GHE needs no Yaver-specific setup.
+		// for GHE needs no AwakePC-specific setup.
 		if v := strings.TrimSpace(os.Getenv("GITHUB_API_URL")); v != "" && host != "github.com" {
 			if parsed, err := url.Parse(v); err == nil && strings.EqualFold(parsed.Hostname(), host) {
 				fh.APIBase = strings.TrimSuffix(v, "/")
@@ -552,7 +552,7 @@ type forgeAuthUnavailableError struct {
 func (e *forgeAuthUnavailableError) Error() string {
 	cli := e.host.Kind.forgeCLIName()
 	return fmt.Sprintf(
-		"no %s auth for %s — either run `%s auth login --hostname %s` (recommended: Yaver will use your CLI session), "+
+		"no %s auth for %s — either run `%s auth login --hostname %s` (recommended: AwakePC will use your CLI session), "+
 			"set %s, or connect once via git_provider_oauth_start",
 		e.host.Kind, e.host.Host, cli, e.host.Host, forgeTokenEnvHint(e.host.Kind))
 }

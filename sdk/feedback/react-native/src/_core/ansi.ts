@@ -3,7 +3,7 @@
 // scripts/sync-client-core.sh. CI checks drift via `--check`.
 
 /**
- * ansi.ts — ANSI/terminal-stream tokenizer shared by every Yaver surface.
+ * ansi.ts — ANSI/terminal-stream tokenizer shared by every AwakePC surface.
  *
  * WHY THIS EXISTS (2026-08-09): the opencode runner's raw stdout is an ANSI
  * VT stream (`\x1b[0m`, `$` prompts, `> build · <model>` banners, git diff

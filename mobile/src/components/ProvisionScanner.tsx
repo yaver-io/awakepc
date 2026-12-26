@@ -1,4 +1,4 @@
-// ProvisionScanner — in-app camera QR scanner for a Yaver-powered box's
+// ProvisionScanner — in-app camera QR scanner for an AwakePC-powered box's
 // provisioning label (a `yaver://provision/v1?...` QR). Mirrors
 // DeviceCodeScanner's "detect, don't act" contract: it only DECODES and
 // returns the parsed claim via onScanned; the parent screen (provision-add)

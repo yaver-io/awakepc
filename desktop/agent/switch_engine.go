@@ -239,7 +239,7 @@ func planSteps(from *YaverProjectConfig, to *SwitchTarget, complexity SwitchComp
 	case ComplexityHard:
 		steps = append(steps,
 			SwitchStep{ID: "provision", Layer: LayerInfra, Title: "Provision " + to.Label, Action: "provision", Args: map[string]string{"target": to.ID}, Status: StepPending},
-			SwitchStep{ID: "emit-rewrite", Layer: LayerCode, Title: "Create AI rewrite task (paradigm switch)", Action: "emit-rewrite", Args: map[string]string{"target": to.ID}, Status: StepPending, Description: "Yaver emits a rewrite prompt; the AI agent executes it."},
+			SwitchStep{ID: "emit-rewrite", Layer: LayerCode, Title: "Create AI rewrite task (paradigm switch)", Action: "emit-rewrite", Args: map[string]string{"target": to.ID}, Status: StepPending, Description: "AwakePC emits a rewrite prompt; the AI agent executes it."},
 			SwitchStep{ID: "data-plan", Layer: LayerData, Title: "Export data as JSON for the agent", Action: "export-for-ai", Args: map[string]string{"target": to.ID}, Status: StepPending},
 			SwitchStep{ID: "update-env", Layer: LayerEnv, Title: "Update .env.local", Action: "update-env", Args: map[string]string{"target": to.ID}, Status: StepManual},
 			SwitchStep{ID: "verify", Layer: LayerVerify, Title: "Manual verification required", Action: "verify", Args: map[string]string{"target": to.ID}, Status: StepManual},

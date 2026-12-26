@@ -5,7 +5,7 @@
 // /releases/bundle, and optionally trigger a JS reload. The
 // bundle is stored on disk for a subsequent cold start to pick
 // up (v1 — this file does NOT hot-swap the live runtime; a
-// follow-up native module Swift/Kotlin will wire into Yaver's
+// follow-up native module Swift/Kotlin will wire into AwakePC's
 // existing safeReloadBridge path for true in-process swaps).
 //
 // What v1 ships:

@@ -1,12 +1,12 @@
 package main
 
 // dogfood_runtime.go — fail-closed source readiness + runtime awareness for
-// Yaver rendering Yaver.
+// AwakePC rendering AwakePC.
 //
 // Dogfood is not "a dev server happened to be running". Entry means all of
 // these operations succeeded on the selected render box:
 //
-//   1. the checkout is Yaver itself;
+//   1. the checkout is AwakePC itself;
 //   2. canonical main was fetched (origin for a clone, upstream for a fork);
 //   3. the current contribution branch rebased onto that base with --autostash;
 //   4. no rebase or autostash conflict remains;
@@ -117,7 +117,7 @@ func dogfoodCanonicalBase(workDir string) (name, remote string) {
 	return "", ""
 }
 
-// findDogfoodCheckouts resolves Yaver's source ON THIS BOX. A mobile client
+// findDogfoodCheckouts resolves AwakePC's source ON THIS BOX. A mobile client
 // may have selected /Users/.../Workspace/yaver.io on a Mac while the runner is
 // Ubuntu with the checkout under a different root; a foreign absolute path is
 // never evidence about this machine. Use the existing deadline-bounded .git
@@ -155,7 +155,7 @@ func findDogfoodCheckouts(seedPaths ...string) []dogfoodCheckoutCandidate {
 		})
 	}
 	// Try operational facts before walking the filesystem. The configured
-	// agent work directory is normally the checkout the user launched Yaver
+	// agent work directory is normally the checkout the user launched AwakePC
 	// from; it may also be a child such as <repo>/mobile. `git rev-parse` is a
 	// local, bounded-by-the-filesystem lookup and gives us the real checkout
 	// root without hardcoding a username or layout. This makes the normal case
@@ -240,7 +240,7 @@ func dogfoodSourceStatusWithSeed(workDir, agentWorkDir string) dogfoodSourceResp
 		return dogfoodSourceResponse{
 			Code: "DOGFOOD_GIT_NOT_INSTALLED", SuggestedPath: suggested,
 			Message: "Git is not installed on this box.",
-			Remedy:  "Install Git here, then Yaver can clone and verify its source.",
+			Remedy:  "Install Git here, then AwakePC can clone and verify its source.",
 			Action:  &dogfoodAction{Label: "Install Git", Method: http.MethodPost, Path: "/install/git"},
 		}
 	}
@@ -268,9 +268,9 @@ func dogfoodSourceStatusWithSeed(workDir, agentWorkDir string) dogfoodSourceResp
 	if workDir == "" {
 		return dogfoodSourceResponse{
 			Code: "DOGFOOD_SOURCE_MISSING", SuggestedPath: suggested, GitVersion: strings.TrimSpace(version), Candidates: candidates,
-			Message: "This box does not have Yaver's source code.",
-			Remedy:  "Clone the public Yaver repository on this box, then retry Dogfood mode.",
-			Action: &dogfoodAction{Label: "Clone Yaver source", Method: http.MethodPost, Path: "/repos/clone", Body: map[string]any{
+			Message: "This box does not have AwakePC's source code.",
+			Remedy:  "Clone the public AwakePC repository on this box, then retry Dogfood mode.",
+			Action: &dogfoodAction{Label: "Clone AwakePC source", Method: http.MethodPost, Path: "/repos/clone", Body: map[string]any{
 				"url": dogfoodSourceURL,
 			}},
 		}
@@ -278,9 +278,9 @@ func dogfoodSourceStatusWithSeed(workDir, agentWorkDir string) dogfoodSourceResp
 	if !IsYaverSelfDevelopmentDir(workDir) {
 		return dogfoodSourceResponse{
 			Code: "DOGFOOD_NOT_YAVER_CHECKOUT", Path: workDir, SuggestedPath: suggested, GitVersion: strings.TrimSpace(version), Candidates: candidates,
-			Message: "The selected directory is not Yaver's source checkout.",
+			Message: "The selected directory is not AwakePC's source checkout.",
 			Remedy:  "Choose the yaver.io repository, or clone a fresh copy on this box.",
-			Action: &dogfoodAction{Label: "Clone Yaver source", Method: http.MethodPost, Path: "/repos/clone", Body: map[string]any{
+			Action: &dogfoodAction{Label: "Clone AwakePC source", Method: http.MethodPost, Path: "/repos/clone", Body: map[string]any{
 				"url": dogfoodSourceURL,
 			}},
 		}
@@ -288,7 +288,7 @@ func dogfoodSourceStatusWithSeed(workDir, agentWorkDir string) dogfoodSourceResp
 	if _, err := os.Stat(filepath.Join(workDir, ".git")); err != nil {
 		return dogfoodSourceResponse{
 			Code: "DOGFOOD_SOURCE_NOT_GIT", Path: workDir, SuggestedPath: suggested, GitVersion: strings.TrimSpace(version), Candidates: candidates,
-			Message: "Yaver source exists here, but it is not a Git checkout.",
+			Message: "AwakePC source exists here, but it is not a Git checkout.",
 			Remedy:  "Select or clone a real yaver.io Git checkout so Dogfood can safely sync canonical main.",
 		}
 	}
@@ -302,8 +302,8 @@ func dogfoodSourceStatusWithSeed(workDir, agentWorkDir string) dogfoodSourceResp
 	if originErr == nil && origin != "" && stripURLCredentials(origin) != origin {
 		return dogfoodSourceResponse{
 			Code: "DOGFOOD_GIT_CREDENTIALS_EMBEDDED", Path: workDir, SuggestedPath: suggested, Remote: stripURLCredentials(origin), GitVersion: strings.TrimSpace(version), Candidates: candidates,
-			Message: "The Yaver origin stores a credential inside its URL.",
-			Remedy:  "Remove the embedded credential, then use Yaver's Git configuration wizard so secrets stay in the box credential store.",
+			Message: "The AwakePC origin stores a credential inside its URL.",
+			Remedy:  "Remove the embedded credential, then use AwakePC's Git configuration wizard so secrets stay in the box credential store.",
 		}
 	}
 	baseRemote, canonicalURL := dogfoodCanonicalBase(workDir)
@@ -311,7 +311,7 @@ func dogfoodSourceStatusWithSeed(workDir, agentWorkDir string) dogfoodSourceResp
 		if originErr != nil || origin == "" {
 			return dogfoodSourceResponse{
 				Code: "DOGFOOD_GIT_ORIGIN_MISSING", Path: workDir, SuggestedPath: suggested, GitVersion: strings.TrimSpace(version), Candidates: candidates,
-				Message: "The Yaver checkout has no canonical Git remote.",
+				Message: "The AwakePC checkout has no canonical Git remote.",
 				Remedy:  "Add the public yaver-io/yaver.io repository as a Git remote, then retry.",
 			}
 		}
@@ -324,7 +324,7 @@ func dogfoodSourceStatusWithSeed(workDir, agentWorkDir string) dogfoodSourceResp
 	if clean := stripURLCredentials(canonicalURL); clean != canonicalURL {
 		return dogfoodSourceResponse{
 			Code: "DOGFOOD_GIT_CREDENTIALS_EMBEDDED", Path: workDir, SuggestedPath: suggested, Remote: clean, GitVersion: strings.TrimSpace(version), Candidates: candidates,
-			Message: "The canonical Yaver remote stores a credential inside its URL.",
+			Message: "The canonical AwakePC remote stores a credential inside its URL.",
 			Remedy:  "Remove the embedded credential; public upstream fetches do not need one.",
 		}
 	}
@@ -343,7 +343,7 @@ func dogfoodSourceStatusWithSeed(workDir, agentWorkDir string) dogfoodSourceResp
 		OK: true, Ready: true, Code: "DOGFOOD_SOURCE_READY", Path: workDir,
 		SuggestedPath: suggested, Branch: strings.TrimSpace(branch), Remote: stripURLCredentials(canonicalURL),
 		BaseRemote: baseRemote, BaseRef: baseRemote + "/main",
-		GitVersion: strings.TrimSpace(version), Candidates: candidates, Message: "Yaver source and its canonical Git remote are ready on this box.",
+		GitVersion: strings.TrimSpace(version), Candidates: candidates, Message: "AwakePC source and its canonical Git remote are ready on this box.",
 	}
 }
 
@@ -470,7 +470,7 @@ func dogfoodConflictPrompt(workDir, branch, baseRef string, conflicts []string, 
 	if strings.TrimSpace(baseRef) == "" {
 		baseRef = "origin/main"
 	}
-	return fmt.Sprintf(`Prepare Yaver Dogfood mode in %s. The current branch %s could not be safely rebased onto %s. Resolve the Git conflict while preserving BOTH the local work and %s; never force-push, never drop a stash, and never discard uncommitted changes. Conflicted files: %s. Failure detail: %s. After resolving, run the relevant focused tests and leave the checkout ready for a normal git rebase %s.`, workDir, branch, baseRef, baseRef, files, strings.TrimSpace(detail), baseRef)
+	return fmt.Sprintf(`Prepare AwakePC Dogfood mode in %s. The current branch %s could not be safely rebased onto %s. Resolve the Git conflict while preserving BOTH the local work and %s; never force-push, never drop a stash, and never discard uncommitted changes. Conflicted files: %s. Failure detail: %s. After resolving, run the relevant focused tests and leave the checkout ready for a normal git rebase %s.`, workDir, branch, baseRef, baseRef, files, strings.TrimSpace(detail), baseRef)
 }
 
 // prepareDogfoodCheckout fetches the canonical main remote (origin for a
@@ -508,14 +508,14 @@ func prepareDogfoodCheckoutWithPolicy(workDir string, allowCanonicalMainPush boo
 	resp.Branch = branch
 	if err != nil {
 		resp.Code = "DOGFOOD_GIT_UNAVAILABLE"
-		resp.Error = "The Yaver checkout could not be read as a Git repository."
+		resp.Error = "The AwakePC checkout could not be read as a Git repository."
 		resp.Remedy = "Repair Git on the primary device, then retry Dogfood mode."
 		resp.Output = branch
 		return http.StatusConflict, resp
 	}
 	if isMergeInProgress(workDir) || isRebaseInProgress(workDir) {
 		resp.Code = "DOGFOOD_GIT_OPERATION_IN_PROGRESS"
-		resp.Error = "The Yaver checkout already has a merge or rebase in progress."
+		resp.Error = "The AwakePC checkout already has a merge or rebase in progress."
 		resp.Remedy = "Finish or abort that existing Git operation before entering Dogfood mode."
 		resp.RequiresAgent = true
 		resp.Conflicts = parseConflictedFiles(workDir)
@@ -526,8 +526,8 @@ func prepareDogfoodCheckoutWithPolicy(workDir string, allowCanonicalMainPush boo
 		recovered, contribution, out, recoverErr := recoverDetachedDogfoodBranch(workDir, resp.Base, allowCanonicalMainPush)
 		if recoverErr != nil {
 			resp.Code = "DOGFOOD_GIT_DETACHED_RECOVERY_FAILED"
-			resp.Error = "Yaver could not preserve the detached checkout on a named branch."
-			resp.Remedy = "Choose another Yaver checkout or create a named branch, then retry."
+			resp.Error = "AwakePC could not preserve the detached checkout on a named branch."
+			resp.Remedy = "Choose another AwakePC checkout or create a named branch, then retry."
 			resp.Output = strings.TrimSpace(out)
 			return http.StatusConflict, resp
 		}
@@ -541,7 +541,7 @@ func prepareDogfoodCheckoutWithPolicy(workDir string, allowCanonicalMainPush boo
 			contributionBranch := "dogfood/community-" + time.Now().UTC().Format("20060102-150405.000")
 			if out, switchErr := runGit(workDir, "checkout", "-b", contributionBranch); switchErr != nil {
 				resp.Code = "DOGFOOD_CONTRIBUTION_BRANCH_FAILED"
-				resp.Error = "Yaver could not create a safe contribution branch from main."
+				resp.Error = "AwakePC could not create a safe contribution branch from main."
 				resp.Remedy = "Create a non-main branch in this checkout, then retry Dogfood mode."
 				resp.Output = strings.TrimSpace(out)
 				return http.StatusConflict, resp
@@ -595,7 +595,7 @@ func prepareDogfoodCheckoutWithPolicy(workDir string, allowCanonicalMainPush boo
 	if _, verifyErr := runGit(workDir, "rev-parse", "--verify", resp.Base); verifyErr != nil {
 		resp.Code = "DOGFOOD_GIT_MAIN_MISSING"
 		resp.Error = "The fetched repository does not expose " + resp.Base + "."
-		resp.Remedy = "Restore the canonical Yaver remote and its main branch, then retry."
+		resp.Remedy = "Restore the canonical AwakePC remote and its main branch, then retry."
 		return http.StatusConflict, resp
 	}
 
@@ -604,7 +604,7 @@ func prepareDogfoodCheckoutWithPolicy(workDir string, allowCanonicalMainPush boo
 		conflicts := parseConflictedFiles(workDir)
 		abortOut, abortErr := runGit(workDir, "rebase", "--abort")
 		resp.Code = "DOGFOOD_GIT_REBASE_CONFLICT"
-		resp.Error = "The Yaver checkout could not be rebased onto " + resp.Base + " without conflicts."
+		resp.Error = "The AwakePC checkout could not be rebased onto " + resp.Base + " without conflicts."
 		resp.Remedy = "Use Fix with AI to resolve the named files, then retry Dogfood mode."
 		resp.RequiresAgent = true
 		resp.Conflicts = conflicts
@@ -696,13 +696,13 @@ type dogfoodRuntimeResponse struct {
 func currentDogfoodRuntime(now time.Time) dogfoodRuntimeResponse {
 	sess, ok := ActiveAttachSession(now)
 	if !ok {
-		return dogfoodRuntimeResponse{OK: true, Active: false, Mode: "production", Code: "DOGFOOD_INACTIVE", Message: "Yaver is in Production mode."}
+		return dogfoodRuntimeResponse{OK: true, Active: false, Mode: "production", Code: "DOGFOOD_INACTIVE", Message: "AwakePC is in Production mode."}
 	}
 	return dogfoodRuntimeResponse{
 		OK: true, Active: true, Mode: "dogfood", Code: "DOGFOOD_ACTIVE",
 		WorkDir: sess.WorkDir, SessionID: sess.ID,
 		StartedAt: sess.CreatedAt.UTC().Format(time.RFC3339), LastSeen: sess.LastSeen.UTC().Format(time.RFC3339),
-		Message: "Yaver is rendering its Expo browser lane in Dogfood mode.",
+		Message: "AwakePC is rendering its Expo browser lane in Dogfood mode.",
 	}
 }
 
@@ -719,7 +719,7 @@ func (s *HTTPServer) dogfoodRerender() (int, dogfoodRuntimeResponse) {
 	if !runtime.Active {
 		runtime.OK = false
 		runtime.Code = "DOGFOOD_NOT_ACTIVE"
-		runtime.Message = "Yaver is not currently in Dogfood mode, so no Dogfood surface was re-rendered."
+		runtime.Message = "AwakePC is not currently in Dogfood mode, so no Dogfood surface was re-rendered."
 		runtime.Remedy = "Enter Dogfood mode first, or use the normal project reload tool for Production previews."
 		return http.StatusConflict, runtime
 	}
@@ -735,7 +735,7 @@ func (s *HTTPServer) dogfoodRerender() (int, dogfoodRuntimeResponse) {
 	if status == nil || filepath.Clean(status.WorkDir) != want || !status.Running {
 		runtime.OK = false
 		runtime.Code = "DOGFOOD_BROWSER_LANE_NOT_SERVING"
-		runtime.Message = "The attach session is live, but its Yaver Expo browser lane is not serving."
+		runtime.Message = "The attach session is live, but its AwakePC Expo browser lane is not serving."
 		runtime.Remedy = "Return to Production and retry Dogfood mode; entry will re-run Git, Expo and browser render probes."
 		return http.StatusConflict, runtime
 	}
@@ -753,7 +753,7 @@ func (s *HTTPServer) dogfoodRerender() (int, dogfoodRuntimeResponse) {
 		return rec.Status(), runtime
 	}
 	runtime.Code = "DOGFOOD_RERENDERED"
-	runtime.Message = "Re-render requested on the active Yaver Expo browser lane."
+	runtime.Message = "Re-render requested on the active AwakePC Expo browser lane."
 	return http.StatusOK, runtime
 }
 
@@ -768,7 +768,7 @@ func (s *HTTPServer) handleDogfoodRerender(w http.ResponseWriter, r *http.Reques
 
 // dogfoodReloadRequest is the app-agnostic reload control plane used by the
 // feedback SDK and MCP. Unlike dogfood_rerender (which is deliberately pinned
-// to Yaver's own active attach), this request names the third-party checkout
+// to AwakePC's own active attach), this request names the third-party checkout
 // and render lane explicitly. It never performs a Git operation: the current
 // working tree is what gets rendered, whether it is main or a feature branch.
 type dogfoodReloadRequest struct {
@@ -815,7 +815,7 @@ func sameDogfoodCheckout(requested, active string) bool {
 	if requestedClean == activeClean {
 		return true
 	}
-	// Yaver selects the repository root but Expo serves its direct mobile
+	// AwakePC selects the repository root but Expo serves its direct mobile
 	// workspace. Do not broaden this to arbitrary descendants or siblings.
 	return activeClean == filepath.Join(requestedClean, "mobile")
 }

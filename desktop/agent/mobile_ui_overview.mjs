@@ -34,7 +34,7 @@ function loadPlaywright() {
       catch (error) { failures.push(`${root}:${name}: ${error.code || error.message}`); }
     }
   }
-  throw new Error(`Playwright module is unavailable; use Yaver's playwright_repair route. Tried ${failures.join('; ')}`);
+  throw new Error(`Playwright module is unavailable; use AwakePC's playwright_repair route. Tried ${failures.join('; ')}`);
 }
 
 const { chromium, devices } = loadPlaywright();

@@ -50,7 +50,7 @@ var (
 
 // fetchPackageRegistry pulls the public `packages:list` query from
 // Convex. Uses the ConvexSiteURL from the agent's config so self-
-// hosted Yaver deployments just work.
+// hosted AwakePC deployments just work.
 func fetchPackageRegistry(ctx context.Context, convexSiteURL string) ([]PackageRegistryEntry, error) {
 	if convexSiteURL == "" {
 		return nil, fmt.Errorf("convex site URL not configured")

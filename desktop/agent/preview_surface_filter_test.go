@@ -19,7 +19,7 @@ func expoCaps() ProjectPreviewCapabilities {
 	return ProjectPreviewCapabilities{
 		Framework: "expo",
 		Options: []ProjectPreviewOption{
-			{ID: PreviewOptionHermes, Label: "Open in Yaver", Supported: true, Primary: true},
+			{ID: PreviewOptionHermes, Label: "Open in AwakePC", Supported: true, Primary: true},
 			{ID: PreviewOptionOpenNative, Label: "Open Native", Supported: true},
 			{ID: PreviewOptionDevServer, Label: "Browser Reload", Supported: true},
 			{ID: PreviewOptionRemoteRuntime, Label: "Stream over WebRTC", Supported: true},
@@ -97,7 +97,7 @@ func TestSurfaceFilter_NothingHostableStillExplains(t *testing.T) {
 	hermesOnly := ProjectPreviewCapabilities{
 		Framework: "expo",
 		Options: []ProjectPreviewOption{
-			{ID: PreviewOptionHermes, Label: "Open in Yaver", Supported: true},
+			{ID: PreviewOptionHermes, Label: "Open in AwakePC", Supported: true},
 		},
 	}
 	got := FilterPreviewCapabilitiesForSurface(hermesOnly, PreviewSurfaceVision)

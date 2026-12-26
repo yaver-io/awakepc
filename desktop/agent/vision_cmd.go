@@ -24,7 +24,7 @@ import (
 
 func runVision(args []string) {
 	if len(args) == 0 {
-		fmt.Print(`Yaver vision — local image→text analysis (free-first, on-device)
+		fmt.Print(`AwakePC vision — local image→text analysis (free-first, on-device)
 
 Usage:
   yaver vision describe <image> [options]

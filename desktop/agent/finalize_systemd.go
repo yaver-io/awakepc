@@ -27,8 +27,8 @@ func ensureFinalizeSystemdTimer() error {
 	}
 	servicePath := filepath.Join(dir, "yaver-finalize.service")
 	timerPath := filepath.Join(dir, "yaver-finalize.timer")
-	service := "[Unit]\nDescription=Yaver finalize tick\nAfter=network-online.target\nWants=network-online.target\n\n[Service]\nType=oneshot\nExecStart=" + systemdExecLine(exe, []string{"finalize", "tick"}) + "\n"
-	timer := "[Unit]\nDescription=Yaver finalize periodic kick timer\n\n[Timer]\nOnBootSec=2min\nOnUnitActiveSec=1min\nAccuracySec=15s\nPersistent=true\nUnit=yaver-finalize.service\n\n[Install]\nWantedBy=timers.target\n"
+	service := "[Unit]\nDescription=AwakePC finalize tick\nAfter=network-online.target\nWants=network-online.target\n\n[Service]\nType=oneshot\nExecStart=" + systemdExecLine(exe, []string{"finalize", "tick"}) + "\n"
+	timer := "[Unit]\nDescription=AwakePC finalize periodic kick timer\n\n[Timer]\nOnBootSec=2min\nOnUnitActiveSec=1min\nAccuracySec=15s\nPersistent=true\nUnit=yaver-finalize.service\n\n[Install]\nWantedBy=timers.target\n"
 	if err := os.WriteFile(servicePath, []byte(service), 0o600); err != nil {
 		return err
 	}

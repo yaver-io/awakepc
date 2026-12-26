@@ -95,7 +95,7 @@ func (cb *ChatBot) telegramPollLoop(ctx context.Context) {
 	log.Printf("[chatbot:telegram] Starting bot listener (chat=%s)", chatID)
 
 	// Send welcome message
-	cb.telegramSend(token, chatID, "🟢 Yaver agent connected. Send a message to create a task, or use commands:\n\n"+
+	cb.telegramSend(token, chatID, "🟢 AwakePC agent connected. Send a message to create a task, or use commands:\n\n"+
 		"/task <prompt> — Create an AI task\n"+
 		"/exec <command> — Run a shell command\n"+
 		"/status — Agent status\n"+
@@ -190,7 +190,7 @@ func (cb *ChatBot) processCommand(text string) string {
 
 		switch cmd {
 		case "/start", "/help":
-			return "🛠 *Yaver Agent Commands*\n\n" +
+			return "🛠 *AwakePC Agent Commands*\n\n" +
 				"/task <prompt> — Create an AI coding task\n" +
 				"/exec <command> — Run a shell command\n" +
 				"/status — Agent & runner status\n" +

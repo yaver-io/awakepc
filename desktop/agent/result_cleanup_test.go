@@ -30,7 +30,7 @@ func TestStripPromptEcho_PassThrough(t *testing.T) {
 
 func TestStripPromptEcho_DevServerContextSliced(t *testing.T) {
 	in := linesOf(
-		"[Yaver Agent Context]",
+		"[AwakePC Agent Context]",
 		"Working directory: /root/talos",
 		"",
 		"IMPORTANT — Dev Server Proxy Rules:",
@@ -54,15 +54,15 @@ func TestStripPromptEcho_DevServerContextSliced(t *testing.T) {
 
 func TestStripPromptEcho_WrapperCapabilitiesSliced(t *testing.T) {
 	in := linesOf(
-		"[Yaver wrapper capabilities]",
-		"You are running inside Yaver, not a generic terminal.",
+		"[AwakePC wrapper capabilities]",
+		"You are running inside AwakePC, not a generic terminal.",
 		"Working directory for these flows: /root",
 		"",
 		"Web / WebView preview rules:",
 		"- For browser-style preview, use web_preview_start or POST /dev/web-preview/start.",
 		"",
 		"Remote visual feedback:",
-		"- If the user wants visual confirmation of what is rendering, use vibe_preview_start, vibe_preview_status, vibe_preview_snapshot, or related Yaver preview tools instead of asking them to guess.",
+		"- If the user wants visual confirmation of what is rendering, use vibe_preview_start, vibe_preview_status, vibe_preview_snapshot, or related AwakePC preview tools instead of asking them to guess.",
 		"",
 		"Sure — here's what I found:",
 		"foo",
@@ -82,13 +82,13 @@ func TestStripPromptEcho_WrapperCapabilitiesSliced(t *testing.T) {
 // stripped even when the agent injected multiple blocks.
 func TestStripPromptEcho_BothContextBlocksSliced(t *testing.T) {
 	in := linesOf(
-		"[Yaver Agent Context]",
+		"[AwakePC Agent Context]",
 		"…",
 		"    Kill any stale expo/metro processes before retrying.",
 		"",
-		"[Yaver wrapper capabilities]",
+		"[AwakePC wrapper capabilities]",
 		"…",
-		"- If the user wants visual confirmation of what is rendering, use vibe_preview_start, vibe_preview_status, vibe_preview_snapshot, or related Yaver preview tools instead of asking them to guess.",
+		"- If the user wants visual confirmation of what is rendering, use vibe_preview_start, vibe_preview_status, vibe_preview_snapshot, or related AwakePC preview tools instead of asking them to guess.",
 		"",
 		"Done.",
 	)
@@ -169,19 +169,19 @@ func TestStripPromptEcho_FullCodexFixture(t *testing.T) {
 		"[1mreasoning effort:[0m none",
 		"[1mreasoning summaries:[0m none",
 		"",
-		"[Yaver wrapper capabilities]",
-		"You are running inside Yaver, not a generic terminal.",
+		"[AwakePC wrapper capabilities]",
+		"You are running inside AwakePC, not a generic terminal.",
 		"Working directory for these flows: /root",
 		"",
 		"Mobile / Hermes rules:",
-		"- For React Native / Expo app serving, use Yaver's dev flow.",
+		"- For React Native / Expo app serving, use AwakePC's dev flow.",
 		"- Never tell the user to open Expo Go.",
 		"",
 		"Web / WebView preview rules:",
 		"- When the preview starts, surface the returned iframeUrl or webUrl explicitly to the user.",
 		"",
 		"Remote visual feedback:",
-		"- If the user wants visual confirmation of what is rendering, use vibe_preview_start, vibe_preview_status, vibe_preview_snapshot, or related Yaver preview tools instead of asking them to guess.",
+		"- If the user wants visual confirmation of what is rendering, use vibe_preview_start, vibe_preview_status, vibe_preview_snapshot, or related AwakePC preview tools instead of asking them to guess.",
 		"",
 		"Here is the ls output for /root:",
 		"```",

@@ -22,7 +22,7 @@ import (
 	"golang.org/x/crypto/nacl/secretbox"
 )
 
-// directPhone does what the Yaver app does, so the box is tested from outside.
+// directPhone does what the AwakePC app does, so the box is tested from outside.
 type directPhone struct {
 	t      *testing.T
 	h      http.HandlerFunc // every route behind the box's sign-in check

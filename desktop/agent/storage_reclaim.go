@@ -488,12 +488,12 @@ func systemCacheCandidates() []ReclaimTarget {
 		Rebuild: "Images re-pulled / re-built on next use (needs network).",
 	})
 
-	// Yaver's own state — reuse the existing cleaner rather than reaching
+	// AwakePC's own state — reuse the existing cleaner rather than reaching
 	// into ~/.yaver from here.
 	out = append(out, ReclaimTarget{
 		ID:      targetID(reclaimActionYaverClean, "yaver"),
 		Kind:    "yaver",
-		Label:   "Yaver task history, screenshots and logs",
+		Label:   "AwakePC task history, screenshots and logs",
 		Action:  reclaimActionYaverClean,
 		Rebuild: "Past task records and their screenshots are dropped. Nothing running is affected.",
 	})

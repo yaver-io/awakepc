@@ -302,7 +302,7 @@ export async function probeMobileDeviceStatus(
     const { ip: candIp, port: candPort } = parseHttpBase(target);
     if (candIp && isKnownUnroutable("device-status", candIp, candPort)) continue;
     // Attach the session bearer ONLY where it cannot be read off the wire.
-    // These legs are plaintext http://, and for a Yaver-managed cloud box the
+    // These legs are plaintext http://, and for an AwakePC-managed cloud box the
     // host is a PUBLIC address — so the previous unconditional header shipped
     // the user's session token in cleartext across the internet every 8s. A
     // reachability probe does not need the caller's identity; /info answers

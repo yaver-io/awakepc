@@ -474,7 +474,7 @@ func runCodeAuthControl(args []string) error {
 	case "opencode":
 		// opencode auth is BYOK — route to the runner-auth setup
 		// flow which writes API keys into the host vault and (when
-		// available) installs opencode + wires Yaver as an MCP
+		// available) installs opencode + wires AwakePC as an MCP
 		// server in opencode's config.
 		runRunnerAuthSetup(append([]string{"opencode"}, args[1:]...))
 		return nil

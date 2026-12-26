@@ -62,7 +62,7 @@ func (s *HTTPServer) handleVibingCommit(w http.ResponseWriter, r *http.Request) 
 		if label == "" {
 			label = "project"
 		}
-		message = fmt.Sprintf("chore: sync %s from Yaver vibing", label)
+		message = fmt.Sprintf("chore: sync %s from AwakePC vibing", label)
 	}
 
 	if out, err := runGit(projectPath, "add", "-A"); err != nil {

@@ -24,7 +24,7 @@ import (
 //
 //   2. hermes-bundle   — the box BUILDS a Hermes bundle (POST /dev/build-native)
 //                        and the user's OWN phone pulls and loads it into the
-//                        Yaver container. RN/Expo only (gated in the mobile Hot
+//                        AwakePC container. RN/Expo only (gated in the mobile Hot
 //                        Reload tab). Costs us nothing on the device side and is
 //                        a more honest test than any emulator, because it is
 //                        real hardware.
@@ -83,7 +83,7 @@ const (
 	PreviewUnsupported     PreviewStrategy = "unsupported"
 )
 
-// FeedbackTransport is how the Yaver Feedback SDK loop reaches the app.
+// FeedbackTransport is how the AwakePC Feedback SDK loop reaches the app.
 //
 // This matters because there is NO native Kotlin or Swift feedback SDK —
 // sdk/feedback/ ships react-native, web, flutter, unity and browser-extension
@@ -105,7 +105,7 @@ const (
 	// No in-app SDK: the viewer triggers over the WebRTC events channel.
 	FeedbackViewerTriggered FeedbackTransport = "viewer-triggered"
 	// Hermes bundle loaded on a real device — the guest app's own RN SDK fires,
-	// and the Yaver container suppresses its own shake/feedback handling so the
+	// and the AwakePC container suppresses its own shake/feedback handling so the
 	// two overlays do not collide (RN SDK 0.5.5+, via the YaverInfo module).
 	FeedbackDeviceSDK FeedbackTransport = "device-sdk"
 )
@@ -146,7 +146,7 @@ func ResolveWorkspacePreview(stack string, hasPairedDevice bool) WorkspacePrevie
 		}
 		if hasPairedDevice {
 			// A real phone beats a browser render of the web target: it is the
-			// actual runtime, and the Hermes bundle path is what Yaver is best at.
+			// actual runtime, and the Hermes bundle path is what AwakePC is best at.
 			plan.Primary = PreviewHermesBundle
 			plan.Feedback = FeedbackDeviceSDK
 			plan.Fallbacks = []PreviewStrategy{PreviewChromeWebRTC, PreviewRedroidWebRTC}
@@ -371,11 +371,11 @@ func FeedbackSDKPackage(stack string) string {
 	}
 }
 
-// ─── Recursion guard: developing Yaver with Yaver ───────────────────────────
+// ─── Recursion guard: developing AwakePC with AwakePC ───────────────────────────
 //
-// Yaver's mobile app is a CONTAINER: it loads third-party RN apps in-process
+// AwakePC's mobile app is a CONTAINER: it loads third-party RN apps in-process
 // from a Hermes bundle, and it owns the shake gesture because shake is how you
-// reach the "Reload / Back to Yaver" overlay. Guest apps cooperate — the RN
+// reach the "Reload / Back to AwakePC" overlay. Guest apps cooperate — the RN
 // feedback SDK sees YaverInfo.isYaver and suppresses its own shake handler so
 // the two overlays cannot collide.
 //
@@ -391,7 +391,7 @@ func FeedbackSDKPackage(stack string) string {
 //
 //	THE ESCAPE HATCH MUST LIVE IN A LAYER THE PREVIEWED APP CANNOT REACH.
 //
-// chrome-webrtc satisfies that structurally: the inner Yaver renders into a
+// chrome-webrtc satisfies that structurally: the inner AwakePC renders into a
 // browser ON THE BOX and arrives at the phone as VIDEO. It cannot register a
 // gesture handler on the host, cannot draw over the exit button, and cannot
 // wedge the outer shell. The recursion collapses because the two layers are no
@@ -400,7 +400,7 @@ func FeedbackSDKPackage(stack string) string {
 // So this is a REFUSAL, not a preference — and it must be loud, because a
 // silent downgrade would look like a bug in the strategy resolver.
 
-// IsYaverSelfDevelopment reports whether the project under development is Yaver
+// IsYaverSelfDevelopment reports whether the project under development is AwakePC
 // itself. Detected from the repo identity rather than a flag: a flag can be
 // forgotten, and the consequence of missing this is a trapped user.
 //
@@ -417,11 +417,11 @@ func IsYaverSelfDevelopment(projectSlug, repoURL string) bool {
 }
 
 // IsYaverSelfDevelopmentDir reports whether the project ROOTED AT workDir is
-// Yaver's own mobile app (or the monorepo itself).
+// AwakePC's own mobile app (or the monorepo itself).
 //
 // It reads the project's declared identity instead of looking at ancestor path
 // components, because "is this inside a folder called yaver.io" is a different
-// and much broader question than "is this Yaver". The repo ships third-party RN
+// and much broader question than "is this AwakePC". The repo ships third-party RN
 // fixtures under demo/, and refusing Hermes for those would break the exact
 // validation loop they exist to serve.
 //
@@ -466,7 +466,7 @@ func IsYaverSelfDevelopmentDir(workDir string) bool {
 	}
 
 	// The monorepo root itself. All three must be present so a directory that
-	// merely happens to contain a `mobile/` folder isn't mistaken for Yaver.
+	// merely happens to contain a `mobile/` folder isn't mistaken for AwakePC.
 	agentDir := filepath.Join(workDir, "desktop", "agent")
 	mobileDir := filepath.Join(workDir, "mobile")
 	relayDir := filepath.Join(workDir, "relay")
@@ -488,7 +488,7 @@ const (
 	// The phone's NATIVE chrome, outside the streamed surface. The previewed
 	// app is pixels and can never reach it.
 	EscapeNativeViewer EscapeOwner = "native-viewer"
-	// The Yaver container's ShakeDetector + overlay. Safe ONLY while the guest
+	// The AwakePC container's ShakeDetector + overlay. Safe ONLY while the guest
 	// honours the suppression contract.
 	EscapeContainerOverlay EscapeOwner = "container-overlay"
 	// No safe owner — the previewed app can capture the escape. Never ship this.
@@ -503,8 +503,8 @@ func EscapeOwnerFor(p PreviewStrategy, _ bool) EscapeOwner {
 		return EscapeNativeViewer
 	case PreviewHermesBundle:
 		// Native host code owns the escape, not either JS bundle. iOS uses
-		// AppDelegate/CoreMotion to present Back to Yaver above the guest;
-		// Android unloads the guest from its native shake detector. Yaver's
+		// AppDelegate/CoreMotion to present Back to AwakePC above the guest;
+		// Android unloads the guest from its native shake detector. AwakePC's
 		// own JS therefore cannot capture the way out.
 		return EscapeContainerOverlay
 	default:
@@ -512,7 +512,7 @@ func EscapeOwnerFor(p PreviewStrategy, _ bool) EscapeOwner {
 	}
 }
 
-// ResolveSelfDevelopmentPreview keeps Yaver on the same lane contract as every
+// ResolveSelfDevelopmentPreview keeps AwakePC on the same lane contract as every
 // React Native project: Hermes exercises the installed container, browser
 // exercises RN-web, and WebRTC exercises a native runtime. The native host
 // owns the Hermes escape (EscapeOwnerFor), outside the guest JS bridge.
@@ -521,7 +521,7 @@ func ResolveSelfDevelopmentPreview(projectSlug, repoURL string, hasPairedDevice 
 	if !IsYaverSelfDevelopment(projectSlug, repoURL) {
 		return plan
 	}
-	plan.Reason = "Yaver developing Yaver uses the normal React Native lane matrix: Hermes for the real container, browser for RN-web, and WebRTC for a native runtime. The installed host's native Back to Yaver escape remains outside the guest JS bridge."
+	plan.Reason = "AwakePC developing AwakePC uses the normal React Native lane matrix: Hermes for the real container, browser for RN-web, and WebRTC for a native runtime. The installed host's native Back to AwakePC escape remains outside the guest JS bridge."
 	return plan
 }
 
@@ -537,7 +537,7 @@ type FeedbackBehaviour struct {
 
 // ResolveFeedbackBehaviour answers the four cases that actually occur.
 //
-// `insideContainer` distinguishes a guest app loaded into the Yaver container
+// `insideContainer` distinguishes a guest app loaded into the AwakePC container
 // (Hermes) from the SAME app installed standalone from TestFlight/Play — the
 // suppression rule inverts between them, and getting it backwards means either
 // two overlays fight or none appears at all.
@@ -570,7 +570,7 @@ func ResolveFeedbackBehaviour(stack string, insideContainer bool, streamed bool)
 		return FeedbackBehaviour{
 			Transport: FeedbackViewerTriggered,
 			Owner:     EscapeContainerOverlay,
-			Detail:    "project SDK suppressed by YaverInfo.isYaver; container overlay owns shake (Reload / Back to Yaver)",
+			Detail:    "project SDK suppressed by YaverInfo.isYaver; container overlay owns shake (Reload / Back to AwakePC)",
 		}
 
 	default:
@@ -582,7 +582,7 @@ func ResolveFeedbackBehaviour(stack string, insideContainer bool, streamed bool)
 			return FeedbackBehaviour{
 				Transport: FeedbackViewerTriggered,
 				Owner:     EscapeNativeViewer,
-				Detail:    "standalone native app with no SDK — feedback requires a Yaver session",
+				Detail:    "standalone native app with no SDK — feedback requires a AwakePC session",
 			}
 		}
 		return FeedbackBehaviour{

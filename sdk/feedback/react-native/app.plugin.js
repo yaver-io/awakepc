@@ -217,7 +217,7 @@ function withYaverHotReloadNativeModule(config) {
  * 2. Handle YaverHotReloadBundle notification to recreate the RN bridge
  *    with the new bundle (enables N reloads without app restart)
  *
- * Uses the same pattern as Yaver's own AppDelegate: tear down old bridge,
+ * Uses the same pattern as AwakePC's own AppDelegate: tear down old bridge,
  * create new ExpoReactNativeFactory with overrideBundleURL, startReactNative.
  */
 function withYaverAppDelegateHook(config) {
@@ -241,7 +241,7 @@ function withYaverAppDelegateHook(config) {
       patched = patched.replace(
         /func bundleURL\(\) -> URL\? \{/,
         `func bundleURL() -> URL? {
-    // Yaver Feedback SDK: load hot-reloaded bundle if available
+    // AwakePC Feedback SDK: load hot-reloaded bundle if available
     if let yaverBundle = YaverHotReload.bundleURL() { return yaverBundle }`
       );
     }
@@ -264,7 +264,7 @@ function withYaverAppDelegateHook(config) {
     const classCloseIndex = findAppDelegateClassClose(patched);
     if (classCloseIndex > 0) {
       const reloadHandler = `
-  // MARK: - Yaver Feedback SDK Hot Reload
+  // MARK: - AwakePC Feedback SDK Hot Reload
 
   private var yaverIsReloading = false
 
@@ -430,7 +430,7 @@ function patchHotReloadBootConfirmation(contents) {
  * The shortcut itself is created at runtime only after backend ACL success;
  * this hook merely consumes a user-selected action on warm/cold launch. */
 function patchDogfoodAppShortcut(contents) {
-  if (contents.includes("Yaver Feedback SDK Dogfood Shortcut")) return contents;
+  if (/(AwakePC|Yaver) Feedback SDK Dogfood Shortcut/.test(contents)) return contents;
   let patched = contents;
 
   // Cold launch: UIKit supplies the shortcut in launchOptions before RN/JS.
@@ -449,7 +449,7 @@ ${setupAnchor}`
   const classCloseIndex = findAppDelegateClassClose(patched);
   if (classCloseIndex > 0) {
     const handler = `
-  // MARK: - Yaver Feedback SDK Dogfood Shortcut
+  // MARK: - AwakePC Feedback SDK Dogfood Shortcut
 
   public override func application(
     _ application: UIApplication,
@@ -496,13 +496,13 @@ function withYaverSceneDelegateShortcut(config) {
 }
 
 function patchDogfoodSceneDelegate(contents) {
-  if (contents.includes("Yaver Feedback SDK Dogfood Scene Shortcut")) return contents;
+  if (/(AwakePC|Yaver) Feedback SDK Dogfood Scene Shortcut/.test(contents)) return contents;
 
   let patched = insertAtEndOfMethod(
     contents,
     "options connectionOptions: UIScene.ConnectionOptions",
     `
-    // Yaver Feedback SDK Dogfood Scene Shortcut: cold launch.
+    // AwakePC Feedback SDK Dogfood Scene Shortcut: cold launch.
     if let yaverShortcut = connectionOptions.shortcutItem,
        yaverShortcut.type == YaverHotReload.dogfoodShortcutType {
       YaverHotReload.markDogfoodShortcutPending()
@@ -518,7 +518,7 @@ function patchDogfoodSceneDelegate(contents) {
   const classCloseIndex = findWindowSceneDelegateClassClose(patched);
   if (classCloseIndex < 0) return patched;
   const handler = `
-  // MARK: - Yaver Feedback SDK Dogfood Scene Shortcut
+  // MARK: - AwakePC Feedback SDK Dogfood Scene Shortcut
 
   func windowScene(
     _ windowScene: UIWindowScene,
@@ -634,14 +634,14 @@ function withYaverAndroidHotReload(config) {
     if (classClose < 0) return config;
     const method = config.modResults.language === "kt"
       ? `
-  // Yaver Feedback SDK: retain dynamic Dogfood shortcut warm-launch intent.
+  // AwakePC Feedback SDK: retain dynamic Dogfood shortcut warm-launch intent.
   override fun onNewIntent(yaverDogfoodShortcutIntent: android.content.Intent) {
     setIntent(yaverDogfoodShortcutIntent)
     super.onNewIntent(yaverDogfoodShortcutIntent)
   }
 `
       : `
-  // Yaver Feedback SDK: retain dynamic Dogfood shortcut warm-launch intent.
+  // AwakePC Feedback SDK: retain dynamic Dogfood shortcut warm-launch intent.
   @Override public void onNewIntent(android.content.Intent yaverDogfoodShortcutIntent) {
     setIntent(yaverDogfoodShortcutIntent);
     super.onNewIntent(yaverDogfoodShortcutIntent);
@@ -708,7 +708,7 @@ function patchMainApplicationKotlin(contents) {
       /(\n([ \t]*)override fun getJSMainModuleName\(\))/,
       `
 $2override fun getJSBundleFile(): String? {
-$2  // Yaver Feedback SDK: load hot-reloaded bundle if available
+$2  // AwakePC Feedback SDK: load hot-reloaded bundle if available
 $2  val hotBundle = YaverHotReloadModule.getSavedBundleFile(application.applicationContext)
 $2  return hotBundle?.absolutePath ?: super.getJSBundleFile()
 $2}
@@ -727,7 +727,7 @@ $1`
       contents,
       "override fun onCreate()",
       `
-    // Yaver Feedback SDK hot-reload crash-revert safety net
+    // AwakePC Feedback SDK hot-reload crash-revert safety net
     val yaverHotReloadCtx: android.content.Context = applicationContext
     android.os.Handler(android.os.Looper.getMainLooper()).postDelayed(
       { YaverHotReloadModule.markBootSuccessful(yaverHotReloadCtx) },
@@ -788,7 +788,7 @@ function patchMainApplicationJava(contents) {
         contents.slice(0, methodStart) +
         `@Override
     protected String getJSBundleFile() {
-      // Yaver Feedback SDK: load hot-reloaded bundle if available
+      // AwakePC Feedback SDK: load hot-reloaded bundle if available
       java.io.File hotBundle = YaverHotReloadModule.getSavedBundleFile(getApplicationContext());
       if (hotBundle != null) return hotBundle.getAbsolutePath();
       return super.getJSBundleFile();
@@ -810,7 +810,7 @@ function patchMainApplicationJava(contents) {
       const braceIdx = contents.indexOf("{", onCreateIdx);
       const insertionPoint = braceIdx + 1;
       const bootGuard = `
-    // Yaver Feedback SDK hot-reload crash-revert safety net
+    // AwakePC Feedback SDK hot-reload crash-revert safety net
     final android.content.Context yaverHotReloadCtx = getApplicationContext();
     new android.os.Handler(android.os.Looper.getMainLooper()).postDelayed(
         new Runnable() {

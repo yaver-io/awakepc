@@ -78,7 +78,7 @@ func brokerNewMachineDeviceCode(machineName, arch string) (deviceCode, convexSit
 func machineSelfRegisterScript(deviceCode, convexSite string) string {
 	site := strings.TrimRight(convexSite, "/")
 	return fmt.Sprintf(`
-# --- Yaver seamless onboarding: box inherits the operator's identity, no OAuth here.
+# --- AwakePC seamless onboarding: box inherits the operator's identity, no OAuth here.
 yaver_self_register() {
   local token=""
   for i in $(seq 1 60); do

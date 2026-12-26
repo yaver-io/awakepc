@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
-# Smoke test for the Yaver Anywhere Android phone-node path.
+# Smoke test for the AwakePC Anywhere Android phone-node path.
 #
 # This is intentionally evidence-oriented: it does not factory reset, does not
 # uninstall apps, and does not require secrets. It checks that a physical Android
-# device is attached, the Yaver app is installed, the sandbox service can be
+# device is attached, the AwakePC app is installed, the sandbox service can be
 # inspected, and any agent listener is relay-only/loopback rather than LAN-wide.
 #
 # Optional:

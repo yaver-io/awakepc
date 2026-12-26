@@ -28,7 +28,7 @@ func TestWiFiMeshWpaSupplicantConfig(t *testing.T) {
 	dir := t.TempDir()
 	mgr := NewWiFiMeshManager(dir)
 	cfg := &WiFiMeshConfig{
-		MeshID:       `Yaver "Lab"`,
+		MeshID:       `AwakePC "Lab"`,
 		Passphrase:   `mesh\passphrase`,
 		Interface:    "wlan0",
 		MeshIface:    "mesh0",
@@ -47,7 +47,7 @@ func TestWiFiMeshWpaSupplicantConfig(t *testing.T) {
 	body := string(b)
 	for _, want := range []string{
 		"country=US",
-		`ssid="Yaver \"Lab\""`,
+		`ssid="AwakePC \"Lab\""`,
 		"mode=5",
 		"frequency=5180",
 		"key_mgmt=SAE",

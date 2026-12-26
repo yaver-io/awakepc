@@ -9,7 +9,7 @@ import { resolveReportIdentity, type VibeThreadSummary } from './P2PClient';
 import type { DogfoodRuntimeSelection } from './preferences';
 
 export interface DogfoodSettingsProps {
-  /** Optional app-native escape. In a Yaver guest this returns to the installed
+  /** Optional app-native escape. In a AwakePC guest this returns to the installed
    * host; in a standalone app it normally navigates out of developer settings. */
   onBackToNative?: () => void | Promise<void>;
   /** Keep Exit Dogfood visible by default. */
@@ -25,7 +25,7 @@ export interface DogfoodSettingsProps {
  * This is deliberately separate from DogfoodUsage: settings owns OAuth,
  * machine/runner/checkout/lane setup and the UI-mode choice; usage owns the
  * tiny reload/chat control shown over the app. Both modes require the same
- * full Yaver OAuth account and approved installation.
+ * full AwakePC OAuth account and approved installation.
  */
 export const DogfoodSettings: React.FC<DogfoodSettingsProps> = ({
   onBackToNative,
@@ -94,7 +94,7 @@ export const DogfoodSettings: React.FC<DogfoodSettingsProps> = ({
     try {
       const result = await YaverFeedback.openDogfood();
       if (result.phase === 'denied' || result.phase === 'error') {
-        setMessage(result.error || 'Dogfood setup is not available for this Yaver account.');
+        setMessage(result.error || 'Dogfood setup is not available for this AwakePC account.');
       }
     } finally {
       setBusy(null);
@@ -128,7 +128,7 @@ export const DogfoodSettings: React.FC<DogfoodSettingsProps> = ({
 
   const confirmSignOut = () => {
     if (busy) return;
-    Alert.alert('Sign out of Yaver?', 'Chat and Reload will require Yaver sign-in again on this app.', [
+    Alert.alert('Sign out of AwakePC?', 'Chat and Reload will require AwakePC sign-in again on this app.', [
       { text: 'Cancel', style: 'cancel' },
       { text: 'Sign out', style: 'destructive', onPress: () => { void signOut(); } },
     ]);
@@ -162,9 +162,9 @@ export const DogfoodSettings: React.FC<DogfoodSettingsProps> = ({
       <Text style={styles.copy}>
         {authenticated
           ? authorized
-            ? 'Yaver OAuth and this app installation are approved.'
-            : 'Signed in to Yaver. Approve this installation before using Dogfood.'
-          : 'Sign in with Yaver OAuth inside this app to use either Dogfood mode.'}
+            ? 'AwakePC OAuth and this app installation are approved.'
+            : 'Signed in to AwakePC. Approve this installation before using Dogfood.'
+          : 'Sign in with AwakePC OAuth inside this app to use either Dogfood mode.'}
       </Text>
 
       <Text style={styles.section}>Dogfood UI</Text>
@@ -224,7 +224,7 @@ export const DogfoodSettings: React.FC<DogfoodSettingsProps> = ({
         onPress={() => void openSetup()}
         style={({ pressed }) => [styles.primary, pressed && styles.pressed]}
       >
-        <Text style={styles.primaryText}>{authenticated ? 'Configure box, runner, checkout & lane' : 'Sign in to Yaver'}</Text>
+        <Text style={styles.primaryText}>{authenticated ? 'Configure box, runner, checkout & lane' : 'Sign in to AwakePC'}</Text>
       </Pressable>
 
       {showExit && authorized ? (
@@ -241,12 +241,12 @@ export const DogfoodSettings: React.FC<DogfoodSettingsProps> = ({
       {authenticated ? (
         <Pressable
           accessibilityRole="button"
-          accessibilityLabel="Sign out of Yaver"
+          accessibilityLabel="Sign out of AwakePC"
           disabled={busy !== null}
           onPress={confirmSignOut}
           style={({ pressed }) => [styles.signOut, pressed && styles.pressed]}
         >
-          <Text style={styles.signOutText}>{busy === 'signout' ? 'Signing out…' : 'Sign out of Yaver'}</Text>
+          <Text style={styles.signOutText}>{busy === 'signout' ? 'Signing out…' : 'Sign out of AwakePC'}</Text>
         </Pressable>
       ) : null}
       {message ? <Text style={styles.error}>{message}</Text> : null}

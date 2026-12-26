@@ -213,7 +213,7 @@ object MachineRegistry {
         }
     }
 
-    /** Provider-aware removal for Yaver-hosted boxes (cancels linked billing). */
+    /** Provider-aware removal for AwakePC-hosted boxes (cancels linked billing). */
     suspend fun decommissionCloudMachine(machineId: String, token: String) {
         auth("billing/yaver-cloud/dev-deprovision", token, "POST", JSONObject().put("machineId", machineId)).use { resp ->
             if (!resp.isSuccessful) {

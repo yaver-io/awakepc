@@ -3,7 +3,7 @@ import React
 import UIKit
 
 /**
- * Hot reload native module for the Yaver Feedback SDK.
+ * Hot reload native module for the AwakePC Feedback SDK.
  *
  * Downloads a Hermes bytecode bundle from the agent, saves it to Documents,
  * and posts a notification that the AppDelegate handler (injected by the Expo

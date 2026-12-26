@@ -5,7 +5,7 @@ package main
 // WHY THIS EXISTS
 //
 // When a remote box goes silent, every layer we own goes silent with it:
-// Tailscale, Yaver Mesh, the QUIC relay and the agent are all *processes on
+// Tailscale, AwakePC Mesh, the QUIC relay and the agent are all *processes on
 // that box*. Their absence tells you the box stopped executing code; it never
 // tells you WHY. On 2026-07-16 the Mac mini dropped mid-run and the only
 // evidence available was negative — frozen Tailscale rx counters and a DERP

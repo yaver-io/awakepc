@@ -10,7 +10,7 @@ import (
 
 // Existing OpenCode users may have paid/provider-specific configuration such
 // as DeepSeek. MCP setup owns only mcp.yaver; changing model/provider/default
-// agent while pairing Yaver would turn a plug-and-play install into data loss.
+// agent while pairing AwakePC would turn a plug-and-play install into data loss.
 func TestEnsureOpenCodeMCPConfigPreservesRunnerSettings(t *testing.T) {
 	if runtime.GOOS == "windows" {
 		t.Skip("test fixture uses a POSIX executable")
@@ -44,7 +44,7 @@ func TestEnsureOpenCodeMCPConfigPreservesRunnerSettings(t *testing.T) {
 		t.Fatal(err)
 	}
 	if !changed {
-		t.Fatal("expected Yaver MCP entry to be added")
+		t.Fatal("expected AwakePC MCP entry to be added")
 	}
 
 	var after map[string]any
@@ -64,6 +64,6 @@ func TestEnsureOpenCodeMCPConfigPreservesRunnerSettings(t *testing.T) {
 	}
 	mcp, ok := after["mcp"].(map[string]any)
 	if !ok || mcp["yaver"] == nil {
-		t.Fatalf("Yaver MCP entry missing: %v", after)
+		t.Fatalf("AwakePC MCP entry missing: %v", after)
 	}
 }

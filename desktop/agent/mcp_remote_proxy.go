@@ -1,6 +1,6 @@
 package main
 
-// mcp_remote_proxy.go — forwards an MCP tool call to another Yaver agent
+// mcp_remote_proxy.go — forwards an MCP tool call to another AwakePC agent
 // owned by the same user, identified by device_id. Reuses the existing
 // remoteAgentBaseAndToken / remoteAgentJSON plumbing so auth, relay-password
 // resolution, and direct-vs-relay selection all go through one code path.
@@ -84,7 +84,7 @@ func localDeviceID() string {
 	return strings.TrimSpace(cfg.DeviceID)
 }
 
-// proxyToDevice forwards an HTTP call to the Yaver agent identified by
+// proxyToDevice forwards an HTTP call to the AwakePC agent identified by
 // deviceID. method is typically "GET" or "POST"; path is the agent-local
 // HTTP path (e.g. "/dev/start"); bodyJSON is the raw JSON request body
 // (may be nil). Returns (statusCode, responseBody, err).

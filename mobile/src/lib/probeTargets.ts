@@ -40,7 +40,7 @@ export function isPrivateHost(host?: string | null): boolean {
  * May we attach the user's session bearer to a probe of this base URL?
  *
  * Only over TLS, or to an address that cannot leave the local network. The
- * direct legs below are PLAINTEXT http://, and for a Yaver-managed cloud box
+ * direct legs below are PLAINTEXT http://, and for an AwakePC-managed cloud box
  * `host` is a PUBLIC Hetzner address — so the old unconditional
  * `Authorization: Bearer <session token>` shipped the user's credential in
  * cleartext across the internet on every 8s probe. A probe is a reachability

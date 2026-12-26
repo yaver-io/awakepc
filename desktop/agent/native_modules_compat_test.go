@@ -13,7 +13,7 @@ import (
 // The agent embeds desktop/agent/sdk-manifest.json. It must stay
 // byte-for-byte identical to mobile/sdk-manifest.json — the canonical
 // copy that ships inside the iOS app bundle and is generated alongside
-// the Yaver mobile build. Drift means the agent and the phone disagree
+// the AwakePC mobile build. Drift means the agent and the phone disagree
 // on what native modules exist, which is exactly the bug class the
 // compat handshake is supposed to catch.
 func TestSDKManifestInSync(t *testing.T) {
@@ -109,7 +109,7 @@ func TestExtractProjectNativeModules_UsesPackageMarkersToAvoidFalsePositives(t *
 }
 
 func TestBuildCompatReport_DetectsMissingModule(t *testing.T) {
-	// Use a fictional module that will never end up in Yaver's
+	// Use a fictional module that will never end up in AwakePC's
 	// manifest — keeps the test stable as the manifest grows. Pairs
 	// with @react-native-async-storage/async-storage which is in the
 	// manifest, so we exercise both buckets of the report.
@@ -173,7 +173,7 @@ func TestBuildCompatReport_IgnoresFeedbackSDKPackage(t *testing.T) {
 	}
 	for _, m := range report.ProjectModules {
 		if m == "yaver-feedback-react-native" {
-			t.Fatalf("feedback sdk should be ignored for Open in Yaver compatibility, got project modules %v", report.ProjectModules)
+			t.Fatalf("feedback sdk should be ignored for Open in AwakePC compatibility, got project modules %v", report.ProjectModules)
 		}
 	}
 	foundIgnored := false

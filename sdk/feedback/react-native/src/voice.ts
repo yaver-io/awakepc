@@ -1,8 +1,8 @@
 // Voice vibe-coding for the feedback SDK — speak a change, the agent
 // acts (full MCP), and reads back a spoken headline. Ported from the
-// Yaver mobile app's AgentVoiceSession (mobile/src/lib/agentVoice.ts) but
+// AwakePC mobile app's AgentVoiceSession (mobile/src/lib/agentVoice.ts) but
 // decoupled from the app: connection details (WS URL + auth headers) come
-// from the SDK's P2PClient, so it works both inside the Yaver container
+// from the SDK's P2PClient, so it works both inside the AwakePC container
 // (inherited auth) and standalone in a third-party app.
 //
 // Local vs remote STT/TTS is decided entirely agent-side (free local

@@ -215,7 +215,7 @@ func ManagedGitCheckpoint(workDir, message string) (string, error) {
 		return "", fmt.Errorf("git status: %s: %w", status, err)
 	}
 	if strings.TrimSpace(status) != "" {
-		_, _ = managedGitCmd(workDir, "config", "user.name", "Yaver Agent")
+		_, _ = managedGitCmd(workDir, "config", "user.name", "AwakePC Agent")
 		_, _ = managedGitCmd(workDir, "config", "user.email", "agent@yaver.io")
 		if out, err := managedGitCmd(workDir, "commit", "-m", message); err != nil {
 			return "", fmt.Errorf("git commit: %s: %w", out, err)
@@ -1388,7 +1388,7 @@ func ManagedGitApplyRelaySourcePatch(workDir, branch, baseBranch, message string
 			Noop:         true,
 		}, nil
 	}
-	_, _ = managedGitCmd(cloneDir, "config", "user.name", "Yaver Relay")
+	_, _ = managedGitCmd(cloneDir, "config", "user.name", "AwakePC Relay")
 	_, _ = managedGitCmd(cloneDir, "config", "user.email", "relay@yaver.io")
 	message = strings.TrimSpace(message)
 	if message == "" {

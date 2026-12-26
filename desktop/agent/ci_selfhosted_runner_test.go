@@ -455,7 +455,7 @@ func TestScaffoldCIWorkflow(t *testing.T) {
 	}
 	_, gitlabTF, _, _ := scaffoldCIWorkflowFor(CIGitLab, "testflight", "", false, false)
 	if !strings.Contains(gitlabTF, `yaver publish ios --path "$CI_PROJECT_DIR"`) || !strings.Contains(gitlabTF, "when: manual") {
-		t.Errorf("gitlab TestFlight must use the canonical Yaver publish facade behind a manual gate:\n%s", gitlabTF)
+		t.Errorf("gitlab TestFlight must use the canonical AwakePC publish facade behind a manual gate:\n%s", gitlabTF)
 	}
 
 	// TestFlight pins os:darwin + the ASC secrets.

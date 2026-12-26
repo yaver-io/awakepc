@@ -1,7 +1,7 @@
 // Store Studio — generate App Store / Play Store assets for your app.
 // Today: the permission-justification path — analyze an app's permission usage
 // on a device that holds its repo (your own box, on-prem & free, or a
-// Yaver-managed-cloud box) and produce the Play Console prose + demo-video
+// AwakePC-managed-cloud box) and produce the Play Console prose + demo-video
 // shot-list. The capture/record path (redroid surface) is driven agent-side.
 import React, { useEffect, useState } from "react";
 import { ActivityIndicator, Pressable, ScrollView, Text, TextInput, View } from "react-native";
@@ -262,7 +262,7 @@ export default function StudioScreen() {
         <View style={{ marginTop: 28, borderTopWidth: 1, borderTopColor: c.border, paddingTop: 16 }}>
           <Text style={{ color: c.textPrimary, fontSize: 15, fontWeight: "600" }}>Record the demo video</Text>
           <Text style={{ color: c.textMuted, fontSize: 12, marginTop: 2 }}>
-            Drives a redroid surface on the device to record the proof video. Leave SSH host empty for a Yaver-managed-cloud box (agent runs there); set it for an on-prem box.
+            Drives a redroid surface on the device to record the proof video. Leave SSH host empty for an AwakePC-managed-cloud box (agent runs there); set it for an on-prem box.
           </Text>
 
           <Text style={label}>APK path (built for the surface arch)</Text>

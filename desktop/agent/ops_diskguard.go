@@ -6,9 +6,9 @@ package main
 // (75G/75G, zero free). Nothing announced it. What surfaced instead was a set
 // of unrelated-looking failures — `npm install -g` dying with nospc, two
 // systemd units sitting in `failed`, an agent upgrade that silently refused.
-// Yaver could already SEE the disk (`df`, `du`, `find_large_files` are all
-// read-only) but had no way to act, so a box that Yaver was actively using
-// became unusable while Yaver watched.
+// AwakePC could already SEE the disk (`df`, `du`, `find_large_files` are all
+// read-only) but had no way to act, so a box that AwakePC was actively using
+// became unusable while AwakePC watched.
 //
 // The safety contract, in order of importance:
 //
@@ -278,7 +278,7 @@ func diskGuardInGitWorkTree(path string) (string, bool) {
 			if !info.IsDir() {
 				// Linked worktrees use a .git file. Treat any such file as
 				// source metadata and fail closed; a malformed worktree is
-				// still not a cache Yaver may reclaim.
+				// still not a cache AwakePC may reclaim.
 				return dir, true
 			}
 			entries, readErr := os.ReadDir(gitPath)
@@ -614,7 +614,7 @@ func diskGuardCollectYaverTemp(pressureAge ...time.Duration) ([]diskGuardCandida
 	return out, nil
 }
 
-// isReclaimableRenderTempName covers only disposable roots created by Yaver's
+// isReclaimableRenderTempName covers only disposable roots created by AwakePC's
 // browser/preview lanes. Playwright and chromedp do not use a yaver- prefix;
 // leaving them outside the allowlist caused hundreds of crashed render runs
 // to accumulate until the next WebRTC session could not create a profile.

@@ -362,7 +362,7 @@ func printManifestPlan(plan ManifestPlan) {
 		}
 	}
 	if len(plan.ConsoleForms) > 0 {
-		fmt.Println("\nStore-console declarations (a human must submit — Yaver drafts + routes):")
+		fmt.Println("\nStore-console declarations (a human must submit — AwakePC drafts + routes):")
 		for _, c := range plan.ConsoleForms {
 			fmt.Printf("  ◆ %s\n", c)
 		}

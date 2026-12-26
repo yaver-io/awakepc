@@ -512,7 +512,7 @@ func generateSelfSignedCert(certPath, keyPath string) (tls.Certificate, error) {
 	template := x509.Certificate{
 		SerialNumber: serialNumber,
 		Subject: pkix.Name{
-			Organization: []string{"Yaver Desktop Agent"},
+			Organization: []string{"AwakePC Desktop Agent"},
 		},
 		NotBefore:             time.Now(),
 		NotAfter:              time.Now().Add(365 * 24 * time.Hour),

@@ -13,7 +13,7 @@ import (
 	"gopkg.in/yaml.v3"
 )
 
-// ProjectManifest is the full declarative state of a Yaver project. It sits
+// ProjectManifest is the full declarative state of a AwakePC project. It sits
 // at .yaver/project.yaml and is the source-of-truth for `yaver apply`.
 type ProjectManifest struct {
 	Name      string                   `yaml:"name" json:"name"`
@@ -484,7 +484,7 @@ func PlanProjectRuntimeMutation(dir string, req ProjectRuntimeApplyRequest) (*Pr
 		resp.Actions = append(resp.Actions, ProjectRuntimePlannedAction{
 			Kind:    "connect-account",
 			Target:  strings.TrimSpace(provider.Provider),
-			Details: "Store provider credentials in the Yaver account vault",
+			Details: "Store provider credentials in the AwakePC account vault",
 		})
 		_ = label
 	}

@@ -474,7 +474,7 @@ func atofSafe(s string) float32 {
 // Metro starts compiling immediately on dev-server boot. Without this,
 // Metro sits idle until a phone connects — which means the dashboard
 // progress UI stays in "listening · idle" forever, even though the
-// user wants to SEE the compile. This issue is on Yaver's side: the
+// user wants to SEE the compile. This issue is on AwakePC's side: the
 // dashboard is browser-only; nothing else triggers a bundle fetch.
 //
 // The bundle response is discarded. The whole point is the side-

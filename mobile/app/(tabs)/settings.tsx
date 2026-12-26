@@ -3623,7 +3623,7 @@ export default function SettingsScreen() {
                         label: "Sync provider keys state",
                         value: toolchainSyncProviderKeys,
                         onValueChange: (value: boolean) => setToolchainSyncProviderKeys(value),
-                        hint: "Carry Yaver-synced provider-key state between devices.",
+                        hint: "Carry AwakePC-synced provider-key state between devices.",
                       },
                       {
                         label: "Sync presets",

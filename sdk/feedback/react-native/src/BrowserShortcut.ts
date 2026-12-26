@@ -1,7 +1,7 @@
 /**
  * Reusable browser-shortcut export state machine.
  *
- * Yaver Mobile and third-party Feedback SDK apps use this exact controller.
+ * AwakePC Mobile and third-party Feedback SDK apps use this exact controller.
  * The UI may animate snapshots, but it may never advance a phase on a timer:
  * every transition below follows a completed agent operation.
  */
@@ -30,7 +30,7 @@ export interface BrowserShortcutRequest {
   projectPath: string;
   /** Optional dedicated origin, e.g. https://sfmg-preview.example.com. */
   publicOrigin?: string;
-  /** Optional Yaver relay name. When both fields are absent, the agent safely derives one. */
+  /** Optional AwakePC relay name. When both fields are absent, the agent safely derives one. */
   relaySubdomain?: string;
   /** Auto selects static web for Expo/Flutter and a remote runtime for Swift/Kotlin. */
   mode?: 'auto' | 'static-web' | 'remote-runtime';
@@ -227,7 +227,7 @@ export class BrowserShortcutController {
         return emit({
           phase: 'failed', activeStep: 'verify', progress: 1, code: 'BROWSER_SHORTCUT_ROUTE_UNREACHABLE', release,
           message: 'The release was created, but its HTTPS origin did not serve the app.',
-          remedy: 'Point the dedicated hostname at this Yaver agent, then verify again.',
+          remedy: 'Point the dedicated hostname at this AwakePC agent, then verify again.',
         });
       }
 

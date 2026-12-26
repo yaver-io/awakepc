@@ -1,5 +1,5 @@
 /**
- * yaver-feedback-react-native — Visual feedback SDK for Yaver.
+ * yaver-feedback-react-native — Visual feedback SDK for AwakePC.
  *
  * Shake-to-report surface with one primary action: Chat. The connected agent
  * receives the current-screen context and can use its MCP tools for fixes,
@@ -97,7 +97,7 @@ export type { PairDeviceModalProps } from './PairDeviceModal';
 export { AuthOverlay } from './AuthOverlay';
 export { ShakeDetector } from './ShakeDetector';
 export { FloatingButton } from './FloatingButton';
-// The polite "you're inside Yaver" mark. Rendered automatically by the SDK's
+// The polite "you're inside AwakePC" mark. Rendered automatically by the SDK's
 // overlay host when config.modeBadge !== false; exported so an app that manages
 // its own overlay tree can place it itself.
 export { YaverModeBadge, hideYaverModeBadge, showYaverModeBadge, isYaverModeBadgeHidden } from './YaverModeBadge';

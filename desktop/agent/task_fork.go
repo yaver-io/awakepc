@@ -69,7 +69,7 @@ const (
 	maxForkContextWords = 5000
 )
 
-// New conversations start without Yaver MCP unless the caller carries an
+// New conversations start without AwakePC MCP unless the caller carries an
 // explicit user choice. This is intentionally different from a fork: forks
 // continue the parent's scope when the field is absent.
 func includeYaverMCPForNewTask(requested *bool) bool {

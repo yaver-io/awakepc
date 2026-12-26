@@ -82,7 +82,7 @@ func TestOpencodeStreamFilter_HandlesChunkBoundariesMidLine(t *testing.T) {
 // one filter from independent stdout and stderr goroutines. Concurrent calls
 // used to race between IndexByte and slicing leftover, panicking the entire
 // agent with "slice bounds out of range" and turning the running task into a
-// reasonless "stopped" task after systemd restarted Yaver.
+// reasonless "stopped" task after systemd restarted AwakePC.
 func TestOpencodeStreamFilter_ConcurrentStdoutStderr(t *testing.T) {
 	f := &opencodeStreamFilter{}
 	const workers = 16

@@ -175,7 +175,7 @@ func (s *HTTPServer) handleSandboxConfig(w http.ResponseWriter, r *http.Request)
 		return
 	}
 	if body.ContainerizeGuests != nil {
-		jsonError(w, http.StatusGone, "containerizeGuests is not available; Yaver accepts owner tasks only")
+		jsonError(w, http.StatusGone, "containerizeGuests is not available; AwakePC accepts owner tasks only")
 		return
 	}
 

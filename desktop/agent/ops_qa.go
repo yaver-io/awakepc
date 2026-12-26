@@ -7,7 +7,7 @@ import (
 )
 
 // ops_qa.go — the agentic app-test agent (docs/yaver-ai-app-test-agent.md,
-// Part II) as MCP/ops verbs. P0 ships the Yaver Base Image lifecycle: build a
+// Part II) as MCP/ops verbs. P0 ships the AwakePC Base Image lifecycle: build a
 // warm golden redroid snapshot once, restore it in seconds per run. The test
 // run/oracle/fix verbs (qa_run, qa_status) land in P2–P4 on top of this base.
 //
@@ -20,7 +20,7 @@ func init() {
 	}
 
 	reg("qa_base_build",
-		"Build a Yaver Base Image: cold-boot redroid, optionally bake an APK (yaverApk) + sign-in/seed, then snapshot /data into a versioned, warm-restorable golden image. Long-running — returns a jobId; poll studio_job_status. Runs on the local farm box (default) or an on-prem host (sshHost). Dirs default under ~/.yaver for the local runner; pass hostWorkDir+snapshotDir for ssh.",
+		"Build a AwakePC Base Image: cold-boot redroid, optionally bake an APK (yaverApk) + sign-in/seed, then snapshot /data into a versioned, warm-restorable golden image. Long-running — returns a jobId; poll studio_job_status. Runs on the local farm box (default) or an on-prem host (sshHost). Dirs default under ~/.yaver for the local runner; pass hostWorkDir+snapshotDir for ssh.",
 		func(c OpsContext, payload json.RawMessage) OpsResult {
 			var req studioBaseRequest
 			if len(payload) > 0 {
@@ -36,7 +36,7 @@ func init() {
 		})
 
 	reg("qa_base_up",
-		"Restore a Yaver Base Image and warm-boot redroid, leaving the container running and ready to install/drive an app-under-test. {version (empty → latest), sshHost?, hostWorkDir?, snapshotDir?, container?}. Long-running — returns a jobId; poll studio_job_status.",
+		"Restore a AwakePC Base Image and warm-boot redroid, leaving the container running and ready to install/drive an app-under-test. {version (empty → latest), sshHost?, hostWorkDir?, snapshotDir?, container?}. Long-running — returns a jobId; poll studio_job_status.",
 		func(c OpsContext, payload json.RawMessage) OpsResult {
 			var req studioBaseRequest
 			if len(payload) > 0 {
@@ -52,7 +52,7 @@ func init() {
 		})
 
 	reg("qa_base_list",
-		"List Yaver Base Image snapshots for the host's arch, newest first (version, image, arch, sha256, bytes, yaverBaked). {sshHost?, hostWorkDir?, snapshotDir?}.",
+		"List AwakePC Base Image snapshots for the host's arch, newest first (version, image, arch, sha256, bytes, yaverBaked). {sshHost?, hostWorkDir?, snapshotDir?}.",
 		func(c OpsContext, payload json.RawMessage) OpsResult {
 			var req studioBaseRequest
 			if len(payload) > 0 {
@@ -72,7 +72,7 @@ func init() {
 		})
 
 	reg("qa_run",
-		"Run the agentic app-test suite: drive each yaver-tests/flows/*.flow.yaml flow with the LLM brain on a redroid surface and report bugs the oracle bank catches (catch-only). {package, apk?, flowsDir?, mode: catch|fix, base? (warm Yaver Base Image), sshHost?, hostWorkDir?, testAccount? (\"ephemeral\" mints+injects+deletes a throwaway account for {{email}}/{{password}}/{{fullName}} placeholders), convexUrl?}. Long-running — returns a jobId; poll studio_job_status, then qa_report for the structured report card.",
+		"Run the agentic app-test suite: drive each yaver-tests/flows/*.flow.yaml flow with the LLM brain on a redroid surface and report bugs the oracle bank catches (catch-only). {package, apk?, flowsDir?, mode: catch|fix, base? (warm AwakePC Base Image), sshHost?, hostWorkDir?, testAccount? (\"ephemeral\" mints+injects+deletes a throwaway account for {{email}}/{{password}}/{{fullName}} placeholders), convexUrl?}. Long-running — returns a jobId; poll studio_job_status, then qa_report for the structured report card.",
 		func(c OpsContext, payload json.RawMessage) OpsResult {
 			var req qaRunRequest
 			if len(payload) > 0 {
@@ -104,7 +104,7 @@ func init() {
 		})
 
 	reg("qa_base_gc",
-		"Prune old Yaver Base Image snapshots, keeping the newest {keep} (default 2). {keep, sshHost?, hostWorkDir?, snapshotDir?}.",
+		"Prune old AwakePC Base Image snapshots, keeping the newest {keep} (default 2). {keep, sshHost?, hostWorkDir?, snapshotDir?}.",
 		func(c OpsContext, payload json.RawMessage) OpsResult {
 			var req studioBaseRequest
 			if len(payload) > 0 {

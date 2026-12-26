@@ -107,7 +107,7 @@ func platformDoctorChecksFor(goos, goarch string) []DoctorCheckResult {
 	}}
 	if goos != "darwin" && goos != "linux" && goos != "windows" {
 		checks[0].Status = "fail"
-		checks[0].Detail += " is not a supported Yaver desktop-agent platform"
+		checks[0].Detail += " is not a supported AwakePC desktop-agent platform"
 	}
 	return checks
 }

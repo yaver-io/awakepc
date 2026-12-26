@@ -57,7 +57,7 @@ func TestAuthLogout_NoConfigIsIdempotent(t *testing.T) {
 	// NOT t.Parallel(): t.Setenv forbids it, and the isolation matters more
 	// than the parallelism. authLogout() resolves ~/.yaver from $HOME and
 	// really does clear the token there. Without this temp HOME the test
-	// signs the DEVELOPER out of Yaver on their own machine — it did, which
+	// signs the DEVELOPER out of AwakePC on their own machine — it did, which
 	// is how this got found — leaving config.json with device_id +
 	// previous_auth_tokens and no auth_token. That is the exact fingerprint
 	// of the "agent dropped to bootstrap after a restart" bug, so the test

@@ -3,7 +3,7 @@
 > Deep analysis. Markdown drifts; the code is truth (see CLAUDE.md). This is a
 > strategy + architecture document, grounded in capabilities that already exist
 > in the repo (`machine/`, `robot/`, `netcapture/`, `machine_sync`→Talos,
-> `support`/`guest`, the connector box in `hardware/yaver-connector-box/`).
+> `support`/`guest`, the connector box in `hardware/awakepc-connector-box/`).
 
 ## 0. One line
 
@@ -146,7 +146,7 @@ The connector box is **both the first product and the tool that expands the line
   assemble + QA + ship) on a real multi-process product **before** taking customer
   orders. It is the perfect end-to-end test of the whole pipeline.
 - The box **tests boxes**: a finished box is the self-test fixture for the next
-  (PD source, RS485 loopback, isolation). See `hardware/yaver-connector-box/TRAVELER.md`.
+  (PD source, RS485 loopback, isolation). See `hardware/awakepc-connector-box/TRAVELER.md`.
 
 ## 9. Competition / positioning
 

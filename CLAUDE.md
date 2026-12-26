@@ -201,7 +201,7 @@ changing those.
     shared and goes stale between two consecutive commands, so a bare commit
     sweeps a sibling's staged files. Pathspec commits are the only atomic form.
   - **Autorun gets its own worktree, never a shared checkout.** A dirty shared
-    tree kills a run at iteration 0. Yaver-managed source checkouts live under
+    tree kills a run at iteration 0. AwakePC-managed source checkouts live under
     `~/Workspace/repos/<repo>` and isolated coding trees under
     `~/Workspace/worktrees/<task>`. Explicit user-selected paths remain valid;
     this is a managed default, not a filesystem restriction. Give each tree its
@@ -234,7 +234,7 @@ changing those.
   machines, private sibling-project resources, generic `ubuntu-*` boxes, or
   storage volumes unless the user explicitly says that exact resource belongs
   to the AwakePC task and should be changed. Before any destructive provider or
-  Convex cleanup, list the candidates and verify their Yaver-specific labels,
+  Convex cleanup, list the candidates and verify their AwakePC-specific labels,
   names, IDs, subscription links, or `cloudMachines` rows. Ambiguity means stop
   and ask.
 - **Do no harm to third parties — it is not our purpose.** AwakePC exists to lower
@@ -832,7 +832,7 @@ The React Native feedback SDK exposes separate native setup and runtime
 surfaces. `DogfoodSettings` owns AwakePC OAuth, installation approval,
 box/runner/checkout/lane selection and the UI-mode preference;
 `DogfoodNativeMenu` owns the stateful Launch/Reload/Exit + Tasks controls;
-`DogfoodEntryIcon` is the only affordance over a Yaver-hosted app; and the
+`DogfoodEntryIcon` is the only affordance over an AwakePC-hosted app; and the
 standalone `FeedbackModal` owns `DogfoodQuickControls` so SDK consumers do not
 mount a second Dogfood widget. Launch
 must keep `DogfoodLiveConsole` visible until the browser/Hermes/WebRTC runtime

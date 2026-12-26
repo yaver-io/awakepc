@@ -348,7 +348,7 @@ func renderRemoteAgentStatus(report *remoteAgentStatusReport, asJSON bool) {
 	if !report.IsOnline {
 		// Two sub-states share "no recent heartbeat":
 		//   - bootstrap: box reachable, agent just stopped or its
-		//     Yaver token expired → `yaver primary auth` re-auths
+		//     AwakePC token expired → `yaver primary auth` re-auths
 		//     over SSH and brings the heartbeat back.
 		//   - fully offline: box itself unreachable → `yaver ssh
 		//     primary` surfaces the SSH error so the user can fix
@@ -484,7 +484,7 @@ func renderRemoteAgentStatus(report *remoteAgentStatusReport, asJSON bool) {
 
 func renderMobileWorkspaceStatusBlock(w io.Writer, status mobileWorkspaceStatus, indent string) {
 	if status.Ready {
-		fmt.Fprintf(w, "%smobile workspace: ready · remote box · React Native · Yaver Serverless\n", indent)
+		fmt.Fprintf(w, "%smobile workspace: ready · remote box · React Native · AwakePC Serverless\n", indent)
 		return
 	}
 	var failure *mobileWorkspaceGate
@@ -806,7 +806,7 @@ func classifyRemoteStatusError(err error, target *DeviceInfo) (cause, hint strin
 	case target != nil && !target.IsOnline:
 		return "device offline (last heartbeat too old)", "ssh into the box and run `yaver serve`, or check `systemctl --user status yaver`"
 	case strings.Contains(msg, "device not connected to relay"):
-		return "relay tunnel down (typically Yaver auth expired on the box)", "run `yaver primary auth` to re-sign in on the primary device"
+		return "relay tunnel down (typically AwakePC auth expired on the box)", "run `yaver primary auth` to re-sign in on the primary device"
 	case strings.Contains(msg, "i/o timeout") && strings.Contains(msg, "172.") || strings.Contains(msg, "i/o timeout") && strings.Contains(msg, "10."):
 		return "no LAN path + relay tunnel unavailable", "run `yaver primary auth` (re-establishes the relay tunnel) or join the same LAN as the primary"
 	case strings.Contains(msg, "i/o timeout"):

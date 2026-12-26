@@ -11,7 +11,7 @@ package main
 // The result is cached for autoPublicIPCacheTTL so steady-state
 // heartbeats don't burn external requests. Disabled by
 // `disable_auto_public_ip: true` in config.json — defaults ON, because
-// Yaver's wedge for remote primaries is "user reaches the box from
+// AwakePC's wedge for remote primaries is "user reaches the box from
 // their phone, no SSH". A device with zero working publicEndpoints is
 // invisible to the phone the moment any one published path rots.
 //

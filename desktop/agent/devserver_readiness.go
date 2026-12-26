@@ -10,7 +10,7 @@ import (
 // can legitimately redirect `/` to HTTPS, auth, or a locale route; following
 // that redirect turns a healthy listener into a failed readiness probe when
 // the destination is external or TLS is terminated elsewhere. The old use of
-// http.Get followed Yaver web's 308 to https://0.0.0.0:<dev-port>, waited the
+// http.Get followed AwakePC web's 308 to https://0.0.0.0:<dev-port>, waited the
 // full 120 seconds, then killed a Next process that had printed Ready in 821ms.
 var devReadinessHTTPClient = &http.Client{
 	Timeout: 3 * time.Second,

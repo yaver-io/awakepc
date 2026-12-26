@@ -30,7 +30,7 @@ func thirdPartyDir(t *testing.T) string {
 }
 
 // THE ONE THAT MATTERS. The capability must be structurally impossible to mint
-// for anything but Yaver's own checkout — that is what keeps Attach Mode's
+// for anything but AwakePC's own checkout — that is what keeps Attach Mode's
 // authority from ever generalizing to a third-party preview, where the page is
 // someone else's code.
 //
@@ -40,7 +40,7 @@ func TestAttachRefusesAnyProjectThatIsNotYaver(t *testing.T) {
 	now := time.Now()
 	if _, err := StartAttachSession(thirdPartyDir(t), "user-1", now); err == nil {
 		t.Fatal("minted an attach session for a third-party project — the capability generalized")
-	} else if !strings.Contains(err.Error(), "not the Yaver checkout") {
+	} else if !strings.Contains(err.Error(), "not the AwakePC checkout") {
 		t.Fatalf("refusal did not name the cause: %v", err)
 	}
 
@@ -53,7 +53,7 @@ func TestAttachRefusesAnyProjectThatIsNotYaver(t *testing.T) {
 	// And the legitimate case still works, or the guard is useless.
 	sess, err := StartAttachSession(yaverCheckoutDir(t), "user-1", now)
 	if err != nil {
-		t.Fatalf("refused the Yaver checkout: %v", err)
+		t.Fatalf("refused the AwakePC checkout: %v", err)
 	}
 	defer RevokeAttachSession(sess.ID)
 }

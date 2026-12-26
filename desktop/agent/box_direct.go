@@ -401,7 +401,7 @@ func (d *boxDirect) check(cred, method, target string, sealed bool, body []byte)
 	if len(body) > 0 {
 		// Typed text and clicks never cross the Wi-Fi in the clear.
 		if !sealed {
-			return "", nil, boxDirectNo(http.StatusBadRequest, "BOX_DIRECT_UNSEALED", "update the Yaver app")
+			return "", nil, boxDirectNo(http.StatusBadRequest, "BOX_DIRECT_UNSEALED", "update the AwakePC app")
 		}
 		raw, decErr := base64.StdEncoding.DecodeString(string(body))
 		if decErr != nil || len(raw) < 24+secretbox.Overhead {
@@ -462,7 +462,7 @@ func (d *boxDirect) enrol(phone boxDirectPhone) error {
 	}
 	key, err := base64.StdEncoding.DecodeString(phone.PublicKey)
 	if !boxDirectID.MatchString(phone.ID) || err != nil || len(key) != 32 {
-		return boxDirectNo(http.StatusBadRequest, "BOX_PHONE_INVALID", "update the Yaver app")
+		return boxDirectNo(http.StatusBadRequest, "BOX_PHONE_INVALID", "update the AwakePC app")
 	}
 	if len([]rune(phone.Name)) > 60 {
 		phone.Name = string([]rune(phone.Name)[:60])
@@ -634,7 +634,7 @@ func (s *HTTPServer) handleBoxDirectPhones(w http.ResponseWriter, r *http.Reques
 		}
 		var phone boxDirectPhone
 		if json.NewDecoder(io.LimitReader(r.Body, 4096)).Decode(&phone) != nil {
-			boxDirectRefuse(w, boxDirectNo(http.StatusBadRequest, "BOX_PHONE_INVALID", "update the Yaver app"))
+			boxDirectRefuse(w, boxDirectNo(http.StatusBadRequest, "BOX_PHONE_INVALID", "update the AwakePC app"))
 			return
 		}
 		if err := d.enrol(phone); err != nil {

@@ -2,7 +2,7 @@ import { Platform } from 'react-native';
 import { FeedbackBundle } from './types';
 
 /**
- * Upload a feedback bundle to the Yaver agent via multipart POST.
+ * Upload a feedback bundle to the AwakePC agent via multipart POST.
  *
  * The agent receives the bundle at POST /feedback with:
  * - `metadata` (JSON string)

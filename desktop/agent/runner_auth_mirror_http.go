@@ -51,7 +51,7 @@ func (s *HTTPServer) handleRunnerAuthMirrorRequest(w http.ResponseWriter, r *htt
 			"runner":     runner,
 			"reason":     "no_local_credential",
 			"nextAction": "phone_relay_device_auth",
-			"message":    fmt.Sprintf("no signed-in %s on this machine — start phone-relay flow from Yaver mobile", runner),
+			"message":    fmt.Sprintf("no signed-in %s on this machine — start phone-relay flow from AwakePC mobile", runner),
 		})
 		return
 	}

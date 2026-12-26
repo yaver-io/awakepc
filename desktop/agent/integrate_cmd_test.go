@@ -230,6 +230,6 @@ func assertExpoPluginCount(t *testing.T, path string, want int) {
 		}
 	}
 	if count != want {
-		t.Fatalf("expected %d Yaver plugin entries, got %d in %v", want, count, plugins)
+		t.Fatalf("expected %d AwakePC plugin entries, got %d in %v", want, count, plugins)
 	}
 }

@@ -17,7 +17,7 @@ package main
 //	            NOTE: on the user's account the Agent SDK OAuth client is
 //	            org-blocked (`oauth_org_not_allowed` on prompt) even though
 //	            `claude auth status` shows subscription max — an Anthropic
-//	            org policy, not a Yaver defect; the terminal login path
+//	            org policy, not a AwakePC defect; the terminal login path
 //	            (`--cli auth login --claudeai`) is the workaround and is the
 //	            ACP-sanctioned terminal-auth method.
 //	codex     → ADAPTER. Codex CLI has no native ACP (verified `codex --help`);

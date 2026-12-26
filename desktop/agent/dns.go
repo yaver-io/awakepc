@@ -18,7 +18,7 @@ const (
 	hostsFile      = "/etc/hosts"
 )
 
-// DNSEntry represents a single DNS mapping managed by Yaver.
+// DNSEntry represents a single DNS mapping managed by AwakePC.
 type DNSEntry struct {
 	Hostname  string    `json:"hostname"`
 	IP        string    `json:"ip"`

@@ -291,7 +291,7 @@ type ascListingMeta struct {
 func defaultYaverListingMeta() ascListingMeta {
 	return ascListingMeta{
 		BundleID:          shotsDefaultMetaBundleID,
-		Name:              "Yaver IO",
+		Name:              "AwakePC IO",
 		Subtitle:          "Code from your phone",
 		Copyright:         "2026 SIMKAB ELEKTRIK",
 		PrivacyPolicyURL:  "https://yaver.io/privacy",
@@ -301,13 +301,13 @@ func defaultYaverListingMeta() ascListingMeta {
 		SecondaryCategory: "PRODUCTIVITY",
 		Locale:            "en-US",
 		Keywords:          "ai,coding,developer,agent,claude,remote,peer-to-peer,terminal,codex,aider",
-		Description: `Yaver lets developers run AI coding agents on their development machines — directly from their phone.
+		Description: `AwakePC lets developers run AI coding agents on their development machines — directly from their phone.
 
 Your code never leaves your machine. Tasks flow peer-to-peer between your phone and your dev machine through encrypted connections. Our servers only handle authentication and peer discovery.
 
 HOW IT WORKS
-1. Install the Yaver CLI on your dev machine
-2. Open the Yaver app on your phone
+1. Install the AwakePC CLI on your dev machine
+2. Open the AwakePC app on your phone
 3. Send coding tasks to your machine from anywhere
 
 FEATURES
@@ -325,7 +325,7 @@ PRIVACY FIRST
 • Open infrastructure: relay servers, CLI, and networking are transparent
 
 REQUIREMENTS
-• A Mac, Linux, or Windows machine with the Yaver CLI installed
+• A Mac, Linux, or Windows machine with the AwakePC CLI installed
 • An AI agent (Claude Code, OpenAI Codex, Aider, or any CLI-based agent)`,
 		WhatsNew: `• Network-aware reconnection — seamless WiFi to cellular transitions
 • Increased connection resilience with 15 retry attempts
@@ -383,7 +383,7 @@ func ascSetMetadata(bundleID, metaSource, platform string) error {
 		bundleID = meta.BundleID
 	}
 
-	// Cross-app contamination guard: the built-in copy describes Yaver. Refuse to
+	// Cross-app contamination guard: the built-in copy describes AwakePC. Refuse to
 	// stamp it onto another developer's listing. Not an error — screenshots were
 	// uploaded regardless; only metadata is skipped (python exited 0 here too).
 	if bundleID != shotsDefaultMetaBundleID && !loaded {

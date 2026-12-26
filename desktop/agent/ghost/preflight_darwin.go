@@ -8,7 +8,7 @@ package ghost
 // the CoreGraphics injection helpers in input_darwin.go are `void` and
 // CGEventPost reports nothing, so every macInput method returned nil. A
 // TCC-denied Mac therefore answered POST /rd/input {"ok":true,"applied":N} while
-// injecting nothing — a false green that reads to the user as "Yaver is broken
+// injecting nothing — a false green that reads to the user as "AwakePC is broken
 // and lying". AXIsProcessTrusted()/CGPreflightScreenCaptureAccess() are the
 // operation-level probes that replace the proxy. This is the same law as the
 // rest of the tree: probe the capability, never the inventory.
@@ -41,7 +41,7 @@ func permissionSubject() string {
 	if p, err := os.Executable(); err == nil && p != "" {
 		return p
 	}
-	return "the Yaver agent"
+	return "the AwakePC agent"
 }
 
 func platformPreflight() PermissionStatus {

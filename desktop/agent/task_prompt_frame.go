@@ -3,14 +3,14 @@ package main
 // task_prompt_frame.go — ONE function decides what wraps a user's message
 // before it reaches a runner.
 //
-// THE RULE: the Yaver preamble rides the FIRST message a runner PROCESS sees.
+// THE RULE: the AwakePC preamble rides the FIRST message a runner PROCESS sees.
 // Every later turn in that same process passes the user's words through
 // essentially verbatim.
 //
 // Why this file exists. The preamble is large and it is *correct* — the
 // response contract, the decision policy, the wrapper capabilities, the
 // dev-server transport rules and the yaver-action sentinel are what make a
-// generic CLI behave like it is inside Yaver. But it is also SESSION-CONSTANT:
+// generic CLI behave like it is inside AwakePC. But it is also SESSION-CONSTANT:
 // once a runner has read it, the words are in that process's context and stay
 // there for the rest of the conversation. Re-sending it on turn 2 buys nothing
 // and costs everything:
@@ -47,7 +47,7 @@ package main
 // preamble decision can never disagree. A claude/codex follow-up with no
 // captured session id, a runner switch, a crash restart and a fork all start a
 // COLD process — and a cold runner that never read the preamble does not know
-// it is inside Yaver, cannot drive the dev server, and answers a phone with
+// it is inside AwakePC, cannot drive the dev server, and answers a phone with
 // desktop-shaped markdown. Getting this backwards in either direction is a
 // defect: re-arm too eagerly and we are back to paying for the preamble every
 // turn; re-arm too rarely and the runner is silently mis-briefed.
@@ -61,10 +61,10 @@ import (
 
 // promptFramePolicy is the input to composeTurnPrompt: the two facts that
 // decide the shape of a turn, plus the two escape hatches that suppress the
-// Yaver framing entirely.
+// AwakePC framing entirely.
 type promptFramePolicy struct {
 	// ArmPreamble is true when the runner process about to read this text has
-	// NOT already read the Yaver preamble — the first message of a session, a
+	// NOT already read the AwakePC preamble — the first message of a session, a
 	// cold spawn after a crash, a runner switch, or a resume the CLI cannot
 	// actually resume. Decided by resumeCanCarryContext, never by the caller's
 	// intuition.
@@ -72,12 +72,12 @@ type promptFramePolicy struct {
 
 	// RawRunnerCommand marks a runner-native slash command (/goal, /exit,
 	// /resume …). These must reach the CLI byte-for-byte apart from leading
-	// whitespace — any Yaver block changes runner behaviour — so they get no
+	// whitespace — any AwakePC block changes runner behaviour — so they get no
 	// frame at all, not even the boundary sentinel.
 	RawRunnerCommand bool
 
 	// ChatMode marks the EMBEDDED lane: a third party (Talos web chat /
-	// WhatsApp / voice) driving Yaver as a plain-language Q&A brain for a
+	// WhatsApp / voice) driving AwakePC as a plain-language Q&A brain for a
 	// non-technical end user. That user must never see coding-agent framing,
 	// so chat mode swaps the whole armed frame for its own clean contract.
 	ChatMode string
@@ -104,7 +104,7 @@ type promptFramePolicy struct {
 // Deliberately a whitelist keyed on VERIFIED flags, not a guess from a version
 // string. Getting this wrong in the permissive direction is severe: the frame
 // would be dropped on the floor and a runner would silently operate without
-// the briefing that makes it behave like it is inside Yaver.
+// the briefing that makes it behave like it is inside AwakePC.
 //
 //	claude    --append-system-prompt / --system-prompt / --settings / --agents
 //	codex     NO. `-c` config overrides only; `experimental_instructions_file`
@@ -220,7 +220,7 @@ func (tm *TaskManager) composeTurn(task *Task, userText string, p promptFramePol
 			// Embedded chat gets its own clean contract and NONE of the
 			// coding-agent context blocks — "operate autonomously" and
 			// "schedule_self" framing is wrong for a conversational turn, and
-			// "[Yaver wrapper capabilities]" in front of a non-technical end
+			// "[AwakePC wrapper capabilities]" in front of a non-technical end
 			// user is the leak this lane exists to prevent.
 			armed += chatTaskResponseContext(p.ChatMode)
 		} else {
@@ -281,7 +281,7 @@ func (tm *TaskManager) composeTurn(task *Task, userText string, p promptFramePol
 		}
 	}
 
-	// The prompt-echo boundary. The ONE piece of Yaver framing that is
+	// The prompt-echo boundary. The ONE piece of AwakePC framing that is
 	// genuinely per-turn: runners like codex echo the whole prompt to stdout
 	// before answering on EVERY turn, and stripPromptEcho needs a deterministic
 	// last occurrence to slice after. 26 bytes, and without it a follow-up's
@@ -371,13 +371,13 @@ func projectSelectionFrame(task *Task, contextDir string) string {
 	}
 	dir := strings.TrimSpace(contextDir)
 	if dir == "" {
-		return fmt.Sprintf("\n[Yaver selected project]\nProject: %s\n", name)
+		return fmt.Sprintf("\n[AwakePC selected project]\nProject: %s\n", name)
 	}
-	return fmt.Sprintf("\n[Yaver selected project]\nProject: %s\nRunner working directory: %s\n", name, dir)
+	return fmt.Sprintf("\n[AwakePC selected project]\nProject: %s\nRunner working directory: %s\n", name, dir)
 }
 
 // sourceWantsWrapperCapabilities lists the sources whose runner is a general
-// terminal agent that must be told Yaver is not a generic shell.
+// terminal agent that must be told AwakePC is not a generic shell.
 func sourceWantsWrapperCapabilities(source string) bool {
 	switch source {
 	case "mcp", terminalLocalTaskSource, terminalRemoteTaskSource,

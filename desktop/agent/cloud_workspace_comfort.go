@@ -2,10 +2,10 @@ package main
 
 // Cloud Workspace developer comfort defaults.
 //
-// These are deliberately scoped to Yaver-managed Cloud Workspace runtimes.
+// These are deliberately scoped to AwakePC-managed Cloud Workspace runtimes.
 // A normal self-hosted `yaver serve` must never rewrite a developer's shell or
 // editor configuration. Even on Cloud Workspace, every file is create-only:
-// once it exists it belongs to the user and Yaver leaves it alone.
+// once it exists it belongs to the user and AwakePC leaves it alone.
 //
 // The defaults contain public configuration only. No local dotfile is read,
 // no home path/user name is embedded, and no auth/token/history material is
@@ -23,7 +23,7 @@ import (
 
 const cloudWorkspaceComfortMarker = "/etc/yaver/cloud-workspace"
 
-const cloudWorkspaceZshRC = `# Yaver Cloud Workspace defaults.
+const cloudWorkspaceZshRC = `# AwakePC Cloud Workspace defaults.
 # This file belongs to you now: edit or replace it freely.
 export ZSH="$HOME/.oh-my-zsh"
 ZSH_THEME="ys"
@@ -70,7 +70,7 @@ if [[ -o interactive && -n "$SSH_TTY" && -z "$TMUX" ]] && command -v tmux >/dev/
 fi
 `
 
-const cloudWorkspaceTmuxConf = `# Yaver Cloud Workspace defaults.
+const cloudWorkspaceTmuxConf = `# AwakePC Cloud Workspace defaults.
 # This file belongs to you now: edit or replace it freely.
 set -g xterm-keys on
 set -g default-terminal "tmux-256color"
@@ -102,7 +102,7 @@ set -g @plugin 'tmux-plugins/tmux-yank'
 run-shell "$HOME/.tmux/plugins/tpm/tpm"
 `
 
-const cloudWorkspaceVimRC = `" Yaver Cloud Workspace defaults.
+const cloudWorkspaceVimRC = `" AwakePC Cloud Workspace defaults.
 " This file belongs to you now: edit or replace it freely.
 set nocompatible
 filetype plugin indent on
@@ -179,7 +179,7 @@ func ensureCloudWorkspaceComfortDefaults(logf func(format string, v ...interface
 	}
 
 	// Vim also accepts ~/.vim/vimrc. If either spelling exists, the user's
-	// configuration wins and Yaver must not create a competing file.
+	// configuration wins and AwakePC must not create a competing file.
 	if !cloudComfortFileExists(filepath.Join(home, ".vimrc")) && !cloudComfortFileExists(filepath.Join(home, ".vim", "vimrc")) {
 		files = append(files, defaultFile{filepath.Join(home, ".vimrc"), cloudWorkspaceVimRC})
 	}

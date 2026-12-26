@@ -91,7 +91,7 @@ const defaultAssistantName = "yaver"
 
 // assistantWakeWords builds the strip-from-front wake phrases for a given
 // assistant name. The name is user-configurable so "Hey Sam, deploy web"
-// routes exactly like "Hey Yaver, deploy web" — the leading wake phrase is
+// routes exactly like "Hey AwakePC, deploy web" — the leading wake phrase is
 // removed before the remainder is matched against the verb catalogue.
 // "please" is kept as a universal politeness filler regardless of name.
 func assistantWakeWords(name string) []string {

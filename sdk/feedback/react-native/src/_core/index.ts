@@ -4,7 +4,7 @@
 
 /**
  * @yaver/client-core — shared constants + endpoint paths used by every
- * Yaver client (mobile, feedback SDKs, web dashboard, desktop app).
+ * AwakePC client (mobile, feedback SDKs, web dashboard, desktop app).
  *
  * Phase 1 of the extraction documented in ARCHITECTURE_CLIENT_CORE.md.
  * Later phases add dedup helpers, Discovery, OAuth, BlackBox, etc. —

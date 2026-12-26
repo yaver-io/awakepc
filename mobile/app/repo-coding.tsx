@@ -205,7 +205,7 @@ export default function RepoCodingScreen() {
     if (!config) {
       Alert.alert(
         "Add a DeepSeek API key",
-        "The AwakePC Agent needs a DeepSeek API key — or turn on Yaver-managed mode (uses your credit balance, no key needed).",
+        "The AwakePC Agent needs a DeepSeek API key — or turn on AwakePC-managed mode (uses your credit balance, no key needed).",
       );
       return;
     }

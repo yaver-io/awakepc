@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""yaver_ir_bridge.py — local IR/RF learn+blast sidecar for the Yaver agent.
+"""yaver_ir_bridge.py — local IR/RF learn+blast sidecar for the AwakePC agent.
 
 Mirrors the pyatv bridge (appletv/yaver_atv_bridge.py): a tiny stdlib HTTP server
 on 127.0.0.1 that the Go side (ir.go) drives over JSON. The backend is

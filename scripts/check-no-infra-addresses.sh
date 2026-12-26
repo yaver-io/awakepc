@@ -75,7 +75,7 @@ if command -v tailscale >/dev/null 2>&1; then
     | grep -oE '[0-9]{1,3}(\.[0-9]{1,3}){3}' | tr '\n' ' ')"
 fi
 
-# Yaver's own view: the mesh IP and any device addresses the agent knows.
+# AwakePC's own view: the mesh IP and any device addresses the agent knows.
 if [ -r "$HOME/.yaver/config.json" ]; then
   collect "$(grep -oE '[0-9]{1,3}(\.[0-9]{1,3}){3}' "$HOME/.yaver/config.json" 2>/dev/null | tr '\n' ' ')"
 fi
@@ -91,7 +91,7 @@ fi
 # RFC1918 and loopback are excluded: 192.168.1.20 is in a hundred honest
 # fixtures, it identifies nobody, and flagging it would recreate the noise
 # problem this file exists to avoid. What identifies a machine is its OVERLAY
-# address (CGNAT 100.64/10 — Tailscale and Yaver Mesh) and its public address.
+# address (CGNAT 100.64/10 — Tailscale and AwakePC Mesh) and its public address.
 protect=""
 for a in $addrs; do
   case "$a" in

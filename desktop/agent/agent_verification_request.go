@@ -432,7 +432,7 @@ func forwardYaverVerifyTask(rawArgs json.RawMessage) interface{} {
 	}
 	taskID := strings.TrimSpace(os.Getenv("YAVER_TASK_ID"))
 	if taskID == "" {
-		return mcpToolError("yaver_verify_task is only available inside a Yaver task (YAVER_TASK_ID not set)")
+		return mcpToolError("yaver_verify_task is only available inside a AwakePC task (YAVER_TASK_ID not set)")
 	}
 	cfg, err := LoadConfig()
 	if err != nil || cfg == nil || strings.TrimSpace(cfg.AuthToken) == "" {

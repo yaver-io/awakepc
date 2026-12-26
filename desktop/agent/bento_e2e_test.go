@@ -5,7 +5,7 @@ package main
 //   "Create a project, browse your database, vibe code a feature —
 //    all from your phone."
 //
-// Drives only the HTTP surface the Yaver mobile app calls:
+// Drives only the HTTP surface the AwakePC mobile app calls:
 //
 //   POST /project/wizard/start          → session + first question
 //   POST /project/wizard/answer   (x30) → walks every question
@@ -71,7 +71,7 @@ func getJSON(t *testing.T, url, token string) map[string]interface{} {
 var bentoAnswers = map[string]string{
 	"app_name":                                "Bento",
 	"slug":                                    "bento",
-	"description":                             "Meal prep and recipe app — Yaver video demo subject.",
+	"description":                             "Meal prep and recipe app — AwakePC video demo subject.",
 	"tagline":                                 "Meal prep that ships itself",
 	"app_template":                            "meal-recipe",
 	"audience_type":                           "consumers",
@@ -128,7 +128,7 @@ var bentoAnswers = map[string]string{
 	"mobile_account_deletion":                 "true",
 	"mobile_data_collection":                  "minimal",
 	"audience_children":                       "false",
-	"legal_entity_name":                       "Yaver demo",
+	"legal_entity_name":                       "AwakePC demo",
 	"legal_support_email":                     "support@yaver.dev",
 	"legal_jurisdiction":                      "Republic of Turkiye",
 	"legal_privacy_notes":                     "",
@@ -145,7 +145,7 @@ var bentoAnswers = map[string]string{
 }
 
 // TestBentoE2E_MobileFlow: the literal Video 1 storyline driven through
-// Yaver's mobile-app HTTP API. Proves the whole "from your phone" chain
+// AwakePC's mobile-app HTTP API. Proves the whole "from your phone" chain
 // is green without requiring Docker, a runner, or mobile hardware.
 func TestBentoE2E_MobileFlow(t *testing.T) {
 	t.Setenv("YAVER_DISABLE_WIZARD_AUTOINIT", "1")

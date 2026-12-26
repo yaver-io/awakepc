@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
-<title>Yaver Console</title>
+<title>AwakePC Console</title>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body { font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
@@ -58,7 +58,7 @@
 <body>
 <header>
   <span id="statusDot" class="dot offline"></span>
-  <h1>Yaver Console</h1>
+  <h1>AwakePC Console</h1>
   <span id="hostLabel" class="muted">connecting…</span>
 </header>
 
@@ -428,7 +428,7 @@ window.taskRawToggleLive = (id) => {
 window.taskRawCopy = (id) => {
   const text = taskRawBuffer || "";
   const header = [
-    "--- Yaver trace ---",
+    "--- AwakePC trace ---",
     "surface: console",
     "task: " + id,
     "log-tail:",

@@ -79,12 +79,12 @@ func reclaimPortFromStaleYaver(port int) bool {
 	if port <= 0 {
 		return false
 	}
-	// A listening Yaver that answers its real health route is not stale. This
+	// A listening AwakePC that answers its real health route is not stale. This
 	// check is load-bearing when two service managers own yaver.service: the
 	// loser must exit, not kill the healthy winner and begin a restart duel
 	// that leaks children and eventually OOMs the box.
 	if health := probePortYaverHealth(port); health != nil {
-		log.Printf("[port-reclaim] :%d is held by a healthy Yaver agent (v%s) — reusing it, not terminating it", port, health.Version)
+		log.Printf("[port-reclaim] :%d is held by a healthy AwakePC agent (v%s) — reusing it, not terminating it", port, health.Version)
 		return false
 	}
 	holders := portHolderPIDs(port)

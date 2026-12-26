@@ -33,7 +33,7 @@ import (
 // errProtectedProcess is returned rather than a generic failure so the UI can
 // say "you can't kill the agent you're talking through" instead of "kill
 // failed".
-var errProtectedProcess = errors.New("refusing to kill a protected process (the Yaver agent, its parent, or init)")
+var errProtectedProcess = errors.New("refusing to kill a protected process (the AwakePC agent, its parent, or init)")
 
 // ProcessInfo is one row of the process table.
 type ProcessInfo struct {

@@ -40,7 +40,7 @@ import (
 func TestFeedbackFixRefusesWithoutATaskManager(t *testing.T) {
 	// HOME is isolated FIRST: NewFeedbackManager resolves ConfigDir(), which
 	// reads the real ~/.yaver. A test in this package has already signed a
-	// developer out of Yaver by touching that (1.99.309); never again.
+	// developer out of AwakePC by touching that (1.99.309); never again.
 	t.Setenv("HOME", t.TempDir())
 
 	// taskMgr nil is the whole point of the fixture.

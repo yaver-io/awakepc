@@ -119,7 +119,7 @@ func init() {
 		})
 
 	reg("studio_permission_video",
-		"First-class one-call recorder for a Google Play permission-justification VIDEO. Defaults to the NARRATIVE use-case story (start a real task → show it working → background the app → 'task finished' notification → stop) which is what reviewers need for FOREGROUND_SERVICE_SPECIAL_USE; pass mechanical:true for the bare start→notify→stop proof. Works for Yaver itself AND any third-party app (supply apk, package, manifest, permission). Needs apk + hostWorkDir (+ sshHost for on-prem; omit for managed cloud). Returns a jobId; poll studio_job_status; the artifact is fetchable at /studio/jobs/<id>/captioned (or /raw).",
+		"First-class one-call recorder for a Google Play permission-justification VIDEO. Defaults to the NARRATIVE use-case story (start a real task → show it working → background the app → 'task finished' notification → stop) which is what reviewers need for FOREGROUND_SERVICE_SPECIAL_USE; pass mechanical:true for the bare start→notify→stop proof. Works for AwakePC itself AND any third-party app (supply apk, package, manifest, permission). Needs apk + hostWorkDir (+ sshHost for on-prem; omit for managed cloud). Returns a jobId; poll studio_job_status; the artifact is fetchable at /studio/jobs/<id>/captioned (or /raw).",
 		func(c OpsContext, payload json.RawMessage) OpsResult {
 			var req studioPermissionJobRequest
 			var extra struct {

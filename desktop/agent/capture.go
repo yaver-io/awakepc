@@ -8,18 +8,18 @@ package main
 // capture card. The web dashboard / a parked Android head unit embed
 // <img src="/capture/stream">; iOS / glasses snapshot-poll /capture/frame.jpg.
 //
-// Yaver is AGNOSTIC: it does not know or care what the card is fed — a
+// AwakePC is AGNOSTIC: it does not know or care what the card is fed — a
 // satellite/cable box (uydu yayını), a console, a camera, a set-top box, a PC.
 // It streams whatever bytes the card provides, to the OWNER's account or an
 // explicitly-invited GUEST account only (the "stream" capability scope) — never
 // public. It does not inspect, classify, or police the content.
 //
 // WARNING + USER RESPONSIBILITY: the user is responsible for what they capture
-// and stream and for having the rights to it. Yaver attaches a standing warning
-// to capture status and never decides for the user. Yaver itself adds NO content
+// and stream and for having the rights to it. AwakePC attaches a standing warning
+// to capture status and never decides for the user. AwakePC itself adds NO content
 // -protection circumvention — it passes through exactly what the hardware gives.
 // Content protection is enforced UPSTREAM: an HDCP source blanks itself, the card
-// receives BLACK, and Yaver streams that black unchanged (with an advisory hint
+// receives BLACK, and AwakePC streams that black unchanged (with an advisory hint
 // so the user understands what they see). We never build, document, or assume an
 // HDCP stripper — but we also do not block; that call is the user's.
 
@@ -400,7 +400,7 @@ func (g *captureStreamer) status() map[string]interface{} {
 	}
 	if g.hdcpBlocked {
 		// Terse diagnostic only — we keep streaming the (black) frames anyway.
-		// Responsibility framing lives in Yaver policy (CLAUDE.md), not here.
+		// Responsibility framing lives in AwakePC policy (CLAUDE.md), not here.
 		st["blackHint"] = "persistently black — likely an HDCP source; streamed as-is"
 	}
 	if g.lastErr != "" {
@@ -411,12 +411,12 @@ func (g *captureStreamer) status() map[string]interface{} {
 
 // ── HTTP: MJPEG stream + latest frame (same shape as /ghost/*) ───────────────
 
-// captureOffAdvice says what to do when there is no picture. On a Yaver box the
+// captureOffAdvice says what to do when there is no picture. On a AwakePC box the
 // picture is the PC's screen and the apps start it; the Apple TV command the
 // old text named does not exist for a box owner.
 func captureOffAdvice() string {
 	if isYaverBox() {
-		return "there is no picture of the PC yet: open the PC in the Yaver app, or run `yaver kvm doctor` on the box to check the screen cable"
+		return "there is no picture of the PC yet: open the PC in the AwakePC app, or run `yaver kvm doctor` on the box to check the screen cable"
 	}
 	return "capture not running — start with `yaver appletv capture start` or the capture_start verb"
 }

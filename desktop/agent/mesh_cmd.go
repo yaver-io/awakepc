@@ -1,7 +1,7 @@
 package main
 
-// mesh_cmd.go — `yaver mesh …`, the CLI surface for Yaver Mesh, the OPTIONAL
-// WireGuard overlay that lets Yaver stand in for Tailscale.
+// mesh_cmd.go — `yaver mesh …`, the CLI surface for AwakePC Mesh, the OPTIONAL
+// WireGuard overlay that lets AwakePC stand in for Tailscale.
 //
 // OPT-IN CONTRACT: a user who never runs `yaver mesh up` has cfg.Mesh == nil.
 // Nothing here touches the network at agent start, no TUN is created, and the
@@ -59,7 +59,7 @@ type MeshConfig struct {
 }
 
 // tailnetInteropRoutes is the Tailscale CGNAT range (100.64.0.0/10) split so it
-// EXCLUDES the Yaver Mesh overlay subrange (100.96.0.0/12). 100.64/11 covers
+// EXCLUDES the AwakePC Mesh overlay subrange (100.96.0.0/12). 100.64/11 covers
 // 100.64–100.95 and 100.112/12 covers 100.112–100.127; together they are
 // 100.64/10 minus 100.96/12. Advertising these (not raw 100.64/10) lets mesh
 // peers reach tailnet hosts through a dual-homed node without the route
@@ -104,7 +104,7 @@ func runMesh(args []string) {
 }
 
 func printMeshUsage() {
-	fmt.Println("Yaver Mesh — optional WireGuard overlay (Tailscale alternative)")
+	fmt.Println("AwakePC Mesh — optional WireGuard overlay (Tailscale alternative)")
 	fmt.Println()
 	fmt.Println("Usage:")
 	fmt.Println("  yaver mesh up        Opt in: generate keys, register, assign overlay IP")
@@ -121,7 +121,7 @@ func printMeshUsage() {
 	fmt.Println("  yaver mesh route remove <cidr>        Withdraw a subnet route")
 	fmt.Println()
 	fmt.Println("The mesh is OFF until you run `yaver mesh up`. Disabling it changes")
-	fmt.Println("nothing else about how Yaver connects (relay/LAN/QUIC are unaffected).")
+	fmt.Println("nothing else about how AwakePC connects (relay/LAN/QUIC are unaffected).")
 }
 
 // meshLoadOrCreateKeyPair returns the device's WireGuard keypair, generating and
@@ -227,12 +227,12 @@ func runMeshUp(args []string) {
 	// keygen + control-plane join + data-plane bring-up in one shot.
 	res, err := localAgentRequest("POST", "/mesh/up", nil)
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Yaver is not connected: %v\n", err)
+		fmt.Fprintf(os.Stderr, "AwakePC is not connected: %v\n", err)
 		os.Exit(1)
 	}
 	dp, _ := res["dataPlane"].(map[string]interface{})
 	if running, _ := dp["running"].(bool); !running {
-		fmt.Fprintf(os.Stderr, "Yaver is not connected: %v\n", res["dataPlaneWarning"])
+		fmt.Fprintf(os.Stderr, "AwakePC is not connected: %v\n", res["dataPlaneWarning"])
 		os.Exit(1)
 	}
 	fmt.Printf("Connected. %v\n", res["meshIPv4"])
@@ -301,7 +301,7 @@ func runMeshUpDirect(_ []string) {
 		os.Exit(1)
 	}
 
-	fmt.Println("✓ Yaver Mesh: joined")
+	fmt.Println("✓ AwakePC Mesh: joined")
 	fmt.Printf("  overlay IP : %s\n", meshOrDash(assigned.MeshIPv4))
 	fmt.Printf("  public key : %s\n", kp.PublicKey)
 	if len(endpoints) > 0 {
@@ -321,7 +321,7 @@ func runMeshDown(args []string) {
 	// A refused or timed-out stop must never be reported as a disconnected VPN.
 	res, err := localAgentRequest("POST", "/mesh/down", nil)
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Could not disconnect Yaver: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Could not disconnect AwakePC: %v\n", err)
 		os.Exit(1)
 	}
 	fmt.Println("Disconnected.")
@@ -344,14 +344,14 @@ func runMeshStatus() {
 		os.Exit(1)
 	}
 	if cfg.Mesh == nil {
-		fmt.Println("Yaver Mesh: not configured (opt-in with `yaver mesh up`).")
+		fmt.Println("AwakePC Mesh: not configured (opt-in with `yaver mesh up`).")
 		return
 	}
 	state := "disabled"
 	if cfg.Mesh.Enabled {
 		state = "enabled (control plane); data plane: Phase 1"
 	}
-	fmt.Println("Yaver Mesh status")
+	fmt.Println("AwakePC Mesh status")
 	fmt.Printf("  state      : %s\n", state)
 	fmt.Printf("  overlay IP : %s\n", meshOrDash(cfg.Mesh.MeshIPv4))
 	fmt.Printf("  public key : %s\n", meshOrDash(cfg.Mesh.PublicKey))
@@ -417,7 +417,7 @@ func runMeshKey() {
 // printMeshDaemonStatus renders the /mesh/status JSON, including the live
 // data-plane snapshot (interface + per-peer handshakes) when the overlay is up.
 func printMeshDaemonStatus(res map[string]interface{}) {
-	fmt.Println("Yaver Mesh status")
+	fmt.Println("AwakePC Mesh status")
 	enabled, _ := res["enabled"].(bool)
 	if !enabled {
 		// Mesh is DEFAULT-ON, so "not enabled" is usually a failure, not a
@@ -442,14 +442,14 @@ func printMeshDaemonStatus(res map[string]interface{}) {
 			fmt.Println("  state      : off (you opted out with `yaver mesh down`)")
 			fmt.Println("  turn on    : `yaver mesh up`")
 		case conflict != nil:
-			// Deferring is the correct outcome, not a fault. Yaver Mesh is a
+			// Deferring is the correct outcome, not a fault. AwakePC Mesh is a
 			// fallback overlay: when an incumbent tunnel already connects these
 			// machines, fighting it for routes would be strictly worse than
 			// standing down. Say that plainly so nobody debugs a non-problem.
 			fmt.Println("  state      : off — deferring to an existing VPN (this is correct, not a fault)")
 			fmt.Printf("  reason     : %s\n", conflict.Reason())
 			fmt.Println("  effect     : none on connectivity — that VPN already carries these devices;")
-			fmt.Println("               Yaver uses it, your LAN, or the relay.")
+			fmt.Println("               AwakePC uses it, your LAN, or the relay.")
 			fmt.Println("  to use mesh: turn the other VPN off, or keep using it — both are supported.")
 		case warn != "":
 			fmt.Println("  state      : off — default-on tried and could not start")

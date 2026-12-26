@@ -4,7 +4,7 @@ package main
 //
 // A *connector* is a generic, public-safe description of one credentialed
 // app/service the user already uses (Google, a broker, an EV network, …) and
-// the read capabilities Yaver can perform against it AS the user. The manifest
+// the read capabilities AwakePC can perform against it AS the user. The manifest
 // is generic and open; the actual credentials it references live ONLY in the
 // vault (project = "gateway"), referenced by key — NEVER inline in the manifest
 // and NEVER in Convex.
@@ -59,7 +59,7 @@ type ConnectorAuth struct {
 	// LoginRef is the vault key holding the connector's login credentials
 	// ({username, password}) the handler types into the app.
 	LoginRef string `json:"loginRef,omitempty"`
-	// TotpRef is the vault key holding the base32 TOTP seed Yaver owns (used
+	// TotpRef is the vault key holding the base32 TOTP seed AwakePC owns (used
 	// when Mechanism == "totp_seed" — Yaver-as-authenticator).
 	TotpRef string `json:"totpRef,omitempty"`
 	// DeviceRef is the vault key holding the redroid golden-snapshot reference

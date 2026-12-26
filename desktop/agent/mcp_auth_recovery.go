@@ -625,7 +625,7 @@ func mcpDeviceReauthStart(deviceHint, mode, bootstrapSecret string) map[string]i
 		// its relay registration rejected, so the one transport that
 		// survives NAT is the first one auth loss removes. Refusing here
 		// left the box unrecoverable from anywhere but its own LAN. SSH
-		// doesn't depend on Yaver's auth state, so try it before giving up.
+		// doesn't depend on AwakePC's auth state, so try it before giving up.
 		if res, ok := trySSHDeviceRecovery(cfg, target, probe); ok {
 			return res
 		}
@@ -854,7 +854,7 @@ func mcpRunnerBrowserAuthCancel(deviceID, sessionID string) map[string]interface
 // runner_auth_browser_http.go::handleRunnerAuthCredentialsImport for
 // detail on storage paths and side-effects.
 //
-// Yaver is a single-user wrapper — when claude is already signed in on
+// AwakePC is a single-user wrapper — when claude is already signed in on
 // one of the user's devices, this tool ships that working state to a
 // remote box without re-running the OAuth flow there (which is the
 // fragile path on macOS-headless boxes).

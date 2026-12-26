@@ -104,7 +104,7 @@ func TestTaskCapabilityGapFallsBackToTheRunnerCommand(t *testing.T) {
 // The inverse obligation. Every string below is a REAL Tasks-lane failure with
 // a different remedy. Claiming a toolchain gap for any of them offers an
 // install that cannot help, and the user installs, retries, and fails again —
-// having been taught that Yaver lies.
+// having been taught that AwakePC lies.
 func TestTaskCapabilityGapRefusesNonToolchainFailures(t *testing.T) {
 	for _, tc := range []struct {
 		name    string

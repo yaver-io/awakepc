@@ -577,18 +577,18 @@ func nativeBuildCacheDecisionForConsumer(status nativeBuildStatus, contract nati
 	if status.ConsumerKey != currentKey {
 		prev := strings.TrimSpace(status.ConsumerLabel)
 		if prev == "" {
-			prev = "another Yaver build"
+			prev = "another AwakePC build"
 		}
 		return nativeBuildCacheDecision{
 			Valid:   false,
 			Label:   currentLabel,
-			Message: fmt.Sprintf("Clearing bundle cache to match this Yaver build. Previous output was built for %s.", prev),
+			Message: fmt.Sprintf("Clearing bundle cache to match this AwakePC build. Previous output was built for %s.", prev),
 		}
 	}
 	return nativeBuildCacheDecision{
 		Valid:   true,
 		Label:   currentLabel,
-		Message: fmt.Sprintf("Bundle cache matches this Yaver build (%s). Reusing compatible cache before rebuilding output.", currentLabel),
+		Message: fmt.Sprintf("Bundle cache matches this AwakePC build (%s). Reusing compatible cache before rebuilding output.", currentLabel),
 	}
 }
 
@@ -615,9 +615,9 @@ func buildStateGuidance(state nativeBuildStatus) string {
 	switch state.State {
 	case "ready":
 		if state.LastBuiltAt != "" {
-			return fmt.Sprintf("Hermes bundle already compiled on this machine (%s). Open in Yaver should load it immediately, and Rebuild Hermes is available if you changed source.", state.LastBuiltAt)
+			return fmt.Sprintf("Hermes bundle already compiled on this machine (%s). Open in AwakePC should load it immediately, and Rebuild Hermes is available if you changed source.", state.LastBuiltAt)
 		}
-		return "Hermes bundle already compiled on this machine. Open in Yaver should load it immediately."
+		return "Hermes bundle already compiled on this machine. Open in AwakePC should load it immediately."
 	case "building":
 		return "Hermes bundle build is currently running on the agent."
 	case "build_failed":
@@ -626,7 +626,7 @@ func buildStateGuidance(state nativeBuildStatus) string {
 		}
 		return "Last Hermes build failed. Rebuild Hermes after fixing dependencies or bundler errors."
 	default:
-		return "This project is still source-only on this machine. Compile Hermes once, then Open in Yaver on the phone."
+		return "This project is still source-only on this machine. Compile Hermes once, then Open in AwakePC on the phone."
 	}
 }
 
@@ -634,9 +634,9 @@ func buildStateGuidance(state nativeBuildStatus) string {
 //
 // Incident 2026-07-28 (the build-482 regression, re-measured live on the real
 // mobile app driven as RN-web): opening yaver/mobile — an Expo app with ~90
-// native deps missing from the Yaver container — produced a `guidance` string
+// native deps missing from the AwakePC container — produced a `guidance` string
 // of 8,212 characters: "<dep> requires native code but is not present in the
-// Yaver app." × ~90, strings.Join'd into one sentence. The mobile action sheet
+// AwakePC app." × ~90, strings.Join'd into one sentence. The mobile action sheet
 // rendered that wall at full height (viewport 757px, wall container 757px);
 // the action lanes ("WebRTC Reload" at y=1036, "Browser Reload" at y=1097) sat
 // 280–340px below the fold, and body.scrollHeight === 757 meant the user could
@@ -699,11 +699,11 @@ func compatIncompatibleGuidance(errs []string, missingModules []string) string {
 		if n != 1 {
 			noun = "packages need"
 		}
-		parts = append(parts, fmt.Sprintf("%d %s native code that isn't in the Yaver app (%s). Use WebRTC or Browser preview, or install a dev build.", n, noun, list))
+		parts = append(parts, fmt.Sprintf("%d %s native code that isn't in the AwakePC app (%s). Use WebRTC or Browser preview, or install a dev build.", n, noun, list))
 	}
 	added := 0
 	for _, e := range errs {
-		if strings.Contains(e, "requires native code but is not present in the Yaver app") {
+		if strings.Contains(e, "requires native code but is not present in the AwakePC app") {
 			continue // summarized above — never re-join the per-module wall
 		}
 		parts = append(parts, e)
@@ -900,7 +900,7 @@ func detectProjectPreparation(workDir string, manifest *projectPackageManifest) 
 	// A node_modules DIRECTORY is inventory, not the operation. A killed or
 	// partial install can leave that directory behind while omitting packages
 	// the bundler must load. That exact false green left sfmg with expo present
-	// but react-native, react-native-web and typescript absent: Yaver skipped its
+	// but react-native, react-native-web and typescript absent: AwakePC skipped its
 	// streamed install, Expo exited, and the phone waited for paint forever.
 	//
 	// Probe every direct runtime/dev dependency declared by this package. In a
@@ -1540,7 +1540,7 @@ func (s *HTTPServer) handleDevServerStatus(w http.ResponseWriter, r *http.Reques
 	//
 	// while /dev-web/ returned 503 "no Expo Web preview running". Observed on a
 	// real iPhone 2026-07-25 against talos and sfmg: the Projects card showed a
-	// green dot and an "Open in Yaver" button, and tapping it sat on "Starting
+	// green dot and an "Open in AwakePC" button, and tapping it sat on "Starting
 	// expo dev server…" forever. EVERY surface — phone, web, TV — reads this
 	// payload, so one lying field produced identical unexplainable hangs
 	// everywhere, and no client fix can outrank the status it is given.
@@ -1950,7 +1950,7 @@ func (s *HTTPServer) handleDevServerStart(w http.ResponseWriter, r *http.Request
 					return
 				}
 				jsonReply(w, http.StatusBadRequest, map[string]string{
-					"error": "Project is mobile-only (Metro/RN); use Hot Reload + Yaver app instead of Web Reload.",
+					"error": "Project is mobile-only (Metro/RN); use Hot Reload + AwakePC app instead of Web Reload.",
 					"kind":  string(kind),
 				})
 				return
@@ -2455,7 +2455,7 @@ func (s *HTTPServer) handleNativeFingerprintRefresh(w http.ResponseWriter, r *ht
 	})
 }
 
-// handleReloadApp triggers a reload of the third-party app running inside the Yaver container.
+// handleReloadApp triggers a reload of the third-party app running inside the AwakePC container.
 // For dev server mode: pushes a "reload" command to SDK devices.
 // For native bundle mode: rebuilds the bundle and pushes "reload_bundle" with the bundle URL.
 // POST /dev/reload-app { "mode": "dev" | "bundle" }
@@ -2588,8 +2588,8 @@ func (s *HTTPServer) handleReloadApp(w http.ResponseWriter, r *http.Request) {
 				projectPath = strings.TrimSpace(st.WorkDir)
 			}
 		}
-		s.emitBuildProgress("Preparing Yaver reload: stop project app, rebuild Hermes, restart…", "prepare")
-		reloadOp := s.upsertDevOperation("reload_app", "running", "prepare", "Preparing Yaver reload: stop the project app, rebuild its Hermes bundle, then restart in Yaver.", projectPath, target.DeviceID, phaseProgress("prepare"), map[string]interface{}{"mode": "bundle"})
+		s.emitBuildProgress("Preparing AwakePC reload: stop project app, rebuild Hermes, restart…", "prepare")
+		reloadOp := s.upsertDevOperation("reload_app", "running", "prepare", "Preparing AwakePC reload: stop the project app, rebuild its Hermes bundle, then restart in AwakePC.", projectPath, target.DeviceID, phaseProgress("prepare"), map[string]interface{}{"mode": "bundle"})
 		// Native bundle: rebuild and tell SDK devices to fetch new bundle.
 		// Capture handleBuildNativeBundle's response so we can detect a
 		// failed build (no active dev server, dependency install failed,
@@ -2647,7 +2647,7 @@ func (s *HTTPServer) handleReloadApp(w http.ResponseWriter, r *http.Request) {
 		}
 		// Build succeeded. Tell SDKs to fetch the fresh bundle.
 		s.emitBuildProgress("Sending fresh bundle + restart command to phone…", "push")
-		s.upsertDevOperation("reload_app", "running", "restart", "Bundle ready. Sending restart command so the phone can swap the project bridge in Yaver.", projectPath, target.DeviceID, phaseProgress("restart"), map[string]interface{}{"mode": "bundle"})
+		s.upsertDevOperation("reload_app", "running", "restart", "Bundle ready. Sending restart command so the phone can swap the project bridge in AwakePC.", projectPath, target.DeviceID, phaseProgress("restart"), map[string]interface{}{"mode": "bundle"})
 		bundleURL, assetsURL := signedNativeBundleURLs(s)
 		cmd := BlackBoxCommand{
 			Command: "reload_bundle",
@@ -2686,7 +2686,7 @@ func (s *HTTPServer) handleReloadApp(w http.ResponseWriter, r *http.Request) {
 		// alongside it, so existing SDK/CLI consumers keep every field they read.
 		w.WriteHeader(rec.Status())
 		w.Write(withDeliveredTo(rec.Body(), deliveredTo))
-		s.upsertDevOperation("reload_app", "completed", "push", "Fresh bundle sent. The phone is restarting the project app inside Yaver.", projectPath, target.DeviceID, 1, map[string]interface{}{"mode": "bundle"})
+		s.upsertDevOperation("reload_app", "completed", "push", "Fresh bundle sent. The phone is restarting the project app inside AwakePC.", projectPath, target.DeviceID, 1, map[string]interface{}{"mode": "bundle"})
 		// Explicit terminal event on /dev/events so SSE consumers
 		// (feedback-overlay reload chip) can clear their progress
 		// spinner without waiting on a 90s safety timeout. Without
@@ -3086,7 +3086,7 @@ func changeClassOrDefault(changeClass string) string {
 // emitBuildProgress reports one step of a native-bundle build to every
 // listener simultaneously:
 //
-//   - `/dev/events` (Yaver mobile app's progress banner, via EmitLog)
+//   - `/dev/events` (AwakePC mobile app's progress banner, via EmitLog)
 //   - `/blackbox/command-stream` (Feedback SDK's status toast, via
 //     BroadcastCommand with `{command: "status", data: {message, phase, progress}}`)
 //   - native-build-status JSON on disk (debugging / yaver status)
@@ -3099,8 +3099,8 @@ func (s *HTTPServer) emitBuildProgress(message, phase string) {
 }
 
 // emitBuildProgressWithPercent reports one step PLUS a 0..1 fraction so
-// the Feedback SDK / Yaver mobile app can render a progress bar like
-// the Yaver mobile DevPreview already does (`buildProgress` state).
+// the Feedback SDK / AwakePC mobile app can render a progress bar like
+// the AwakePC mobile DevPreview already does (`buildProgress` state).
 // `percent` should be monotonically non-decreasing over a single build.
 func (s *HTTPServer) emitBuildProgressWithPercent(message, phase string, percent float64) {
 	if percent < 0 {
@@ -3431,8 +3431,8 @@ func (s *HTTPServer) handleBuildNativeBundle(w http.ResponseWriter, r *http.Requ
 		return
 	}
 
-	s.emitBuildProgress("Checking cache validity for this Yaver build...", "prepare")
-	s.upsertDevOperation("build_native", "running", "prepare", "Checking cache validity for this Yaver build…", workDir, target.DeviceID, phaseProgress("prepare"), map[string]interface{}{"platform": req.Platform})
+	s.emitBuildProgress("Checking cache validity for this AwakePC build...", "prepare")
+	s.upsertDevOperation("build_native", "running", "prepare", "Checking cache validity for this AwakePC build…", workDir, target.DeviceID, phaseProgress("prepare"), map[string]interface{}{"platform": req.Platform})
 	writeNativeBuildStatus(workDir, nativeBuildStatus{
 		State:         "building",
 		Platform:      req.Platform,
@@ -3800,7 +3800,7 @@ func (s *HTTPServer) handleBuildNativeBundle(w http.ResponseWriter, r *http.Requ
 	cmd.Env = append(applyMetroCacheEnv(augmentEnv(nil), workDir), "NODE_ENV=production", "NODE_OPTIONS=--max-old-space-size=5120")
 	// Hosted-tier: bake the box's own self-hosted Convex URL into the
 	// bundle so the developer's app — and every friend who Hermes-loads
-	// it inside the Yaver container — points at the right backend with
+	// it inside the AwakePC container — points at the right backend with
 	// no manual config. No-op on byok/local (helper returns nil).
 	if convexEnv := hostedConvexBuildEnv(workDir); len(convexEnv) > 0 {
 		cmd.Env = append(cmd.Env, convexEnv...)
@@ -3887,7 +3887,7 @@ func (s *HTTPServer) handleBuildNativeBundle(w http.ResponseWriter, r *http.Requ
 	if err := injectGuestSafePrelude(bundlePath); err != nil {
 		errMsg := fmt.Sprintf("project-safety prelude injection failed: %v", err)
 		s.devServerMgr.EmitLog(errMsg)
-		incident := s.appendDevIncident("build", ReasonBuildNativeFailed, "Project safety prelude failed", "Yaver could not prepare its project-safety runtime shim before Hermes compilation.", errMsg, "Inspect the generated bundle path and retry the build after fixing host file permissions or disk state.", workDir, target.DeviceID, req.Platform, IncidentSeverityError, true, true, []string{"stream:dev-events"}, nil, buildOp.ID)
+		incident := s.appendDevIncident("build", ReasonBuildNativeFailed, "Project safety prelude failed", "AwakePC could not prepare its project-safety runtime shim before Hermes compilation.", errMsg, "Inspect the generated bundle path and retry the build after fixing host file permissions or disk state.", workDir, target.DeviceID, req.Platform, IncidentSeverityError, true, true, []string{"stream:dev-events"}, nil, buildOp.ID)
 		s.upsertDevOperation("build_native", "failed", "error", incident.UserMessage, workDir, target.DeviceID, 1, map[string]interface{}{"platform": req.Platform}, incident.ID)
 		writeNativeBuildStatus(workDir, nativeBuildStatus{
 			State:        "build_failed",
@@ -3901,13 +3901,13 @@ func (s *HTTPServer) handleBuildNativeBundle(w http.ResponseWriter, r *http.Requ
 		})
 		return
 	}
-	s.devServerMgr.EmitLog("Injected Yaver project-safe runtime shims for ExpoHaptics and RNCNetInfo.")
+	s.devServerMgr.EmitLog("Injected AwakePC project-safe runtime shims for ExpoHaptics and RNCNetInfo.")
 
 	// ── Hermes compile ──
 	s.emitBuildProgress("Compiling Hermes bytecode...", "hermes")
 	s.upsertDevOperation("build_native", "running", "hermes", "Compiling Hermes bytecode…", workDir, target.DeviceID, phaseProgress("hermes"), map[string]interface{}{"platform": req.Platform})
 
-	// Yaver Protocol v1: emit a structured `topic=hermes/compile`
+	// AwakePC Protocol v1: emit a structured `topic=hermes/compile`
 	// progress event so the dashboard CONSOLE can render the bytecode
 	// compile as its own phase row instead of just an inline stdout line.
 	// We don't have per-byte progress from hermesc (its stdout is
@@ -4094,8 +4094,8 @@ func (s *HTTPServer) handleBuildNativeBundle(w http.ResponseWriter, r *http.Requ
 	// ── Native-module compatibility handshake ──
 	// The bundle compiled cleanly, but that only proves Hermes is happy.
 	// What it does not prove is that every TurboModule the project calls
-	// at runtime is actually registered in Yaver's super-host. SFMG
-	// shipping `react-native-record-screen` against a Yaver build that
+	// at runtime is actually registered in AwakePC's super-host. SFMG
+	// shipping `react-native-record-screen` against a AwakePC build that
 	// doesn't know that selector is exactly the path that produced the
 	// 1.18.22-build-246 NSException-into-JSError crash. We compare the
 	// project's package.json deps against the host's embedded
@@ -4111,7 +4111,7 @@ func (s *HTTPServer) handleBuildNativeBundle(w http.ResponseWriter, r *http.Requ
 	var compatHostRN string
 	if report := compatReport; report != nil {
 		s.emitBuildProgress("Checking host compatibility...", "compat")
-		s.upsertDevOperation("build_native", "running", "compat", "Checking whether Yaver can safely restart this bundle…", workDir, target.DeviceID, phaseProgress("compat"), map[string]interface{}{"platform": req.Platform})
+		s.upsertDevOperation("build_native", "running", "compat", "Checking whether AwakePC can safely restart this bundle…", workDir, target.DeviceID, phaseProgress("compat"), map[string]interface{}{"platform": req.Platform})
 		compatIncompatible = report.Incompatible
 		compatMatched = report.Matched
 		compatIgnored = report.Ignored
@@ -4177,7 +4177,7 @@ func (s *HTTPServer) handleBuildNativeBundle(w http.ResponseWriter, r *http.Requ
 			log.Printf("[super-host] native-module compat: %d missing (%v) — warning, not fatal",
 				len(compatIncompatible), compatIncompatible)
 			s.devServerMgr.EmitLog(fmt.Sprintf(
-				"⚠ %d native module(s) declared in this project are NOT in Yaver's super-host: %s. "+
+				"⚠ %d native module(s) declared in this project are NOT in AwakePC's super-host: %s. "+
 					"They throw only if the project app actually calls them; a guarded require() never reaches that throw.",
 				len(compatIncompatible), strings.Join(compatIncompatible, ", "),
 			))
@@ -4185,7 +4185,7 @@ func (s *HTTPServer) handleBuildNativeBundle(w http.ResponseWriter, r *http.Requ
 		// A MISSING module is a warning; a MISMATCHED one is fatal.
 		//
 		// These were one condition until 2026-07-20, and it made the gate lie. A
-		// module Yaver does not register throws only WHEN CALLED — and a guest
+		// module AwakePC does not register throws only WHEN CALLED — and a guest
 		// that wraps its require() in try/catch never reaches the throw at all.
 		// talos/mobile is exactly that: `expo-gl` is declared, both call sites
 		// (Cell3D.tsx, SpatialBackdrop.tsx) guard the require, and expo-gl binds
@@ -4207,9 +4207,9 @@ func (s *HTTPServer) handleBuildNativeBundle(w http.ResponseWriter, r *http.Requ
 				metaJSON := meta.JSON()
 				s.devServerMgr.SetBundleMetadata(metaJSON)
 				errMsg := "Blocked native Hermes load due to host compatibility mismatch."
-				helpHint := "Align the project's native-module versions with Yaver's host, add missing modules to Yaver, or guard unsupported call sites before retrying."
+				helpHint := "Align the project's native-module versions with AwakePC's host, add missing modules to AwakePC, or guard unsupported call sites before retrying."
 				title := "Compatibility blocked"
-				userMsg := "The bundle compiled, but Yaver blocked restart because the project's native runtime contract does not match the mobile host."
+				userMsg := "The bundle compiled, but AwakePC blocked restart because the project's native runtime contract does not match the mobile host."
 				respCode := "NATIVE_MODULE_VERSION_MISMATCH"
 				payload := map[string]interface{}{
 					"platform":                      req.Platform,
@@ -4246,12 +4246,12 @@ func (s *HTTPServer) handleBuildNativeBundle(w http.ResponseWriter, r *http.Requ
 						parts = append(parts, fmt.Sprintf("react project %s vs host %s", compatReactVersionMismatch.ProjectVersion, compatReactVersionMismatch.HostVersion))
 					}
 					errMsg = fmt.Sprintf(
-						"Blocked native Hermes load: framework/runtime drift between project and Yaver host: %s",
+						"Blocked native Hermes load: framework/runtime drift between project and AwakePC host: %s",
 						strings.Join(parts, ", "),
 					)
 					title = "Runtime family mismatch"
-					userMsg = "The bundle compiled, but Yaver blocked restart because the project app does not match the selected mobile host runtime family."
-					helpHint = "Use one of Yaver's supported host runtime families, or align the project's Expo, React Native, and React versions to the nearest family before retrying."
+					userMsg = "The bundle compiled, but AwakePC blocked restart because the project app does not match the selected mobile host runtime family."
+					helpHint = "Use one of AwakePC's supported host runtime families, or align the project's Expo, React Native, and React versions to the nearest family before retrying."
 					if report.RuntimeFamily != nil {
 						errMsg = fmt.Sprintf("%s. Closest host family: %s. Host supports: %s",
 							errMsg, report.RuntimeFamily.Selected.Label, report.RuntimeFamily.SupportedHint)
@@ -4716,7 +4716,7 @@ func (s *HTTPServer) handleDevServerBuilds(w http.ResponseWriter, r *http.Reques
 }
 
 // handleDevServerCompatibility checks if the user's project is compatible with
-// the Yaver super-host (i.e., all required native modules are available).
+// the AwakePC super-host (i.e., all required native modules are available).
 // POST /dev/compatibility { "availableModules": ["expo-camera", ...] }
 func (s *HTTPServer) handleDevServerCompatibility(w http.ResponseWriter, r *http.Request) {
 	if r.Method != http.MethodPost {
@@ -4756,7 +4756,7 @@ func (s *HTTPServer) handleDevServerCompatibility(w http.ResponseWriter, r *http
 			"needsFeedbackSDK": false,
 			"buildState":       "needs_build",
 			"recommendedFlow":  "agent-open-in-yaver",
-			"guidance":         "No project selected yet. Open in Yaver does not require yaver-cli or the Feedback SDK.",
+			"guidance":         "No project selected yet. Open in AwakePC does not require yaver-cli or the Feedback SDK.",
 		})
 		return
 	}
@@ -4772,7 +4772,7 @@ func (s *HTTPServer) handleDevServerCompatibility(w http.ResponseWriter, r *http
 			"needsFeedbackSDK": false,
 			"buildState":       "needs_build",
 			"recommendedFlow":  "agent-open-in-yaver",
-			"guidance":         "Open in Yaver does not require yaver-cli or the Feedback SDK, but compatibility could not be checked because package.json was not found.",
+			"guidance":         "Open in AwakePC does not require yaver-cli or the Feedback SDK, but compatibility could not be checked because package.json was not found.",
 		})
 		return
 	}
@@ -4788,7 +4788,7 @@ func (s *HTTPServer) handleDevServerCompatibility(w http.ResponseWriter, r *http
 			"needsFeedbackSDK": false,
 			"buildState":       "needs_build",
 			"recommendedFlow":  "agent-open-in-yaver",
-			"guidance":         "Open in Yaver does not require yaver-cli or the Feedback SDK. Compatibility analysis failed, so missing native modules may still block runtime behavior.",
+			"guidance":         "Open in AwakePC does not require yaver-cli or the Feedback SDK. Compatibility analysis failed, so missing native modules may still block runtime behavior.",
 		})
 		return
 	}
@@ -4831,7 +4831,7 @@ func (s *HTTPServer) handleDevServerCompatibility(w http.ResponseWriter, r *http
 			}
 		}
 		if newArch, _ := pkg.ReactNative["newArchEnabled"].(bool); newArch && !manifest.Arch.NewArch {
-			errors = append(errors, "Project uses New Architecture but the Yaver app manifest reports classic bridge only.")
+			errors = append(errors, "Project uses New Architecture but the AwakePC app manifest reports classic bridge only.")
 		}
 	} else if manifestErr != nil {
 		warnings = append(warnings, fmt.Sprintf("sdk-manifest.json unavailable: %v", manifestErr))
@@ -4862,7 +4862,7 @@ func (s *HTTPServer) handleDevServerCompatibility(w http.ResponseWriter, r *http
 				}
 			} else {
 				missing = append(missing, dep)
-				errors = append(errors, fmt.Sprintf("%s requires native code but is not present in the Yaver app.", dep))
+				errors = append(errors, fmt.Sprintf("%s requires native code but is not present in the AwakePC app.", dep))
 			}
 		}
 	}
@@ -4872,15 +4872,15 @@ func (s *HTTPServer) handleDevServerCompatibility(w http.ResponseWriter, r *http
 	needsFeedbackSDK := false
 	needsYaverCLI := false
 	recommendedFlow := "agent-open-in-yaver"
-	guidance := "Open in Yaver should work from Linux, WSL, macOS, or a remote host. No project injection is required. yaver-cli is optional for direct CLI push/watch workflows. Add the Feedback SDK only for in-app bug reports or remote reload inside your own app."
+	guidance := "Open in AwakePC should work from Linux, WSL, macOS, or a remote host. No project injection is required. yaver-cli is optional for direct CLI push/watch workflows. Add the Feedback SDK only for in-app bug reports or remote reload inside your own app."
 	if len(prep.MissingTools) > 0 {
 		errors = append(errors, fmt.Sprintf("Missing local build tools: %s.", strings.Join(prep.MissingTools, ", ")))
 	}
 	if prep.NeedsDependencyInstall {
 		if prep.CanAutoInstallDependencies {
-			warnings = append(warnings, fmt.Sprintf("Dependencies are not installed yet. Yaver can install them automatically with %s on first build.", prep.PackageManager))
+			warnings = append(warnings, fmt.Sprintf("Dependencies are not installed yet. AwakePC can install them automatically with %s on first build.", prep.PackageManager))
 		} else {
-			errors = append(errors, fmt.Sprintf("Dependencies are not installed and Yaver cannot auto-install them with %s on this machine.", prep.PackageManager))
+			errors = append(errors, fmt.Sprintf("Dependencies are not installed and AwakePC cannot auto-install them with %s on this machine.", prep.PackageManager))
 		}
 	}
 	if prep.HermesCompiler == "missing" && prep.HermesCompilerError != "" {
@@ -4894,7 +4894,7 @@ func (s *HTTPServer) handleDevServerCompatibility(w http.ResponseWriter, r *http
 		// structured errors/missingModules arrays below, untouched.
 		guidance = compatIncompatibleGuidance(errors, missing)
 	} else if len(warnings) > 0 {
-		guidance = warnings[0] + " Open in Yaver should still be the default path. yaver-cli remains optional."
+		guidance = warnings[0] + " Open in AwakePC should still be the default path. yaver-cli remains optional."
 	} else {
 		guidance = buildStateGuidance(buildState)
 	}

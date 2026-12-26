@@ -261,7 +261,7 @@ func androidSystemImagePackage() string {
 	}
 	// google_atd (Android Test Driver) is ~40% smaller than
 	// google_apis_playstore and headless-optimized — the right call for
-	// a Yaver remote runtime that doesn't need Play Store / sign-in
+	// a AwakePC remote runtime that doesn't need Play Store / sign-in
 	// surfaces. The dev's app still installs via adb, just like a
 	// playstore image.
 	return fmt.Sprintf("system-images;android-%s;google_atd;%s", androidRemoteRuntimeAPILevel, arch)
@@ -303,7 +303,7 @@ func installAndroidSDKRuntime(ctx context.Context, approved bool, progress func(
 		return fmt.Errorf("create android sdk root: %w", err)
 	}
 
-	// Installations are rooted atomically under Yaver's managed runtime. Do not
+	// Installations are rooted atomically under AwakePC's managed runtime. Do not
 	// reuse an arbitrary sdkmanager from PATH here: an obsolete Homebrew cask
 	// exposed a 2018 sdkmanager which crashes on Java 17, while this installer
 	// claimed it could provision a current SDK (2026-08-31).

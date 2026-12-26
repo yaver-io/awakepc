@@ -1,6 +1,6 @@
 package main
 
-// activity_report.go — the source-agnostic analysis half of Yaver's
+// activity_report.go — the source-agnostic analysis half of AwakePC's
 // generic monitoring spine. A "probe" (screen frames, PLC tag changes,
 // process samples, packet flows) reduces its raw observations to a list
 // of ActivitySample intervals; this file turns ANY such list into a

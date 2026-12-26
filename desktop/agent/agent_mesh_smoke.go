@@ -17,7 +17,7 @@ func runAgentMeshSmoke(args []string) {
 	timeout := fs.Duration("timeout", 45*time.Second, "how long to wait for the remote task")
 	_ = fs.Parse(args)
 
-	fmt.Println("Yaver mesh smoke")
+	fmt.Println("AwakePC mesh smoke")
 	fmt.Println("----------------")
 
 	machinesResp, err := localAgentRequest("GET", "/console/machines", nil)

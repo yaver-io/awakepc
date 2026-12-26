@@ -30,7 +30,7 @@ func runRunnerAuth(args []string) {
 	case "status", "ls", "list":
 		runRunnerAuthStatus(args[1:])
 	case "set":
-		fmt.Fprintln(os.Stderr, "runner-auth set was removed: open an encrypted Yaver PTY and configure/sign in with the runner's native CLI")
+		fmt.Fprintln(os.Stderr, "runner-auth set was removed: open an encrypted AwakePC PTY and configure/sign in with the runner's native CLI")
 		os.Exit(2)
 	case "setup":
 		runRunnerAuthSetup(args[1:])
@@ -55,9 +55,9 @@ Examples:
   yaver runner-auth setup opencode --target cloud-12345678
 
 Notes:
-  - Yaver never accepts, stores, mirrors, or brokers runner credentials/OAuth.
+  - AwakePC never accepts, stores, mirrors, or brokers runner credentials/OAuth.
   - setup installs the native CLI only and reports readiness.
-  - To authenticate, open the endpoint's encrypted Yaver terminal and use the
+  - To authenticate, open the endpoint's encrypted AwakePC terminal and use the
     runner's own sign-in/configuration command. Its files remain endpoint-local.
 `)
 }
@@ -107,14 +107,14 @@ func buildRunnerAuthEntries(runner string, openAIKey string, anthropicKey string
 			strings.TrimSpace(anthropicAuthToken) != "" ||
 			strings.TrimSpace(claudeOAuthToken) != "" ||
 			strings.TrimSpace(openAIKey) != "" {
-			return nil, fmt.Errorf("Claude Code uses Claude plan OAuth in Yaver; use runner-auth browser-start or credentials import")
+			return nil, fmt.Errorf("Claude Code uses Claude plan OAuth in AwakePC; use runner-auth browser-start or credentials import")
 		}
 	case "codex":
 		if strings.TrimSpace(openAIKey) != "" ||
 			strings.TrimSpace(anthropicKey) != "" ||
 			strings.TrimSpace(anthropicAuthToken) != "" ||
 			strings.TrimSpace(claudeOAuthToken) != "" {
-			return nil, fmt.Errorf("Codex uses ChatGPT Plus/Pro plan OAuth in Yaver; use runner-auth browser-start or credentials import")
+			return nil, fmt.Errorf("Codex uses ChatGPT Plus/Pro plan OAuth in AwakePC; use runner-auth browser-start or credentials import")
 		}
 	case "opencode":
 		out = add(out, "OPENAI_API_KEY", openAIKey, "openai-api-key")
@@ -662,7 +662,7 @@ func ensureRunnerAuthLocalConfig() (*Config, error) {
 		cfg.ConvexSiteURL = defaultConvexSiteURL
 	}
 	if strings.TrimSpace(cfg.AuthToken) == "" || strings.TrimSpace(cfg.ConvexSiteURL) == "" {
-		fmt.Println("Yaver is not signed in locally. Starting `yaver auth` first...")
+		fmt.Println("AwakePC is not signed in locally. Starting `yaver auth` first...")
 		runAuth(nil)
 		cfg, err = LoadConfig()
 		if err != nil {
@@ -670,7 +670,7 @@ func ensureRunnerAuthLocalConfig() (*Config, error) {
 		}
 	}
 	if cfg == nil || strings.TrimSpace(cfg.AuthToken) == "" {
-		return nil, fmt.Errorf("local Yaver auth did not complete")
+		return nil, fmt.Errorf("local AwakePC auth did not complete")
 	}
 	return cfg, nil
 }
@@ -746,7 +746,7 @@ func describeDeviceReauthProbe(probe deviceReauthProbe) string {
 }
 
 func runRemoteHeadlessYaverAuthOverSSH(targetHint string) error {
-	fmt.Printf("Target Yaver auth is missing. Running remote `yaver auth --headless` over `yaver ssh %s`...\n\n", targetHint)
+	fmt.Printf("Target AwakePC auth is missing. Running remote `yaver auth --headless` over `yaver ssh %s`...\n\n", targetHint)
 	yaverPath := findYaverBinary()
 	cmd := osexec.Command(yaverPath, "ssh", targetHint, "--", "yaver", "auth", "--headless")
 	cmd.Stdin = os.Stdin
@@ -819,7 +819,7 @@ func waitForRemoteYaverAuth(cfg *Config, target *DeviceInfo, timeout time.Durati
 			return probe, nil
 		}
 		if time.Now().After(deadline) {
-			return probe, fmt.Errorf("remote Yaver auth still not ready: %s", describeDeviceReauthProbe(probe))
+			return probe, fmt.Errorf("remote AwakePC auth still not ready: %s", describeDeviceReauthProbe(probe))
 		}
 		time.Sleep(3 * time.Second)
 	}
@@ -842,7 +842,7 @@ func runRunnerAuthQuickFlow(targetHint, runner string, extra []string) {
 	}
 
 	probe := probeOwnedDeviceReauth(cfg, target)
-	fmt.Printf("Yaver:   %s\n", describeDeviceReauthProbe(probe))
+	fmt.Printf("AwakePC:   %s\n", describeDeviceReauthProbe(probe))
 	if strings.TrimSpace(probe.Error) != "" {
 		fmt.Printf("Detail:  %s\n", strings.TrimSpace(probe.Error))
 	}
@@ -858,7 +858,7 @@ func runRunnerAuthQuickFlow(targetHint, runner string, extra []string) {
 			fmt.Fprintf(os.Stderr, "runner-auth: %v\n", err)
 			os.Exit(1)
 		}
-		fmt.Printf("\nYaver:   %s\n", describeDeviceReauthProbe(probe))
+		fmt.Printf("\nAwakePC:   %s\n", describeDeviceReauthProbe(probe))
 	case "offline", "unreachable":
 		fmt.Fprintf(os.Stderr, "runner-auth: target machine is %s\n", describeDeviceReauthProbe(probe))
 		os.Exit(1)
@@ -928,7 +928,7 @@ func runRunnerQuickFlow(targetHint, runner string, extra []string) {
 	}
 
 	probe := probeOwnedDeviceReauth(cfg, target)
-	fmt.Printf("Yaver:   %s\n", describeDeviceReauthProbe(probe))
+	fmt.Printf("AwakePC:   %s\n", describeDeviceReauthProbe(probe))
 	if strings.TrimSpace(probe.Error) != "" {
 		fmt.Printf("Detail:  %s\n", strings.TrimSpace(probe.Error))
 	}
@@ -944,7 +944,7 @@ func runRunnerQuickFlow(targetHint, runner string, extra []string) {
 			fmt.Fprintf(os.Stderr, "runner: %v\n", err)
 			os.Exit(1)
 		}
-		fmt.Printf("\nYaver:   %s\n", describeDeviceReauthProbe(probe))
+		fmt.Printf("\nAwakePC:   %s\n", describeDeviceReauthProbe(probe))
 	case "offline", "unreachable":
 		fmt.Fprintf(os.Stderr, "runner: target machine is %s\n", describeDeviceReauthProbe(probe))
 		os.Exit(1)

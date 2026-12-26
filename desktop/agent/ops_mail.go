@@ -72,7 +72,7 @@ func init() {
 	})
 	registerOpsVerb(opsVerbSpec{
 		Name:        "mail_send",
-		Description: "Send an email through Yaver's configured SMTP relay. Defaults to dry-run; execute=true requires confirm:'send'. Payload {to, subject, body, html?, cc?, bcc?, execute?, confirm?, surface?}.",
+		Description: "Send an email through AwakePC's configured SMTP relay. Defaults to dry-run; execute=true requires confirm:'send'. Payload {to, subject, body, html?, cc?, bcc?, execute?, confirm?, surface?}.",
 		Schema: map[string]interface{}{
 			"type":     "object",
 			"required": []string{"to", "subject", "body"},

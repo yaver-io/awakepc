@@ -35,7 +35,7 @@ func flutterGapBody(t *testing.T) []byte {
 			Code:       ReasonCapabilityToolchainMissing,
 			Capability: "flutter",
 			Summary:    "Flutter is not installed on this machine.",
-			Detail:     "Yaver can install it here.",
+			Detail:     "AwakePC can install it here.",
 			Fix: &GapFix{
 				Label:  "Install Flutter",
 				Method: "POST",
@@ -159,7 +159,7 @@ func TestPrintCapabilityGapNamesTheToolAndTheCommand(t *testing.T) {
 		Code:       ReasonCapabilityToolchainMissing,
 		Capability: "flutter",
 		Summary:    "Flutter is not installed on this machine.",
-		Detail:     "Yaver can install it here.",
+		Detail:     "AwakePC can install it here.",
 		Fix: &GapFix{
 			Label: "Install Flutter", Method: "POST", Path: "/install/flutter",
 			Stream: "install:flutter", Est: "~1.2 GB · usually 3–10 min", Retry: true,
@@ -168,7 +168,7 @@ func TestPrintCapabilityGapNamesTheToolAndTheCommand(t *testing.T) {
 	out := buf.String()
 	for _, want := range []string{
 		"yaver dev start: Flutter is not installed on this machine.",
-		"Yaver can install it here.",
+		"AwakePC can install it here.",
 		"yaver install flutter",        // the button, spelled as a CLI can spell it
 		"~1.2 GB",                      // how long the user is about to wait
 		"re-run this command",          // retry:true means "return them to what they were doing"
@@ -192,7 +192,7 @@ func TestPrintCapabilityGapOffersNoButtonWhenThereIsNoRoute(t *testing.T) {
 	if !strings.Contains(out, "App Store") {
 		t.Fatalf("a constrained gap must say WHY there is no fix\n---\n%s", out)
 	}
-	// Offering an install that cannot work teaches the user Yaver lies.
+	// Offering an install that cannot work teaches the user AwakePC lies.
 	if strings.Contains(out, "yaver install") {
 		t.Fatalf("a gap with no fix must not advertise an install\n---\n%s", out)
 	}

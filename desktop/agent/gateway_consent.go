@@ -170,7 +170,7 @@ func consentFeatureDocs(c GatewayConsent) []consentFeatureDoc {
 		{
 			Key:         consentShareAppInventory,
 			Title:       "Share my installed-app list with a clone",
-			Description: "Lets the Yaver app report which apps are on your phone so the same set can be mirrored onto your clone. App names only, stored on your devices, never on our backend.",
+			Description: "Lets the AwakePC app report which apps are on your phone so the same set can be mirrored onto your clone. App names only, stored on your devices, never on our backend.",
 			Enabled:     c.ShareAppInventory,
 		},
 		{

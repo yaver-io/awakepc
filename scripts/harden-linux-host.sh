@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-# Idempotent baseline for a small Ubuntu Yaver host. Run as root on the agent
+# Idempotent baseline for a small Ubuntu AwakePC host. Run as root on the agent
 # machine. It does not delete data or change SSH configuration.
 SWAP_FILE="${YAVER_SWAP_FILE:-/swapfile}"
 SWAP_SIZE="${YAVER_SWAP_SIZE:-2G}"

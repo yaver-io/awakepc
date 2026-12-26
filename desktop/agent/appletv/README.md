@@ -1,6 +1,6 @@
 # Apple TV control + home capture-card streaming
 
-Control an Apple TV from the Yaver mobile app (or any MCP client) via a Yaver
+Control an Apple TV from the AwakePC mobile app (or any MCP client) via an AwakePC
 agent running on a home box — typically a Raspberry Pi (`linux/arm64`, already a
 shipped build target). Optionally stream the Pi's **own non-protected** HDMI
 capture card to the phone / a car head unit / a glass HUD.

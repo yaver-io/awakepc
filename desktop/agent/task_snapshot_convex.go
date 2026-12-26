@@ -182,7 +182,7 @@ func syncTaskSnapshotToConvex(ctx context.Context, tm *TaskManager) {
 	globalTaskSnapshotSync.mu.Unlock()
 }
 
-// publishTaskSnapshot uses a first-class Yaver HTTP action. A Yaver session
+// publishTaskSnapshot uses a first-class AwakePC HTTP action. A AwakePC session
 // bearer is not Convex-native function auth, so posting it to /api/mutation
 // either misses the HTTP deployment (.site) or is rejected by Convex (.cloud).
 func (s *convexSyncer) publishTaskSnapshot(ctx context.Context, payload map[string]interface{}) bool {

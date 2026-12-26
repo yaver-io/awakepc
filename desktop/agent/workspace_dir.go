@@ -15,7 +15,7 @@ import (
 // $HOME/Workspace is automatically per-tenant, non-overlapping, non-root,
 // and removable.
 
-// tenantUserName maps a tenant's Yaver userId to a short, filesystem- and
+// tenantUserName maps a tenant's AwakePC userId to a short, filesystem- and
 // OS-user-safe slug "yv-<≤12 alnum>". Deterministic: the same tenant always
 // resolves to the same home/user.
 func tenantUserName(tenantUserID string) string {

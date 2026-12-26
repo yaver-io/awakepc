@@ -19,7 +19,7 @@ package main
 // candidates, claim the first one nobody holds, boot it if cold, release on stop.
 //
 // What it deliberately does NOT do: stop a human from opening Simulator.app and
-// tapping. Claims arbitrate Yaver against itself; they cannot own the machine.
+// tapping. Claims arbitrate AwakePC against itself; they cannot own the machine.
 
 import (
 	"context"

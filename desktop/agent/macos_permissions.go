@@ -29,7 +29,7 @@ var macOSPermissionSteps = []macOSPermissionStep{
 	},
 	{
 		Title:       "Automation",
-		Description: "Needed when Yaver controls other apps via Apple Events.",
+		Description: "Needed when AwakePC controls other apps via Apple Events.",
 		URL:         "x-apple.systempreferences:com.apple.preference.security?Privacy_Automation",
 	},
 	{
@@ -101,9 +101,9 @@ func runMacOSPermissionOnboarding(cfg *Config, source string, force bool) {
 	fmt.Println()
 	fmt.Println("macOS Permissions")
 	fmt.Println("-----------------")
-	fmt.Println("Yaver can use a few macOS permissions depending on the features you turn on.")
+	fmt.Println("AwakePC can use a few macOS permissions depending on the features you turn on.")
 	fmt.Println("This one-time checklist opens the common System Settings panes now so later")
-	fmt.Println("serve / remote re-auth / web UI triggers do not keep nagging from Yaver's side.")
+	fmt.Println("serve / remote re-auth / web UI triggers do not keep nagging from AwakePC's side.")
 	fmt.Println()
 	if source == "serve" {
 		fmt.Println("Triggered from first interactive `yaver serve`.")
@@ -120,7 +120,7 @@ func runMacOSPermissionOnboarding(cfg *Config, source string, force bool) {
 			if err := SaveConfig(cfg); err != nil {
 				fmt.Fprintf(os.Stderr, "warning: could not persist onboarding flag: %v\n", err)
 			}
-			fmt.Println("Skipped. Yaver will stay quiet about this automatically now.")
+			fmt.Println("Skipped. AwakePC will stay quiet about this automatically now.")
 			fmt.Println("Reopen it any time with `yaver permissions`.")
 			fmt.Println()
 			return
@@ -147,7 +147,7 @@ func runMacOSPermissionOnboarding(cfg *Config, source string, force bool) {
 
 	fmt.Println()
 	fmt.Println("macOS permission onboarding marked complete.")
-	fmt.Println("Yaver will not show this checklist automatically again.")
+	fmt.Println("AwakePC will not show this checklist automatically again.")
 	fmt.Println("Reopen it any time with `yaver permissions`.")
 	fmt.Println("macOS may still show a one-time system prompt when a feature runs for the first")
 	fmt.Println("time, or if the app/binary identity changes.")

@@ -7,7 +7,7 @@ package main
 //	GET /custodian/status    snapshot: wardens, recent findings, counts
 //	GET /custodian/events    SSE: live findings as they happen
 //	GET /custodian/playbook  the failure→remedy table, so a user can audit what
-//	                         Yaver will do automatically BEFORE it does it
+//	                         AwakePC will do automatically BEFORE it does it
 //	POST /custodian/sweep    run every warden now (the "why is my machine full?"
 //	                         button — an answer on demand, not on a 5-minute tick)
 

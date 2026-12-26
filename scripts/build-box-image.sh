@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# Builds a flashable Yaver Box image: Raspberry Pi OS Lite 64-bit for a
-# Raspberry Pi 4 with the box already installed by hardware/yaver-box/install-box.sh
+# Builds a flashable AwakePC Box image: Raspberry Pi OS Lite 64-bit for a
+# Raspberry Pi 4 with the box already installed by hardware/awakepc-box/install-box.sh
 # (agent, ffmpeg, tesseract, Bluetooth setup, the box's screen, YAVER_BOX=1).
 # The first start is ready for the phone app's "Add a box" over Bluetooth.
 #
@@ -120,12 +120,12 @@ inside() {
   printf '#!/bin/sh\nexit 101\n' > "$mnt/usr/sbin/policy-rc.d"; chmod 0755 "$mnt/usr/sbin/policy-rc.d"
   printf 'Acquire::http::Timeout "30";\nAcquire::https::Timeout "30";\nAcquire::Retries "3";\n' > "$mnt/etc/apt/apt.conf.d/99yaver-build"
 
-  rm -rf "$mnt/tmp/yaver-box"; cp -R "$stage" "$mnt/tmp/yaver-box"
+  rm -rf "$mnt/tmp/awakepc-box"; cp -R "$stage" "$mnt/tmp/awakepc-box"
 
   say "installing the box (install-box.sh) in the image"
   timeout 3600 chroot "$mnt" /usr/bin/env -i PATH=/usr/sbin:/usr/bin:/sbin:/bin HOME=/root LANG=C.UTF-8 \
     DEBIAN_FRONTEND=noninteractive PIP_DEFAULT_TIMEOUT=30 \
-    /bin/bash /tmp/yaver-box/yaver-box/install-box.sh /tmp/yaver-box/yaver-agent-linux-arm64
+    /bin/bash /tmp/awakepc-box/awakepc-box/install-box.sh /tmp/awakepc-box/yaver-agent-linux-arm64
 
   say "first start settings"
   # The box has no screen user: no first-start question for a user name.
@@ -204,7 +204,7 @@ UNIT
   rm -f "$mnt/usr/sbin/policy-rc.d" "$mnt/etc/apt/apt.conf.d/99yaver-build" "$mnt/etc/resolv.conf"
   [ -e "$mnt/etc/resolv.conf.image" ] || [ -L "$mnt/etc/resolv.conf.image" ] && mv "$mnt/etc/resolv.conf.image" "$mnt/etc/resolv.conf"
   rm -f "$mnt/etc/resolv.conf.build"
-  rm -rf "$mnt/tmp/yaver-box" "$mnt/root/.cache"
+  rm -rf "$mnt/tmp/awakepc-box" "$mnt/root/.cache"
   chroot "$mnt" apt-get clean
   [ $fail -eq 0 ] || die "the image check failed (see above); no image was written"
 
@@ -261,8 +261,8 @@ if command -v file >/dev/null; then
   file "$stage/yaver-agent-linux-arm64" | grep -q 'ELF 64-bit.*aarch64' || die "the agent is not a linux arm64 program: $(file -b "$stage/yaver-agent-linux-arm64")"
 fi
 chmod 0755 "$stage/yaver-agent-linux-arm64"
-cp -R "$ROOT/hardware/yaver-box" "$ROOT/hardware/yaver-physical-kvm" "$stage/"
-rm -rf "$stage/yaver-physical-kvm/firmware/.pio" "$stage/yaver-box/__pycache__"
+cp -R "$ROOT/hardware/awakepc-box" "$ROOT/hardware/awakepc-physical-kvm" "$stage/"
+rm -rf "$stage/awakepc-physical-kvm/firmware/.pio" "$stage/awakepc-box/__pycache__"
 if [ -n "$SSH_KEY" ]; then
   [ -f "$SSH_KEY" ] || die "no key at $SSH_KEY"
   grep -q '^ssh-' "$SSH_KEY" || grep -q '^ecdsa-' "$SSH_KEY" || die "$SSH_KEY does not look like a public key"

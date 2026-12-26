@@ -170,9 +170,9 @@ func installAutoStartWSL(exePath, workDir string) (string, error) {
 	}
 	msg := "Registered WSL startup helper (shell profile hook)."
 	if taskHooked {
-		msg += " Also registered a Windows Scheduled Task so Yaver can come back after Windows login."
+		msg += " Also registered a Windows Scheduled Task so AwakePC can come back after Windows login."
 	} else if windowsHooked {
-		msg += " Also wrote a Windows Startup wrapper so Yaver can come back after Windows login."
+		msg += " Also wrote a Windows Startup wrapper so AwakePC can come back after Windows login."
 	} else {
 		msg += " Add a Windows startup / Task Scheduler wrapper if you want reboot persistence before opening WSL."
 	}

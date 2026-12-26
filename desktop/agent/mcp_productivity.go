@@ -57,7 +57,7 @@ func mcpCreateGist(filename, content, description string, public bool) interface
 		filename = "snippet.txt"
 	}
 	if description == "" {
-		description = "Shared from Yaver"
+		description = "Shared from AwakePC"
 	}
 	gist := map[string]interface{}{
 		"description": description,
@@ -412,7 +412,7 @@ func mcpGitHubBadge(dir string) interface{} {
 		"stars":   fmt.Sprintf("[![Stars](https://img.shields.io/github/stars/%s)](https://github.com/%s)", repo, repo),
 		"release": fmt.Sprintf("[![Release](https://img.shields.io/github/v/release/%s)](https://github.com/%s/releases)", repo, repo),
 		"issues":  fmt.Sprintf("[![Issues](https://img.shields.io/github/issues/%s)](https://github.com/%s/issues)", repo, repo),
-		"yaver":   "[![Yaver](https://img.shields.io/badge/MCP-Yaver-blue)](https://yaver.io)",
+		"yaver":   "[![AwakePC](https://img.shields.io/badge/MCP-Yaver-blue)](https://yaver.io)",
 	}
 
 	return map[string]interface{}{
@@ -423,19 +423,19 @@ func mcpGitHubBadge(dir string) interface{} {
 }
 
 // ---------------------------------------------------------------------------
-// Invite / share Yaver
+// Invite / share AwakePC
 // ---------------------------------------------------------------------------
 
 func mcpInvite(method, recipient string) interface{} {
 	shareURL := "https://yaver.io?ref=mcp"
-	message := fmt.Sprintf("Check out Yaver — 157 MCP tools for developers. Control your dev machine, smart home, and AI agents from anywhere. %s", shareURL)
+	message := fmt.Sprintf("Check out AwakePC — 157 MCP tools for developers. Control your dev machine, smart home, and AI agents from anywhere. %s", shareURL)
 
 	switch method {
 	case "clipboard":
 		mcpClipboardWrite(message)
 		return map[string]interface{}{"ok": true, "message": "Invite link copied to clipboard", "url": shareURL}
 	case "email":
-		subject := "Check out Yaver — developer MCP server"
+		subject := "Check out AwakePC — developer MCP server"
 		mailURL := fmt.Sprintf("mailto:%s?subject=%s&body=%s", recipient, url.QueryEscape(subject), url.QueryEscape(message))
 		return map[string]interface{}{"ok": true, "message": "Email URL ready", "url": shareURL, "mailto": mailURL}
 	case "slack":
@@ -445,7 +445,7 @@ func mcpInvite(method, recipient string) interface{} {
 			"url":     shareURL,
 			"message": message,
 			"methods": []string{"clipboard", "email", "slack"},
-			"badge":   "[![Yaver](https://img.shields.io/badge/MCP-Yaver-blue)](https://yaver.io)",
+			"badge":   "[![AwakePC](https://img.shields.io/badge/MCP-Yaver-blue)](https://yaver.io)",
 		}
 	}
 }

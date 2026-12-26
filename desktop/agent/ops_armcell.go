@@ -6,7 +6,7 @@ package main
 // bridge), or ANY robot with a line protocol (generic_tcp/serial) — DOF + joint
 // limits are DATA (read from the robot or defined in the UI), never hardcoded.
 //
-// Yaver is the single management layer: the same verbs + the same camera (the
+// AwakePC is the single management layer: the same verbs + the same camera (the
 // box's shared eye, reused from the robot cell so phone-push / webcam / the host
 // robot_camera MCP tool all work) + teach-and-repeat for every arm.
 //
@@ -95,7 +95,7 @@ func armConfigSave(c arm.Config) error {
 	b, _ := json.Marshal(c)
 	var vaultErr error
 	if vs, err := openVaultOptional(); err == nil {
-		vaultErr = vs.Set(VaultEntry{Project: armVaultProject, Name: armVaultConfigName, Category: "custom", Value: string(b), Notes: "Yaver arm cell config (driver + DOF/joints)"})
+		vaultErr = vs.Set(VaultEntry{Project: armVaultProject, Name: armVaultConfigName, Category: "custom", Value: string(b), Notes: "AwakePC arm cell config (driver + DOF/joints)"})
 	} else {
 		vaultErr = err
 	}

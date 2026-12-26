@@ -13,7 +13,7 @@ import (
 )
 
 // Android Emulator driver — wraps `emulator` and `adb`. Works on macOS
-// and Linux. The dev needs the Android SDK already installed (Yaver
+// and Linux. The dev needs the Android SDK already installed (AwakePC
 // won't auto-download it; that's not in scope for a CI runner).
 
 // AndroidEmuDriver is the lifecycle wrapper. Mirror of IOSSimDriver.

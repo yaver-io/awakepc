@@ -53,7 +53,7 @@ func printFeedbackUsage() {
   yaver feedback delete <id>                               Delete a feedback report
 
 Setup flow:
-  Install Yaver once:
+  Install AwakePC once:
     npm install -g yaver-cli
   Then, inside a project:
     yaver feedback init                 Autodetect project, install the right SDK
@@ -67,7 +67,7 @@ optimized for its runtime; do not cross-install):
   unity        io.yaver.feedback.unity         (UPM)
 
 Feedback is sent from:
-  A) Yaver mobile app — record screen + voice while testing your build
+  A) AwakePC mobile app — record screen + voice while testing your build
   B) In-app SDK — trigger embedded in your app (dev mode only)
 
 The AI agent receives screen recordings, voice transcripts, screenshots,

@@ -4,7 +4,7 @@ import fs from "node:fs";
 import { KEYS, PC_MAKES, POWER_SETUP_ROW, RESTART_CHORD, START_KEYS, START_MS, BOX_LOCKED_SHORT, BOX_LOCKED_TEXT, boxSaysLocked, chord, controlProblem, moveAction, pointerAction, startKey } from "./pcRescue.ts";
 
 test("every key the phone offers exists in the stick firmware", () => {
-  const fw = fs.readFileSync(new URL("../../../hardware/yaver-physical-kvm/firmware/src/main.cpp", import.meta.url), "utf8");
+  const fw = fs.readFileSync(new URL("../../../hardware/awakepc-physical-kvm/firmware/src/main.cpp", import.meta.url), "utf8");
   assert.match(fw, /KEY_F1 \+ number - 1/);
   for (const key of [...KEYS.map((k) => k.key), ...START_KEYS, "ctrl", "alt", "shift", "win"]) {
     if (/^f([1-9]|1[0-2])$/.test(key)) continue;
@@ -21,7 +21,7 @@ test("start-up keys are ones the stick can press, and survive the restart", () =
   }
   assert.equal(startKey("boot", "dell"), "f12");
   assert.equal(startKey("bios", null), null);
-  const fw = fs.readFileSync(new URL("../../../hardware/yaver-physical-kvm/firmware/src/main.cpp", import.meta.url), "utf8");
+  const fw = fs.readFileSync(new URL("../../../hardware/awakepc-physical-kvm/firmware/src/main.cpp", import.meta.url), "utf8");
   assert.ok(START_MS <= Number(/kRepeatMaxMs = (\d+)/.exec(fw)?.[1]));
   assert.equal(RESTART_CHORD.keepRepeat, true);
   assert.match(fw, /if \(!\(in\["keepRepeat"\] \| false\)\) stopRepeat\(\);/);
@@ -55,7 +55,7 @@ test("a second controller stops retries, a restarting PC does not", () => {
 });
 
 test("trust covers input only, never pairing or firmware updates", () => {
-  const fw = fs.readFileSync(new URL("../../../hardware/yaver-physical-kvm/firmware/src/main.cpp", import.meta.url), "utf8");
+  const fw = fs.readFileSync(new URL("../../../hardware/awakepc-physical-kvm/firmware/src/main.cpp", import.meta.url), "utf8");
   const body = (name: string) => {
     const start = fw.indexOf(`static void ${name}() {`);
     assert.ok(start >= 0, name);

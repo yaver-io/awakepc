@@ -5,7 +5,7 @@ package main
 // Why AssemblyAI: 99+ languages (including Turkish), ~$0.0025/min — the
 // cheapest mainstream STT in the 2026 market — and stable wire format
 // that hasn't churned in a year. Sits in the "budget multilingual" slot
-// of Yaver's STT picker.
+// of AwakePC's STT picker.
 //
 // Wire format (Universal-Streaming v3):
 //   wss://streaming.assemblyai.com/v3/ws?sample_rate=16000&encoding=pcm_s16le

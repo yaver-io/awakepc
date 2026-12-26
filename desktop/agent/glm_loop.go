@@ -37,7 +37,7 @@ import (
 // Task.eventCh → the task SSE stream (P2P). This file never touches
 // Convex. command_events_privacy_test.go pins the forbidden keys.
 //
-// SECURITY: like every Yaver runner (claude/codex/opencode all run
+// SECURITY: like every AwakePC runner (claude/codex/opencode all run
 // with their yolo flag — feedback_runners_always_dangerous), this
 // executes model-generated shell. It must only be invoked in the same
 // trust context as the other runners.

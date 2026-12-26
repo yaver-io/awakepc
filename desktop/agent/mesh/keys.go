@@ -1,5 +1,5 @@
-// Package mesh holds the Yaver Mesh data plane — the optional WireGuard overlay
-// that lets Yaver act as a Tailscale alternative. It is built in layers across
+// Package mesh holds the AwakePC Mesh data plane — the optional WireGuard overlay
+// that lets AwakePC act as a Tailscale alternative. It is built in layers across
 // phases:
 //
 //   - keys.go   (Phase 0) — WireGuard-compatible Curve25519 keypair generation.

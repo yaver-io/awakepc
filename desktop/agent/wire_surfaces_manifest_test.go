@@ -20,7 +20,7 @@ func TestSurfacesFromInfoPlistXML(t *testing.T) {
 <plist version="1.0">
 <dict>
 	<key>CFBundleDisplayName</key>
-	<string>Yaver TV</string>
+	<string>AwakePC TV</string>
 	<key>DTPlatformName</key>
 	<string>appletvos</string>
 	<key>UIDeviceFamily</key>
@@ -59,7 +59,7 @@ func TestSurfacesFromInfoPlistDeviceFamilyOnly(t *testing.T) {
 }
 
 func TestSurfacesFromInfoPlistJSON(t *testing.T) {
-	plist := `{"CFBundleName":"Yaver","DTPlatformName":"watchos","UIDeviceFamily":[4],"WKWatchOnly":true}`
+	plist := `{"CFBundleName":"AwakePC","DTPlatformName":"watchos","UIDeviceFamily":[4],"WKWatchOnly":true}`
 	got := surfacesFromInfoPlist([]byte(plist))
 	if !containsSurface(got, SurfaceWatchOS) {
 		t.Fatalf("JSON watchOS plist: surfaces = %v, missing SurfaceWatchOS", got)

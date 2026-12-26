@@ -62,7 +62,7 @@ func forwardYaverAskUser(rawArgs json.RawMessage) interface{} {
 		// surface to forward the question to. The runner should
 		// pick a default and proceed; we surface that intent
 		// explicitly instead of pretending the call succeeded.
-		return mcpToolError("yaver_ask_user is only available inside a Yaver task (YAVER_TASK_ID not set). Pick a sensible default and proceed; if you really need the human, ask them to relaunch the task through the Yaver mobile app, web dashboard, or `yaver code`.")
+		return mcpToolError("yaver_ask_user is only available inside a AwakePC task (YAVER_TASK_ID not set). Pick a sensible default and proceed; if you really need the human, ask them to relaunch the task through the AwakePC mobile app, web dashboard, or `yaver code`.")
 	}
 
 	body, _ := json.Marshal(map[string]interface{}{

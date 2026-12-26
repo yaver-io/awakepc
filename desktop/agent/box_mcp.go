@@ -5,7 +5,7 @@ package main
 // clicks through the box, step by step, like a person at the screen. It works
 // on a PC with nothing installed, and in the BIOS.
 //
-// Yaver has no AI of its own: nothing here calls a model. These are thin
+// AwakePC has no AI of its own: nothing here calls a model. These are thin
 // adapters over the same functions the apps' routes use (box_recipes.go,
 // box_power.go, box_ai.go). On a box these are the ONLY tools; the old coding
 // tools are neither listed nor callable (boxMCPList, boxMCPCall).
@@ -42,7 +42,7 @@ import (
 // boxStartPicture starts the PC's picture; tests put a fake in its place.
 var boxStartPicture = startPhysicalKVMCapture
 
-const boxMCPInstructions = `This is a Yaver box next to a PC. You use that PC the way a person at its screen would: look, then act, then look again.
+const boxMCPInstructions = `This is a AwakePC box next to a PC. You use that PC the way a person at its screen would: look, then act, then look again.
 
   pc_screen        the PC's screen as a picture, and whether it is on, in its BIOS, busy or still
   pc_read_screen   the text on the screen
@@ -56,7 +56,7 @@ const boxMCPInstructions = `This is a Yaver box next to a PC. You use that PC th
   pc_stop_program  stop a program (waits for the owner)
 
 Always look at the screen before and after you act. In the BIOS only keys work.
-Turning the PC off, stopping a program, starting a tool without permission questions and anything that can erase a disk wait for the owner's yes in the Yaver app. Those tools answer with the code ` + ReasonBoxNeedsYesInApp + `; tell the owner what you wanted to do and do not try another way.`
+Turning the PC off, stopping a program, starting a tool without permission questions and anything that can erase a disk wait for the owner's yes in the AwakePC app. Those tools answer with the code ` + ReasonBoxNeedsYesInApp + `; tell the owner what you wanted to do and do not try another way.`
 
 type boxMCPTool struct {
 	name        string
@@ -77,7 +77,7 @@ func init() {
 	boxMCPTools = []boxMCPTool{
 		{name: "pc_screen", description: "Look at the PC's screen. Returns the picture, its size, and whether the PC shows nothing, a black picture, its BIOS or a normal picture, and whether the picture is busy or still.", run: boxMCPScreen},
 		{name: "pc_read_screen", description: "Read the text on the PC's screen. Best on a terminal or a BIOS page; small or coloured text may be read wrongly, so check with pc_screen.", run: boxMCPRead},
-		{name: "pc_type", description: "Type text on the PC, in the PC's keyboard layout. A line break presses Enter. Refused when the text would run a tool without permission questions, stop a program or the PC, or could erase a disk: those wait for the owner's yes in the Yaver app.",
+		{name: "pc_type", description: "Type text on the PC, in the PC's keyboard layout. A line break presses Enter. Refused when the text would run a tool without permission questions, stop a program or the PC, or could erase a disk: those wait for the owner's yes in the AwakePC app.",
 			properties: map[string]interface{}{"text": boxMCPProp("string", "What to type, at most 2000 characters.")}, required: []string{"text"}, run: boxMCPType},
 		{name: "pc_keys", description: "Press one key, or several together joined by +. Examples: enter, esc, tab, up, f2, f12, del, win, ctrl+c, alt+tab, ctrl+alt+del.",
 			properties: map[string]interface{}{"keys": boxMCPProp("string", "The key or keys, for example ctrl+alt+del."), "times": boxMCPProp("integer", "How often, 1 to 20. Default 1.")}, required: []string{"keys"}, run: boxMCPKeys},
@@ -90,13 +90,13 @@ func init() {
 				"delta":  boxMCPProp("integer", "Scroll by this much, -127 to 127."),
 				"button": map[string]interface{}{"type": "string", "enum": []string{"left", "right", "middle"}, "description": "Which button. Default left."},
 			}, required: []string{"do"}, run: boxMCPMouse},
-		{name: "pc_power", description: "Without do: is the PC on, and what the box can do about it. do=on turns the PC on. Turning it off or restarting it waits for the owner's yes in the Yaver app.",
+		{name: "pc_power", description: "Without do: is the PC on, and what the box can do about it. do=on turns the PC on. Turning it off or restarting it waits for the owner's yes in the AwakePC app.",
 			properties: map[string]interface{}{"do": map[string]interface{}{"type": "string", "enum": []string{"state", "on", "off", "restart", "force_off"}, "description": "Default state."}}, run: boxMCPPower},
 		{name: "pc_programs", description: "List what is running on the PC. The box opens a terminal on the PC, prints the list and reads it from the picture, so the PC must be signed in. Takes up to a minute.", run: boxMCPPrograms},
 		{name: "pc_tools", description: "What the box can start on the PC: ready key sequences (a terminal, the programs menu, network checks) and the tools the owner saved, with the exact line the box would type.", run: boxMCPStartable},
-		{name: "pc_start", description: "Start one entry of pc_tools by its id. A saved tool that runs without permission questions waits for the owner's yes in the Yaver app.",
+		{name: "pc_start", description: "Start one entry of pc_tools by its id. A saved tool that runs without permission questions waits for the owner's yes in the AwakePC app.",
 			properties: map[string]interface{}{"id": boxMCPProp("string", "An id from pc_tools, for example terminal or ai:work.")}, required: []string{"id"}, run: boxMCPStart},
-		{name: "pc_stop_program", description: "Stop a program on the PC by its number from pc_programs. This always waits for the owner's yes in the Yaver app; the answer says what would be typed.",
+		{name: "pc_stop_program", description: "Stop a program on the PC by its number from pc_programs. This always waits for the owner's yes in the AwakePC app; the answer says what would be typed.",
 			properties: map[string]interface{}{"pid": boxMCPProp("integer", "The program's number from pc_programs."), "force": boxMCPProp("boolean", "Stop it even if it does not answer.")}, required: []string{"pid"}, run: boxMCPStopProgram},
 	}
 }
@@ -130,7 +130,7 @@ func boxMCPList() interface{} {
 func boxMCPCall(name string, raw json.RawMessage) interface{} {
 	tool := boxMCPToolNamed(name)
 	if tool == nil {
-		return boxMCPFail(boxNotServedCode, "a Yaver box has only the PC tools; ask for the tool list")
+		return boxMCPFail(boxNotServedCode, "a AwakePC box has only the PC tools; ask for the tool list")
 	}
 	if len(raw) == 0 {
 		raw = json.RawMessage("{}")
@@ -159,7 +159,7 @@ func boxMCPErr(err error) interface{} {
 func boxMCPNeedsYes(what, wouldType string) interface{} {
 	body := map[string]any{
 		"ok": false, "code": ReasonBoxNeedsYesInApp, "done": false,
-		"error": "This " + what + ", so it waits for the owner's yes in the Yaver app. The app cannot give that yes to an AI tool yet. Nothing was typed or pressed. Tell the owner what you wanted to do; they can do it from the app.",
+		"error": "This " + what + ", so it waits for the owner's yes in the AwakePC app. The app cannot give that yes to an AI tool yet. Nothing was typed or pressed. Tell the owner what you wanted to do; they can do it from the app.",
 	}
 	if wouldType != "" {
 		body["wouldType"] = wouldType

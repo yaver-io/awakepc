@@ -5,7 +5,7 @@ package main
 //
 // Triggered from runSSHWrap when ssh fails with "Permission denied
 // (publickey)" against a device that is registered under the caller's
-// own Yaver account. Idempotent: repeat calls with the same key get a
+// own AwakePC account. Idempotent: repeat calls with the same key get a
 // 200 + alreadyPresent=true.
 
 import (

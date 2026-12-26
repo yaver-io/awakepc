@@ -22,7 +22,7 @@ func TestHermesDoctorRemoteRouteIsRegistered(t *testing.T) {
 // The three halves must agree, or the tool is broken in a way no single file
 // shows: schema advertises it, dispatcher honours it, route answers it.
 func TestHermesDoctorAcceptsDeviceIDEndToEnd(t *testing.T) {
-	if !strings.Contains(readSourceFile(t, "mcp_tools.go"), `"description": "Optional owned Yaver agent device id/name/alias that should run the diagnosis.`) {
+	if !strings.Contains(readSourceFile(t, "mcp_tools.go"), `"description": "Optional owned AwakePC agent device id/name/alias that should run the diagnosis.`) {
 		t.Error("schema does not advertise device_id — an MCP client cannot discover the capability")
 	}
 	if !strings.Contains(readSourceFile(t, "mcp_mobile_hermes_doctor.go"), "device_id,omitempty") {

@@ -1,6 +1,6 @@
 package main
 
-// box_routes.go: what a Yaver box answers over HTTP, and nothing else.
+// box_routes.go: what a AwakePC box answers over HTTP, and nothing else.
 //
 // A box is the same program as the old coding product, which registers some
 // 1300 routes; a few of them (/dev/, /dev-web/, the bundle downloads) need no
@@ -80,7 +80,7 @@ func boxOnly(next http.Handler) http.Handler {
 	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		if isYaverBox() && !boxServes(r.URL.Path) {
 			w.Header().Set("X-Yaver-Box", boxNotServedCode)
-			jsonReply(w, http.StatusNotFound, map[string]any{"ok": false, "code": boxNotServedCode, "error": "a Yaver box does not have this"})
+			jsonReply(w, http.StatusNotFound, map[string]any{"ok": false, "code": boxNotServedCode, "error": "a AwakePC box does not have this"})
 			return
 		}
 		next.ServeHTTP(w, r)

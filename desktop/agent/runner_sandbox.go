@@ -2,7 +2,7 @@ package main
 
 // runner_sandbox.go — long-lived sandbox sessions on top of
 // container_runner.go (RUNNER_DEV.md Phase 2). Replaces e2b/Modal
-// sandbox-as-a-service: a Yaver client opens a sandbox, runs zero or
+// sandbox-as-a-service: a AwakePC client opens a sandbox, runs zero or
 // more `exec` calls and `files` operations against it, then stops it
 // — all on the user's own machine.
 //

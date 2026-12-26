@@ -9,7 +9,7 @@ func (s *HTTPServer) getMCPToolsList() interface{} {
 		// --- Task Management ---
 		{
 			"name":        "create_task",
-			"description": "Create a new coding task. By default it runs on this agent's machine; pass device_id to run it on another owned Yaver machine over the same relay/direct device routing used by the CLI. Returns a structured task object when accepted; when video recording is enabled and a clip exists, the task includes videoClipId/videoStatus/videoClipUrl/videoPosterUrl so MCP clients can render a watch link or inline player for demos recorded on the producing machine.",
+			"description": "Create a new coding task. By default it runs on this agent's machine; pass device_id to run it on another owned AwakePC machine over the same relay/direct device routing used by the CLI. Returns a structured task object when accepted; when video recording is enabled and a clip exists, the task includes videoClipId/videoStatus/videoClipUrl/videoPosterUrl so MCP clients can render a watch link or inline player for demos recorded on the producing machine.",
 			"inputSchema": map[string]interface{}{
 				"type":     "object",
 				"required": []string{"prompt"},
@@ -25,11 +25,11 @@ func (s *HTTPServer) getMCPToolsList() interface{} {
 					},
 					"model": map[string]interface{}{
 						"type":        "string",
-						"description": "Model id forwarded to the runner (e.g. claude-opus-4-8, gpt-5.6-sol, or any opencode-configured provider/model). Empty = Convex-backed Yaver default.",
+						"description": "Model id forwarded to the runner (e.g. claude-opus-4-8, gpt-5.6-sol, or any opencode-configured provider/model). Empty = Convex-backed AwakePC default.",
 					},
 					"device_id": map[string]interface{}{
 						"type":        "string",
-						"description": "Optional owned Yaver device id/name/alias to create the task on. Empty runs on the local MCP host.",
+						"description": "Optional owned AwakePC device id/name/alias to create the task on. Empty runs on the local MCP host.",
 					},
 					"mode": map[string]interface{}{
 						"type":        "string",
@@ -37,7 +37,7 @@ func (s *HTTPServer) getMCPToolsList() interface{} {
 					},
 					"goal": map[string]interface{}{
 						"type":        "string",
-						"description": "Yaver goal-mode objective (opencode goal plugin). When set, the task runs as a persistent goal the opencode runner keeps working toward across turns (create_goal + idle auto-continue) until complete with evidence, blocked, or a safety limit. Empty = one-shot task. Requires the opencode-goal-plugin to be installed on the runner machine.",
+						"description": "AwakePC goal-mode objective (opencode goal plugin). When set, the task runs as a persistent goal the opencode runner keeps working toward across turns (create_goal + idle auto-continue) until complete with evidence, blocked, or a safety limit. Empty = one-shot task. Requires the opencode-goal-plugin to be installed on the runner machine.",
 					},
 					"video_enabled": map[string]interface{}{
 						"type":        "boolean",
@@ -151,7 +151,7 @@ func (s *HTTPServer) getMCPToolsList() interface{} {
 		},
 		{
 			"name":        "yaver_ask_user",
-			"description": "Ask the human running this Yaver task a single structured question (Claude-Code-style: short 'header' chip + 2-4 'choices', optional multi-select, free-text 'Other' is always offered by the surface). The question is delivered to whichever Yaver surface the user is on (mobile app, web dashboard, CLI); the answer string is returned as the tool result. Blocks until answered or until the timeout (default 5 min, max 30). DEFAULT TO NOT CALLING THIS. Asking is the slow path — the user is on a phone and may have walked away, so an unanswered question stalls the whole run until it times out. Before calling, you must have already: (1) checked the project files / git log / vault for the answer, and (2) confirmed no sensible default exists. Only ask for genuinely irreversible actions, value judgements, or production / billing / customer-visible state. For everything else pick the most reasonable default, state the assumption in one line, and proceed — a reversible wrong guess is cheaper than a stalled run. Result on timeout / cancel: {cancelled:true} — handle it by taking the safest default and continuing, never by re-asking. Requires the agent to be running inside a Yaver task (YAVER_TASK_ID env var must be set by the spawning daemon).",
+			"description": "Ask the human running this AwakePC task a single structured question (Claude-Code-style: short 'header' chip + 2-4 'choices', optional multi-select, free-text 'Other' is always offered by the surface). The question is delivered to whichever AwakePC surface the user is on (mobile app, web dashboard, CLI); the answer string is returned as the tool result. Blocks until answered or until the timeout (default 5 min, max 30). DEFAULT TO NOT CALLING THIS. Asking is the slow path — the user is on a phone and may have walked away, so an unanswered question stalls the whole run until it times out. Before calling, you must have already: (1) checked the project files / git log / vault for the answer, and (2) confirmed no sensible default exists. Only ask for genuinely irreversible actions, value judgements, or production / billing / customer-visible state. For everything else pick the most reasonable default, state the assumption in one line, and proceed — a reversible wrong guess is cheaper than a stalled run. Result on timeout / cancel: {cancelled:true} — handle it by taking the safest default and continuing, never by re-asking. Requires the agent to be running inside a AwakePC task (YAVER_TASK_ID env var must be set by the spawning daemon).",
 			"inputSchema": map[string]interface{}{
 				"type":     "object",
 				"required": []string{"prompt"},
@@ -202,7 +202,7 @@ func (s *HTTPServer) getMCPToolsList() interface{} {
 		},
 		{
 			"name":        "yaver_report_complete",
-			"description": "Record that the requested work is fully complete and verified. Call this ONLY after you have completed the user's requested work and run the relevant checks; it is the sole automatic route to Yaver's Review state. Do not call it for a normal conversational reply, a partial implementation, an open question, a failed check, or merely because your process is about to exit. If you do not call it, the turn lands in 'Your turn' and the human can continue in the same runner conversation.",
+			"description": "Record that the requested work is fully complete and verified. Call this ONLY after you have completed the user's requested work and run the relevant checks; it is the sole automatic route to AwakePC's Review state. Do not call it for a normal conversational reply, a partial implementation, an open question, a failed check, or merely because your process is about to exit. If you do not call it, the turn lands in 'Your turn' and the human can continue in the same runner conversation.",
 			"inputSchema": map[string]interface{}{
 				"type": "object",
 				"properties": map[string]interface{}{
@@ -212,7 +212,7 @@ func (s *HTTPServer) getMCPToolsList() interface{} {
 		},
 		{
 			"name":        "yaver_request_render",
-			"description": "Signal that visible UI changes are ready to render. This is advisory: by default Yaver shows a Render updates action, and auto-render runs only when the user explicitly enabled it and the coding turn is safe. Call once after completing a visible UI change; do not call for backend/docs-only work or merely because a task completed. Requires YAVER_TASK_ID.",
+			"description": "Signal that visible UI changes are ready to render. This is advisory: by default AwakePC shows a Render updates action, and auto-render runs only when the user explicitly enabled it and the coding turn is safe. Call once after completing a visible UI change; do not call for backend/docs-only work or merely because a task completed. Requires YAVER_TASK_ID.",
 			"inputSchema": map[string]interface{}{
 				"type":     "object",
 				"required": []string{"reason"},
@@ -229,7 +229,7 @@ func (s *HTTPServer) getMCPToolsList() interface{} {
 		},
 		{
 			"name":        "yaver_verify_task",
-			"description": "Run this task project's configured yaver-tests browser acceptance specs through Yaver's Playwright lane and return independently collected pass/fail evidence. Use after a user-visible browser change, before yaver_report_complete. A failed result is not completion: inspect the named feature/artifacts, fix the code, and retry. The daemon binds the run to the current task project; no directory or secret environment can be supplied. Requires YAVER_TASK_ID.",
+			"description": "Run this task project's configured yaver-tests browser acceptance specs through AwakePC's Playwright lane and return independently collected pass/fail evidence. Use after a user-visible browser change, before yaver_report_complete. A failed result is not completion: inspect the named feature/artifacts, fix the code, and retry. The daemon binds the run to the current task project; no directory or secret environment can be supplied. Requires YAVER_TASK_ID.",
 			"inputSchema": map[string]interface{}{
 				"type": "object",
 				"properties": map[string]interface{}{
@@ -447,7 +447,7 @@ func (s *HTTPServer) getMCPToolsList() interface{} {
 		},
 		{
 			"name":        "yaver_auth_factory_reset",
-			"description": "Reset local Yaver auth state on this machine, then restart sign-in from the canonical hosted backend. Useful when browser OAuth succeeded but the local agent kept validating against stale auth state or an old backend.",
+			"description": "Reset local AwakePC auth state on this machine, then restart sign-in from the canonical hosted backend. Useful when browser OAuth succeeded but the local agent kept validating against stale auth state or an old backend.",
 			"inputSchema": map[string]interface{}{
 				"type": "object",
 				"properties": map[string]interface{}{
@@ -547,7 +547,7 @@ func (s *HTTPServer) getMCPToolsList() interface{} {
 		},
 		{
 			"name":        "publish_config_get",
-			"description": "Load a project's Yaver publish config (.yaver/publish.yaml). Returns the existing config or a scaffold preview if none exists yet.",
+			"description": "Load a project's AwakePC publish config (.yaver/publish.yaml). Returns the existing config or a scaffold preview if none exists yet.",
 			"inputSchema": map[string]interface{}{
 				"type": "object",
 				"properties": map[string]interface{}{
@@ -585,7 +585,7 @@ func (s *HTTPServer) getMCPToolsList() interface{} {
 		},
 		{
 			"name":        "publish_submit",
-			"description": "Alias of publish_run. Uses Yaver's uploader/register flow first, then the local submitter, then GitHub fallback only when allowed.",
+			"description": "Alias of publish_run. Uses AwakePC's uploader/register flow first, then the local submitter, then GitHub fallback only when allowed.",
 			"inputSchema": map[string]interface{}{
 				"type": "object",
 				"properties": map[string]interface{}{
@@ -610,7 +610,7 @@ func (s *HTTPServer) getMCPToolsList() interface{} {
 		},
 		{
 			"name":        "publish_upload",
-			"description": "Alias of publish_run for MCP clients that think in terms of an uploader. The target still archives/registers through Yaver first, then submits locally.",
+			"description": "Alias of publish_run for MCP clients that think in terms of an uploader. The target still archives/registers through AwakePC first, then submits locally.",
 			"inputSchema": map[string]interface{}{
 				"type": "object",
 				"properties": map[string]interface{}{
@@ -905,7 +905,7 @@ func (s *HTTPServer) getMCPToolsList() interface{} {
 	tmuxTools := []map[string]interface{}{
 		{
 			"name":        "tmux_list_sessions",
-			"description": "List all tmux sessions on this machine with agent detection (claude, codex, aider, etc.) and their relationship to Yaver (adopted, forked-by-yaver, unrelated).",
+			"description": "List all tmux sessions on this machine with agent detection (claude, codex, aider, etc.) and their relationship to AwakePC (adopted, forked-by-yaver, unrelated).",
 			"inputSchema": map[string]interface{}{
 				"type":       "object",
 				"properties": map[string]interface{}{},
@@ -913,7 +913,7 @@ func (s *HTTPServer) getMCPToolsList() interface{} {
 		},
 		{
 			"name":        "tmux_adopt_session",
-			"description": "Adopt an existing tmux PANE as a Yaver task. The session continues running and the pane's output is streamed as task output. Useful for bringing pre-existing agent sessions under Yaver management. One session split across several panes is several agents and therefore several tasks — pass `pane` to pick which one; without it the session's currently-active pane is adopted, which on a split window may not be the agent you meant.",
+			"description": "Adopt an existing tmux PANE as a AwakePC task. The session continues running and the pane's output is streamed as task output. Useful for bringing pre-existing agent sessions under AwakePC management. One session split across several panes is several agents and therefore several tasks — pass `pane` to pick which one; without it the session's currently-active pane is adopted, which on a split window may not be the agent you meant.",
 			"inputSchema": map[string]interface{}{
 				"type":     "object",
 				"required": []string{"session_name"},
@@ -931,14 +931,14 @@ func (s *HTTPServer) getMCPToolsList() interface{} {
 		},
 		{
 			"name":        "tmux_detach_session",
-			"description": "Detach (stop monitoring) an adopted tmux session. The tmux session keeps running but Yaver stops tracking it. The task is marked as stopped.",
+			"description": "Detach (stop monitoring) an adopted tmux session. The tmux session keeps running but AwakePC stops tracking it. The task is marked as stopped.",
 			"inputSchema": map[string]interface{}{
 				"type":     "object",
 				"required": []string{"task_id"},
 				"properties": map[string]interface{}{
 					"task_id": map[string]interface{}{
 						"type":        "string",
-						"description": "The Yaver task ID of the adopted session",
+						"description": "The AwakePC task ID of the adopted session",
 					},
 				},
 			},
@@ -969,7 +969,7 @@ func (s *HTTPServer) getMCPToolsList() interface{} {
 				"properties": map[string]interface{}{
 					"task_id": map[string]interface{}{
 						"type":        "string",
-						"description": "The Yaver task ID of the adopted session",
+						"description": "The AwakePC task ID of the adopted session",
 					},
 					"input": map[string]interface{}{
 						"type":        "string",
@@ -1009,21 +1009,21 @@ func (s *HTTPServer) getMCPToolsList() interface{} {
 		},
 		{
 			"name":        "dogfood_status",
-			"description": "Report whether Yaver itself is currently running in contributor Dogfood mode or Production mode. Returns the active Yaver checkout and live attach-session state. Pass device_id when the Dogfood renderer is a remote Yaver machine. Call this before interpreting 'reload', 're-render', or 'refresh Yaver': when active, use dogfood_rerender rather than a Hermes or unrelated project reload.",
+			"description": "Report whether AwakePC itself is currently running in contributor Dogfood mode or Production mode. Returns the active AwakePC checkout and live attach-session state. Pass device_id when the Dogfood renderer is a remote AwakePC machine. Call this before interpreting 'reload', 're-render', or 'refresh AwakePC': when active, use dogfood_rerender rather than a Hermes or unrelated project reload.",
 			"inputSchema": map[string]interface{}{
 				"type": "object",
 				"properties": map[string]interface{}{
-					"device_id": map[string]interface{}{"type": "string", "description": "Optional owned remote Yaver machine running the Dogfood browser lane. Empty means this machine."},
+					"device_id": map[string]interface{}{"type": "string", "description": "Optional owned remote AwakePC machine running the Dogfood browser lane. Empty means this machine."},
 				},
 			},
 		},
 		{
 			"name":        "dogfood_rerender",
-			"description": "Re-render Yaver itself through the active contributor Dogfood Expo browser lane. Fails explicitly when Dogfood is inactive or its browser lane is not serving; never falls through to Hermes or reloads another project. Pass device_id for the remote primary/render machine. Use when the user says reload/re-render/refresh Yaver and dogfood_status reports active.",
+			"description": "Re-render AwakePC itself through the active contributor Dogfood Expo browser lane. Fails explicitly when Dogfood is inactive or its browser lane is not serving; never falls through to Hermes or reloads another project. Pass device_id for the remote primary/render machine. Use when the user says reload/re-render/refresh AwakePC and dogfood_status reports active.",
 			"inputSchema": map[string]interface{}{
 				"type": "object",
 				"properties": map[string]interface{}{
-					"device_id": map[string]interface{}{"type": "string", "description": "Optional owned remote Yaver machine running Dogfood. Empty means this machine."},
+					"device_id": map[string]interface{}{"type": "string", "description": "Optional owned remote AwakePC machine running Dogfood. Empty means this machine."},
 				},
 			},
 		},
@@ -1072,7 +1072,7 @@ func (s *HTTPServer) getMCPToolsList() interface{} {
 		},
 		{
 			"name":        "development_doctor",
-			"description": "Return the same structured cross-platform development Doctor used by Yaver Desktop: Codex/Claude/OpenCode readiness, provider auth, GitHub/GitLab, Node/npm/React Native/Flutter/Go/Android, and Vercel/Cloudflare/Supabase/Firebase/Convex. Every finding carries a deterministic fix route when one is safe on this OS.",
+			"description": "Return the same structured cross-platform development Doctor used by AwakePC Desktop: Codex/Claude/OpenCode readiness, provider auth, GitHub/GitLab, Node/npm/React Native/Flutter/Go/Android, and Vercel/Cloudflare/Supabase/Firebase/Convex. Every finding carries a deterministic fix route when one is safe on this OS.",
 			"inputSchema": map[string]interface{}{
 				"type":       "object",
 				"properties": map[string]interface{}{},
@@ -1128,7 +1128,7 @@ func (s *HTTPServer) getMCPToolsList() interface{} {
 		},
 		{
 			"name":        "yaver_help",
-			"description": "Answer 'how do I do X with Yaver?' questions. Call this whenever the user wonders what Yaver can do, which feature replaces which SaaS, or how to set something up. Accepts a topic keyword. Topics include: overview, solo-stack (costs + savings summary), forms, newsletter, jobs, image, pdf, oauth, mail, shortener, waitlist, docs, meetings, wizard, tmux, relay, tunnel, mobile, mcp, runners, tasks, auth.",
+			"description": "Answer 'how do I do X with AwakePC?' questions. Call this whenever the user wonders what AwakePC can do, which feature replaces which SaaS, or how to set something up. Accepts a topic keyword. Topics include: overview, solo-stack (costs + savings summary), forms, newsletter, jobs, image, pdf, oauth, mail, shortener, waitlist, docs, meetings, wizard, tmux, relay, tunnel, mobile, mcp, runners, tasks, auth.",
 			"inputSchema": map[string]interface{}{
 				"type": "object",
 				"properties": map[string]interface{}{
@@ -1141,7 +1141,7 @@ func (s *HTTPServer) getMCPToolsList() interface{} {
 		},
 		{
 			"name":        "yaver_onboard",
-			"description": "Drive the first-run onboarding flow for a fresh Yaver install. Returns the ordered checklist of steps the user still needs to complete (auth, bootstrap secret, tunnel, runner, etc.) based on the current config state. Call this before doing any setup work so you know where to start.",
+			"description": "Drive the first-run onboarding flow for a fresh AwakePC install. Returns the ordered checklist of steps the user still needs to complete (auth, bootstrap secret, tunnel, runner, etc.) based on the current config state. Call this before doing any setup work so you know where to start.",
 			"inputSchema": map[string]interface{}{
 				"type":       "object",
 				"properties": map[string]interface{}{},
@@ -1149,7 +1149,7 @@ func (s *HTTPServer) getMCPToolsList() interface{} {
 		},
 		{
 			"name":        "yaver_self_host_onboarding",
-			"description": "High-level guided MCP flow for setting up Yaver on the user's own machine/VPS. Returns normie-friendly next steps for auth, serve, phone pairing, repo selection, runner setup, GitHub/GitLab credentials, and optional cloud upgrade. Can start GitHub/GitLab Device Flow when start_git_oauth=true.",
+			"description": "High-level guided MCP flow for setting up AwakePC on the user's own machine/VPS. Returns normie-friendly next steps for auth, serve, phone pairing, repo selection, runner setup, GitHub/GitLab credentials, and optional cloud upgrade. Can start GitHub/GitLab Device Flow when start_git_oauth=true.",
 			"inputSchema": map[string]interface{}{
 				"type": "object",
 				"properties": map[string]interface{}{
@@ -1163,7 +1163,7 @@ func (s *HTTPServer) getMCPToolsList() interface{} {
 		},
 		{
 			"name":        "yaver_managed_cloud_onboarding",
-			"description": "High-level guided MCP flow for buying and onboarding a Yaver managed cloud machine. Always returns status and post-purchase repo/credential sync steps. Only creates a checkout URL when confirm_checkout=true AND accept_cost=true, after explicit user approval.",
+			"description": "High-level guided MCP flow for buying and onboarding a AwakePC managed cloud machine. Always returns status and post-purchase repo/credential sync steps. Only creates a checkout URL when confirm_checkout=true AND accept_cost=true, after explicit user approval.",
 			"inputSchema": map[string]interface{}{
 				"type": "object",
 				"properties": map[string]interface{}{
@@ -1187,7 +1187,7 @@ func (s *HTTPServer) getMCPToolsList() interface{} {
 		},
 		{
 			"name":        "machine_doctor",
-			"description": "Deep remote-machine connectivity doctor. For a deviceId/name/alias, checks Convex heartbeat freshness, local+target Tailscale state, raw ICMP ping per candidate, Yaver HTTP /info reachability, relay/tunnel/LAN candidate verdicts, runner auth, and CPU/RAM/disk. Use this when a remote box is online in Convex but not reachable from PC/mobile, or when Tailscale hides a relay/free-relay failure.",
+			"description": "Deep remote-machine connectivity doctor. For a deviceId/name/alias, checks Convex heartbeat freshness, local+target Tailscale state, raw ICMP ping per candidate, AwakePC HTTP /info reachability, relay/tunnel/LAN candidate verdicts, runner auth, and CPU/RAM/disk. Use this when a remote box is online in Convex but not reachable from PC/mobile, or when Tailscale hides a relay/free-relay failure.",
 			"inputSchema": map[string]interface{}{
 				"type": "object",
 				"properties": map[string]interface{}{
@@ -1264,7 +1264,7 @@ func (s *HTTPServer) getMCPToolsList() interface{} {
 		},
 		{
 			"name":        "machine_repair",
-			"description": "Deterministically repair an owned machine. restart_agent asks this connected watchdog agent to use Yaver's backup SSH/mesh channel to restart the target's Yaver agent, then callers should re-run machine_doctor or machine_roles_doctor.",
+			"description": "Deterministically repair an owned machine. restart_agent asks this connected watchdog agent to use AwakePC's backup SSH/mesh channel to restart the target's AwakePC agent, then callers should re-run machine_doctor or machine_roles_doctor.",
 			"inputSchema": map[string]interface{}{
 				"type": "object",
 				"properties": map[string]interface{}{
@@ -1286,7 +1286,7 @@ func (s *HTTPServer) getMCPToolsList() interface{} {
 		},
 		{
 			"name":        "agent_shutdown",
-			"description": "Gracefully shut down the Yaver agent. All running tasks will be stopped.",
+			"description": "Gracefully shut down the AwakePC agent. All running tasks will be stopped.",
 			"inputSchema": map[string]interface{}{
 				"type": "object",
 				"properties": map[string]interface{}{
@@ -1333,7 +1333,7 @@ func (s *HTTPServer) getMCPToolsList() interface{} {
 						"type": "string",
 						"enum": []string{"report", "host_reboot", "agent_restart", "agent_shutdown"},
 						"description": "report = read-only capability dry run. host_reboot = power-cycle the machine. " +
-							"agent_restart = restart just the Yaver agent, machine stays up. agent_shutdown = stop the agent.",
+							"agent_restart = restart just the AwakePC agent, machine stays up. agent_shutdown = stop the agent.",
 					},
 					"confirm": map[string]interface{}{"type": "boolean", "description": "Must be true for every action except report"},
 				},
@@ -1341,7 +1341,7 @@ func (s *HTTPServer) getMCPToolsList() interface{} {
 		},
 		{
 			"name":        "machine_remove",
-			"description": "Permanently remove Yaver from this owned host machine: unregister the device, remove auto-start service, wipe ~/.yaver, then shut the agent down. Requires confirm=true and phrase='delete my machine'.",
+			"description": "Permanently remove AwakePC from this owned host machine: unregister the device, remove auto-start service, wipe ~/.yaver, then shut the agent down. Requires confirm=true and phrase='delete my machine'.",
 			"inputSchema": map[string]interface{}{
 				"type":     "object",
 				"required": []string{"confirm", "phrase"},
@@ -1358,7 +1358,7 @@ func (s *HTTPServer) getMCPToolsList() interface{} {
 	configTools := []map[string]interface{}{
 		{
 			"name":        "config_set",
-			"description": "Set a Yaver configuration value. Keys: auto-start, auto-update, headless-keep-awake, require-private-recovery.",
+			"description": "Set a AwakePC configuration value. Keys: auto-start, auto-update, headless-keep-awake, require-private-recovery.",
 			"inputSchema": map[string]interface{}{
 				"type":     "object",
 				"required": []string{"key", "value"},
@@ -1516,12 +1516,12 @@ func (s *HTTPServer) getMCPToolsList() interface{} {
 		},
 		{
 			"name":        "exec_command",
-			"description": "Execute a shell command on this machine or an owned remote Yaver device and return the output. Commands are validated through the sandbox (dangerous patterns like rm -rf / are blocked). Use this for quick commands — for long-running tasks, use create_task instead.",
+			"description": "Execute a shell command on this machine or an owned remote AwakePC device and return the output. Commands are validated through the sandbox (dangerous patterns like rm -rf / are blocked). Use this for quick commands — for long-running tasks, use create_task instead.",
 			"inputSchema": map[string]interface{}{
 				"type":     "object",
 				"required": []string{"command"},
 				"properties": map[string]interface{}{
-					"device_id": map[string]interface{}{"type": "string", "description": "Optional owned Yaver device id/name/alias to run on, e.g. a self-hosted dev box."},
+					"device_id": map[string]interface{}{"type": "string", "description": "Optional owned AwakePC device id/name/alias to run on, e.g. a self-hosted dev box."},
 					"command":   map[string]interface{}{"type": "string", "description": "Shell command to execute"},
 					"work_dir":  map[string]interface{}{"type": "string", "description": "Working directory (default: agent's work dir)"},
 					"timeout":   map[string]interface{}{"type": "integer", "description": "Timeout in seconds (default: 300, max: 3600)"},
@@ -1803,9 +1803,9 @@ func (s *HTTPServer) getMCPToolsList() interface{} {
 		{"name": "deps_audit", "description": "Audit dependencies for security vulnerabilities.", "inputSchema": map[string]interface{}{"type": "object", "properties": map[string]interface{}{"directory": map[string]interface{}{"type": "string", "description": "Project directory"}, "manager": map[string]interface{}{"type": "string", "description": "Package manager (auto-detected if empty)"}}}},
 		{"name": "deps_list", "description": "List installed project dependencies.", "inputSchema": map[string]interface{}{"type": "object", "properties": map[string]interface{}{"directory": map[string]interface{}{"type": "string", "description": "Project directory"}, "manager": map[string]interface{}{"type": "string", "description": "Package manager (auto-detected if empty)"}}}},
 		{"name": "mobile_project_actions_audit", "description": "Snowball guard for the mobile Projects surface: verifies every discovered mobile-capable project card has at least one supported operation (Hot Reload, Remote Runtime, or build). Catches the false-green class where inventory says a project exists but tapping it produces no runnable action. Optional directory restricts the audit to that path/prefix.", "inputSchema": map[string]interface{}{"type": "object", "properties": map[string]interface{}{"directory": map[string]interface{}{"type": "string", "description": "Optional project/workspace directory to audit. Empty = all discovered mobile projects."}}}},
-		{"name": "mobile_project_status", "description": "Inspect whether a React Native / Expo project on this machine or an owned remote Yaver device is ready for Yaver iPhone/Android testing. Reports package manager, missing local tools, dependency-install state, Hermes compiler availability, and whether Hermes has been built before.", "inputSchema": map[string]interface{}{"type": "object", "properties": map[string]interface{}{"device_id": map[string]interface{}{"type": "string", "description": "Optional owned Yaver device id/name/alias to inspect."}, "directory": map[string]interface{}{"type": "string", "description": "Project directory (default: agent work dir)"}}}},
-		{"name": "mobile_project_prepare", "description": "Prepare a fresh React Native / Expo clone on this machine or an owned remote Yaver device by auto-installing project dependencies when the machine has the right package manager available. Returns readiness fields after the install attempt.", "inputSchema": map[string]interface{}{"type": "object", "properties": map[string]interface{}{"device_id": map[string]interface{}{"type": "string", "description": "Optional owned Yaver device id/name/alias to prepare."}, "directory": map[string]interface{}{"type": "string", "description": "Project directory (default: agent work dir)"}}}},
-		{"name": "mobile_test_open", "description": "Open the Yaver mobile app (RN-web) for testing at a REAL mobile viewport. mode=open (default) launches a headed Chromium window at iPhone 13 viewport with touch + a persistent profile so a human can sign in and test; mode=verify runs the headless closed-loop assertion that the task-detail LiveConsoleSection rendered the streamed opencode console (e2e/verify_live_console.mjs). Ensures Metro is up first. Never substitute a narrowed desktop Chrome window for the mobile app — RN-web renders a different component tree without the device context (AGENTS.md viewport rule).", "inputSchema": map[string]interface{}{"type": "object", "properties": map[string]interface{}{"mode": map[string]interface{}{"type": "string", "enum": []string{"open", "verify"}, "description": "open = headed window for a human (default). verify = headless closed-loop assertion."}, "profile": map[string]interface{}{"type": "string", "description": "Persistent profile for mode=open. Default ~/.yaver-e2e-profile; use a fresh one when the default is locked by another Chromium instance."}, "url": map[string]interface{}{"type": "string", "description": "Mobile web URL. Default http://localhost:8081 (Metro)."}, "timeout_sec": map[string]interface{}{"type": "integer", "description": "Max seconds to wait (verify mode, and Metro start in open mode). Default 180."}}}},
+		{"name": "mobile_project_status", "description": "Inspect whether a React Native / Expo project on this machine or an owned remote AwakePC device is ready for AwakePC iPhone/Android testing. Reports package manager, missing local tools, dependency-install state, Hermes compiler availability, and whether Hermes has been built before.", "inputSchema": map[string]interface{}{"type": "object", "properties": map[string]interface{}{"device_id": map[string]interface{}{"type": "string", "description": "Optional owned AwakePC device id/name/alias to inspect."}, "directory": map[string]interface{}{"type": "string", "description": "Project directory (default: agent work dir)"}}}},
+		{"name": "mobile_project_prepare", "description": "Prepare a fresh React Native / Expo clone on this machine or an owned remote AwakePC device by auto-installing project dependencies when the machine has the right package manager available. Returns readiness fields after the install attempt.", "inputSchema": map[string]interface{}{"type": "object", "properties": map[string]interface{}{"device_id": map[string]interface{}{"type": "string", "description": "Optional owned AwakePC device id/name/alias to prepare."}, "directory": map[string]interface{}{"type": "string", "description": "Project directory (default: agent work dir)"}}}},
+		{"name": "mobile_test_open", "description": "Open the AwakePC mobile app (RN-web) for testing at a REAL mobile viewport. mode=open (default) launches a headed Chromium window at iPhone 13 viewport with touch + a persistent profile so a human can sign in and test; mode=verify runs the headless closed-loop assertion that the task-detail LiveConsoleSection rendered the streamed opencode console (e2e/verify_live_console.mjs). Ensures Metro is up first. Never substitute a narrowed desktop Chrome window for the mobile app — RN-web renders a different component tree without the device context (AGENTS.md viewport rule).", "inputSchema": map[string]interface{}{"type": "object", "properties": map[string]interface{}{"mode": map[string]interface{}{"type": "string", "enum": []string{"open", "verify"}, "description": "open = headed window for a human (default). verify = headless closed-loop assertion."}, "profile": map[string]interface{}{"type": "string", "description": "Persistent profile for mode=open. Default ~/.yaver-e2e-profile; use a fresh one when the default is locked by another Chromium instance."}, "url": map[string]interface{}{"type": "string", "description": "Mobile web URL. Default http://localhost:8081 (Metro)."}, "timeout_sec": map[string]interface{}{"type": "integer", "description": "Max seconds to wait (verify mode, and Metro start in open mode). Default 180."}}}},
 		{
 			"name":        "sandbox_run",
 			"description": "Run the Mobile Workspace edit loop from a headless MCP client. Ships a phone-authored React Native / Expo source tree to its selected remote development device, runs the selected Codex / Claude Code / OpenCode CLI (or that device's saved primary runner) there, and returns an EditPlan-shaped diff. Runner credentials stay on the box. The sandbox_run name is retained for API compatibility; it does not claim container isolation.",
@@ -1813,7 +1813,7 @@ func (s *HTTPServer) getMCPToolsList() interface{} {
 				"type":     "object",
 				"required": []string{"prompt", "files"},
 				"properties": map[string]interface{}{
-					"device_id": map[string]interface{}{"type": "string", "description": "Optional owned Yaver device id/name/alias to run OpenCode on. Empty = this machine."},
+					"device_id": map[string]interface{}{"type": "string", "description": "Optional owned AwakePC device id/name/alias to run OpenCode on. Empty = this machine."},
 					"prompt":    map[string]interface{}{"type": "string", "description": "Requested change to make in the sandbox source tree."},
 					"files": map[string]interface{}{
 						"type":        "array",
@@ -1839,32 +1839,32 @@ func (s *HTTPServer) getMCPToolsList() interface{} {
 		},
 		{
 			"name":        "mobile_hermes_doctor",
-			"description": "Agent-friendly doctor for the common React Native / Expo phone reload path. Resolves the mobile project inside a monorepo, checks local tools, dependency install state, Hermes compiler readiness, prior bundle state, and native-module compatibility, then returns the exact MCP next actions to prepare/build before reloading in Yaver mobile.",
+			"description": "Agent-friendly doctor for the common React Native / Expo phone reload path. Resolves the mobile project inside a monorepo, checks local tools, dependency install state, Hermes compiler readiness, prior bundle state, and native-module compatibility, then returns the exact MCP next actions to prepare/build before reloading in AwakePC mobile.",
 			"inputSchema": map[string]interface{}{
 				"type": "object",
 				"properties": map[string]interface{}{
 					"device_id": map[string]interface{}{
 						"type":        "string",
-						"description": "Optional owned Yaver agent device id/name/alias that should run the diagnosis. Hermes doctoring inspects a CHECKOUT, so the honest answer comes from the machine holding the project — use this to diagnose a remote worker's copy instead of this one. Omitted = diagnose locally.",
+						"description": "Optional owned AwakePC agent device id/name/alias that should run the diagnosis. Hermes doctoring inspects a CHECKOUT, so the honest answer comes from the machine holding the project — use this to diagnose a remote worker's copy instead of this one. Omitted = diagnose locally.",
 					},
 					"directory": map[string]interface{}{"type": "string", "description": "Project or monorepo directory (default: agent work dir)"},
 					"availableModules": map[string]interface{}{
 						"type":        "array",
 						"items":       map[string]interface{}{"type": "string"},
-						"description": "Optional native module names reported by the paired Yaver mobile runtime",
+						"description": "Optional native module names reported by the paired AwakePC mobile runtime",
 					},
 					"availableModuleMap": map[string]interface{}{
 						"type":                 "object",
 						"additionalProperties": map[string]interface{}{"type": "string"},
-						"description":          "Optional native module name to version map from the paired Yaver mobile runtime",
+						"description":          "Optional native module name to version map from the paired AwakePC mobile runtime",
 					},
 				},
 			},
 		},
-		{"name": "mobile_project_build", "description": "Start the project's dev server if needed and build the Hermes bundle that Yaver loads on the phone. Works locally or on an owned remote Yaver device. This is the MCP path for a contributor on WSL/Linux/macOS to prepare a fresh Expo / React Native clone for real iPhone/Android testing without TestFlight.", "inputSchema": map[string]interface{}{"type": "object", "properties": map[string]interface{}{"device_id": map[string]interface{}{"type": "string", "description": "Optional owned Yaver device id/name/alias to build on."}, "directory": map[string]interface{}{"type": "string", "description": "Project directory (default: agent work dir)"}, "framework": map[string]interface{}{"type": "string", "description": "Optional framework override (expo or react-native)"}, "platform": map[string]interface{}{"type": "string", "description": "Target platform (default: ios)"}}}},
+		{"name": "mobile_project_build", "description": "Start the project's dev server if needed and build the Hermes bundle that AwakePC loads on the phone. Works locally or on an owned remote AwakePC device. This is the MCP path for a contributor on WSL/Linux/macOS to prepare a fresh Expo / React Native clone for real iPhone/Android testing without TestFlight.", "inputSchema": map[string]interface{}{"type": "object", "properties": map[string]interface{}{"device_id": map[string]interface{}{"type": "string", "description": "Optional owned AwakePC device id/name/alias to build on."}, "directory": map[string]interface{}{"type": "string", "description": "Project directory (default: agent work dir)"}, "framework": map[string]interface{}{"type": "string", "description": "Optional framework override (expo or react-native)"}, "platform": map[string]interface{}{"type": "string", "description": "Target platform (default: ios)"}}}},
 		{
 			"name":        "device_broadcast_command",
-			"description": "Push a BlackBox command directly to a paired SDK device (or broadcast to all) without needing an active dev-server. This is the Path-C/8 fallback for the cross-device reload workflow: Phone A drives, Phone B receives, no Metro bundler involved — both phones just share a Yaver agent (managed-cloud, self-hosted, or local). Examples of useful commands: \"reload\", \"reload_bundle\", \"open_app\". Returns { ok, mode: \"scoped\"|\"broadcast\"|\"no_blackbox\", targetDeviceId?, reachedSession? }.",
+			"description": "Push a BlackBox command directly to a paired SDK device (or broadcast to all) without needing an active dev-server. This is the Path-C/8 fallback for the cross-device reload workflow: Phone A drives, Phone B receives, no Metro bundler involved — both phones just share a AwakePC agent (managed-cloud, self-hosted, or local). Examples of useful commands: \"reload\", \"reload_bundle\", \"open_app\". Returns { ok, mode: \"scoped\"|\"broadcast\"|\"no_blackbox\", targetDeviceId?, reachedSession? }.",
 			"inputSchema": map[string]interface{}{
 				"type":     "object",
 				"required": []string{"command"},
@@ -1887,7 +1887,7 @@ func (s *HTTPServer) getMCPToolsList() interface{} {
 					},
 					"device_id": map[string]interface{}{
 						"type":        "string",
-						"description": "Optional owned Yaver agent device id/name/alias that should perform the reload. Use this for remote boxes; target_device_id is only the receiving mobile SDK session.",
+						"description": "Optional owned AwakePC agent device id/name/alias that should perform the reload. Use this for remote boxes; target_device_id is only the receiving mobile SDK session.",
 					},
 					"mode": map[string]interface{}{
 						"type":        "string",
@@ -1898,7 +1898,7 @@ func (s *HTTPServer) getMCPToolsList() interface{} {
 		},
 		{
 			"name":        "mobile_deploy_to_phone",
-			"description": "One-shot \"put my app on my phone\": take the React Native / Expo app in this directory and get it running inside the Yaver app on the paired phone — no TestFlight, no Xcode, no native install. Chains the whole Hermes flow in order: checks the project (mobile_project_status), installs dependencies if missing (mobile_project_prepare), diagnoses blockers and native-module compatibility (mobile_hermes_doctor), compiles the Hermes bundle (mobile_project_build), and reloads it onto the phone (mobile_hermes_reload). Stops at the first blocker and returns a single next_action sentence plus a per-step trace. This is the verb to call when a human says \"deploy/preview my app on my phone\" — prefer it over calling the five mobile_* tools by hand. The phone must have the Yaver app open and signed in with the same account. Returns { ok, done, steps[], blockers?, next_actions?, next_action }.",
+			"description": "One-shot \"put my app on my phone\": take the React Native / Expo app in this directory and get it running inside the AwakePC app on the paired phone — no TestFlight, no Xcode, no native install. Chains the whole Hermes flow in order: checks the project (mobile_project_status), installs dependencies if missing (mobile_project_prepare), diagnoses blockers and native-module compatibility (mobile_hermes_doctor), compiles the Hermes bundle (mobile_project_build), and reloads it onto the phone (mobile_hermes_reload). Stops at the first blocker and returns a single next_action sentence plus a per-step trace. This is the verb to call when a human says \"deploy/preview my app on my phone\" — prefer it over calling the five mobile_* tools by hand. The phone must have the AwakePC app open and signed in with the same account. Returns { ok, done, steps[], blockers?, next_actions?, next_action }.",
 			"inputSchema": map[string]interface{}{
 				"type": "object",
 				"properties": map[string]interface{}{
@@ -1908,7 +1908,7 @@ func (s *HTTPServer) getMCPToolsList() interface{} {
 					},
 					"device_id": map[string]interface{}{
 						"type":        "string",
-						"description": "Optional owned Yaver device id/name/alias to build on. Empty = this machine (the common case: agent, project, and daemon all local).",
+						"description": "Optional owned AwakePC device id/name/alias to build on. Empty = this machine (the common case: agent, project, and daemon all local).",
 					},
 					"platform": map[string]interface{}{
 						"type":        "string",
@@ -1929,12 +1929,12 @@ func (s *HTTPServer) getMCPToolsList() interface{} {
 				},
 			},
 		},
-		// Yaver plan billing (buyer-side — buy/manage Yaver's OWN Relay Pro /
+		// AwakePC plan billing (buyer-side — buy/manage AwakePC's OWN Relay Pro /
 		// Cloud Workspace products from the terminal; distinct from the
 		// seller-side lemonsqueezy_* tools)
-		{"name": "yaver_billing_status", "description": "Check the user's current Yaver plan: Free, Relay Pro, or Cloud Workspace; included Cloud Workspace active-hours left, and managed-inference flag if present. Call this first to know if they've already purchased before offering a checkout.", "inputSchema": map[string]interface{}{"type": "object", "properties": map[string]interface{}{}}},
-		{"name": "yaver_billing_checkout", "description": "Get a payment link to subscribe to a Yaver plan. plan=\"relay\" = Relay Pro ($9/mo private relay). plan=\"workspace\" = Cloud Workspace ($29/mo saved cloud workspace, Relay Pro included, BYO Claude/Codex/OpenCode). The buyer MUST pay with the same email they signed into Yaver with. Call yaver_billing_status first to avoid offering a plan they already have.", "inputSchema": map[string]interface{}{"type": "object", "properties": map[string]interface{}{"plan": map[string]interface{}{"type": "string", "description": "\"relay\" ($9/mo Relay Pro) or \"workspace\" ($29/mo Cloud Workspace). Default: relay."}}}},
-		{"name": "yaver_billing_manage", "description": "Get the link to manage an existing Yaver subscription — update payment, change plan, or cancel. Returns the Yaver dashboard billing URL (LemonSqueezy receipt emails also link to the customer portal for cancellation).", "inputSchema": map[string]interface{}{"type": "object", "properties": map[string]interface{}{}}},
+		{"name": "yaver_billing_status", "description": "Check the user's current AwakePC plan: Free, Relay Pro, or Cloud Workspace; included Cloud Workspace active-hours left, and managed-inference flag if present. Call this first to know if they've already purchased before offering a checkout.", "inputSchema": map[string]interface{}{"type": "object", "properties": map[string]interface{}{}}},
+		{"name": "yaver_billing_checkout", "description": "Get a payment link to subscribe to a AwakePC plan. plan=\"relay\" = Relay Pro ($9/mo private relay). plan=\"workspace\" = Cloud Workspace ($29/mo saved cloud workspace, Relay Pro included, BYO Claude/Codex/OpenCode). The buyer MUST pay with the same email they signed into AwakePC with. Call yaver_billing_status first to avoid offering a plan they already have.", "inputSchema": map[string]interface{}{"type": "object", "properties": map[string]interface{}{"plan": map[string]interface{}{"type": "string", "description": "\"relay\" ($9/mo Relay Pro) or \"workspace\" ($29/mo Cloud Workspace). Default: relay."}}}},
+		{"name": "yaver_billing_manage", "description": "Get the link to manage an existing AwakePC subscription — update payment, change plan, or cancel. Returns the AwakePC dashboard billing URL (LemonSqueezy receipt emails also link to the customer portal for cancellation).", "inputSchema": map[string]interface{}{"type": "object", "properties": map[string]interface{}{}}},
 		{"name": "git_prs", "description": "List pull requests or merge requests from the current repo via a neutral git surface. Payload {provider?: auto|github|gitlab, directory?, state?}.", "inputSchema": map[string]interface{}{"type": "object", "properties": map[string]interface{}{"provider": map[string]interface{}{"type": "string", "description": "auto, github, or gitlab"}, "directory": map[string]interface{}{"type": "string", "description": "Repo directory"}, "state": map[string]interface{}{"type": "string", "description": "open/opened, closed, merged, or all"}, "limit": map[string]interface{}{"type": "integer", "description": "Advisory limit (max 50)"}}}},
 		{"name": "git_issues", "description": "List issues from the current repo via a neutral git surface. Payload {provider?: auto|github|gitlab, directory?, state?}.", "inputSchema": map[string]interface{}{"type": "object", "properties": map[string]interface{}{"provider": map[string]interface{}{"type": "string", "description": "auto, github, or gitlab"}, "directory": map[string]interface{}{"type": "string", "description": "Repo directory"}, "state": map[string]interface{}{"type": "string", "description": "open/opened, closed, or all"}, "limit": map[string]interface{}{"type": "integer", "description": "Advisory limit (max 50)"}}}},
 		{"name": "git_ci_status", "description": "Show recent CI status from the current repo via a neutral git surface. Payload {provider?: auto|github|gitlab, directory?}.", "inputSchema": map[string]interface{}{"type": "object", "properties": map[string]interface{}{"provider": map[string]interface{}{"type": "string", "description": "auto, github, or gitlab"}, "directory": map[string]interface{}{"type": "string", "description": "Repo directory"}}}},
@@ -2069,7 +2069,7 @@ func (s *HTTPServer) getMCPToolsList() interface{} {
 		{"name": "lorem_ipsum", "description": "Generate placeholder text.", "inputSchema": map[string]interface{}{"type": "object", "properties": map[string]interface{}{"paragraphs": map[string]interface{}{"type": "integer", "description": "Number of paragraphs (default: 1)"}}}},
 		{"name": "tldr", "description": "Quick command reference (like man pages but shorter).", "inputSchema": map[string]interface{}{"type": "object", "required": []string{"command"}, "properties": map[string]interface{}{"command": map[string]interface{}{"type": "string", "description": "Command to look up"}}}},
 		{"name": "github_badge", "description": "Generate GitHub badges (CI, stars, license, release) for your README.", "inputSchema": map[string]interface{}{"type": "object", "properties": map[string]interface{}{"directory": map[string]interface{}{"type": "string"}}}},
-		{"name": "invite", "description": "Share Yaver with a colleague — copies invite link, opens email, or generates a Slack message.", "inputSchema": map[string]interface{}{"type": "object", "properties": map[string]interface{}{"method": map[string]interface{}{"type": "string", "description": "clipboard, email, or slack"}, "recipient": map[string]interface{}{"type": "string", "description": "Email address (for email method)"}}}},
+		{"name": "invite", "description": "Share AwakePC with a colleague — copies invite link, opens email, or generates a Slack message.", "inputSchema": map[string]interface{}{"type": "object", "properties": map[string]interface{}{"method": map[string]interface{}{"type": "string", "description": "clipboard, email, or slack"}, "recipient": map[string]interface{}{"type": "string", "description": "Email address (for email method)"}}}},
 		{"name": "git_stats", "description": "Show your git contribution stats — commits, lines, top files, languages.", "inputSchema": map[string]interface{}{"type": "object", "properties": map[string]interface{}{"directory": map[string]interface{}{"type": "string"}, "days": map[string]interface{}{"type": "integer", "description": "Days to analyze (default: 30)"}}}},
 	}
 	tools = append(tools, prodTools...)
@@ -2085,9 +2085,9 @@ func (s *HTTPServer) getMCPToolsList() interface{} {
 		{"name": "gateway_connectors", "description": "Personal Agent Gateway: list YOUR registered connectors with public metadata only — id, engine, auth method, capability ids. No tokens or secrets.", "inputSchema": map[string]interface{}{"type": "object", "properties": map[string]interface{}{}}},
 		{"name": "gateway_capabilities", "description": "Personal Agent Gateway: list one connector's read capabilities — id, verb, expected params, and answerSchema — so you know what gateway_query can call on it. No secrets.", "inputSchema": map[string]interface{}{"type": "object", "required": []string{"connector"}, "properties": map[string]interface{}{"connector": map[string]interface{}{"type": "string", "description": "Connector id"}}}},
 		{"name": "gateway_node_apps", "description": "Personal Agent Gateway: list the DESIRED app-set for a device node (redroid or a real phone) plus which of those apps are currently installed. The desired set is local-only (~/.yaver/nodes/<node>/apps.json) — never Convex. Provisioning only: install ≠ logged in.", "inputSchema": map[string]interface{}{"type": "object", "required": []string{"node"}, "properties": map[string]interface{}{"node": map[string]interface{}{"type": "string", "description": "Device node id (the adb serial of the redroid/phone)"}}}},
-		{"name": "gateway_node_sync", "description": "Personal Agent Gateway: PROVISION a device node — list the apps you want once and Yaver installs them all (no one-by-one). Reconciles the desired app-set onto the node: already-present apps are skipped, missing apps are installed Play-sourced (NEVER a sideloaded APK), Play blocks/region-locks are recorded as 'unavailable' and STOPPED on (never evaded). Returns per-app status. install ≠ logged in — authorize each app via the gateway login broker separately afterwards.", "inputSchema": map[string]interface{}{"type": "object", "required": []string{"node"}, "properties": map[string]interface{}{"node": map[string]interface{}{"type": "string", "description": "Device node id (adb serial)"}, "apps": map[string]interface{}{"type": "array", "description": "Desired apps to set + sync. Each: {packageId, required?}. Omit to reconcile the node's stored desired set.", "items": map[string]interface{}{"type": "object", "properties": map[string]interface{}{"packageId": map[string]interface{}{"type": "string"}, "required": map[string]interface{}{"type": "boolean"}}}}, "mode": map[string]interface{}{"type": "string", "description": "Install path: 'play_ui' (default, drives the Play Store UI) or 'device_owner' (silent install — needs the node enrolled as a managed device)."}}}},
+		{"name": "gateway_node_sync", "description": "Personal Agent Gateway: PROVISION a device node — list the apps you want once and AwakePC installs them all (no one-by-one). Reconciles the desired app-set onto the node: already-present apps are skipped, missing apps are installed Play-sourced (NEVER a sideloaded APK), Play blocks/region-locks are recorded as 'unavailable' and STOPPED on (never evaded). Returns per-app status. install ≠ logged in — authorize each app via the gateway login broker separately afterwards.", "inputSchema": map[string]interface{}{"type": "object", "required": []string{"node"}, "properties": map[string]interface{}{"node": map[string]interface{}{"type": "string", "description": "Device node id (adb serial)"}, "apps": map[string]interface{}{"type": "array", "description": "Desired apps to set + sync. Each: {packageId, required?}. Omit to reconcile the node's stored desired set.", "items": map[string]interface{}{"type": "object", "properties": map[string]interface{}{"packageId": map[string]interface{}{"type": "string"}, "required": map[string]interface{}{"type": "boolean"}}}}, "mode": map[string]interface{}{"type": "string", "description": "Install path: 'play_ui' (default, drives the Play Store UI) or 'device_owner' (silent install — needs the node enrolled as a managed device)."}}}},
 		{"name": "gateway_node_install", "description": "Personal Agent Gateway: install ONE Play app on a device node (manual one-off on top of gateway_node_sync). Adds it to the node's desired set so a later sync keeps it provisioned. Play-sourced only — never a sideloaded APK. install ≠ logged in.", "inputSchema": map[string]interface{}{"type": "object", "required": []string{"node", "package"}, "properties": map[string]interface{}{"node": map[string]interface{}{"type": "string", "description": "Device node id (adb serial)"}, "package": map[string]interface{}{"type": "string", "description": "Android package id to install"}, "mode": map[string]interface{}{"type": "string", "description": "'play_ui' (default) or 'device_owner'"}}}},
-		{"name": "gateway_phone_inventory_report", "description": "Personal Agent Gateway: the user's OWN phone REPORTS its installed (launchable) apps so the agent can mirror them onto a clone. Stored local-only (~/.yaver/nodes/<device>/inventory.json) — never Convex; package ids + labels only, no secrets. Android only (iOS cannot enumerate installed apps). This is the push the Yaver mobile app makes; pair it with gateway_clone_from_phone.", "inputSchema": map[string]interface{}{"type": "object", "required": []string{"device", "apps"}, "properties": map[string]interface{}{"device": map[string]interface{}{"type": "string", "description": "The reporting phone's device id (the key the inventory is stored under)"}, "apps": map[string]interface{}{"type": "array", "description": "Installed apps. Each: {packageName|packageId, label?, system?}.", "items": map[string]interface{}{"type": "object", "properties": map[string]interface{}{"packageName": map[string]interface{}{"type": "string"}, "packageId": map[string]interface{}{"type": "string"}, "label": map[string]interface{}{"type": "string"}, "system": map[string]interface{}{"type": "boolean"}}}}}}},
+		{"name": "gateway_phone_inventory_report", "description": "Personal Agent Gateway: the user's OWN phone REPORTS its installed (launchable) apps so the agent can mirror them onto a clone. Stored local-only (~/.yaver/nodes/<device>/inventory.json) — never Convex; package ids + labels only, no secrets. Android only (iOS cannot enumerate installed apps). This is the push the AwakePC mobile app makes; pair it with gateway_clone_from_phone.", "inputSchema": map[string]interface{}{"type": "object", "required": []string{"device", "apps"}, "properties": map[string]interface{}{"device": map[string]interface{}{"type": "string", "description": "The reporting phone's device id (the key the inventory is stored under)"}, "apps": map[string]interface{}{"type": "array", "description": "Installed apps. Each: {packageName|packageId, label?, system?}.", "items": map[string]interface{}{"type": "object", "properties": map[string]interface{}{"packageName": map[string]interface{}{"type": "string"}, "packageId": map[string]interface{}{"type": "string"}, "label": map[string]interface{}{"type": "string"}, "system": map[string]interface{}{"type": "boolean"}}}}}}},
 		{"name": "gateway_phone_inventory", "description": "Personal Agent Gateway: read back the app inventory a phone last reported (via gateway_phone_inventory_report). Local-only, no secrets.", "inputSchema": map[string]interface{}{"type": "object", "required": []string{"device"}, "properties": map[string]interface{}{"device": map[string]interface{}{"type": "string", "description": "The phone's device id"}}}},
 		{"name": "gateway_consent", "description": "Personal Agent Gateway: read the user's consent state for the sensitive phone-clone capabilities (share app list / auto-forward one-time codes / let a clone read its own SMS). All are opt-in and OFF by default. Peer-to-peer, open source, local-first: grants live on the user's device (never our backend) and are revocable. Returns plain-language descriptions so you can explain a capability before asking to enable it.", "inputSchema": map[string]interface{}{"type": "object", "properties": map[string]interface{}{}}},
 		{"name": "gateway_consent_set", "description": "Personal Agent Gateway: grant or revoke ONE phone-clone capability (feature: 'share_app_inventory' | 'auto_relay_otp' | 'read_device_sms'). Recorded locally + audited, never our backend. Ask the user before granting; revoke with enabled:false.", "inputSchema": map[string]interface{}{"type": "object", "required": []string{"feature", "enabled"}, "properties": map[string]interface{}{"feature": map[string]interface{}{"type": "string", "description": "share_app_inventory | auto_relay_otp | read_device_sms"}, "enabled": map[string]interface{}{"type": "boolean", "description": "true to grant, false to revoke"}}}},
@@ -2096,7 +2096,7 @@ func (s *HTTPServer) getMCPToolsList() interface{} {
 		{"name": "gateway_act", "description": "Personal Agent Gateway: perform an ACTION (write) as you on one of YOUR connectors — start a charge, buy a ticket, place an order, pay. By DEFAULT (execute omitted/false) this is a DRY-RUN: it returns a preview (method+endpoint or app steps) + the Policy Guard verdict + an act_id, and changes NOTHING. To run it, either set execute:true (low-risk acts may confirm inline via params.confirm='yes'; high/financial acts still require a tapped approval on your phone), or call gateway_act_confirm with the act_id. Credentials live in your vault; the act is recorded in a local audit ledger (never Convex).", "inputSchema": map[string]interface{}{"type": "object", "required": []string{"connector", "capability"}, "properties": map[string]interface{}{"connector": map[string]interface{}{"type": "string", "description": "Connector id"}, "capability": map[string]interface{}{"type": "string", "description": "Act capability id (a write verb on that connector)"}, "params": map[string]interface{}{"type": "object", "description": "String params substituted into the act flow ({key} placeholders). 'confirm':'yes' inline-confirms a low-risk act; '__jurisdiction' sets the Policy Guard region.", "additionalProperties": map[string]interface{}{"type": "string"}}, "execute": map[string]interface{}{"type": "boolean", "description": "false/omitted = dry-run (default, safe). true = run the pipeline now."}}}},
 		{"name": "gateway_act_confirm", "description": "Personal Agent Gateway: confirm + execute a previously previewed act (from gateway_act dry-run). The confirm call IS the second key: answer 'approve' to execute, anything else declines. High/financial acts may additionally block on a tapped approval on your phone.", "inputSchema": map[string]interface{}{"type": "object", "required": []string{"act_id"}, "properties": map[string]interface{}{"act_id": map[string]interface{}{"type": "string", "description": "The act_id returned by gateway_act"}, "answer": map[string]interface{}{"type": "string", "description": "'approve' to execute; anything else declines"}}}},
 		{"name": "gateway_intent", "description": "Personal Agent Gateway: route a natural-language utterance to the right engine — a coding task (runner), a gateway READ (runs it, returns the answer), or a gateway ACT (returns a dry-run preview + act_id, never auto-executes). This is the single entry point a voice/watch surface uses so the user need not name a connector.", "inputSchema": map[string]interface{}{"type": "object", "required": []string{"utterance"}, "properties": map[string]interface{}{"utterance": map[string]interface{}{"type": "string", "description": "What the user said (e.g. 'top up my transit card by 100')"}}}},
-		{"name": "gateway_audit", "description": "Personal Agent Gateway: list recent ACTIONS Yaver took as you, from the LOCAL audit ledger (never synced to Convex) — connector, capability, outcome, time. No secrets or tokens.", "inputSchema": map[string]interface{}{"type": "object", "properties": map[string]interface{}{"limit": map[string]interface{}{"type": "integer", "description": "Max entries (default 50, newest first)"}}}},
+		{"name": "gateway_audit", "description": "Personal Agent Gateway: list recent ACTIONS AwakePC took as you, from the LOCAL audit ledger (never synced to Convex) — connector, capability, outcome, time. No secrets or tokens.", "inputSchema": map[string]interface{}{"type": "object", "properties": map[string]interface{}{"limit": map[string]interface{}{"type": "integer", "description": "Max entries (default 50, newest first)"}}}},
 		{"name": "nobetci_eczane", "description": "Find on-duty pharmacies (nöbetçi eczane) in Turkish cities.", "inputSchema": map[string]interface{}{"type": "object", "required": []string{"city"}, "properties": map[string]interface{}{"city": map[string]interface{}{"type": "string", "description": "City name (e.g. istanbul, ankara, izmir, bursa)"}, "district": map[string]interface{}{"type": "string", "description": "District/ilçe (e.g. kadıköy, beşiktaş, çankaya)"}}}},
 		{"name": "eczane_nearby", "description": "Find pharmacies near a location (worldwide, OpenStreetMap).", "inputSchema": map[string]interface{}{"type": "object", "required": []string{"lat", "lon"}, "properties": map[string]interface{}{"lat": map[string]interface{}{"type": "number"}, "lon": map[string]interface{}{"type": "number"}, "radius": map[string]interface{}{"type": "integer", "description": "Radius in meters (default: 2000)"}}}},
 		{"name": "places_search", "description": "Search for places, addresses, businesses (OpenStreetMap, free).", "inputSchema": map[string]interface{}{"type": "object", "required": []string{"query"}, "properties": map[string]interface{}{"query": map[string]interface{}{"type": "string", "description": "Search query (e.g. 'coffee shop Istanbul')"}, "lat": map[string]interface{}{"type": "number", "description": "Center latitude"}, "lon": map[string]interface{}{"type": "number", "description": "Center longitude"}}}},
@@ -2270,7 +2270,7 @@ func (s *HTTPServer) getMCPToolsList() interface{} {
 		{"name": "convex_action", "description": "Run a Convex action via admin HTTP API.", "inputSchema": map[string]interface{}{"type": "object", "required": []string{"function"}, "properties": map[string]interface{}{"directory": map[string]interface{}{"type": "string"}, "function": map[string]interface{}{"type": "string"}, "args": map[string]interface{}{"type": "string"}}}},
 		{"name": "convex_schema", "description": "Show the Convex schema.ts for a project.", "inputSchema": map[string]interface{}{"type": "object", "properties": map[string]interface{}{"directory": map[string]interface{}{"type": "string"}}}},
 		{"name": "convex_export", "description": "Export all data from the local Convex backend (streaming_export).", "inputSchema": map[string]interface{}{"type": "object", "properties": map[string]interface{}{"directory": map[string]interface{}{"type": "string"}}}},
-		{"name": "convex_install_helper", "description": "Write convex/yaver_admin.ts helper functions into a project so the Yaver dashboard can introspect it.", "inputSchema": map[string]interface{}{"type": "object", "required": []string{"directory"}, "properties": map[string]interface{}{"directory": map[string]interface{}{"type": "string"}}}},
+		{"name": "convex_install_helper", "description": "Write convex/yaver_admin.ts helper functions into a project so the AwakePC dashboard can introspect it.", "inputSchema": map[string]interface{}{"type": "object", "required": []string{"directory"}, "properties": map[string]interface{}{"directory": map[string]interface{}{"type": "string"}}}},
 		// Universal backend (adapter-based)
 		{"name": "backend_status", "description": "Show health + URL of whichever backend the project uses (Convex, Postgres, Supabase, PocketBase, Appwrite, SQLite).", "inputSchema": map[string]interface{}{"type": "object", "properties": map[string]interface{}{"directory": map[string]interface{}{"type": "string"}}}},
 		{"name": "data_tables", "description": "List tables/collections across any supported backend.", "inputSchema": map[string]interface{}{"type": "object", "properties": map[string]interface{}{"directory": map[string]interface{}{"type": "string"}}}},
@@ -2298,21 +2298,21 @@ func (s *HTTPServer) getMCPToolsList() interface{} {
 		{"name": "account_connect", "description": "Store credentials for a cloud provider (encrypted at rest).", "inputSchema": map[string]interface{}{"type": "object", "required": []string{"provider", "fields"}, "properties": map[string]interface{}{"provider": map[string]interface{}{"type": "string"}, "label": map[string]interface{}{"type": "string"}, "fields": map[string]interface{}{"type": "string", "description": "JSON: {\"token\":\"...\"} or {\"accessKey\":\"...\",\"secretKey\":\"...\"}"}}}},
 		{"name": "account_disconnect", "description": "Remove stored credentials for a provider.", "inputSchema": map[string]interface{}{"type": "object", "required": []string{"provider"}, "properties": map[string]interface{}{"provider": map[string]interface{}{"type": "string"}}}},
 		{"name": "account_status", "description": "Show connection state for a provider.", "inputSchema": map[string]interface{}{"type": "object", "required": []string{"provider"}, "properties": map[string]interface{}{"provider": map[string]interface{}{"type": "string"}}}},
-		// --- Yaver sign-in (headless OAuth for remote/WSL/Linux/macOS) ---
+		// --- AwakePC sign-in (headless OAuth for remote/WSL/Linux/macOS) ---
 		// These tools let a coding agent (Claude Code remote over SSH, Codex,
-		// Cursor, Windsurf, Zed) sign the user into Yaver itself — not a
+		// Cursor, Windsurf, Zed) sign the user into AwakePC itself — not a
 		// cloud provider. The flow is device-code / browserless: start →
 		// user opens URL on any device → poll/wait until authorized.
-		{"name": "yaver_auth_status", "description": "Report Yaver's own sign-in state on this machine: whether a valid Apple/GitHub/Google/Microsoft/email-password Yaver token is present, which user it belongs to, and whether the environment looks headless. Safe to call before signing in.", "inputSchema": map[string]interface{}{"type": "object", "properties": map[string]interface{}{}}},
+		{"name": "yaver_auth_status", "description": "Report AwakePC's own sign-in state on this machine: whether a valid Apple/GitHub/Google/Microsoft/email-password AwakePC token is present, which user it belongs to, and whether the environment looks headless. Safe to call before signing in.", "inputSchema": map[string]interface{}{"type": "object", "properties": map[string]interface{}{}}},
 		{"name": "yaver_auth_capabilities", "description": "Report deployment auth capabilities, including whether owner/test email-password sign-in is currently enabled. Does not accept or expose passwords; raw automation passwords belong in local keychain/.env or GitHub Secrets.", "inputSchema": map[string]interface{}{"type": "object", "properties": map[string]interface{}{"convex_url": map[string]interface{}{"type": "string", "description": "Optional override for the Convex backend URL (defaults to the stored or hosted endpoint)."}}}},
-		{"name": "yaver_auth_start", "description": "Start a headless device-code sign-in for Yaver (Apple / GitHub / Google / Microsoft OAuth, passkey, or email-password if enabled on the deployment). Returns {url, user_code, device_code, qr_ascii, expires_at_ms}. Render the URL + QR to the user; they open it on their phone or laptop browser, sign in, and confirm the code. Then call yaver_auth_wait (or loop yaver_auth_poll) with the device_code to finish. Non-blocking — this tool does not wait for the user.", "inputSchema": map[string]interface{}{"type": "object", "properties": map[string]interface{}{"convex_url": map[string]interface{}{"type": "string", "description": "Optional override for the Convex backend URL (defaults to the stored or hosted endpoint)."}}}},
-		{"name": "yaver_auth_poll", "description": "Run one poll of the device-code authorization. Returns status = pending | authorized | expired. On authorized, the token is saved to ~/.yaver/config.json, the daemon is started in the background, and Yaver is auto-registered as an MCP server in every installed editor. Use this when you want full control over polling cadence.", "inputSchema": map[string]interface{}{"type": "object", "required": []string{"device_code"}, "properties": map[string]interface{}{"device_code": map[string]interface{}{"type": "string", "description": "Opaque device code returned by yaver_auth_start."}, "convex_url": map[string]interface{}{"type": "string"}}}},
+		{"name": "yaver_auth_start", "description": "Start a headless device-code sign-in for AwakePC (Apple / GitHub / Google / Microsoft OAuth, passkey, or email-password if enabled on the deployment). Returns {url, user_code, device_code, qr_ascii, expires_at_ms}. Render the URL + QR to the user; they open it on their phone or laptop browser, sign in, and confirm the code. Then call yaver_auth_wait (or loop yaver_auth_poll) with the device_code to finish. Non-blocking — this tool does not wait for the user.", "inputSchema": map[string]interface{}{"type": "object", "properties": map[string]interface{}{"convex_url": map[string]interface{}{"type": "string", "description": "Optional override for the Convex backend URL (defaults to the stored or hosted endpoint)."}}}},
+		{"name": "yaver_auth_poll", "description": "Run one poll of the device-code authorization. Returns status = pending | authorized | expired. On authorized, the token is saved to ~/.yaver/config.json, the daemon is started in the background, and AwakePC is auto-registered as an MCP server in every installed editor. Use this when you want full control over polling cadence.", "inputSchema": map[string]interface{}{"type": "object", "required": []string{"device_code"}, "properties": map[string]interface{}{"device_code": map[string]interface{}{"type": "string", "description": "Opaque device code returned by yaver_auth_start."}, "convex_url": map[string]interface{}{"type": "string"}}}},
 		{"name": "yaver_auth_wait", "description": "Block until the device code is authorized, expires, or the timeout fires. Preferred over yaver_auth_poll for coding agents that can accept a ~2-minute tool call. On authorized: saves token, starts daemon, registers MCP in editors. Default timeout 120s, poll interval 3s — both tunable.", "inputSchema": map[string]interface{}{"type": "object", "required": []string{"device_code"}, "properties": map[string]interface{}{"device_code": map[string]interface{}{"type": "string"}, "convex_url": map[string]interface{}{"type": "string"}, "timeout_seconds": map[string]interface{}{"type": "integer", "description": "Max seconds to block (default 120, max 300)."}, "poll_interval_seconds": map[string]interface{}{"type": "integer", "description": "Seconds between polls (default 3)."}}}},
-		{"name": "yaver_auth_logout", "description": "Clear the saved Yaver auth token from ~/.yaver/config.json on this machine. Daemon is left running — call agent_shutdown separately if you want to stop it.", "inputSchema": map[string]interface{}{"type": "object", "properties": map[string]interface{}{}}},
+		{"name": "yaver_auth_logout", "description": "Clear the saved AwakePC auth token from ~/.yaver/config.json on this machine. Daemon is left running — call agent_shutdown separately if you want to stop it.", "inputSchema": map[string]interface{}{"type": "object", "properties": map[string]interface{}{}}},
 		{"name": "yaver_lazy_setup", "description": "One-shot install + auth + mobile-app handoff for a non-developer user being walked through setup by an AI agent. Call this FIRST instead of wiring up auth_status/start/wait manually. Returns a structured plan: whether yaver-cli is installed, whether the user is signed in, a sign-in URL (if needed) the AI should surface to the human, mobile app install links (TestFlight + Play), and a single `next_action` string the AI can speak verbatim. Idempotent: safe to call repeatedly while the user finishes steps on their phone — on each call it picks up where the last one left off. The ideal orchestration loop for a coding agent: (1) call yaver_lazy_setup → show the returned url to the human; (2) wait a bit; (3) call yaver_lazy_setup again — if status is now \"signed_in\", you're done.", "inputSchema": map[string]interface{}{"type": "object", "properties": map[string]interface{}{"wait_seconds": map[string]interface{}{"type": "integer", "description": "If >0, block up to this many seconds (max 180) waiting for sign-in to complete in-call. Default 0 = return immediately. 120 is a reasonable value for agents that can afford a 2-minute tool call."}}}},
 		{
 			"name":        "yaver_sdk_integrate",
-			"description": "Deterministically add Yaver to an EXISTING Expo app. Prefer this over editing integration code by hand: it installs Expo-compatible dependencies, wires the config plugin, wraps App.tsx or the Expo Router root with one generated FeedbackModal host, and verifies Expo config + TypeScript. Idempotent and safe to call again. It never invents bundle IDs, OAuth settings, or deployment config. Use verify=web when a browser-build proof is useful. A named error is returned before mutation when the root export is ambiguous.",
+			"description": "Deterministically add AwakePC to an EXISTING Expo app. Prefer this over editing integration code by hand: it installs Expo-compatible dependencies, wires the config plugin, wraps App.tsx or the Expo Router root with one generated FeedbackModal host, and verifies Expo config + TypeScript. Idempotent and safe to call again. It never invents bundle IDs, OAuth settings, or deployment config. Use verify=web when a browser-build proof is useful. A named error is returned before mutation when the root export is ambiguous.",
 			"inputSchema": map[string]interface{}{
 				"type":     "object",
 				"required": []string{"directory"},
@@ -2326,7 +2326,7 @@ func (s *HTTPServer) getMCPToolsList() interface{} {
 		},
 		{
 			"name":        "yaver_openrouter_integrate",
-			"description": "Deterministically add a secure, cost-bounded OpenRouter chat seam to an Expo + Convex app. Detects either the Yaver starter-session boundary or standard Convex auth, refuses an unauthenticated paid proxy, keeps OPENROUTER_API_KEY server-only, restricts browser CORS to APP_URL, passes SSE through without one database write per token, and optionally writes a React Native stream client. Idempotent; returns exact changed files, env keys, security contract, and next prompts for domain-aware chat or image diagnosis.",
+			"description": "Deterministically add a secure, cost-bounded OpenRouter chat seam to an Expo + Convex app. Detects either the AwakePC starter-session boundary or standard Convex auth, refuses an unauthenticated paid proxy, keeps OPENROUTER_API_KEY server-only, restricts browser CORS to APP_URL, passes SSE through without one database write per token, and optionally writes a React Native stream client. Idempotent; returns exact changed files, env keys, security contract, and next prompts for domain-aware chat or image diagnosis.",
 			"inputSchema": map[string]interface{}{
 				"type":     "object",
 				"required": []string{"directory"},
@@ -2340,28 +2340,28 @@ func (s *HTTPServer) getMCPToolsList() interface{} {
 			},
 		},
 		// --- Account linking (connect additional OAuth providers, unlink, merge two accounts) ---
-		{"name": "yaver_auth_list_identities", "description": "List every sign-in identity (Apple / GitHub / GitLab / Google / Microsoft / email-password) linked to the currently signed-in Yaver account. Returns each provider's email and which one is primary. Safe to call any time.", "inputSchema": map[string]interface{}{"type": "object", "properties": map[string]interface{}{}}},
-		{"name": "yaver_auth_link_start", "description": "Connect an ADDITIONAL OAuth provider to the currently signed-in account — e.g., user signed up with Apple but wants to also sign in with GitHub, GitLab, Google, or Microsoft. Returns {url, qr_ascii, link_token, expires_at_ms}. Render the URL + QR; the user opens it, signs in with that provider, and Yaver binds the provider to the existing account. Call yaver_auth_link_wait afterwards to confirm.", "inputSchema": map[string]interface{}{"type": "object", "required": []string{"provider"}, "properties": map[string]interface{}{"provider": map[string]interface{}{"type": "string", "description": "Provider to link: apple | github | gitlab | google | microsoft"}}}},
+		{"name": "yaver_auth_list_identities", "description": "List every sign-in identity (Apple / GitHub / GitLab / Google / Microsoft / email-password) linked to the currently signed-in AwakePC account. Returns each provider's email and which one is primary. Safe to call any time.", "inputSchema": map[string]interface{}{"type": "object", "properties": map[string]interface{}{}}},
+		{"name": "yaver_auth_link_start", "description": "Connect an ADDITIONAL OAuth provider to the currently signed-in account — e.g., user signed up with Apple but wants to also sign in with GitHub, GitLab, Google, or Microsoft. Returns {url, qr_ascii, link_token, expires_at_ms}. Render the URL + QR; the user opens it, signs in with that provider, and AwakePC binds the provider to the existing account. Call yaver_auth_link_wait afterwards to confirm.", "inputSchema": map[string]interface{}{"type": "object", "required": []string{"provider"}, "properties": map[string]interface{}{"provider": map[string]interface{}{"type": "string", "description": "Provider to link: apple | github | gitlab | google | microsoft"}}}},
 		{"name": "yaver_auth_link_wait", "description": "Poll the account's linked identities until the requested provider appears (or timeout). Preferred over manual polling after yaver_auth_link_start. Default timeout 120s.", "inputSchema": map[string]interface{}{"type": "object", "required": []string{"provider"}, "properties": map[string]interface{}{"provider": map[string]interface{}{"type": "string", "description": "The provider passed to yaver_auth_link_start"}, "timeout_seconds": map[string]interface{}{"type": "integer"}, "poll_interval_seconds": map[string]interface{}{"type": "integer"}}}},
 		{"name": "yaver_auth_unlink", "description": "Remove an OAuth provider from the currently signed-in account. Refuses if it is the ONLY sign-in method (would lock the user out). If the unlinked provider was the primary one, another linked provider is promoted automatically. If 2FA is enabled, pass totp_code.", "inputSchema": map[string]interface{}{"type": "object", "required": []string{"provider"}, "properties": map[string]interface{}{"provider": map[string]interface{}{"type": "string", "description": "apple | github | gitlab | google | microsoft | email"}, "totp_code": map[string]interface{}{"type": "string", "description": "Optional 6-digit TOTP code for 2FA-protected accounts"}}}},
-		{"name": "yaver_auth_merge_start", "description": "Start a MANUAL account-merge: someone accidentally created two Yaver accounts and wants to fold one into the current one. Returns {merge_token, approval_url, qr_ascii, expires_at_ms, target_email}. The user opens the URL on a browser where the OTHER account is signed in, confirms, and the merge completes. Call yaver_auth_merge_wait to watch for completion. The currently signed-in account is the one that will be KEPT. If 2FA is enabled on the target account, pass totp_code.", "inputSchema": map[string]interface{}{"type": "object", "properties": map[string]interface{}{"totp_code": map[string]interface{}{"type": "string", "description": "Optional 6-digit TOTP code for 2FA-protected accounts"}}}},
+		{"name": "yaver_auth_merge_start", "description": "Start a MANUAL account-merge: someone accidentally created two AwakePC accounts and wants to fold one into the current one. Returns {merge_token, approval_url, qr_ascii, expires_at_ms, target_email}. The user opens the URL on a browser where the OTHER account is signed in, confirms, and the merge completes. Call yaver_auth_merge_wait to watch for completion. The currently signed-in account is the one that will be KEPT. If 2FA is enabled on the target account, pass totp_code.", "inputSchema": map[string]interface{}{"type": "object", "properties": map[string]interface{}{"totp_code": map[string]interface{}{"type": "string", "description": "Optional 6-digit TOTP code for 2FA-protected accounts"}}}},
 		{"name": "yaver_auth_merge_wait", "description": "Poll a merge intent's status until it completes, is cancelled, or expires. Default timeout 180s.", "inputSchema": map[string]interface{}{"type": "object", "required": []string{"merge_token"}, "properties": map[string]interface{}{"merge_token": map[string]interface{}{"type": "string", "description": "Token returned by yaver_auth_merge_start"}, "timeout_seconds": map[string]interface{}{"type": "integer"}, "poll_interval_seconds": map[string]interface{}{"type": "integer"}}}},
 		{"name": "recovery_transport_status", "description": "Report this machine's auth-recovery exposure and readiness: whether direct public HTTP recovery is open, whether Tailscale/private relay/HTTPS tunnel paths exist, and whether a bootstrap secret is configured.", "inputSchema": map[string]interface{}{"type": "object", "properties": map[string]interface{}{}}},
-		{"name": "recovery_target_status", "description": "Probe a specific remote Yaver base URL without relying on local Yaver sign-in. For security, public HTTP targets are refused unless you pass relay_password or allow_public_direct_http=true. Returns whether the box looks offline, bootstrap-reachable, auth-required, or generally reachable.", "inputSchema": map[string]interface{}{"type": "object", "required": []string{"target_url"}, "properties": map[string]interface{}{"target_url": map[string]interface{}{"type": "string", "description": "Exact remote base URL, e.g. https://edge.example.com or https://relay.example/d/device-id"}, "relay_password": map[string]interface{}{"type": "string", "description": "Optional relay password for private relay access."}, "allow_public_direct_http": map[string]interface{}{"type": "boolean", "description": "Unsafe override for plain public HTTP targets. Default false."}}}},
-		{"name": "recovery_target_start", "description": "Start auth recovery against an explicit remote Yaver base URL when the caller is not signed into Yaver locally. Requires either bootstrap_secret or bearer_token. direct/device-code require bearer_token. Public HTTP targets are refused unless relay_password is provided or allow_public_direct_http=true.", "inputSchema": map[string]interface{}{"type": "object", "required": []string{"target_url"}, "properties": map[string]interface{}{"target_url": map[string]interface{}{"type": "string", "description": "Exact remote base URL, e.g. https://edge.example.com or https://relay.example/d/device-id"}, "mode": map[string]interface{}{"type": "string", "description": "auto (default), direct, pair, or device-code."}, "bootstrap_secret": map[string]interface{}{"type": "string", "description": "Bootstrap secret previously configured on the remote machine."}, "bearer_token": map[string]interface{}{"type": "string", "description": "Host Yaver bearer token to use for direct or device-code recovery."}, "relay_password": map[string]interface{}{"type": "string", "description": "Optional relay password for private relay access."}, "allow_public_direct_http": map[string]interface{}{"type": "boolean", "description": "Unsafe override for plain public HTTP targets. Default false."}}}},
+		{"name": "recovery_target_status", "description": "Probe a specific remote AwakePC base URL without relying on local AwakePC sign-in. For security, public HTTP targets are refused unless you pass relay_password or allow_public_direct_http=true. Returns whether the box looks offline, bootstrap-reachable, auth-required, or generally reachable.", "inputSchema": map[string]interface{}{"type": "object", "required": []string{"target_url"}, "properties": map[string]interface{}{"target_url": map[string]interface{}{"type": "string", "description": "Exact remote base URL, e.g. https://edge.example.com or https://relay.example/d/device-id"}, "relay_password": map[string]interface{}{"type": "string", "description": "Optional relay password for private relay access."}, "allow_public_direct_http": map[string]interface{}{"type": "boolean", "description": "Unsafe override for plain public HTTP targets. Default false."}}}},
+		{"name": "recovery_target_start", "description": "Start auth recovery against an explicit remote AwakePC base URL when the caller is not signed into AwakePC locally. Requires either bootstrap_secret or bearer_token. direct/device-code require bearer_token. Public HTTP targets are refused unless relay_password is provided or allow_public_direct_http=true.", "inputSchema": map[string]interface{}{"type": "object", "required": []string{"target_url"}, "properties": map[string]interface{}{"target_url": map[string]interface{}{"type": "string", "description": "Exact remote base URL, e.g. https://edge.example.com or https://relay.example/d/device-id"}, "mode": map[string]interface{}{"type": "string", "description": "auto (default), direct, pair, or device-code."}, "bootstrap_secret": map[string]interface{}{"type": "string", "description": "Bootstrap secret previously configured on the remote machine."}, "bearer_token": map[string]interface{}{"type": "string", "description": "Host AwakePC bearer token to use for direct or device-code recovery."}, "relay_password": map[string]interface{}{"type": "string", "description": "Optional relay password for private relay access."}, "allow_public_direct_http": map[string]interface{}{"type": "boolean", "description": "Unsafe override for plain public HTTP targets. Default false."}}}},
 		{"name": "recovery_target_wait", "description": "Poll a previously-started explicit-target recovery session until it completes, fails, or times out. Requires target_url plus the recovery_id/wait_token returned by recovery_target_start.", "inputSchema": map[string]interface{}{"type": "object", "required": []string{"target_url", "recovery_id", "wait_token"}, "properties": map[string]interface{}{"target_url": map[string]interface{}{"type": "string"}, "recovery_id": map[string]interface{}{"type": "string"}, "wait_token": map[string]interface{}{"type": "string"}, "relay_password": map[string]interface{}{"type": "string"}, "allow_public_direct_http": map[string]interface{}{"type": "boolean"}, "timeout_seconds": map[string]interface{}{"type": "integer", "description": "Default 120, max 300."}, "poll_interval_seconds": map[string]interface{}{"type": "integer", "description": "Default 3."}}}},
-		{"name": "device_reauth_status", "description": "Inspect an owned remote Yaver machine's recovery state. Distinguishes healthy, bootstrap, auth-expired, unreachable, and offline cases so coding agents can decide whether to wait, reconnect, or start re-auth.", "inputSchema": map[string]interface{}{"type": "object", "required": []string{"device_id"}, "properties": map[string]interface{}{"device_id": map[string]interface{}{"type": "string", "description": "Owned Yaver device ID, unique prefix, or exact device name."}}}},
-		{"name": "device_reauth_start", "description": "Start Yaver re-auth on an owned remote machine through the existing /auth/recover path. auto picks the safest mode for the detected state: typically direct for auth-expired, pair for bootstrap.", "inputSchema": map[string]interface{}{"type": "object", "required": []string{"device_id"}, "properties": map[string]interface{}{"device_id": map[string]interface{}{"type": "string", "description": "Owned Yaver device ID, unique prefix, or exact device name."}, "mode": map[string]interface{}{"type": "string", "description": "auto (default), direct, pair, or device-code."}, "bootstrap_secret": map[string]interface{}{"type": "string", "description": "Optional legacy bootstrap secret for secret-based recovery when host-token recovery is not enough."}}}},
-		{"name": "device_reauth_wait", "description": "Wait for remote Yaver auth recovery to complete. Preferred usage is recovery_id + wait_token from device_reauth_start; device_id-only fallback still probes machine health for older callers.", "inputSchema": map[string]interface{}{"type": "object", "properties": map[string]interface{}{"device_id": map[string]interface{}{"type": "string", "description": "Owned device selector. Required for remote-session waits; optional only when waiting on a local session."}, "recovery_id": map[string]interface{}{"type": "string"}, "wait_token": map[string]interface{}{"type": "string"}, "timeout_seconds": map[string]interface{}{"type": "integer", "description": "Default 120, max 300."}, "poll_interval_seconds": map[string]interface{}{"type": "integer", "description": "Default 3."}}}},
+		{"name": "device_reauth_status", "description": "Inspect an owned remote AwakePC machine's recovery state. Distinguishes healthy, bootstrap, auth-expired, unreachable, and offline cases so coding agents can decide whether to wait, reconnect, or start re-auth.", "inputSchema": map[string]interface{}{"type": "object", "required": []string{"device_id"}, "properties": map[string]interface{}{"device_id": map[string]interface{}{"type": "string", "description": "Owned AwakePC device ID, unique prefix, or exact device name."}}}},
+		{"name": "device_reauth_start", "description": "Start AwakePC re-auth on an owned remote machine through the existing /auth/recover path. auto picks the safest mode for the detected state: typically direct for auth-expired, pair for bootstrap.", "inputSchema": map[string]interface{}{"type": "object", "required": []string{"device_id"}, "properties": map[string]interface{}{"device_id": map[string]interface{}{"type": "string", "description": "Owned AwakePC device ID, unique prefix, or exact device name."}, "mode": map[string]interface{}{"type": "string", "description": "auto (default), direct, pair, or device-code."}, "bootstrap_secret": map[string]interface{}{"type": "string", "description": "Optional legacy bootstrap secret for secret-based recovery when host-token recovery is not enough."}}}},
+		{"name": "device_reauth_wait", "description": "Wait for remote AwakePC auth recovery to complete. Preferred usage is recovery_id + wait_token from device_reauth_start; device_id-only fallback still probes machine health for older callers.", "inputSchema": map[string]interface{}{"type": "object", "properties": map[string]interface{}{"device_id": map[string]interface{}{"type": "string", "description": "Owned device selector. Required for remote-session waits; optional only when waiting on a local session."}, "recovery_id": map[string]interface{}{"type": "string"}, "wait_token": map[string]interface{}{"type": "string"}, "timeout_seconds": map[string]interface{}{"type": "integer", "description": "Default 120, max 300."}, "poll_interval_seconds": map[string]interface{}{"type": "integer", "description": "Default 3."}}}},
 		// --- Runner discovery and install-only bootstrap. Authentication occurs
 		// in each runner's native CLI inside the endpoint PTY; no credential or
-		// remote OAuth tools are exposed by Yaver. ---
+		// remote OAuth tools are exposed by AwakePC. ---
 		{"name": "runner_model_probe", "description": "Probe which models the installed runner's LOGIN can actually run, by attempting a real generation for each. Use this instead of assuming from a model id — a subscription login refuses models an API key allows, and the set changes without notice. Returns usable/rejected verdicts plus a recommended default.", "inputSchema": map[string]interface{}{"type": "object", "properties": map[string]interface{}{"runner": map[string]interface{}{"type": "string", "description": "Runner to probe (codex today)"}, "models": map[string]interface{}{"type": "array", "items": map[string]interface{}{"type": "string"}, "description": "Model ids to probe; omit for the built-in candidate set"}}}},
-		{"name": "runner_auth_status", "description": "Report whether Claude Code, Codex, and OpenCode are installed and whether each native CLI is ready. Yaver never receives runner credentials; authenticate by opening an encrypted PTY on that endpoint and using the runner's own sign-in command.", "inputSchema": map[string]interface{}{"type": "object", "properties": map[string]interface{}{"device_id": map[string]interface{}{"type": "string", "description": "Optional owned endpoint ID"}}}},
+		{"name": "runner_auth_status", "description": "Report whether Claude Code, Codex, and OpenCode are installed and whether each native CLI is ready. AwakePC never receives runner credentials; authenticate by opening an encrypted PTY on that endpoint and using the runner's own sign-in command.", "inputSchema": map[string]interface{}{"type": "object", "properties": map[string]interface{}{"device_id": map[string]interface{}{"type": "string", "description": "Optional owned endpoint ID"}}}},
 		{"name": "runner_auth_setup", "description": "Install a selected runner CLI on the local or an owned endpoint and report readiness. This tool is install-only: it does not start OAuth, accept API keys, copy credentials, or modify the runner's MCP configuration. Sign in with the native CLI inside an encrypted PTY.", "inputSchema": map[string]interface{}{"type": "object", "required": []string{"runner"}, "properties": map[string]interface{}{"device_id": map[string]interface{}{"type": "string", "description": "Optional owned endpoint ID"}, "runner": map[string]interface{}{"type": "string", "enum": []string{"claude", "claude-code", "codex", "opencode"}}, "install_if_missing": map[string]interface{}{"type": "boolean", "description": "Default true."}}}},
 		{
 			"name":        "code_config_get",
-			"description": "Read the machine-aware `yaver code` control-plane state. Returns the persisted code config (runner, model, provider, base URL, attached machine, repo/work-mode, orchestration mode), plus best-effort current target info/context and the OpenCode config summary when the runner is opencode. Optional device_id reads another owned Yaver machine's code config.",
+			"description": "Read the machine-aware `yaver code` control-plane state. Returns the persisted code config (runner, model, provider, base URL, attached machine, repo/work-mode, orchestration mode), plus best-effort current target info/context and the OpenCode config summary when the runner is opencode. Optional device_id reads another owned AwakePC machine's code config.",
 			"inputSchema": map[string]interface{}{
 				"type": "object",
 				"properties": map[string]interface{}{
@@ -2371,7 +2371,7 @@ func (s *HTTPServer) getMCPToolsList() interface{} {
 		},
 		{
 			"name":        "code_config_set",
-			"description": "Update the machine-aware `yaver code` control-plane state on the local or a remote owned Yaver machine. Supports runner/model/orchestration/work-mode/attached machine/repo fields and an optional BYOK block for OpenCode-backed coding (OpenRouter, custom OpenAI-compatible providers, remote Ollama). Returns the updated code summary.",
+			"description": "Update the machine-aware `yaver code` control-plane state on the local or a remote owned AwakePC machine. Supports runner/model/orchestration/work-mode/attached machine/repo fields and an optional BYOK block for OpenCode-backed coding (OpenRouter, custom OpenAI-compatible providers, remote Ollama). Returns the updated code summary.",
 			"inputSchema": map[string]interface{}{
 				"type": "object",
 				"properties": map[string]interface{}{
@@ -2396,7 +2396,7 @@ func (s *HTTPServer) getMCPToolsList() interface{} {
 		},
 		{
 			"name":        "code_status",
-			"description": "Return the shared `yaver code` control-plane status: current code config, target context, online machines, OpenCode summary when relevant, recent graph runs, and the current auto-orchestration policy. Optional device_id inspects another owned Yaver machine.",
+			"description": "Return the shared `yaver code` control-plane status: current code config, target context, online machines, OpenCode summary when relevant, recent graph runs, and the current auto-orchestration policy. Optional device_id inspects another owned AwakePC machine.",
 			"inputSchema": map[string]interface{}{
 				"type": "object",
 				"properties": map[string]interface{}{
@@ -2406,7 +2406,7 @@ func (s *HTTPServer) getMCPToolsList() interface{} {
 		},
 		{
 			"name":        "code_attach",
-			"description": "Attach `yaver code` to a machine so the repo/files and coding context live there while the terminal stays local. Returns the selected machine, runner summary, target context, and updated code config. Optional device_id mutates another owned Yaver machine's code control plane instead of this one.",
+			"description": "Attach `yaver code` to a machine so the repo/files and coding context live there while the terminal stays local. Returns the selected machine, runner summary, target context, and updated code config. Optional device_id mutates another owned AwakePC machine's code control plane instead of this one.",
 			"inputSchema": map[string]interface{}{
 				"type":     "object",
 				"required": []string{"target"},
@@ -2418,7 +2418,7 @@ func (s *HTTPServer) getMCPToolsList() interface{} {
 		},
 		{
 			"name":        "code_detach",
-			"description": "Detach `yaver code` back to the local machine. Optional device_id detaches another owned Yaver machine's code control plane.",
+			"description": "Detach `yaver code` back to the local machine. Optional device_id detaches another owned AwakePC machine's code control plane.",
 			"inputSchema": map[string]interface{}{
 				"type": "object",
 				"properties": map[string]interface{}{
@@ -2428,7 +2428,7 @@ func (s *HTTPServer) getMCPToolsList() interface{} {
 		},
 		{
 			"name":        "code_repos",
-			"description": "List candidate repos/projects for the current `yaver code` target. On local mode it reads local discovered projects; on attached mode it lists projects from the attached remote machine. Optional device_id queries another owned Yaver machine.",
+			"description": "List candidate repos/projects for the current `yaver code` target. On local mode it reads local discovered projects; on attached mode it lists projects from the attached remote machine. Optional device_id queries another owned AwakePC machine.",
 			"inputSchema": map[string]interface{}{
 				"type": "object",
 				"properties": map[string]interface{}{
@@ -2438,7 +2438,7 @@ func (s *HTTPServer) getMCPToolsList() interface{} {
 		},
 		{
 			"name":        "code_repo_set",
-			"description": "Switch the active repo/workdir for `yaver code` on the local or attached target. Accepts a project name, slug, or absolute path. Optional device_id updates another owned Yaver machine.",
+			"description": "Switch the active repo/workdir for `yaver code` on the local or attached target. Accepts a project name, slug, or absolute path. Optional device_id updates another owned AwakePC machine.",
 			"inputSchema": map[string]interface{}{
 				"type":     "object",
 				"required": []string{"query"},
@@ -2450,7 +2450,7 @@ func (s *HTTPServer) getMCPToolsList() interface{} {
 		},
 		{
 			"name":        "code_dev",
-			"description": "Run a dev-loop action against the current `yaver code` target. Supported actions today: `status`, `reload`. Optional device_id targets another owned Yaver machine's code control plane.",
+			"description": "Run a dev-loop action against the current `yaver code` target. Supported actions today: `status`, `reload`. Optional device_id targets another owned AwakePC machine's code control plane.",
 			"inputSchema": map[string]interface{}{
 				"type":     "object",
 				"required": []string{"action"},
@@ -2462,7 +2462,7 @@ func (s *HTTPServer) getMCPToolsList() interface{} {
 		},
 		{
 			"name":        "code_deploy",
-			"description": "Run a deployment from the current `yaver code` target or from an explicitly selected repo/machine. Supports direct host deploys to TestFlight, Play internal testing, Convex, Cloudflare, or combined `all`, plus optional GitHub/GitLab CI fallback. `machine=auto` asks Yaver to choose the best machine for the target; `distribute=true` lets multi-target deploys fan out across different machines to reduce CI cost and load hot spots.",
+			"description": "Run a deployment from the current `yaver code` target or from an explicitly selected repo/machine. Supports direct host deploys to TestFlight, Play internal testing, Convex, Cloudflare, or combined `all`, plus optional GitHub/GitLab CI fallback. `machine=auto` asks AwakePC to choose the best machine for the target; `distribute=true` lets multi-target deploys fan out across different machines to reduce CI cost and load hot spots.",
 			"inputSchema": map[string]interface{}{
 				"type": "object",
 				"properties": map[string]interface{}{
@@ -2484,12 +2484,12 @@ func (s *HTTPServer) getMCPToolsList() interface{} {
 			},
 		},
 		// --- OpenCode config (build/plan agents, providers, models) ---
-		{"name": "opencode_config_get", "description": "Read the OpenCode config (~/.config/opencode/opencode.json or env-overridden path). Returns the resolved path, default agent, top-level model + small_model, plus the per-agent build/plan models, all configured providers (with baseURL — useful for OpenRouter, remote Tailscale Ollama, or other BYOK OpenAI-compatible backends), and a flat list of model identifiers. Optional device_id reads another owned Yaver machine's config.", "inputSchema": map[string]interface{}{"type": "object", "properties": map[string]interface{}{"device_id": map[string]interface{}{"type": "string", "description": "Optional remote device ID"}}}},
-		{"name": "opencode_config_set", "description": "Patch the OpenCode config on the local or a remote Yaver machine. Each top-level field is optional; pass empty string to clear. defaultAgent picks the agent invoked when no --agent flag is given. model is the top-level default model id. smallModel is used for cheap helper calls. buildModel and planModel set the model under agent.build / agent.plan in opencode.json. providers is an optional list of provider upserts — each entry creates or merges a provider entry by id. Common cases: BYOK OpenRouter via {id:'openrouter', baseUrl:'https://openrouter.ai/api/v1', apiKey:'...'} or pointing a remote machine's opencode at a Tailscale-reachable Ollama via {id:'ollama', baseUrl:'http://100.x.x.x:11434'}. Pass delete:true on a provider entry to remove it. Other config keys (custom agents, MCP servers) stay untouched. Returns the new config summary.", "inputSchema": map[string]interface{}{"type": "object", "properties": map[string]interface{}{"device_id": map[string]interface{}{"type": "string", "description": "Optional remote device ID"}, "default_agent": map[string]interface{}{"type": "string", "description": "Default agent name (e.g. build, plan, or any custom agent)"}, "model": map[string]interface{}{"type": "string", "description": "Top-level default model id"}, "small_model": map[string]interface{}{"type": "string", "description": "Cheap-helper model id"}, "build_model": map[string]interface{}{"type": "string", "description": "Model for agent.build"}, "plan_model": map[string]interface{}{"type": "string", "description": "Model for agent.plan"}, "providers": map[string]interface{}{"type": "array", "description": "Optional list of provider upserts — each {id, name?, baseUrl?, apiKey?, models?, delete?}.", "items": map[string]interface{}{"type": "object", "required": []string{"id"}, "properties": map[string]interface{}{"id": map[string]interface{}{"type": "string", "description": "Provider id (e.g. ollama, anthropic, openai, openrouter)"}, "name": map[string]interface{}{"type": "string"}, "baseUrl": map[string]interface{}{"type": "string", "description": "e.g. https://openrouter.ai/api/v1 or http://100.x.x.x:11434 for a Tailscale Ollama"}, "apiKey": map[string]interface{}{"type": "string"}, "models": map[string]interface{}{"type": "object", "description": "Map of model id → metadata. Optional."}, "delete": map[string]interface{}{"type": "boolean", "description": "Remove the provider entry entirely."}}}}}}},
-		{"name": "machine_onboarding_status", "description": "Show whether OpenAI, GitHub, and GitLab are configured on this machine or on one or more owned Yaver machines. Reports OpenAI API key readiness plus Git clone and CI/deploy token state.", "inputSchema": map[string]interface{}{"type": "object", "properties": map[string]interface{}{"device_id": map[string]interface{}{"type": "string", "description": "Optional remote device ID"}, "device_ids": map[string]interface{}{"type": "array", "items": map[string]interface{}{"type": "string"}, "description": "Optional list of owned remote device IDs"}}}},
-		{"name": "machine_onboarding_apply", "description": "Configure OpenAI, GitHub, and GitLab onboarding on the local machine or on one or more owned Yaver machines. Stores OpenAI in vault, and for GitHub/GitLab can write clone credentials plus CI/deploy tokens.", "inputSchema": map[string]interface{}{"type": "object", "properties": map[string]interface{}{"device_id": map[string]interface{}{"type": "string", "description": "Optional remote device ID"}, "device_ids": map[string]interface{}{"type": "array", "items": map[string]interface{}{"type": "string"}, "description": "Optional list of owned remote device IDs"}, "openai_api_key": map[string]interface{}{"type": "string"}, "github_token": map[string]interface{}{"type": "string"}, "gitlab_token": map[string]interface{}{"type": "string"}, "gitlab_host": map[string]interface{}{"type": "string", "description": "Defaults to gitlab.com"}, "apply_clone": map[string]interface{}{"type": "boolean", "description": "Write clone/pull credentials (default true)"}, "apply_ci_token": map[string]interface{}{"type": "boolean", "description": "Write CI/deploy vault token (default true)"}, "notes": map[string]interface{}{"type": "string"}}}},
-		{"name": "machine_onboarding_remove", "description": "Remove GitHub/GitLab onboarding from the local machine or from one or more owned Yaver machines. Can remove clone credentials, CI/deploy vault tokens, or both.", "inputSchema": map[string]interface{}{"type": "object", "properties": map[string]interface{}{"device_id": map[string]interface{}{"type": "string", "description": "Optional remote device ID"}, "device_ids": map[string]interface{}{"type": "array", "items": map[string]interface{}{"type": "string"}, "description": "Optional list of owned remote device IDs"}, "providers": map[string]interface{}{"type": "array", "items": map[string]interface{}{"type": "string", "enum": []string{"github", "gitlab"}}, "description": "Providers to remove"}, "gitlab_host": map[string]interface{}{"type": "string", "description": "Optional specific GitLab host to clear"}, "remove_clone": map[string]interface{}{"type": "boolean", "description": "Remove clone/pull credentials and provider config (default true)"}, "remove_ci_token": map[string]interface{}{"type": "boolean", "description": "Remove CI/deploy vault token (default true)"}}}},
-		{"name": "git_push_creds", "description": "Forward locally detected GitHub/GitLab tokens (gh CLI, env vars, git credential helper, vault) to one or more owned remote Yaver machines via the same /machine/onboarding/apply endpoint as the dashboard. Lets a fresh remote box (Hetzner runner, managed cloud, …) get clone-pull creds plus CI/deploy vault tokens without re-pasting a PAT. Self is always excluded — use machine_onboarding_apply or vault tools for the local machine. Tokens never reach Convex.", "inputSchema": map[string]interface{}{"type": "object", "properties": map[string]interface{}{"device_id": map[string]interface{}{"type": "string", "description": "Single owned remote device ID or alias"}, "device_ids": map[string]interface{}{"type": "array", "items": map[string]interface{}{"type": "string"}, "description": "Multiple owned remote device IDs/aliases"}, "all": map[string]interface{}{"type": "boolean", "description": "Fan out to every owned online peer (excludes this machine)"}, "provider": map[string]interface{}{"type": "string", "enum": []string{"github", "gitlab", "all"}, "description": "Which provider(s) to push (default all)"}, "gitlab_host": map[string]interface{}{"type": "string", "description": "Defaults to gitlab.com"}, "github_token": map[string]interface{}{"type": "string", "description": "Override auto-detection (omit to detect locally)"}, "gitlab_token": map[string]interface{}{"type": "string", "description": "Override auto-detection (omit to detect locally)"}, "apply_clone": map[string]interface{}{"type": "boolean", "description": "Write clone/pull credentials on each target (default true)"}, "apply_ci_token": map[string]interface{}{"type": "boolean", "description": "Write CI/deploy vault token on each target (default true)"}, "notes": map[string]interface{}{"type": "string"}}}},
+		{"name": "opencode_config_get", "description": "Read the OpenCode config (~/.config/opencode/opencode.json or env-overridden path). Returns the resolved path, default agent, top-level model + small_model, plus the per-agent build/plan models, all configured providers (with baseURL — useful for OpenRouter, remote Tailscale Ollama, or other BYOK OpenAI-compatible backends), and a flat list of model identifiers. Optional device_id reads another owned AwakePC machine's config.", "inputSchema": map[string]interface{}{"type": "object", "properties": map[string]interface{}{"device_id": map[string]interface{}{"type": "string", "description": "Optional remote device ID"}}}},
+		{"name": "opencode_config_set", "description": "Patch the OpenCode config on the local or a remote AwakePC machine. Each top-level field is optional; pass empty string to clear. defaultAgent picks the agent invoked when no --agent flag is given. model is the top-level default model id. smallModel is used for cheap helper calls. buildModel and planModel set the model under agent.build / agent.plan in opencode.json. providers is an optional list of provider upserts — each entry creates or merges a provider entry by id. Common cases: BYOK OpenRouter via {id:'openrouter', baseUrl:'https://openrouter.ai/api/v1', apiKey:'...'} or pointing a remote machine's opencode at a Tailscale-reachable Ollama via {id:'ollama', baseUrl:'http://100.x.x.x:11434'}. Pass delete:true on a provider entry to remove it. Other config keys (custom agents, MCP servers) stay untouched. Returns the new config summary.", "inputSchema": map[string]interface{}{"type": "object", "properties": map[string]interface{}{"device_id": map[string]interface{}{"type": "string", "description": "Optional remote device ID"}, "default_agent": map[string]interface{}{"type": "string", "description": "Default agent name (e.g. build, plan, or any custom agent)"}, "model": map[string]interface{}{"type": "string", "description": "Top-level default model id"}, "small_model": map[string]interface{}{"type": "string", "description": "Cheap-helper model id"}, "build_model": map[string]interface{}{"type": "string", "description": "Model for agent.build"}, "plan_model": map[string]interface{}{"type": "string", "description": "Model for agent.plan"}, "providers": map[string]interface{}{"type": "array", "description": "Optional list of provider upserts — each {id, name?, baseUrl?, apiKey?, models?, delete?}.", "items": map[string]interface{}{"type": "object", "required": []string{"id"}, "properties": map[string]interface{}{"id": map[string]interface{}{"type": "string", "description": "Provider id (e.g. ollama, anthropic, openai, openrouter)"}, "name": map[string]interface{}{"type": "string"}, "baseUrl": map[string]interface{}{"type": "string", "description": "e.g. https://openrouter.ai/api/v1 or http://100.x.x.x:11434 for a Tailscale Ollama"}, "apiKey": map[string]interface{}{"type": "string"}, "models": map[string]interface{}{"type": "object", "description": "Map of model id → metadata. Optional."}, "delete": map[string]interface{}{"type": "boolean", "description": "Remove the provider entry entirely."}}}}}}},
+		{"name": "machine_onboarding_status", "description": "Show whether OpenAI, GitHub, and GitLab are configured on this machine or on one or more owned AwakePC machines. Reports OpenAI API key readiness plus Git clone and CI/deploy token state.", "inputSchema": map[string]interface{}{"type": "object", "properties": map[string]interface{}{"device_id": map[string]interface{}{"type": "string", "description": "Optional remote device ID"}, "device_ids": map[string]interface{}{"type": "array", "items": map[string]interface{}{"type": "string"}, "description": "Optional list of owned remote device IDs"}}}},
+		{"name": "machine_onboarding_apply", "description": "Configure OpenAI, GitHub, and GitLab onboarding on the local machine or on one or more owned AwakePC machines. Stores OpenAI in vault, and for GitHub/GitLab can write clone credentials plus CI/deploy tokens.", "inputSchema": map[string]interface{}{"type": "object", "properties": map[string]interface{}{"device_id": map[string]interface{}{"type": "string", "description": "Optional remote device ID"}, "device_ids": map[string]interface{}{"type": "array", "items": map[string]interface{}{"type": "string"}, "description": "Optional list of owned remote device IDs"}, "openai_api_key": map[string]interface{}{"type": "string"}, "github_token": map[string]interface{}{"type": "string"}, "gitlab_token": map[string]interface{}{"type": "string"}, "gitlab_host": map[string]interface{}{"type": "string", "description": "Defaults to gitlab.com"}, "apply_clone": map[string]interface{}{"type": "boolean", "description": "Write clone/pull credentials (default true)"}, "apply_ci_token": map[string]interface{}{"type": "boolean", "description": "Write CI/deploy vault token (default true)"}, "notes": map[string]interface{}{"type": "string"}}}},
+		{"name": "machine_onboarding_remove", "description": "Remove GitHub/GitLab onboarding from the local machine or from one or more owned AwakePC machines. Can remove clone credentials, CI/deploy vault tokens, or both.", "inputSchema": map[string]interface{}{"type": "object", "properties": map[string]interface{}{"device_id": map[string]interface{}{"type": "string", "description": "Optional remote device ID"}, "device_ids": map[string]interface{}{"type": "array", "items": map[string]interface{}{"type": "string"}, "description": "Optional list of owned remote device IDs"}, "providers": map[string]interface{}{"type": "array", "items": map[string]interface{}{"type": "string", "enum": []string{"github", "gitlab"}}, "description": "Providers to remove"}, "gitlab_host": map[string]interface{}{"type": "string", "description": "Optional specific GitLab host to clear"}, "remove_clone": map[string]interface{}{"type": "boolean", "description": "Remove clone/pull credentials and provider config (default true)"}, "remove_ci_token": map[string]interface{}{"type": "boolean", "description": "Remove CI/deploy vault token (default true)"}}}},
+		{"name": "git_push_creds", "description": "Forward locally detected GitHub/GitLab tokens (gh CLI, env vars, git credential helper, vault) to one or more owned remote AwakePC machines via the same /machine/onboarding/apply endpoint as the dashboard. Lets a fresh remote box (Hetzner runner, managed cloud, …) get clone-pull creds plus CI/deploy vault tokens without re-pasting a PAT. Self is always excluded — use machine_onboarding_apply or vault tools for the local machine. Tokens never reach Convex.", "inputSchema": map[string]interface{}{"type": "object", "properties": map[string]interface{}{"device_id": map[string]interface{}{"type": "string", "description": "Single owned remote device ID or alias"}, "device_ids": map[string]interface{}{"type": "array", "items": map[string]interface{}{"type": "string"}, "description": "Multiple owned remote device IDs/aliases"}, "all": map[string]interface{}{"type": "boolean", "description": "Fan out to every owned online peer (excludes this machine)"}, "provider": map[string]interface{}{"type": "string", "enum": []string{"github", "gitlab", "all"}, "description": "Which provider(s) to push (default all)"}, "gitlab_host": map[string]interface{}{"type": "string", "description": "Defaults to gitlab.com"}, "github_token": map[string]interface{}{"type": "string", "description": "Override auto-detection (omit to detect locally)"}, "gitlab_token": map[string]interface{}{"type": "string", "description": "Override auto-detection (omit to detect locally)"}, "apply_clone": map[string]interface{}{"type": "boolean", "description": "Write clone/pull credentials on each target (default true)"}, "apply_ci_token": map[string]interface{}{"type": "boolean", "description": "Write CI/deploy vault token on each target (default true)"}, "notes": map[string]interface{}{"type": "string"}}}},
 		{"name": "git_oauth_start", "description": "Start a GitHub or GitLab Device Flow (RFC 8628) authorization on the local machine or a remote owned peer. Returns a short user_code + verification_uri the user opens in any browser to approve. The agent polls in the background and persists the resulting OAuth access token to ~/.yaver/git-credentials.json, provider metadata, and the local vault for CI/deploy use, exactly like /git/provider/setup. Token never reaches Convex. Poll git_oauth_status to learn when approval completes. Requires a registered Device Flow OAuth Client ID — see error message for setup if not configured.", "inputSchema": map[string]interface{}{"type": "object", "required": []string{"provider"}, "properties": map[string]interface{}{"provider": map[string]interface{}{"type": "string", "enum": []string{"github", "gitlab"}}, "host": map[string]interface{}{"type": "string", "description": "Defaults to github.com / gitlab.com"}, "device_id": map[string]interface{}{"type": "string", "description": "Optional remote device ID/alias — runs the flow on that peer"}}}},
 		{"name": "git_oauth_status", "description": "Poll the state of an in-flight GitHub/GitLab Device Flow session started via git_oauth_start. Returns state ∈ {pending, done, error, expired, unknown} plus the username on success. Safe to call repeatedly at the interval the start call returned.", "inputSchema": map[string]interface{}{"type": "object", "required": []string{"session_id"}, "properties": map[string]interface{}{"session_id": map[string]interface{}{"type": "string"}, "device_id": map[string]interface{}{"type": "string", "description": "Optional remote device ID/alias — checks the session on that peer"}}}},
 		// Cloud provisioning
@@ -2497,9 +2497,9 @@ func (s *HTTPServer) getMCPToolsList() interface{} {
 		{"name": "cloud_destroy", "description": "Snapshot then delete a managed cloud box (host=hetzner). Vault-backed token, never from payload. Requires opts JSON with confirm=\"true\"; always snapshots first unless opts skipSnapshot=\"true\".", "inputSchema": map[string]interface{}{"type": "object", "required": []string{"host", "id"}, "properties": map[string]interface{}{"host": map[string]interface{}{"type": "string"}, "id": map[string]interface{}{"type": "string", "description": "provider numeric server id"}, "opts": map[string]interface{}{"type": "string", "description": "JSON options incl. confirm"}}}},
 		// Studio proxy + store-compliance proofs
 		{"name": "studio_list", "description": "List native DB dashboards (Drizzle, Supabase, Convex, PocketBase, MinIO, Mailpit, Firebase) with live-probe.", "inputSchema": map[string]interface{}{"type": "object"}},
-		{"name": "studio_permission_prose", "description": "Analyze AndroidManifest.xml for a permission and generate Play Console prose plus a video shot-list. Good for FOREGROUND_SERVICE_SPECIAL_USE and third-party app permissions. Optional device_id runs on another owned Yaver machine that has the repo.", "inputSchema": map[string]interface{}{"type": "object", "required": []string{"permission"}, "properties": map[string]interface{}{"device_id": map[string]interface{}{"type": "string", "description": "Optional owned Yaver device id/name/alias whose agent has the repo."}, "permission": map[string]interface{}{"type": "string", "description": "Permission or FGS type, e.g. FOREGROUND_SERVICE_SPECIAL_USE."}, "path": map[string]interface{}{"type": "string", "description": "Repo/app root on the target machine. Defaults to agent cwd."}, "manifest": map[string]interface{}{"type": "string", "description": "Explicit AndroidManifest.xml path."}, "app": map[string]interface{}{"type": "string", "description": "App display name for generated prose."}, "what": map[string]interface{}{"type": "string", "description": "Plain-language use case."}, "useCase": map[string]interface{}{"type": "boolean", "description": "Generate narrative prose for a real background task use case."}, "whatRuns": map[string]interface{}{"type": "string"}, "progressText": map[string]interface{}{"type": "string"}, "completionText": map[string]interface{}{"type": "string"}}}},
-		{"name": "studio_permission_video", "description": "Start a Redroid-backed Google Play permission-justification video job. Defaults to a narrative proof: start real work, show it running, background the app, show completion notification, stop. Optional device_id runs on a remote Yaver machine with Docker/Redroid. Poll studio_job_status.", "inputSchema": map[string]interface{}{"type": "object", "properties": map[string]interface{}{"device_id": map[string]interface{}{"type": "string", "description": "Optional owned Yaver device id/name/alias hosting the Redroid surface."}, "permission": map[string]interface{}{"type": "string", "description": "Default FOREGROUND_SERVICE_SPECIAL_USE."}, "apk": map[string]interface{}{"type": "string", "description": "APK path on the target machine, built for the Redroid architecture."}, "package": map[string]interface{}{"type": "string", "description": "Android package id, e.g. io.yaver.mobile."}, "activity": map[string]interface{}{"type": "string", "description": "Launch activity, default .MainActivity."}, "manifest": map[string]interface{}{"type": "string", "description": "AndroidManifest.xml path for static analysis."}, "path": map[string]interface{}{"type": "string", "description": "Repo/app root on the target machine."}, "app": map[string]interface{}{"type": "string", "description": "App display name."}, "what": map[string]interface{}{"type": "string", "description": "Use case summary."}, "startAction": map[string]interface{}{"type": "string", "description": "Optional Android service/action to start the use case."}, "hostWorkDir": map[string]interface{}{"type": "string", "description": "Host directory bind-mounted to Redroid /data."}, "sshHost": map[string]interface{}{"type": "string", "description": "Optional on-prem Redroid host reachable from the target machine."}, "sshOpts": map[string]interface{}{"type": "string"}, "image": map[string]interface{}{"type": "string"}, "maxSec": map[string]interface{}{"type": "number"}, "mechanical": map[string]interface{}{"type": "boolean", "description": "Use bare start-notification-stop proof instead of narrative task proof."}, "useCase": map[string]interface{}{"type": "object", "description": "Narrative driver config: {whatRuns,startButtonText,stopButtonText,progressText,completionText,taskActions[]}."}}}},
-		{"name": "studio_job_status", "description": "Poll a Studio job such as studio_permission_video. Omit jobId to list jobs. Optional device_id polls a remote Yaver machine.", "inputSchema": map[string]interface{}{"type": "object", "properties": map[string]interface{}{"device_id": map[string]interface{}{"type": "string", "description": "Optional owned Yaver device id/name/alias."}, "jobId": map[string]interface{}{"type": "string"}}}},
+		{"name": "studio_permission_prose", "description": "Analyze AndroidManifest.xml for a permission and generate Play Console prose plus a video shot-list. Good for FOREGROUND_SERVICE_SPECIAL_USE and third-party app permissions. Optional device_id runs on another owned AwakePC machine that has the repo.", "inputSchema": map[string]interface{}{"type": "object", "required": []string{"permission"}, "properties": map[string]interface{}{"device_id": map[string]interface{}{"type": "string", "description": "Optional owned AwakePC device id/name/alias whose agent has the repo."}, "permission": map[string]interface{}{"type": "string", "description": "Permission or FGS type, e.g. FOREGROUND_SERVICE_SPECIAL_USE."}, "path": map[string]interface{}{"type": "string", "description": "Repo/app root on the target machine. Defaults to agent cwd."}, "manifest": map[string]interface{}{"type": "string", "description": "Explicit AndroidManifest.xml path."}, "app": map[string]interface{}{"type": "string", "description": "App display name for generated prose."}, "what": map[string]interface{}{"type": "string", "description": "Plain-language use case."}, "useCase": map[string]interface{}{"type": "boolean", "description": "Generate narrative prose for a real background task use case."}, "whatRuns": map[string]interface{}{"type": "string"}, "progressText": map[string]interface{}{"type": "string"}, "completionText": map[string]interface{}{"type": "string"}}}},
+		{"name": "studio_permission_video", "description": "Start a Redroid-backed Google Play permission-justification video job. Defaults to a narrative proof: start real work, show it running, background the app, show completion notification, stop. Optional device_id runs on a remote AwakePC machine with Docker/Redroid. Poll studio_job_status.", "inputSchema": map[string]interface{}{"type": "object", "properties": map[string]interface{}{"device_id": map[string]interface{}{"type": "string", "description": "Optional owned AwakePC device id/name/alias hosting the Redroid surface."}, "permission": map[string]interface{}{"type": "string", "description": "Default FOREGROUND_SERVICE_SPECIAL_USE."}, "apk": map[string]interface{}{"type": "string", "description": "APK path on the target machine, built for the Redroid architecture."}, "package": map[string]interface{}{"type": "string", "description": "Android package id, e.g. io.yaver.mobile."}, "activity": map[string]interface{}{"type": "string", "description": "Launch activity, default .MainActivity."}, "manifest": map[string]interface{}{"type": "string", "description": "AndroidManifest.xml path for static analysis."}, "path": map[string]interface{}{"type": "string", "description": "Repo/app root on the target machine."}, "app": map[string]interface{}{"type": "string", "description": "App display name."}, "what": map[string]interface{}{"type": "string", "description": "Use case summary."}, "startAction": map[string]interface{}{"type": "string", "description": "Optional Android service/action to start the use case."}, "hostWorkDir": map[string]interface{}{"type": "string", "description": "Host directory bind-mounted to Redroid /data."}, "sshHost": map[string]interface{}{"type": "string", "description": "Optional on-prem Redroid host reachable from the target machine."}, "sshOpts": map[string]interface{}{"type": "string"}, "image": map[string]interface{}{"type": "string"}, "maxSec": map[string]interface{}{"type": "number"}, "mechanical": map[string]interface{}{"type": "boolean", "description": "Use bare start-notification-stop proof instead of narrative task proof."}, "useCase": map[string]interface{}{"type": "object", "description": "Narrative driver config: {whatRuns,startButtonText,stopButtonText,progressText,completionText,taskActions[]}."}}}},
+		{"name": "studio_job_status", "description": "Poll a Studio job such as studio_permission_video. Omit jobId to list jobs. Optional device_id polls a remote AwakePC machine.", "inputSchema": map[string]interface{}{"type": "object", "properties": map[string]interface{}{"device_id": map[string]interface{}{"type": "string", "description": "Optional owned AwakePC device id/name/alias."}, "jobId": map[string]interface{}{"type": "string"}}}},
 		// Cost comparison
 		{"name": "switch_cost", "description": "Estimate monthly cost across all switch targets based on current project usage.", "inputSchema": map[string]interface{}{"type": "object", "properties": map[string]interface{}{"directory": map[string]interface{}{"type": "string"}}}},
 		// Direct init (assembles services.yaml + config.yaml + minimal scaffold)
@@ -2507,23 +2507,23 @@ func (s *HTTPServer) getMCPToolsList() interface{} {
 		// Schema + storage + logs
 		{"name": "backend_schema", "description": "Show schema (tables + columns + mermaid ERD) for the project's backend.", "inputSchema": map[string]interface{}{"type": "object", "properties": map[string]interface{}{"directory": map[string]interface{}{"type": "string"}}}},
 		{"name": "storage_list", "description": "List files across Convex Storage / Supabase Storage / local uploads/.", "inputSchema": map[string]interface{}{"type": "object", "properties": map[string]interface{}{"directory": map[string]interface{}{"type": "string"}, "bucket": map[string]interface{}{"type": "string"}}}},
-		{"name": "managed_git_status", "description": "Show Yaver Managed Git status for a project: main branch, latest commit, local backup, external backups, and GitHub/GitLab mirrors. Uses Yaver auth; no provider token is exposed.", "inputSchema": map[string]interface{}{"type": "object", "properties": map[string]interface{}{"slug": map[string]interface{}{"type": "string"}, "work_dir": map[string]interface{}{"type": "string"}}}},
-		{"name": "managed_git_enable", "description": "Turn on Yaver Managed Git for an existing project. Creates a private managed repo on main by default and records it in project metadata.", "inputSchema": map[string]interface{}{"type": "object", "properties": map[string]interface{}{"slug": map[string]interface{}{"type": "string"}, "work_dir": map[string]interface{}{"type": "string"}, "name": map[string]interface{}{"type": "string"}, "visibility": map[string]interface{}{"type": "string", "enum": []string{"private", "unlisted", "public"}}}}},
-		{"name": "managed_git_checkpoint", "description": "Commit all current project changes to Yaver Managed Git and push to the managed main branch. Good before/after AI changes, deploys, or quality runs.", "inputSchema": map[string]interface{}{"type": "object", "properties": map[string]interface{}{"slug": map[string]interface{}{"type": "string"}, "work_dir": map[string]interface{}{"type": "string"}, "message": map[string]interface{}{"type": "string"}}}},
+		{"name": "managed_git_status", "description": "Show AwakePC Managed Git status for a project: main branch, latest commit, local backup, external backups, and GitHub/GitLab mirrors. Uses AwakePC auth; no provider token is exposed.", "inputSchema": map[string]interface{}{"type": "object", "properties": map[string]interface{}{"slug": map[string]interface{}{"type": "string"}, "work_dir": map[string]interface{}{"type": "string"}}}},
+		{"name": "managed_git_enable", "description": "Turn on AwakePC Managed Git for an existing project. Creates a private managed repo on main by default and records it in project metadata.", "inputSchema": map[string]interface{}{"type": "object", "properties": map[string]interface{}{"slug": map[string]interface{}{"type": "string"}, "work_dir": map[string]interface{}{"type": "string"}, "name": map[string]interface{}{"type": "string"}, "visibility": map[string]interface{}{"type": "string", "enum": []string{"private", "unlisted", "public"}}}}},
+		{"name": "managed_git_checkpoint", "description": "Commit all current project changes to AwakePC Managed Git and push to the managed main branch. Good before/after AI changes, deploys, or quality runs.", "inputSchema": map[string]interface{}{"type": "object", "properties": map[string]interface{}{"slug": map[string]interface{}{"type": "string"}, "work_dir": map[string]interface{}{"type": "string"}, "message": map[string]interface{}{"type": "string"}}}},
 		{"name": "managed_git_backup", "description": "Create a recoverable git bundle backup. Optionally copy it to Dropbox, a user-controlled local folder, or a shared-storage profile for own-PC/NAS style backup.", "inputSchema": map[string]interface{}{"type": "object", "properties": map[string]interface{}{"slug": map[string]interface{}{"type": "string"}, "work_dir": map[string]interface{}{"type": "string"}, "target_kind": map[string]interface{}{"type": "string", "enum": []string{"", "local-folder", "shared-storage", "dropbox"}}, "target_id": map[string]interface{}{"type": "string"}, "dest_path": map[string]interface{}{"type": "string"}}}},
-		{"name": "managed_git_restore", "description": "Restore a Yaver Managed Git bundle onto the managed main branch. Use only after explicit user approval.", "inputSchema": map[string]interface{}{"type": "object", "required": []string{"bundle_path"}, "properties": map[string]interface{}{"slug": map[string]interface{}{"type": "string"}, "work_dir": map[string]interface{}{"type": "string"}, "bundle_path": map[string]interface{}{"type": "string"}}}},
-		{"name": "managed_git_mirror", "description": "Create or update a GitHub/GitLab mirror from the Yaver Managed Git repo. Provider auth must already be connected on this machine; tokens are never written into the tenant worktree.", "inputSchema": map[string]interface{}{"type": "object", "required": []string{"provider"}, "properties": map[string]interface{}{"slug": map[string]interface{}{"type": "string"}, "work_dir": map[string]interface{}{"type": "string"}, "provider": map[string]interface{}{"type": "string", "enum": []string{"github", "gitlab"}}, "host": map[string]interface{}{"type": "string"}, "repo_name": map[string]interface{}{"type": "string"}, "visibility": map[string]interface{}{"type": "string", "enum": []string{"private", "public"}}, "description": map[string]interface{}{"type": "string"}}}},
-		{"name": "managed_quality_run", "description": "Run Yaver quality checks for the project on this Yaver CPU (tests/lint/typecheck/format when detected). Presents as quality checks for normies, not raw CI.", "inputSchema": map[string]interface{}{"type": "object", "properties": map[string]interface{}{"work_dir": map[string]interface{}{"type": "string"}}}},
-		{"name": "shared_storage_profiles", "description": "List machine-level shared storage profiles (NAS/SMB/WebDAV/Storage Box/S3) available to Yaver clients.", "inputSchema": map[string]interface{}{"type": "object"}},
+		{"name": "managed_git_restore", "description": "Restore a AwakePC Managed Git bundle onto the managed main branch. Use only after explicit user approval.", "inputSchema": map[string]interface{}{"type": "object", "required": []string{"bundle_path"}, "properties": map[string]interface{}{"slug": map[string]interface{}{"type": "string"}, "work_dir": map[string]interface{}{"type": "string"}, "bundle_path": map[string]interface{}{"type": "string"}}}},
+		{"name": "managed_git_mirror", "description": "Create or update a GitHub/GitLab mirror from the AwakePC Managed Git repo. Provider auth must already be connected on this machine; tokens are never written into the tenant worktree.", "inputSchema": map[string]interface{}{"type": "object", "required": []string{"provider"}, "properties": map[string]interface{}{"slug": map[string]interface{}{"type": "string"}, "work_dir": map[string]interface{}{"type": "string"}, "provider": map[string]interface{}{"type": "string", "enum": []string{"github", "gitlab"}}, "host": map[string]interface{}{"type": "string"}, "repo_name": map[string]interface{}{"type": "string"}, "visibility": map[string]interface{}{"type": "string", "enum": []string{"private", "public"}}, "description": map[string]interface{}{"type": "string"}}}},
+		{"name": "managed_quality_run", "description": "Run AwakePC quality checks for the project on this AwakePC CPU (tests/lint/typecheck/format when detected). Presents as quality checks for normies, not raw CI.", "inputSchema": map[string]interface{}{"type": "object", "properties": map[string]interface{}{"work_dir": map[string]interface{}{"type": "string"}}}},
+		{"name": "shared_storage_profiles", "description": "List machine-level shared storage profiles (NAS/SMB/WebDAV/Storage Box/S3) available to AwakePC clients.", "inputSchema": map[string]interface{}{"type": "object"}},
 		{"name": "shared_storage_upsert", "description": "Create or update a shared storage profile. Profile is JSON with fields like {name,type,path|mount_path|endpoint,bucket,...}.", "inputSchema": map[string]interface{}{"type": "object", "required": []string{"profile"}, "properties": map[string]interface{}{"profile": map[string]interface{}{"type": "string", "description": "JSON shared storage profile"}}}},
 		{"name": "shared_storage_delete", "description": "Delete a shared storage profile.", "inputSchema": map[string]interface{}{"type": "object", "required": []string{"id"}, "properties": map[string]interface{}{"id": map[string]interface{}{"type": "string"}}}},
 		{"name": "shared_storage_list", "description": "Browse a configured shared storage profile.", "inputSchema": map[string]interface{}{"type": "object", "required": []string{"id"}, "properties": map[string]interface{}{"id": map[string]interface{}{"type": "string"}, "path": map[string]interface{}{"type": "string"}}}},
 		{"name": "shared_storage_search", "description": "Search names and text documents inside a configured shared storage profile.", "inputSchema": map[string]interface{}{"type": "object", "required": []string{"id", "query"}, "properties": map[string]interface{}{"id": map[string]interface{}{"type": "string"}, "query": map[string]interface{}{"type": "string"}, "path": map[string]interface{}{"type": "string"}, "limit": map[string]interface{}{"type": "number"}}}},
 		{"name": "cron_list", "description": "List scheduled/cron jobs across backends (Convex scheduled functions, pg_cron).", "inputSchema": map[string]interface{}{"type": "object", "properties": map[string]interface{}{"directory": map[string]interface{}{"type": "string"}}}},
-		{"name": "console_machines", "description": "List every machine running a Yaver agent (local Mac/Linux/Windows + Hetzner, AWS, GCP VPSes). Hybrid view across own-hardware and cloud.", "inputSchema": map[string]interface{}{"type": "object"}},
+		{"name": "console_machines", "description": "List every machine running a AwakePC agent (local Mac/Linux/Windows + Hetzner, AWS, GCP VPSes). Hybrid view across own-hardware and cloud.", "inputSchema": map[string]interface{}{"type": "object"}},
 		// Deploy pipeline
 		{"name": "mobile_platform_matrix", "description": "Return the source-of-truth platform surface matrix for mobile, TV, watch, car, and AR/VR deployability across Apple and Android. Includes what is ready, build-only, bundled into another artifact, blocked by entitlement/review work, and which release validation drivers are supported, including deep-build-doctor and autotest-selenium/WebDriver.", "inputSchema": map[string]interface{}{"type": "object", "properties": map[string]interface{}{"directory": map[string]interface{}{"type": "string", "description": "Repo root. Empty = current yaver repo or current working directory."}}}},
-		{"name": "mobile_platform_deploy", "description": "Build/verify/upload Yaver or third-party platform-specific mobile releases from the given repo. Supports iOS/TestFlight, Android/Play, Android Auto, CarPlay-as-iOS, Wear OS, watchOS, Android TV, tvOS, Apple Vision Pro/visionOS, Android XR/VR, and combined TV. For iOS, one attached volume deliberately marked with .yaver-artifact-volume is auto-detected for disposable DerivedData/archive/export/log artifacts only; Xcode, SDKs, source, CocoaPods, signing keys, and credentials remain on the Mac. Pass validate_driver=selenium to run the existing yaver autotest WebDriver/Selenium gate before upload; validate_driver=cdp uses the default Chrome CDP gate. Use mobile_platform_matrix first for car/watch/AR-VR readiness, validation support, and portal actions. Use dry_run=true to inspect the exact script, artifact policy, and validation plan. For build-only verification, pass upload=false.", "inputSchema": map[string]interface{}{"type": "object", "required": []string{"target"}, "properties": map[string]interface{}{"directory": map[string]interface{}{"type": "string", "description": "Repo root for Yaver or a third-party app. Empty = auto-detected deploy repo/current working directory."}, "target": map[string]interface{}{"type": "string", "enum": []string{"ios", "testflight", "android", "playstore", "android-auto", "carplay", "tv", "android-tv", "tvos", "wear-os", "watchos", "visionos", "android-xr"}, "description": "Executable platform surface target."}, "upload": map[string]interface{}{"type": "boolean", "description": "When true, submit store upload after build/verification. Default false for MCP safety."}, "dry_run": map[string]interface{}{"type": "boolean", "description": "Return the plan without running validation or the deploy script."}, "timeout_sec": map[string]interface{}{"type": "integer", "minimum": 60, "maximum": 7200, "description": "Execution timeout including validation. Default 1800 seconds."}, "validate_driver": map[string]interface{}{"type": "string", "enum": []string{"", "none", "cdp", "chrome", "chrome-cdp", "selenium", "webdriver"}, "description": "Optional release validation driver. selenium/webdriver runs yaver autotest through the Selenium/WebDriver backend before the release script."}, "validate_scope": map[string]interface{}{"type": "string", "description": "Optional autotest scope. Default full for third-party compatibility; examples: full, changed, screen:checkout."}, "validate_viewport": map[string]interface{}{"type": "string", "description": "Optional autotest viewport. Defaults by target: iphone15 for iOS, pixel7 for Android/watch, ipad11-landscape for TV and AR/VR."}, "validate_max_flows": map[string]interface{}{"type": "integer", "minimum": 0, "description": "Optional maximum number of autotest flows to run before release. 0 = all."}, "validate_max_wall_clock_sec": map[string]interface{}{"type": "integer", "minimum": 0, "description": "Optional autotest wall-clock cap in seconds. 0 = no separate autotest cap beyond timeout_sec."}}}},
+		{"name": "mobile_platform_deploy", "description": "Build/verify/upload AwakePC or third-party platform-specific mobile releases from the given repo. Supports iOS/TestFlight, Android/Play, Android Auto, CarPlay-as-iOS, Wear OS, watchOS, Android TV, tvOS, Apple Vision Pro/visionOS, Android XR/VR, and combined TV. For iOS, one attached volume deliberately marked with .yaver-artifact-volume is auto-detected for disposable DerivedData/archive/export/log artifacts only; Xcode, SDKs, source, CocoaPods, signing keys, and credentials remain on the Mac. Pass validate_driver=selenium to run the existing yaver autotest WebDriver/Selenium gate before upload; validate_driver=cdp uses the default Chrome CDP gate. Use mobile_platform_matrix first for car/watch/AR-VR readiness, validation support, and portal actions. Use dry_run=true to inspect the exact script, artifact policy, and validation plan. For build-only verification, pass upload=false.", "inputSchema": map[string]interface{}{"type": "object", "required": []string{"target"}, "properties": map[string]interface{}{"directory": map[string]interface{}{"type": "string", "description": "Repo root for AwakePC or a third-party app. Empty = auto-detected deploy repo/current working directory."}, "target": map[string]interface{}{"type": "string", "enum": []string{"ios", "testflight", "android", "playstore", "android-auto", "carplay", "tv", "android-tv", "tvos", "wear-os", "watchos", "visionos", "android-xr"}, "description": "Executable platform surface target."}, "upload": map[string]interface{}{"type": "boolean", "description": "When true, submit store upload after build/verification. Default false for MCP safety."}, "dry_run": map[string]interface{}{"type": "boolean", "description": "Return the plan without running validation or the deploy script."}, "timeout_sec": map[string]interface{}{"type": "integer", "minimum": 60, "maximum": 7200, "description": "Execution timeout including validation. Default 1800 seconds."}, "validate_driver": map[string]interface{}{"type": "string", "enum": []string{"", "none", "cdp", "chrome", "chrome-cdp", "selenium", "webdriver"}, "description": "Optional release validation driver. selenium/webdriver runs yaver autotest through the Selenium/WebDriver backend before the release script."}, "validate_scope": map[string]interface{}{"type": "string", "description": "Optional autotest scope. Default full for third-party compatibility; examples: full, changed, screen:checkout."}, "validate_viewport": map[string]interface{}{"type": "string", "description": "Optional autotest viewport. Defaults by target: iphone15 for iOS, pixel7 for Android/watch, ipad11-landscape for TV and AR/VR."}, "validate_max_flows": map[string]interface{}{"type": "integer", "minimum": 0, "description": "Optional maximum number of autotest flows to run before release. 0 = all."}, "validate_max_wall_clock_sec": map[string]interface{}{"type": "integer", "minimum": 0, "description": "Optional autotest wall-clock cap in seconds. 0 = no separate autotest cap beyond timeout_sec."}}}},
 		{"name": "deploy_run", "description": "Run a deploy: git pull → build → swap containers → healthcheck → auto-rollback on failure.", "inputSchema": map[string]interface{}{"type": "object", "properties": map[string]interface{}{"directory": map[string]interface{}{"type": "string"}}}},
 		{"name": "deploy_list", "description": "List deploy history for a project.", "inputSchema": map[string]interface{}{"type": "object", "properties": map[string]interface{}{"directory": map[string]interface{}{"type": "string"}}}},
 		{"name": "deploy_rollback", "description": "Roll back to a prior deploy's commit.", "inputSchema": map[string]interface{}{"type": "object", "required": []string{"id"}, "properties": map[string]interface{}{"directory": map[string]interface{}{"type": "string"}, "id": map[string]interface{}{"type": "string"}}}},
@@ -2609,7 +2609,7 @@ func (s *HTTPServer) getMCPToolsList() interface{} {
 		{"name": "git_branches", "description": "List branches sorted by recent activity.", "inputSchema": map[string]interface{}{"type": "object", "properties": map[string]interface{}{
 			"device_id": map[string]interface{}{
 				"type":        "string",
-				"description": "Optional owned Yaver agent device id/name/alias whose checkout to inspect. The /git/* routes exist on every agent, so this reads the REMOTE repository — use it to inspect a worker's clone without hopping through this machine. Omitted = this machine.",
+				"description": "Optional owned AwakePC agent device id/name/alias whose checkout to inspect. The /git/* routes exist on every agent, so this reads the REMOTE repository — use it to inspect a worker's clone without hopping through this machine. Omitted = this machine.",
 			}, "directory": map[string]interface{}{"type": "string"}}}},
 		{"name": "git_tags", "description": "List tags.", "inputSchema": map[string]interface{}{"type": "object", "properties": map[string]interface{}{"directory": map[string]interface{}{"type": "string"}}}},
 		{"name": "git_remotes", "description": "List remotes.", "inputSchema": map[string]interface{}{"type": "object", "properties": map[string]interface{}{"directory": map[string]interface{}{"type": "string"}}}},
@@ -2659,7 +2659,7 @@ func (s *HTTPServer) getMCPToolsList() interface{} {
 		{"name": "network_connections", "description": "Show active network connections.", "inputSchema": map[string]interface{}{"type": "object", "properties": map[string]interface{}{"state": map[string]interface{}{"type": "string", "description": "Filter by state: established, listen, time-wait"}}}},
 		{"name": "bandwidth_test", "description": "Test bandwidth to an iperf3 server.", "inputSchema": map[string]interface{}{"type": "object", "required": []string{"host"}, "properties": map[string]interface{}{"host": map[string]interface{}{"type": "string", "description": "iperf3 server address"}}}},
 		{"name": "curl_timings", "description": "Detailed HTTP timing breakdown (DNS, connect, TLS, TTFB, total).", "inputSchema": map[string]interface{}{"type": "object", "required": []string{"url"}, "properties": map[string]interface{}{"url": map[string]interface{}{"type": "string"}}}},
-		{"name": "net_doctor", "description": "Deep internet-connectivity troubleshooting. Walks the whole stack in order — interface/DHCP, gateway, internet-by-IP, DNS, captive portal, HTTPS/TLS, quality, Yaver reachability — and returns the FIRST failing layer as the root cause plus plain-English remediation. Detects self-assigned IP (DHCP failure), Wi-Fi vs ethernet vs iPhone/Android hotspot, captive portals, and DNS-only outages (\"connected but nothing loads\"). Use this instead of running ping/dns_lookup/wifi_info one by one when asked why the internet is broken or slow.", "inputSchema": map[string]interface{}{"type": "object", "properties": map[string]interface{}{"throughput": map[string]interface{}{"type": "boolean", "description": "Also measure download throughput (slower)."}, "target": map[string]interface{}{"type": "string", "description": "Optional host to verify end-to-end, e.g. github.com"}}}},
+		{"name": "net_doctor", "description": "Deep internet-connectivity troubleshooting. Walks the whole stack in order — interface/DHCP, gateway, internet-by-IP, DNS, captive portal, HTTPS/TLS, quality, AwakePC reachability — and returns the FIRST failing layer as the root cause plus plain-English remediation. Detects self-assigned IP (DHCP failure), Wi-Fi vs ethernet vs iPhone/Android hotspot, captive portals, and DNS-only outages (\"connected but nothing loads\"). Use this instead of running ping/dns_lookup/wifi_info one by one when asked why the internet is broken or slow.", "inputSchema": map[string]interface{}{"type": "object", "properties": map[string]interface{}{"throughput": map[string]interface{}{"type": "boolean", "description": "Also measure download throughput (slower)."}, "target": map[string]interface{}{"type": "string", "description": "Optional host to verify end-to-end, e.g. github.com"}}}},
 	}
 	tools = append(tools, netTools...)
 
@@ -2878,7 +2878,7 @@ func (s *HTTPServer) getMCPToolsList() interface{} {
 		},
 		{
 			"name":        "project_self_host_create",
-			"description": "First-capture MCP tool for a new Yaver user: create the default self-hosted monorepo without asking them to touch npm/yaver CLI. This is an alias of project_new_quick with the intended product defaults: Convex local/dev backend (cloud-deployable later), Next.js Cloudflare web UI, Cloudflare landing page, Expo React Native iOS/Android app, shared package, legal/store-review scaffolds, and next steps for Yaver phone testing. Use this before suggesting hourly Yaver Managed Cloud.",
+			"description": "First-capture MCP tool for a new AwakePC user: create the default self-hosted monorepo without asking them to touch npm/yaver CLI. This is an alias of project_new_quick with the intended product defaults: Convex local/dev backend (cloud-deployable later), Next.js Cloudflare web UI, Cloudflare landing page, Expo React Native iOS/Android app, shared package, legal/store-review scaffolds, and next steps for AwakePC phone testing. Use this before suggesting hourly AwakePC Managed Cloud.",
 			"inputSchema": map[string]interface{}{
 				"type":     "object",
 				"required": []string{"name", "slug", "description"},
@@ -3024,7 +3024,7 @@ func (s *HTTPServer) getMCPToolsList() interface{} {
 			"limit":        map[string]interface{}{"type": "integer"},
 			"onlyPersonal": map[string]interface{}{"type": "boolean"},
 		}}},
-		{"name": "mail_send", "description": "Send email through Yaver's configured SMTP relay. Dry-run by default; execute=true requires confirm:'send'.", "inputSchema": map[string]interface{}{"type": "object", "required": []string{"to", "subject", "body"}, "properties": map[string]interface{}{
+		{"name": "mail_send", "description": "Send email through AwakePC's configured SMTP relay. Dry-run by default; execute=true requires confirm:'send'.", "inputSchema": map[string]interface{}{"type": "object", "required": []string{"to", "subject", "body"}, "properties": map[string]interface{}{
 			"to":      map[string]interface{}{"type": "array", "items": map[string]interface{}{"type": "string"}},
 			"cc":      map[string]interface{}{"type": "array", "items": map[string]interface{}{"type": "string"}},
 			"bcc":     map[string]interface{}{"type": "array", "items": map[string]interface{}{"type": "string"}},
@@ -3082,23 +3082,23 @@ func (s *HTTPServer) getMCPToolsList() interface{} {
 		}}},
 		{"name": "meeting_list", "description": "List all bookable event types.", "inputSchema": map[string]interface{}{"type": "object", "properties": map[string]interface{}{}}},
 		{"name": "meeting_bookings", "description": "List confirmed bookings across all event types.", "inputSchema": map[string]interface{}{"type": "object", "properties": map[string]interface{}{}}},
-		{"name": "meeting_next", "description": "Find the next meeting from local Yaver bookings or configured Google/O365 calendar. Returns a provider-neutral join plan for car/watch/TV/mobile/MCP.", "inputSchema": map[string]interface{}{"type": "object", "properties": map[string]interface{}{
+		{"name": "meeting_next", "description": "Find the next meeting from local AwakePC bookings or configured Google/O365 calendar. Returns a provider-neutral join plan for car/watch/TV/mobile/MCP.", "inputSchema": map[string]interface{}{"type": "object", "properties": map[string]interface{}{
 			"provider":       map[string]interface{}{"type": "string", "description": "auto, local, google, o365, teams, zoom"},
 			"withinHours":    map[string]interface{}{"type": "integer", "description": "Lookahead window; default 24, max 168."},
 			"includePastMin": map[string]interface{}{"type": "integer", "description": "Treat already-started meetings as joinable for this many minutes; default 5."},
 		}}},
 		{"name": "meeting_join_next", "description": "Find the next meeting and optionally open its official Teams/Meet/Zoom/Yaver link on this runtime host. Use open=false for car/watch confirmation, open=true after approval. openMode=browser/automation/selenium opens a controlled runtime browser profile; default system uses the OS/default app.", "inputSchema": map[string]interface{}{"type": "object", "properties": map[string]interface{}{
 			"provider":       map[string]interface{}{"type": "string", "description": "auto, local, google, o365, teams, zoom"},
-			"open":           map[string]interface{}{"type": "boolean", "description": "Actually open the URL on this Yaver runtime host."},
-			"openMode":       map[string]interface{}{"type": "string", "enum": []string{"system", "browser", "automation", "selenium"}, "description": "system opens the provider/default app; browser/automation/selenium opens a Yaver-controlled Chrome automation session."},
+			"open":           map[string]interface{}{"type": "boolean", "description": "Actually open the URL on this AwakePC runtime host."},
+			"openMode":       map[string]interface{}{"type": "string", "enum": []string{"system", "browser", "automation", "selenium"}, "description": "system opens the provider/default app; browser/automation/selenium opens an AwakePC-controlled Chrome automation session."},
 			"surface":        map[string]interface{}{"type": "string", "description": "car, watch, tv, mobile, mcp, cli"},
 			"withinHours":    map[string]interface{}{"type": "integer"},
 			"includePastMin": map[string]interface{}{"type": "integer"},
 		}}},
-		{"name": "meeting_open_url", "description": "Classify and optionally open a known meeting URL on this runtime host. Supports Teams, Google Meet, Zoom, and Yaver call links. openMode=browser/automation/selenium opens a controlled runtime browser profile; default system uses the OS/default app.", "inputSchema": map[string]interface{}{"type": "object", "required": []string{"url"}, "properties": map[string]interface{}{
+		{"name": "meeting_open_url", "description": "Classify and optionally open a known meeting URL on this runtime host. Supports Teams, Google Meet, Zoom, and AwakePC call links. openMode=browser/automation/selenium opens a controlled runtime browser profile; default system uses the OS/default app.", "inputSchema": map[string]interface{}{"type": "object", "required": []string{"url"}, "properties": map[string]interface{}{
 			"url":      map[string]interface{}{"type": "string"},
 			"open":     map[string]interface{}{"type": "boolean"},
-			"openMode": map[string]interface{}{"type": "string", "enum": []string{"system", "browser", "automation", "selenium"}, "description": "system opens the provider/default app; browser/automation/selenium opens a Yaver-controlled Chrome automation session."},
+			"openMode": map[string]interface{}{"type": "string", "enum": []string{"system", "browser", "automation", "selenium"}, "description": "system opens the provider/default app; browser/automation/selenium opens an AwakePC-controlled Chrome automation session."},
 			"surface":  map[string]interface{}{"type": "string", "description": "car, watch, tv, mobile, mcp, cli"},
 		}}},
 
@@ -3315,7 +3315,7 @@ func (s *HTTPServer) getMCPToolsList() interface{} {
 		},
 		{
 			"name":        "primary_auth",
-			"description": "Re-auth on the user's primary remote device. With runner empty (default) this refreshes the Yaver session token via the existing /auth/recover flow (same as `yaver primary auth`). With runner=claude or codex, it kicks off the runner's browser/device-code login flow on the primary box (same as `yaver primary auth claude` / `yaver primary auth codex`); the response carries the URL/code the user opens to finish. Resolves the primary deviceId automatically — no need to look it up first.",
+			"description": "Re-auth on the user's primary remote device. With runner empty (default) this refreshes the AwakePC session token via the existing /auth/recover flow (same as `yaver primary auth`). With runner=claude or codex, it kicks off the runner's browser/device-code login flow on the primary box (same as `yaver primary auth claude` / `yaver primary auth codex`); the response carries the URL/code the user opens to finish. Resolves the primary deviceId automatically — no need to look it up first.",
 			"inputSchema": map[string]interface{}{
 				"type": "object",
 				"properties": map[string]interface{}{
@@ -3362,12 +3362,12 @@ func (s *HTTPServer) getMCPToolsList() interface{} {
 		},
 		{
 			"name":        "mobile_workspace_onboarding_status",
-			"description": "Read Mobile Workspace onboarding defaults: existing primary device, its operational runner choices and saved runner/model/provider, Yaver Serverless SQLite portability, plus token-free Yaver Git/GitHub/GitLab integration readiness. Probes the selected box instead of trusting inventory.",
+			"description": "Read Mobile Workspace onboarding defaults: existing primary device, its operational runner choices and saved runner/model/provider, AwakePC Serverless SQLite portability, plus token-free AwakePC Git/GitHub/GitLab integration readiness. Probes the selected box instead of trusting inventory.",
 			"inputSchema": map[string]interface{}{"type": "object", "properties": map[string]interface{}{}},
 		},
 		{
 			"name":        "mobile_workspace_onboarding_select",
-			"description": "Persist the selected Mobile Workspace development device and task runner as one Convex-backed primary choice. Validates that the runner is installed, authenticated, and operational on that owned device before writing. The workspace backend remains portable SQLite-first Yaver Serverless.",
+			"description": "Persist the selected Mobile Workspace development device and task runner as one Convex-backed primary choice. Validates that the runner is installed, authenticated, and operational on that owned device before writing. The workspace backend remains portable SQLite-first AwakePC Serverless.",
 			"inputSchema": map[string]interface{}{
 				"type":     "object",
 				"required": []string{"device", "runner"},
@@ -3391,7 +3391,7 @@ func (s *HTTPServer) getMCPToolsList() interface{} {
 	opsTools := []map[string]interface{}{
 		{
 			"name":        "ops",
-			"description": "Run one verb on one machine. Single API for every Yaver capability (info, run, build, test, deploy, push, reload, logs, status, env, session, scale, provision, destroy, ...). Discover available verbs via `ops_verbs`.",
+			"description": "Run one verb on one machine. Single API for every AwakePC capability (info, run, build, test, deploy, push, reload, logs, status, env, session, scale, provision, destroy, ...). Discover available verbs via `ops_verbs`.",
 			"inputSchema": map[string]interface{}{
 				"type":     "object",
 				"required": []string{"verb"},
@@ -3530,7 +3530,7 @@ func (s *HTTPServer) getMCPToolsList() interface{} {
 	tools = append(tools, sdkTokenTools...)
 
 	// Third-party apps can enroll with a generated installation key without
-	// implementing their own backend/OAuth; a full Yaver account is still
+	// implementing their own backend/OAuth; a full AwakePC account is still
 	// required and bound to that key. MCP manages public app policy and owner
 	// approval only; private keys and raw installation sessions never cross it.
 	dogfoodRegistryTools := []map[string]interface{}{
@@ -3553,11 +3553,11 @@ func (s *HTTPServer) getMCPToolsList() interface{} {
 			"inputSchema": map[string]interface{}{"type": "object", "properties": map[string]interface{}{"appId": map[string]interface{}{"type": "string"}}, "additionalProperties": false},
 		},
 		{
-			"name": "dogfood_tester_list", "description": "List the Yaver accounts an app owner has allowed to request Dogfood enrollment. Optionally filter by app.",
+			"name": "dogfood_tester_list", "description": "List the AwakePC accounts an app owner has allowed to request Dogfood enrollment. Optionally filter by app.",
 			"inputSchema": map[string]interface{}{"type": "object", "properties": map[string]interface{}{"appId": map[string]interface{}{"type": "string"}}, "additionalProperties": false},
 		},
 		{
-			"name": "dogfood_tester_set", "description": "Allow or revoke a Yaver account by email for one app. Revoking also disables that account's pending and active installations.",
+			"name": "dogfood_tester_set", "description": "Allow or revoke a AwakePC account by email for one app. Revoking also disables that account's pending and active installations.",
 			"inputSchema": map[string]interface{}{"type": "object", "required": []string{"appId", "email", "enabled"}, "properties": map[string]interface{}{
 				"appId": map[string]interface{}{"type": "string"}, "email": map[string]interface{}{"type": "string"}, "enabled": map[string]interface{}{"type": "boolean"},
 			}, "additionalProperties": false},
@@ -3634,7 +3634,7 @@ func (s *HTTPServer) getMCPToolsList() interface{} {
 	runtimeRuntimeTools := []map[string]interface{}{
 		{
 			"name":        "real_device_probe",
-			"description": "List physical Android phones/tablets attached to this Yaver host and operation-test screen capture. Reports whether scrcpy is installed, but uses the same ADB/WebRTC runtime contract as Studio; follow with runtime_create, runtime_frame and runtime_control for a closed-loop automation test.",
+			"description": "List physical Android phones/tablets attached to this AwakePC host and operation-test screen capture. Reports whether scrcpy is installed, but uses the same ADB/WebRTC runtime contract as Studio; follow with runtime_create, runtime_frame and runtime_control for a closed-loop automation test.",
 			"inputSchema": map[string]interface{}{"type": "object", "properties": map[string]interface{}{}},
 		},
 		{
@@ -3777,7 +3777,7 @@ func (s *HTTPServer) getMCPToolsList() interface{} {
 		},
 		{
 			"name":        "development_plan",
-			"description": "Plan the explicit X/Y/Z development path before doing work: X is the calling client surface and its real render/input capabilities; Y is a selected or automatically resolved Yaver box; Z is a target declared in .yaver/project.yaml or yaver.workspace.yaml. Returns independent code/build/run/render readiness plus stable blockers and routes to fixes.",
+			"description": "Plan the explicit X/Y/Z development path before doing work: X is the calling client surface and its real render/input capabilities; Y is a selected or automatically resolved AwakePC box; Z is a target declared in .yaver/project.yaml or yaver.workspace.yaml. Returns independent code/build/run/render readiness plus stable blockers and routes to fixes.",
 			"inputSchema": map[string]interface{}{
 				"type":     "object",
 				"required": []string{"target"},
@@ -3788,7 +3788,7 @@ func (s *HTTPServer) getMCPToolsList() interface{} {
 					"remoteBoxId": map[string]interface{}{"type": "string", "description": "Optional Y-axis device id. Omit to select an online capable box."},
 					"sessionSettings": map[string]interface{}{
 						"type":        "object",
-						"description": "The calling Yaver surface's normal ClientSessionSettings. The planner consumes its renderModes/codecs/inputModes directly, so clients do not maintain a second capability contract.",
+						"description": "The calling AwakePC surface's normal ClientSessionSettings. The planner consumes its renderModes/codecs/inputModes directly, so clients do not maintain a second capability contract.",
 					},
 					"client": map[string]interface{}{
 						"type":     "object",
@@ -4110,7 +4110,7 @@ func (s *HTTPServer) getMCPToolsList() interface{} {
 	monorepoWorkspaceTools := []map[string]interface{}{
 		{
 			"name":        "workspace_layout",
-			"description": "Return the runtime-resolved Yaver-managed repository and development-worktree directories. Explicit custom project paths remain supported, and this read-only tool never moves or deletes them.",
+			"description": "Return the runtime-resolved AwakePC-managed repository and development-worktree directories. Explicit custom project paths remain supported, and this read-only tool never moves or deletes them.",
 			"inputSchema": map[string]interface{}{
 				"type":       "object",
 				"properties": map[string]interface{}{},
@@ -4237,9 +4237,9 @@ func (s *HTTPServer) getMCPToolsList() interface{} {
 	tools = append(tools, monorepoWorkspaceTools...)
 
 	// --- Managed / self-hosted toggle (per subsystem) ---
-	// Single-checkbox UX across every Yaver surface: each subsystem
+	// Single-checkbox UX across every AwakePC surface: each subsystem
 	// (relay, dns, analytics, storage, email, ci, voice, llm) runs
-	// either against Yaver-hosted infra or against user-provided
+	// either against AwakePC-hosted infra or against user-provided
 	// credentials. Default is neither — subsystems retain their
 	// legacy behaviour until the user explicitly opts in.
 	managedTools := []map[string]interface{}{
@@ -4253,7 +4253,7 @@ func (s *HTTPServer) getMCPToolsList() interface{} {
 		},
 		{
 			"name":        "managed_set",
-			"description": "Set one subsystem's managed-flag. `managed:true` = use Yaver-hosted infra for this subsystem; `managed:false` = user-hosted; `managed:null` = clear the preference (revert to default). Valid subsystems: relay, dns, analytics, storage, email, ci, voice, llm.",
+			"description": "Set one subsystem's managed-flag. `managed:true` = use AwakePC-hosted infra for this subsystem; `managed:false` = user-hosted; `managed:null` = clear the preference (revert to default). Valid subsystems: relay, dns, analytics, storage, email, ci, voice, llm.",
 			"inputSchema": map[string]interface{}{
 				"type":     "object",
 				"required": []string{"subsystem"},
@@ -4308,7 +4308,7 @@ func (s *HTTPServer) getMCPToolsList() interface{} {
 		},
 		{
 			"name":        "sandbox_quickstart",
-			"description": "One-step containerization setup for Yaver owner tasks. Persists the setting and optionally starts building the yaver-sandbox image.",
+			"description": "One-step containerization setup for AwakePC owner tasks. Persists the setting and optionally starts building the yaver-sandbox image.",
 			"inputSchema": map[string]interface{}{
 				"type": "object",
 				"properties": map[string]interface{}{
@@ -4331,7 +4331,7 @@ func (s *HTTPServer) getMCPToolsList() interface{} {
 	passwordTools := []map[string]interface{}{
 		{
 			"name":        "forgot_password",
-			"description": "Send a password reset email to an email-authenticated Yaver user. The reset link expires in 1 hour. Rate-limited to 5 requests per email per day.",
+			"description": "Send a password reset email to an email-authenticated AwakePC user. The reset link expires in 1 hour. Rate-limited to 5 requests per email per day.",
 			"inputSchema": map[string]interface{}{
 				"type":     "object",
 				"required": []string{"email"},
@@ -4635,7 +4635,7 @@ func (s *HTTPServer) getMCPToolsList() interface{} {
 	agentTools := []map[string]interface{}{
 		{
 			"name":        "list_machines",
-			"description": "List Yaver mesh machines with online state, hardware slots, runner readiness, and machine profile signatures. Compatibility alias for agent_machine_inventory.",
+			"description": "List AwakePC mesh machines with online state, hardware slots, runner readiness, and machine profile signatures. Compatibility alias for agent_machine_inventory.",
 			"inputSchema": map[string]interface{}{
 				"type":       "object",
 				"properties": map[string]interface{}{},
@@ -4643,7 +4643,7 @@ func (s *HTTPServer) getMCPToolsList() interface{} {
 		},
 		{
 			"name":        "agent_machine_inventory",
-			"description": "List Yaver mesh machines with online state, hardware slots, runner readiness, and machine profile signatures so an MCP client can choose a machine pool.",
+			"description": "List AwakePC mesh machines with online state, hardware slots, runner readiness, and machine profile signatures so an MCP client can choose a machine pool.",
 			"inputSchema": map[string]interface{}{
 				"type":       "object",
 				"properties": map[string]interface{}{},
@@ -4651,7 +4651,7 @@ func (s *HTTPServer) getMCPToolsList() interface{} {
 		},
 		{
 			"name":        "agent_graph_start",
-			"description": "Start a dependency-aware agent graph. Use template=fleet for master architecture/roadmap/testing strategy → OpenCode worker implementation/report → master validation. Master and worker are process roles and may run on the same device through different runners. Pass allowed_devices to choose the Yaver mesh pool.",
+			"description": "Start a dependency-aware agent graph. Use template=fleet for master architecture/roadmap/testing strategy → OpenCode worker implementation/report → master validation. Master and worker are process roles and may run on the same device through different runners. Pass allowed_devices to choose the AwakePC mesh pool.",
 			"inputSchema": map[string]interface{}{
 				"type":     "object",
 				"required": []string{"prompt"},
@@ -4680,7 +4680,7 @@ func (s *HTTPServer) getMCPToolsList() interface{} {
 					},
 					"nodes": map[string]interface{}{
 						"type":        "array",
-						"description": "Optional explicit node list. If omitted, Yaver builds a template graph from prompt/template. Node resource_modes can request self-hosted build, deploy, browser, simulator, phone, and proof-video resources.",
+						"description": "Optional explicit node list. If omitted, AwakePC builds a template graph from prompt/template. Node resource_modes can request self-hosted build, deploy, browser, simulator, phone, and proof-video resources.",
 						"items": map[string]interface{}{
 							"type": "object",
 							"properties": map[string]interface{}{
@@ -4721,7 +4721,7 @@ func (s *HTTPServer) getMCPToolsList() interface{} {
 		},
 		{
 			"name":        "agent_fleet_run",
-			"description": "Run Yaver's opinionated master/worker coding loop: the master inspects the repository and writes architecture, roadmap, risks, and testing strategy; an OpenCode worker implements, iterates tests, and emits a structured report; the master independently validates the diff and report. Master and worker may be separate machines or separate runner processes on the same computer. OpenCode is the default worker runner.",
+			"description": "Run AwakePC's opinionated master/worker coding loop: the master inspects the repository and writes architecture, roadmap, risks, and testing strategy; an OpenCode worker implements, iterates tests, and emits a structured report; the master independently validates the diff and report. Master and worker may be separate machines or separate runner processes on the same computer. OpenCode is the default worker runner.",
 			"inputSchema": map[string]interface{}{
 				"type":     "object",
 				"required": []string{"prompt"},
@@ -4771,7 +4771,7 @@ func (s *HTTPServer) getMCPToolsList() interface{} {
 		},
 		{
 			"name":        "totp_status",
-			"description": "Show whether two-factor authentication is enabled for the signed-in Yaver user. 2FA is optional and gates only session issuance — in-flight QUIC/relay traffic is never affected.",
+			"description": "Show whether two-factor authentication is enabled for the signed-in AwakePC user. 2FA is optional and gates only session issuance — in-flight QUIC/relay traffic is never affected.",
 			"inputSchema": map[string]interface{}{
 				"type":       "object",
 				"properties": map[string]interface{}{},
@@ -5121,7 +5121,7 @@ func (s *HTTPServer) getMCPToolsList() interface{} {
 			"inputSchema": map[string]interface{}{
 				"type": "object",
 				"properties": map[string]interface{}{
-					"device_id": map[string]interface{}{"type": "string", "description": "Owned Yaver machine hosting the Android target (default: this machine)"},
+					"device_id": map[string]interface{}{"type": "string", "description": "Owned AwakePC machine hosting the Android target (default: this machine)"},
 					"device":    map[string]interface{}{"type": "string", "description": "adb serial on that machine (default: first attached device)"},
 				},
 			},
@@ -5132,7 +5132,7 @@ func (s *HTTPServer) getMCPToolsList() interface{} {
 			"inputSchema": map[string]interface{}{
 				"type": "object",
 				"properties": map[string]interface{}{
-					"device_id": map[string]interface{}{"type": "string", "description": "Owned Yaver machine hosting the Android target (default: this machine)"},
+					"device_id": map[string]interface{}{"type": "string", "description": "Owned AwakePC machine hosting the Android target (default: this machine)"},
 					"device":    map[string]interface{}{"type": "string", "description": "adb serial on that machine (default: first attached device)"},
 				},
 			},
@@ -5156,7 +5156,7 @@ func (s *HTTPServer) getMCPToolsList() interface{} {
 					"y2":        map[string]interface{}{"type": "integer", "description": "swipe end Y"},
 					"dur":       map[string]interface{}{"type": "integer", "description": "swipe duration ms (default 300)"},
 					"device":    map[string]interface{}{"type": "string", "description": "adb serial (default: first attached device)"},
-					"device_id": map[string]interface{}{"type": "string", "description": "Owned Yaver machine hosting the Android target (default: this machine)"},
+					"device_id": map[string]interface{}{"type": "string", "description": "Owned AwakePC machine hosting the Android target (default: this machine)"},
 				},
 			},
 		},
@@ -5166,7 +5166,7 @@ func (s *HTTPServer) getMCPToolsList() interface{} {
 			"inputSchema": map[string]interface{}{
 				"type": "object",
 				"properties": map[string]interface{}{
-					"device_id": map[string]interface{}{"type": "string", "description": "Owned Yaver machine hosting the Android target (default: this machine)"},
+					"device_id": map[string]interface{}{"type": "string", "description": "Owned AwakePC machine hosting the Android target (default: this machine)"},
 					"device":    map[string]interface{}{"type": "string", "description": "adb serial on that machine (default: first attached device)"},
 				},
 			},
@@ -5178,7 +5178,7 @@ func (s *HTTPServer) getMCPToolsList() interface{} {
 				"type": "object",
 				"properties": map[string]interface{}{
 					"device":    map[string]interface{}{"type": "string", "description": "adb serial (default: first attached device)"},
-					"device_id": map[string]interface{}{"type": "string", "description": "Owned Yaver machine hosting the Android target (default: this machine)"},
+					"device_id": map[string]interface{}{"type": "string", "description": "Owned AwakePC machine hosting the Android target (default: this machine)"},
 					"limit":     map[string]interface{}{"type": "integer", "description": "Maximum nodes, default 120, max 250"},
 				},
 			},
@@ -5192,7 +5192,7 @@ func (s *HTTPServer) getMCPToolsList() interface{} {
 				"properties": map[string]interface{}{
 					"package":   map[string]interface{}{"type": "string", "description": "Package id or substring to match (e.g. 'misli')"},
 					"device":    map[string]interface{}{"type": "string", "description": "adb serial on that machine (default: first attached device)"},
-					"device_id": map[string]interface{}{"type": "string", "description": "Owned Yaver machine hosting the Android target (default: this machine)"},
+					"device_id": map[string]interface{}{"type": "string", "description": "Owned AwakePC machine hosting the Android target (default: this machine)"},
 				},
 			},
 		},
@@ -5200,7 +5200,7 @@ func (s *HTTPServer) getMCPToolsList() interface{} {
 	tools = append(tools, droidTools...)
 
 	redroidAppProps := map[string]interface{}{
-		"device_id":     map[string]interface{}{"type": "string", "description": "Optional owned Yaver device id/name/alias whose agent hosts the Redroid surface."},
+		"device_id":     map[string]interface{}{"type": "string", "description": "Optional owned AwakePC device id/name/alias whose agent hosts the Redroid surface."},
 		"package_name":  map[string]interface{}{"type": "string", "description": "Android package id, e.g. com.example.app."},
 		"host_work_dir": map[string]interface{}{"type": "string", "description": "Optional host dir bind-mounted to Redroid /data. Default ~/.yaver/redroid-app-sync."},
 		"image":         map[string]interface{}{"type": "string", "description": "Optional Redroid image. Default redroid/redroid:13.0.0-latest."},
@@ -5438,7 +5438,7 @@ func (s *HTTPServer) getMCPToolsList() interface{} {
 	// surface stays the AI coding/preview/deploy loop. See mcp_owner_gate.go.
 	tools = filterOwnerOnlyTools(tools, currentUserIsOwner())
 
-	// HN-LAUNCH-HIDE-PAID: drop Yaver's own paid-plan buyer tools at launch.
+	// HN-LAUNCH-HIDE-PAID: drop AwakePC's own paid-plan buyer tools at launch.
 	tools = filterPaidToolsAtLaunch(tools)
 
 	// Lean "core" profile: trim peripheral families for non-owners so a fresh

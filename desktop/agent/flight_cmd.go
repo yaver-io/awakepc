@@ -142,7 +142,7 @@ func flightVerdict(newestFirst []FlightEvent) string {
 		return "Verdict: last stop was GRACEFUL (the agent recorded its own shutdown)."
 	case flightKindUncleanStop:
 		return "Verdict: the previous run DIED HARD — power loss, panic, or a forced kill. " +
-			"Not a Yaver crash unless a `boot` with no `shutdown` repeats.\n" +
+			"Not a AwakePC crash unless a `boot` with no `shutdown` repeats.\n" +
 			"          Cause: " + newestFirst[0].Detail
 	case flightKindBoot:
 		return "Verdict: the agent is RUNNING (booted, no stop recorded yet). " +

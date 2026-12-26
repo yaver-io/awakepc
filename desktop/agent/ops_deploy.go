@@ -46,7 +46,7 @@ type opsDeployPayload struct {
 func init() {
 	registerOpsVerb(opsVerbSpec{
 		Name:        "deploy",
-		Description: "Deploy the project at workDir to a hosting target. target=cloud (Yaver cloud), cloudflare, vercel, fly, netlify, railway, firebase, platform (Yaver platform), convex, eas (Expo), testflight, playstore. action=deploy (default) | rollback — rollback uses the provider's native rollback API (Vercel `vercel rollback`, Fly `flyctl releases rollback`, Netlify `netlify rollback`, Cloudflare Pages `wrangler pages rollback`, Railway `railway rollback`, Convex `npx convex env get DEPLOY_KEY && npx convex deploy --previous-deployment`). Platform-aware (testflight refuses on non-macOS) and dependency-aware (playstore returns deps_missing if JDK/Android SDK absent; pass installDeps:true to install with approval). Streams provider output.",
+		Description: "Deploy the project at workDir to a hosting target. target=cloud (AwakePC cloud), cloudflare, vercel, fly, netlify, railway, firebase, platform (AwakePC platform), convex, eas (Expo), testflight, playstore. action=deploy (default) | rollback — rollback uses the provider's native rollback API (Vercel `vercel rollback`, Fly `flyctl releases rollback`, Netlify `netlify rollback`, Cloudflare Pages `wrangler pages rollback`, Railway `railway rollback`, Convex `npx convex env get DEPLOY_KEY && npx convex deploy --previous-deployment`). Platform-aware (testflight refuses on non-macOS) and dependency-aware (playstore returns deps_missing if JDK/Android SDK absent; pass installDeps:true to install with approval). Streams provider output.",
 		Schema: map[string]interface{}{
 			"type": "object",
 			"properties": map[string]interface{}{

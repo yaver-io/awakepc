@@ -27,4 +27,4 @@ requireText(llms, "see and control a PC from your phone", "llms.txt category");
 requireText(llms, "https://github.com/yaver-io/awakepc", "llms.txt repository authority");
 requireText(llms, "https://yaver.io/about", "llms.txt company page");
 
-console.log("Yaver public discovery metadata is internally consistent.");
+console.log("AwakePC public discovery metadata is internally consistent.");

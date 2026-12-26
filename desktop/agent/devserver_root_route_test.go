@@ -38,7 +38,7 @@ func expoBrowserRouteTestManager(t *testing.T, upstream *httptest.Server) *DevSe
 func TestBrowserPreviewLogicalRootSurvivesRefresh(t *testing.T) {
 	upstream := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		w.Header().Set("Content-Type", "text/html")
-		_, _ = w.Write([]byte(`<html><head></head><body><div id="root"><p>Yaver</p></div></body></html>`))
+		_, _ = w.Write([]byte(`<html><head></head><body><div id="root"><p>AwakePC</p></div></body></html>`))
 	}))
 	defer upstream.Close()
 
@@ -52,7 +52,7 @@ func TestBrowserPreviewLogicalRootSurvivesRefresh(t *testing.T) {
 	if rec.Header().Get("X-Yaver-Preview-Route") != "logical-root" {
 		t.Fatalf("logical-root diagnostic header missing: %#v", rec.Header())
 	}
-	if !strings.Contains(rec.Body.String(), "Yaver") {
+	if !strings.Contains(rec.Body.String(), "AwakePC") {
 		t.Fatalf("logical root did not reach the browser preview: %s", rec.Body.String())
 	}
 }

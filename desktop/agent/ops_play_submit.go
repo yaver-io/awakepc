@@ -9,7 +9,7 @@ package main
 // `project` and resolves that project's Play service account from its vault
 // scope via newPlayClient(project, pkg) → resolveGoogleSA(project) +
 // getGoogleAccessToken(...). A managed-cloud box publishes dev B's app with
-// dev B's service account, never Yaver's. Auth is NOT reinvented here.
+// dev B's service account, never AwakePC's. Auth is NOT reinvented here.
 //
 // ─────────────────────────────────────────────────────────────────────────────
 // THE STRUCTURAL DIFFERENCE FROM APPLE: PLAY IS TRANSACTIONAL.

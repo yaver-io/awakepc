@@ -128,7 +128,7 @@ const statusPageTemplate = `<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Yaver — status</title>
+<title>AwakePC — status</title>
 <style>
   :root { color-scheme: light dark; }
   body {
@@ -273,7 +273,7 @@ const statusPageTemplate = `<!doctype html>
 {{end}}
 
 <footer>
-  Self-hosted by Yaver &middot; no JS, no external assets, no vendor &middot;
+  Self-hosted by AwakePC &middot; no JS, no external assets, no vendor &middot;
   <a href="https://yaver.io">yaver.io</a>
 </footer>
 
@@ -321,7 +321,7 @@ func runStatusPage(args []string) {
 }
 
 func printStatusPageUsage() {
-	fmt.Print(`Yaver status-page — single-file dashboard from your own agent data.
+	fmt.Print(`AwakePC status-page — single-file dashboard from your own agent data.
 
 Usage:
   yaver status-page render [-o out.html]

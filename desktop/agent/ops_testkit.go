@@ -205,7 +205,7 @@ func init() {
 		})
 
 	reg("playwright_profiles",
-		"List named Playwright browser profiles saved by Yaver on this machine. Profiles are storageState JSON files under ~/.yaver/playwright-storage and can be reused by playwright_run {profile}.",
+		"List named Playwright browser profiles saved by AwakePC on this machine. Profiles are storageState JSON files under ~/.yaver/playwright-storage and can be reused by playwright_run {profile}.",
 		func(c OpsContext, payload json.RawMessage) OpsResult {
 			dir, profiles, err := playwrightProfiles()
 			if err != nil {

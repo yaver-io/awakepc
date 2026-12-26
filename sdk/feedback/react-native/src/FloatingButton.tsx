@@ -72,7 +72,7 @@ function isTabletWindow(width: number, height: number): boolean {
 const DEFAULT_PANEL_BG = '#2d2d2d';
 
 /**
- * Draggable debug console button for the Yaver Feedback SDK.
+ * Draggable debug console button for the AwakePC Feedback SDK.
  *
  * Drop this into any React Native app for an instant debug console
  * with message back-and-forth, hot reload, and build+deploy:
@@ -571,7 +571,7 @@ export const FloatingButton: React.FC<FloatingButtonProps> = ({
           {/* Header */}
           <View style={s.headerRow}>
             <Text style={[s.headerTitle, isTerminal && s.mono, { color }]}>
-              {isTerminal ? 'YAVER DEBUG' : 'Yaver'}
+              {isTerminal ? 'YAVER DEBUG' : 'AwakePC'}
             </Text>
             <View style={[s.dotSmall, isConnected ? s.green : s.red]} />
             <Text style={[s.headerStatus, isTerminal && s.mono]}>

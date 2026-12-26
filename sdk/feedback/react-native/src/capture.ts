@@ -263,7 +263,7 @@ function anyMicrophoneRecordingActive(): boolean {
 /**
  * Return expo-av to playback-only + mix-with-others after the last SDK mic
  * owner stops. This prevents a host app from being left on iOS
- * PlayAndRecord/Bluetooth HFP after closing Yaver feedback voice UI.
+ * PlayAndRecord/Bluetooth HFP after closing AwakePC feedback voice UI.
  */
 export async function prepareNonInterruptingAudioPlayback(): Promise<void> {
   if (anyMicrophoneRecordingActive()) return;
@@ -421,7 +421,7 @@ export function isAudioRecording(): boolean {
 // expects raw 16-bit / 16 kHz mono PCM (we strip the WAV header on the
 // way out). That's a different format from the HIGH_QUALITY m4a recorder
 // above — a compressed .m4a can't be streamed to Deepgram/whisper — so
-// this uses its own recording options, mirroring the Yaver app's
+// this uses its own recording options, mirroring the AwakePC app's
 // AgentVoiceButton.
 
 // Raw LPCM 16-bit LE, 16 kHz mono. iOS uses lpcm; Android records WAV.

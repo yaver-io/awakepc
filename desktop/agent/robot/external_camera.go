@@ -3,7 +3,7 @@ package robot
 // external_camera.go — camera sources for an edge box that has NO local
 // /dev/video0:
 //
-//   - ExternalCamera: a PUSH buffer. A producer (the Android Yaver app capturing
+//   - ExternalCamera: a PUSH buffer. A producer (the Android AwakePC app capturing
 //     its OWN camera, a frame grabber, a PLC/machinery vision feed) calls
 //     SetFrame with the latest JPEG over loopback; the move-and-verify loop,
 //     robot_snapshot and the MJPEG stream read it back. This is how a phone that

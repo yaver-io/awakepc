@@ -1,8 +1,8 @@
 package main
 
 // mcp_auth_link_tools.go — account-linking MCP tools. Lets a coding agent
-// manage the currently signed-in Yaver account's OAuth providers + trigger
-// a manual merge of another Yaver account into this one, all without a
+// manage the currently signed-in AwakePC account's OAuth providers + trigger
+// a manual merge of another AwakePC account into this one, all without a
 // browser on the host.
 //
 // Flows covered:
@@ -44,7 +44,7 @@ import (
 func loadAuthedConfig() (string, string, error) {
 	cfg, err := LoadConfig()
 	if err != nil || cfg == nil {
-		return "", "", fmt.Errorf("no Yaver config on disk — run yaver_auth_start to sign in first")
+		return "", "", fmt.Errorf("no AwakePC config on disk — run yaver_auth_start to sign in first")
 	}
 	token := strings.TrimSpace(cfg.AuthToken)
 	if token == "" {
@@ -303,7 +303,7 @@ func authLinkStart(ctx context.Context, provider string) (AuthLinkStartResult, e
 		Instructions: []string{
 			"1. Open the URL on any device with a browser (your phone works).",
 			fmt.Sprintf("2. Sign in with %s.", provider),
-			"3. Yaver will attach this provider to the account you're currently signed into.",
+			"3. AwakePC will attach this provider to the account you're currently signed into.",
 			"4. Call `yaver_auth_link_wait` with provider=" + provider + " to confirm it landed.",
 		},
 		Message: fmt.Sprintf("Open %s on any browser, sign in with %s, then call yaver_auth_link_wait.", authURL, provider),
@@ -508,11 +508,11 @@ func authMergeStart(ctx context.Context, totpCode string) (AuthMergeStartResult,
 		QRASCII:     qrBuf.String(),
 		Instructions: []string{
 			"1. Open the approval URL on ANY browser.",
-			"2. Sign into the OTHER Yaver account — the one you want to merge AWAY (its data lands on this account afterwards).",
+			"2. Sign into the OTHER AwakePC account — the one you want to merge AWAY (its data lands on this account afterwards).",
 			"3. Confirm the merge when prompted.",
 			"4. Call yaver_auth_merge_wait here to watch for completion.",
 		},
-		Message: fmt.Sprintf("Merge intent created. Open %s on a browser where the other Yaver account is (or can be) signed in, then confirm. This account (%s) will receive the merged data.", approvalURL, data.TargetEmail),
+		Message: fmt.Sprintf("Merge intent created. Open %s on a browser where the other AwakePC account is (or can be) signed in, then confirm. This account (%s) will receive the merged data.", approvalURL, data.TargetEmail),
 	}, nil
 }
 

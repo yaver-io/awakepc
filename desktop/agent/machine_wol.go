@@ -6,7 +6,7 @@ package main
 // was dropped wholesale). It earns its place back because waking a sleeping
 // box is the entry point for every remote surface: a watch, car or headset
 // client is useless if the machine it drives is asleep, and unlike the rest
-// of that IoT family this is core to Yaver's own job.
+// of that IoT family this is core to AwakePC's own job.
 //
 // Note the split with machine_wake (machine_lifecycle.go): that verb "wakes" a
 // stopped BYO *cloud* machine by recreating it from a snapshot. This is the

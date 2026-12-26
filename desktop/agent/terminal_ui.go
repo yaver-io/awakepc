@@ -119,7 +119,7 @@ func parseTerminalCommand(line string) (terminalCommand, bool) {
 }
 
 func printAttachWelcome(info *attachInfo) {
-	fmt.Println("Yaver terminal")
+	fmt.Println("AwakePC terminal")
 	if info != nil && strings.TrimSpace(info.Hostname) != "" {
 		fmt.Printf("machine  %s\n", info.Hostname)
 	}
@@ -168,7 +168,7 @@ func printAttachHelp(info *attachInfo) {
 	fmt.Println("    yaver code")
 	fmt.Println("    yaver code --agent opencode")
 	fmt.Println("    These edit the local repo/files on this machine.")
-	fmt.Println("  Terminal coding on another Yaver machine:")
+	fmt.Println("  Terminal coding on another AwakePC machine:")
 	fmt.Println("    yaver code --attach <deviceId|deviceName>")
 	fmt.Println("    This edits files on that attached remote machine.")
 	fmt.Println("  Sign in on a browserless box:")
@@ -176,7 +176,7 @@ func printAttachHelp(info *attachInfo) {
 	fmt.Println("  Pair a fresh headless box from another signed-in box:")
 	fmt.Println("    target: yaver auth pair")
 	fmt.Println("    source: yaver auth send <code> <target-url>")
-	fmt.Println("  Re-auth Yaver on this machine from a clean state:")
+	fmt.Println("  Re-auth AwakePC on this machine from a clean state:")
 	fmt.Println("    yaver auth factory-reset --headless")
 	fmt.Println("  Sign in to a coding runner on another machine:")
 	fmt.Println("    open that device's encrypted Terminal, launch codex / claude / opencode,")
@@ -206,7 +206,7 @@ func printTerminalAbout() {
 	fmt.Println("yaver code — terminal-native coding session")
 	fmt.Println()
 	fmt.Println("  Local commands run on this machine. `--attach <device>`")
-	fmt.Println("  edits files on a remote Yaver host through the same prompt.")
+	fmt.Println("  edits files on a remote AwakePC host through the same prompt.")
 	fmt.Println("  Every session maps to a Task — `tasks` lists them, `continue`")
 	fmt.Println("  resumes one, `/sessions` shows recent runner sessions.")
 	fmt.Println()

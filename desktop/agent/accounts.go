@@ -42,7 +42,7 @@ const (
 	// provision burst GPU and mint application-runtime inference config.
 	// Distinct from the coding-runner provider lane (provider_keys.go,
 	// vault project "runner-provider"), which points coding AGENTS at a
-	// model — these accounts let Yaver provision + bind inference for the
+	// model — these accounts let AwakePC provision + bind inference for the
 	// running app. See docs/gpu-rental-orchestration.md.
 	ProviderSalad     AccountProvider = "salad"
 	ProviderDeepInfra AccountProvider = "deepinfra"
@@ -68,16 +68,16 @@ func AccountProviders() []AccountProviderMeta {
 		{ID: ProviderVercel, Label: "Vercel", AuthType: "token", Fields: []string{"token"}, SignupURL: "https://vercel.com", TokenURL: "https://vercel.com/account/tokens", Notes: "Or run `npx vercel login` instead — the CLI stores its own token at ~/.vercel/"},
 		{ID: ProviderCloudflare, Label: "Cloudflare", AuthType: "token", Fields: []string{"token", "accountId"}, SignupURL: "https://cloudflare.com", TokenURL: "https://dash.cloudflare.com/profile/api-tokens"},
 		{ID: ProviderSupabase, Label: "Supabase Cloud", AuthType: "token", Fields: []string{"token"}, SignupURL: "https://supabase.com", TokenURL: "https://supabase.com/dashboard/account/tokens"},
-		{ID: ProviderConvex, Label: "Convex Cloud", AuthType: "browser", Fields: []string{}, SignupURL: "https://convex.dev", Notes: "Run `npx convex login` — Yaver reads token from ~/.convex/"},
+		{ID: ProviderConvex, Label: "Convex Cloud", AuthType: "browser", Fields: []string{}, SignupURL: "https://convex.dev", Notes: "Run `npx convex login` — AwakePC reads token from ~/.convex/"},
 		{ID: ProviderTurso, Label: "Turso", AuthType: "token", Fields: []string{"token"}, SignupURL: "https://turso.tech", TokenURL: "turso auth login then `turso auth token`"},
 		{ID: ProviderRailway, Label: "Railway", AuthType: "token", Fields: []string{"token"}, SignupURL: "https://railway.app", TokenURL: "https://railway.app/account/tokens"},
-		{ID: ProviderFly, Label: "Fly.io", AuthType: "browser", Fields: []string{}, SignupURL: "https://fly.io", Notes: "Run `fly auth login` — Yaver reads token from ~/.fly/"},
+		{ID: ProviderFly, Label: "Fly.io", AuthType: "browser", Fields: []string{}, SignupURL: "https://fly.io", Notes: "Run `fly auth login` — AwakePC reads token from ~/.fly/"},
 		{ID: ProviderRender, Label: "Render", AuthType: "token", Fields: []string{"token"}, SignupURL: "https://render.com", TokenURL: "https://dashboard.render.com/u/settings#api-keys"},
 		{ID: ProviderAWS, Label: "AWS", AuthType: "key+secret", Fields: []string{"accessKey", "secretKey", "region"}, SignupURL: "https://aws.amazon.com", TokenURL: "https://console.aws.amazon.com/iam/home#/users"},
-		{ID: ProviderGCP, Label: "Google Cloud", AuthType: "browser", Fields: []string{}, SignupURL: "https://cloud.google.com", Notes: "Run `gcloud auth login` — Yaver reads token from gcloud CLI"},
-		{ID: ProviderAzure, Label: "Azure", AuthType: "browser", Fields: []string{}, SignupURL: "https://azure.microsoft.com", Notes: "Run `az login` — Yaver reads token/subscription/resource group from Azure CLI"},
+		{ID: ProviderGCP, Label: "Google Cloud", AuthType: "browser", Fields: []string{}, SignupURL: "https://cloud.google.com", Notes: "Run `gcloud auth login` — AwakePC reads token from gcloud CLI"},
+		{ID: ProviderAzure, Label: "Azure", AuthType: "browser", Fields: []string{}, SignupURL: "https://azure.microsoft.com", Notes: "Run `az login` — AwakePC reads token/subscription/resource group from Azure CLI"},
 		{ID: ProviderDigitalOcean, Label: "DigitalOcean", AuthType: "token", Fields: []string{"token"}, SignupURL: "https://digitalocean.com", TokenURL: "https://cloud.digitalocean.com/account/api/tokens"},
-		{ID: ProviderYaver, Label: "Yaver Cloud", AuthType: "token", Fields: []string{"token"}, SignupURL: "https://yaver.io", TokenURL: "Yaver Cloud onboarding flow"},
+		{ID: ProviderYaver, Label: "AwakePC Cloud", AuthType: "token", Fields: []string{"token"}, SignupURL: "https://yaver.io", TokenURL: "AwakePC Cloud onboarding flow"},
 		// --- GPU / inference (BYO key; user pays the provider directly) ---
 		{ID: ProviderDeepInfra, Label: "DeepInfra (serverless inference)", AuthType: "token", Fields: []string{"token"}, SignupURL: "https://deepinfra.com", TokenURL: "https://deepinfra.com/dash/api_keys", Notes: "OpenAI-compatible serverless LLM/ASR — per-token billing, no machine to manage. Used as the always-on inference baseline (no cold start)."},
 		{ID: ProviderSalad, Label: "Salad (GPU container marketplace)", AuthType: "token", Fields: []string{"token"}, SignupURL: "https://salad.com", TokenURL: "https://portal.salad.com → API Access", Notes: "Hourly community GPU. organization + project are passed per-provision (cloud_provision opts), not stored. The cost-efficient burst tier."},

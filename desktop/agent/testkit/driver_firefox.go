@@ -29,7 +29,7 @@ import (
 // 95% of solo-dev specs work today on chromium and only need Firefox
 // for the rare cross-browser snapshot — so we optimize for "the dev
 // can run a 5-step happy path on Firefox without installing Selenium
-// Server" rather than "Yaver is a complete WebDriver client."
+// Server" rather than "AwakePC is a complete WebDriver client."
 
 // FirefoxDriver wraps a geckodriver subprocess + WebDriver session.
 type FirefoxDriver struct {

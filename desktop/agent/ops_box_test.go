@@ -153,7 +153,7 @@ func TestBoxProfilesIndustrialIoTPositioning(t *testing.T) {
 	if !strings.Contains(initial["positioning"].(string), "industrial IoT edge box") {
 		t.Fatalf("positioning = %q", initial["positioning"])
 	}
-	if !strings.Contains(initial["interoperability"].(string), "Yaver-alone") {
+	if !strings.Contains(initial["interoperability"].(string), "AwakePC-alone") {
 		t.Fatalf("interoperability = %q", initial["interoperability"])
 	}
 	profiles := initial["profiles"].([]boxProfile)

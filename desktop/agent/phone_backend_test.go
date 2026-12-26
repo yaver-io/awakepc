@@ -68,7 +68,7 @@ func keysOf(m map[string]string) []string {
 
 // The export must ship an AGENTS.md handoff and offer a .zip twin
 // (identical contents) so the sandbox is droppable into a coding agent
-// AND Yaver-managed-cloud-compatible. Found wiring the "export to coding
+// AND AwakePC-managed-cloud-compatible. Found wiring the "export to coding
 // agent" ask.
 func TestPhoneExport_AgentsDocAndZipParity(t *testing.T) {
 	setupPhoneTestHome(t)
@@ -102,10 +102,10 @@ func TestPhoneExport_AgentsDocAndZipParity(t *testing.T) {
 		t.Error("AGENTS.md differs between .tgz and .zip — formats drifted")
 	}
 
-	// Handoff must be Yaver Serverless compatible + describe the real app.
+	// Handoff must be AwakePC Serverless compatible + describe the real app.
 	for _, want := range []string{
-		"Yaver Serverless Lite",
-		"Yaver managed cloud",
+		"AwakePC Serverless Lite",
+		"AwakePC managed cloud",
 		"No Convex import/export",
 		"data/app.sqlite",
 		"todos",

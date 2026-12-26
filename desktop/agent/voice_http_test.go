@@ -130,7 +130,7 @@ func TestVoiceStatus_ConfigPresent(t *testing.T) {
 
 func TestVoiceStatus_OpenAIExplicit(t *testing.T) {
 	// One OpenAI key covers both STT + TTS — the easiest cloud path for
-	// the "Yaver trio" (phone+glasses+keyboard) crowd. The provider is
+	// the "AwakePC trio" (phone+glasses+keyboard) crowd. The provider is
 	// set explicitly here (the keyless default is now `local`; see
 	// TestVoiceStatus_LocalDefault).
 	home := t.TempDir()
@@ -189,7 +189,7 @@ func TestVoiceStatus_LocalDefault(t *testing.T) {
 
 func TestVoiceStatus_KeyboardOnlyMode(t *testing.T) {
 	// Trio = phone + glasses + Bluetooth keyboard. User types instead
-	// of speaking. Yaver MUST work cleanly with voice keys absent —
+	// of speaking. AwakePC MUST work cleanly with voice keys absent —
 	// status reports not-ready, mobile mic orb hides itself, no
 	// crashes on the agent side. This test locks in that contract.
 	home := t.TempDir()

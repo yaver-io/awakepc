@@ -48,7 +48,7 @@ func policyBindingSave(cfg arm.PolicyConfig) error {
 	b, _ := json.Marshal(cfg)
 	if vs, err := openVaultOptional(); err == nil {
 		return vs.Set(VaultEntry{Project: armVaultProject, Name: armPolicyVaultName, Category: "custom",
-			Value: string(b), Notes: "Yaver arm policy endpoint (served imitation/VLA model)"})
+			Value: string(b), Notes: "AwakePC arm policy endpoint (served imitation/VLA model)"})
 	} else {
 		return err
 	}

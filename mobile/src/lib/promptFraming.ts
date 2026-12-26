@@ -52,6 +52,8 @@ export const SYSTEM_CONTEXT_END_MARKERS = [
   YAVER_PROMPT_BOUNDARY,
   "Kill any stale expo/metro processes before retrying.",
   "or related AwakePC preview tools instead of asking them to guess.",
+  // A PC program from before the new name still says Yaver.
+  "or related AwakePC preview tools instead of asking them to guess.",
   "pick up where you left off.",
 ];
 
@@ -84,8 +86,6 @@ export function containsYaverFraming(text: string): boolean {
   if (!text) return false;
   return (
     text.includes(YAVER_PROMPT_BOUNDARY) ||
-    text.includes("[AwakePC wrapper capabilities]") ||
-    text.includes("[AwakePC — decision policy]") ||
-    text.includes("[AwakePC Agent Context]")
+    /\[(AwakePC|Yaver)( wrapper capabilities| — decision policy| Agent Context)\]/.test(text)
   );
 }

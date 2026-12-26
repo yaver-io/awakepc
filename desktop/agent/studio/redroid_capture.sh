@@ -9,7 +9,7 @@
 #
 # Architecture: docker pulls the redroid image matching the host arch
 # automatically (multi-arch manifest). On arm64 hosts, arm64 APKs + native libs
-# run NATIVELY (required for Yaver's own arm64-only app). On x86_64 hosts, only
+# run NATIVELY (required for AwakePC's own arm64-only app). On x86_64 hosts, only
 # apps whose splits include x86_64 libs will fully run.
 #
 # Usage:

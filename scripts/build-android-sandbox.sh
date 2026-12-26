@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # build-android-sandbox.sh — produce the on-device sandbox payload that ships in
-# the Yaver Android APK's jniLibs so the phone can run the real claude/codex CLI
+# the AwakePC Android APK's jniLibs so the phone can run the real claude/codex CLI
 # inside a proot Alpine rootfs. See docs/coding-agent-on-device.md.
 #
 # Outputs into mobile/android/app/src/main/jniLibs/arm64-v8a/:

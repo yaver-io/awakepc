@@ -67,7 +67,7 @@ function toneColor(tone: DogfoodStatusTone, colors: DogfoodUiColors): string {
   return colors.muted;
 }
 
-/** Shared readiness rail used by Yaver itself and every embedded SDK host. */
+/** Shared readiness rail used by AwakePC itself and every embedded SDK host. */
 export const DogfoodStatusRail: React.FC<{
   steps: readonly DogfoodStatusStep[];
   colors?: Partial<DogfoodUiColors>;
@@ -106,7 +106,7 @@ export const DogfoodStatusRail: React.FC<{
   );
 };
 
-/** One lane selector and one default policy across Yaver, SFMG, and Talos. */
+/** One lane selector and one default policy across AwakePC, SFMG, and Talos. */
 export const DogfoodLanePicker: React.FC<{
   options: readonly DogfoodLaneOption[];
   selected: DogfoodLane;

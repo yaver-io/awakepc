@@ -66,7 +66,7 @@ func durSince(now, t time.Time) time.Duration {
 func init() {
 	registerOpsVerb(opsVerbSpec{
 		Name:        "machine_park_check",
-		Description: "Decide whether THIS box should scale-to-zero now (idle + grace-confirm). Returns phase=skip|notify|execute plus the inputs. Managed/byo boxes only — a self-hosted box always returns skip (Yaver never power-manages the customer's own machine). The CONTROL PLANE polls this and, on 'execute', calls machine_down (the box can't delete itself); on 'notify' it should warn the user before the next poll can return 'execute'. Read-only; changes no server.",
+		Description: "Decide whether THIS box should scale-to-zero now (idle + grace-confirm). Returns phase=skip|notify|execute plus the inputs. Managed/byo boxes only — a self-hosted box always returns skip (AwakePC never power-manages the customer's own machine). The CONTROL PLANE polls this and, on 'execute', calls machine_down (the box can't delete itself); on 'notify' it should warn the user before the next poll can return 'execute'. Read-only; changes no server.",
 		Schema: map[string]interface{}{
 			"type":                 "object",
 			"properties":           map[string]interface{}{},

@@ -1,6 +1,6 @@
 // Package arm is the GENERIC, parametric articulated-robot layer: an arm is
 // defined entirely by DATA (its joints, limits, units), never by hardcoded DOF.
-// Yaver carries no per-robot knowledge — DOF / joint ranges come from the robot
+// AwakePC carries no per-robot knowledge — DOF / joint ranges come from the robot
 // itself (a backend's Describe) or from a profile a user defines in the UI. The
 // same Controller drives a 6-DOF Fairino cobot, a 4-DOF SCARA, a 7-DOF arm, or a
 // homebrew "myrobot" — they differ only in their ArmInfo and backend.

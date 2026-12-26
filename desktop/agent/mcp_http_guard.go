@@ -11,7 +11,7 @@ import (
 // curl. Two attacker vectors it closes (audit 2026-07-13, A3):
 //
 //  1. Cloud-metadata SSRF: http://169.254.169.254/... returns instance metadata.
-//     On a Yaver managed box that can expose the broker token / user_data creds
+//     On a AwakePC managed box that can expose the broker token / user_data creds
 //     → account takeover. Any link-local target (169.254.0.0/16, fe80::/10) is
 //     refused; no legitimate http_request ever targets link-local.
 //  2. Scheme abuse: curl also speaks file://, gopher://, dict://, scp://, …

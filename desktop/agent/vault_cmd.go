@@ -436,7 +436,7 @@ func splitArgs(args []string) []string {
 				continue
 			}
 			// Otherwise if the next arg isn't another flag, treat it as the
-			// value for this one. (This heuristic is fine for Yaver — we
+			// value for this one. (This heuristic is fine for AwakePC — we
 			// never use bare boolean --flag-then-positional patterns.)
 			if i+1 < len(args) && !strings.HasPrefix(args[i+1], "-") {
 				flags = append(flags, args[i+1])
@@ -790,7 +790,7 @@ func runVaultUnlock(args []string) {
 	if err := SaveConfig(cfg); err != nil {
 		fmt.Fprintf(os.Stderr, "Warning: vault rekeyed, but could not clear previous-token state: %v\n", err)
 	}
-	fmt.Println("Vault unlocked and re-encrypted under the current Yaver auth token.")
+	fmt.Println("Vault unlocked and re-encrypted under the current AwakePC auth token.")
 }
 
 func runVaultLock(args []string) {
@@ -816,7 +816,7 @@ func runVaultLock(args []string) {
 		os.Exit(1)
 	}
 	fmt.Println("Vault locked under the manual passphrase.")
-	fmt.Println("Use 'yaver vault unlock' to re-encrypt it under your current Yaver auth token, or set YAVER_VAULT_PASSPHRASE for individual commands.")
+	fmt.Println("Use 'yaver vault unlock' to re-encrypt it under your current AwakePC auth token, or set YAVER_VAULT_PASSPHRASE for individual commands.")
 }
 
 func runVaultReset(args []string) {

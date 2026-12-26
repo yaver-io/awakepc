@@ -3,7 +3,7 @@
 const path = require("node:path");
 const pkg = require("./package.json");
 
-// The Store build belongs to the existing multi-platform Yaver IO record.
+// The Store build belongs to the existing multi-platform AwakePC IO record.
 // Apple requires every platform in a universal-purchase record to use the
 // same bundle ID; the direct Developer ID desktop lane intentionally retains
 // io.yaver.gui in package.json.
@@ -31,7 +31,7 @@ module.exports = {
   },
   protocols: pkg.build.protocols,
   // Deliberately NO extraResources/bin/yaver. App Sandbox cannot honestly run
-  // Yaver's arbitrary local CLI/repo/capture workload. The MAS/TestFlight app
+  // AwakePC's arbitrary local CLI/repo/capture workload. The MAS/TestFlight app
   // is the client surface; the Developer ID DMG is the full local node.
   mac: {
     category: "public.app-category.developer-tools",

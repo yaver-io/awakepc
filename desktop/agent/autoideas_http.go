@@ -18,7 +18,7 @@ import (
 )
 
 // AutoIdeasStart describes one autoideas invocation. Mirrors the
-// CLI flag set so any client (mobile, web, MCP, peer Yaver agent)
+// CLI flag set so any client (mobile, web, MCP, peer AwakePC agent)
 // can start a generation run with the same knobs the user would
 // have on the terminal.
 type AutoIdeasStart struct {

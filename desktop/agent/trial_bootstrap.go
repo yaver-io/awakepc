@@ -48,7 +48,7 @@ type TrialStep struct {
 // TrialBootstrapper runs the chain on a trial box.
 type TrialBootstrapper struct {
 	// WorkDir is where the sample was baked. Hardcoding a path is normally a
-	// bug in this codebase (Yaver is not single-user), but this is an image WE
+	// bug in this codebase (AwakePC is not single-user), but this is an image WE
 	// build for a machine that exists for 60 minutes — the rule protects other
 	// people's boxes, and there is no other user here.
 	WorkDir string

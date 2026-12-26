@@ -1,7 +1,7 @@
 package main
 
 // remoteview_http.go — first-class HTTP management surface for remote-view
-// software (RustDesk/AnyDesk/VNC), so any UI (Talos desktop, a Yaver panel) can
+// software (RustDesk/AnyDesk/VNC), so any UI (Talos desktop, a AwakePC panel) can
 // list providers, connect, disconnect, and read status without going through the
 // ops verb. Thin over the RemoteView registry (remoteview.go); gated by --ghost.
 

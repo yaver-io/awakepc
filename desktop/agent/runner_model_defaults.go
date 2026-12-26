@@ -105,7 +105,7 @@ func normalizeBackendModelsWithYaverDefaults(models []BackendModel) []BackendMod
 		}
 		result = append(result, BackendModel{
 			ModelID: fallback, RunnerID: backendID, Name: fallback,
-			Description: "Yaver global default", IsDefault: true, SortOrder: 0,
+			Description: "AwakePC global default", IsDefault: true, SortOrder: 0,
 		})
 	}
 	return result

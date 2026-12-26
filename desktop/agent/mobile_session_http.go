@@ -93,7 +93,7 @@ func (s *HTTPServer) handleMobileInsert(w http.ResponseWriter, r *http.Request) 
 		// Broadcast: send to every paired mobile.
 		sessions := s.blackboxMgr.ListSessions()
 		if len(sessions) == 0 {
-			http.Error(w, "no mobile sessions are connected — open the Yaver mobile app and pair it to this agent first", http.StatusServiceUnavailable)
+			http.Error(w, "no mobile sessions are connected — open the AwakePC mobile app and pair it to this agent first", http.StatusServiceUnavailable)
 			return
 		}
 		s.blackboxMgr.BroadcastCommand(cmd)

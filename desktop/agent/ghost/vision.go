@@ -9,7 +9,7 @@ import (
 )
 
 // Locator turns a screenshot plus a natural-language instruction into a single
-// Action. The implementation is injected by the agent and wired to Yaver's
+// Action. The implementation is injected by the agent and wired to AwakePC's
 // first-class AI runners (Claude Code / Codex / OpenRouter / local Ollama/vLLM),
 // so this package stays free of any LLM/provider dependency and a customer can
 // run the grounding model entirely on-prem.
@@ -82,7 +82,7 @@ func (e *Engine) CapturePNG(display int) ([]byte, image.Image, error) {
 // Act is the single-step vision loop: capture the display, ask the Locator what
 // to do, then execute it. The multi-step plan→verify→retry loop is owned by the
 // caller (Talos), which can read the ERP's SQL back to confirm each write. This
-// keeps the heavy perception+actuation in Yaver and the business logic in Talos.
+// keeps the heavy perception+actuation in AwakePC and the business logic in Talos.
 func (e *Engine) Act(ctx context.Context, loc Locator, instruction string, display int) (Action, error) {
 	if loc == nil {
 		return Action{}, fmt.Errorf("ghost: no vision locator configured")

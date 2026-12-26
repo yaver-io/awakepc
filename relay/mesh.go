@@ -1,6 +1,6 @@
 package main
 
-// mesh.go — Yaver Mesh DERP relay. When two mesh peers can't establish a direct
+// mesh.go — AwakePC Mesh DERP relay. When two mesh peers can't establish a direct
 // WireGuard path (symmetric NAT), each agent opens a persistent "mesh_relay"
 // QUIC stream to the relay. The relay registers it by deviceId and forwards
 // frames: a frame agent A sends with dst=B is written to B's stream tagged

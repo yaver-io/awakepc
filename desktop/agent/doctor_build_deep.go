@@ -255,7 +255,7 @@ func resolveProjectPresenceLocally(name string) BuildProjectStatus {
 	}
 	st.Found = true
 	st.Stack = ref.Stack
-	// Best-effort git-tree check — most legitimate Yaver deploys run
+	// Best-effort git-tree check — most legitimate AwakePC deploys run
 	// from a tracked repo, and a missing .git is a strong "this isn't
 	// the source of truth" signal.
 	gitCtx, cancel := context.WithTimeout(context.Background(), 2*time.Second)

@@ -1,4 +1,4 @@
-// Package circuit is Yaver's generic, domain-agnostic electrical-circuit layer:
+// Package circuit is AwakePC's generic, domain-agnostic electrical-circuit layer:
 // a parametric netlist model + a dependency-free pure-Go simulator (modified
 // nodal analysis) that runs on ANY self-hosted device with zero installs, plus
 // an optional ngspice pass-through for full SPICE device models when the binary

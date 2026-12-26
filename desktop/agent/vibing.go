@@ -91,14 +91,14 @@ func generateQuickActions(projectPath, projectName, framework string) []VibingSu
 				Priority: 1,
 			},
 			{
-				ID: "phone-cloud-dual", Icon: "\u2601\ufe0f", Label: "Machine + Cloud", Desc: "Push this sandbox to Yaver Cloud and your machine-ready runtime path", Category: "deploy",
+				ID: "phone-cloud-dual", Icon: "\u2601\ufe0f", Label: "Machine + Cloud", Desc: "Push this sandbox to AwakePC Cloud and your machine-ready runtime path", Category: "deploy",
 				Prompt: vibingRuntimeDeployPrompt(vibingRuntimeDeployAction{
 					Slug:    slug,
 					Targets: []string{"yaver-cloud"},
 					Run:     true,
 					Project: projectName,
 					Path:    projectPath,
-					Prompt:  "Push this phone sandbox to Yaver Cloud now. If I also have a selected dev machine flow available, use that too.",
+					Prompt:  "Push this phone sandbox to AwakePC Cloud now. If I also have a selected dev machine flow available, use that too.",
 				}),
 				Priority: 1,
 			},
@@ -106,7 +106,7 @@ func generateQuickActions(projectPath, projectName, framework string) []VibingSu
 		if selfHostedRuntimeBaseURL() != "" {
 			deployActions = append([]VibingSuggestion{
 				{
-					ID: "phone-self-hosted", Icon: "\U0001F5A5", Label: "Sandbox → Self-Hosted", Desc: "Push this phone sandbox to your configured self-hosted Yaver runtime", Category: "deploy",
+					ID: "phone-self-hosted", Icon: "\U0001F5A5", Label: "Sandbox → Self-Hosted", Desc: "Push this phone sandbox to your configured self-hosted AwakePC runtime", Category: "deploy",
 					Prompt: vibingRuntimeDeployPrompt(vibingRuntimeDeployAction{
 						Slug:    slug,
 						Targets: []string{"self-hosted"},
@@ -135,8 +135,8 @@ func generateQuickActions(projectPath, projectName, framework string) []VibingSu
 	// Add deploy actions based on framework
 	if framework == "expo" || framework == "flutter" || framework == "react-native" {
 		actions = append([]VibingSuggestion{
-			{ID: "mobile-flush", Icon: "\U0001F4F1", Label: "Push To Phone", Desc: "Use the right Yaver mobile path", Category: "deploy",
-				Prompt: fmt.Sprintf("Push %s to the selected phone using Yaver's framework-aware mobile flow. If it is React Native or Expo, use the Hermes first-class path. If it is Flutter, use the second-class LAN-only Flutter flush path. If it is not LAN-eligible, explain why and do not fake a remote push.", projectName), Priority: 1},
+			{ID: "mobile-flush", Icon: "\U0001F4F1", Label: "Push To Phone", Desc: "Use the right AwakePC mobile path", Category: "deploy",
+				Prompt: fmt.Sprintf("Push %s to the selected phone using AwakePC's framework-aware mobile flow. If it is React Native or Expo, use the Hermes first-class path. If it is Flutter, use the second-class LAN-only Flutter flush path. If it is not LAN-eligible, explain why and do not fake a remote push.", projectName), Priority: 1},
 			{ID: "testflight", Icon: "\U0001F34E", Label: "Ship to TestFlight", Desc: "Build + upload to TestFlight", Category: "deploy",
 				Prompt: fmt.Sprintf("Build %s for iOS, archive, and upload to TestFlight. Auto-increment build number. Report progress.", projectName), Priority: 1},
 			{ID: "playstore", Icon: "\U0001F916", Label: "Ship to Play Store", Desc: "Build AAB + upload to internal testing", Category: "deploy",
@@ -146,7 +146,7 @@ func generateQuickActions(projectPath, projectName, framework string) []VibingSu
 	if framework == "swift" || framework == "kotlin" {
 		actions = append([]VibingSuggestion{
 			{ID: "mobile-flush", Icon: "\U0001F4F1", Label: "Push To Phone", Desc: "Use the second-class native mobile flow", Category: "deploy",
-				Prompt: fmt.Sprintf("Push %s to the selected phone using Yaver's framework-aware native mobile flow. If it is Swift or Kotlin, use the second-class LAN-only build/install path for the selected target phone. If it is not LAN-eligible, explain why and stop.", projectName), Priority: 1},
+				Prompt: fmt.Sprintf("Push %s to the selected phone using AwakePC's framework-aware native mobile flow. If it is Swift or Kotlin, use the second-class LAN-only build/install path for the selected target phone. If it is not LAN-eligible, explain why and stop.", projectName), Priority: 1},
 		}, actions...)
 	}
 	if framework == "nextjs" || framework == "vite" {
@@ -163,7 +163,7 @@ func generateQuickActions(projectPath, projectName, framework string) []VibingSu
 
 func vibingExecutionContext(projectPath, framework string, target DevServerTarget, direct bool) string {
 	var lines []string
-	lines = append(lines, "Yaver mobile execution context:")
+	lines = append(lines, "AwakePC mobile execution context:")
 	if framework != "" {
 		lines = append(lines, fmt.Sprintf("- Project framework: %s", framework))
 	}
@@ -184,8 +184,8 @@ func vibingExecutionContext(projectPath, framework string, target DevServerTarge
 	lines = append(lines, "- Hermes is the only first-class mobile runtime path and works over LAN, relay, and 4G.")
 	lines = append(lines, "- Flutter, Swift, and Kotlin are second-class mobile paths and are LAN-only.")
 	lines = append(lines, "- Do not suggest manual CLI flags like `--platform ios` to the user.")
-	lines = append(lines, "- Let Yaver route by framework and selected target phone.")
-	lines = append(lines, "- If framework is expo/react-native, prefer Hermes/Open in Yaver.")
+	lines = append(lines, "- Let AwakePC route by framework and selected target phone.")
+	lines = append(lines, "- If framework is expo/react-native, prefer Hermes/Open in AwakePC.")
 	lines = append(lines, "- If framework is flutter/swift/kotlin, only use flush/build-install flows when LAN-eligible; otherwise explain the limitation.")
 	lines = append(lines, fmt.Sprintf("- Project path: %s", projectPath))
 	return strings.Join(lines, "\n")
@@ -317,7 +317,7 @@ func generateAISuggestions(projectPath, projectName string) []VibingSuggestion {
 			VibingSuggestion{
 				ID:   "phone-runtime-cloud",
 				Icon: "\u2601\ufe0f", Label: "Deploy To Cloud",
-				Desc:     "Push the same sandbox to Yaver Cloud immediately",
+				Desc:     "Push the same sandbox to AwakePC Cloud immediately",
 				Category: "deploy", Priority: 1,
 				Prompt: vibingRuntimeDeployPrompt(vibingRuntimeDeployAction{
 					Slug:    phoneSlug,
@@ -326,7 +326,7 @@ func generateAISuggestions(projectPath, projectName string) []VibingSuggestion {
 					Project: projectName,
 					Path:    projectPath,
 				}),
-				Reasoning: "Yaver Cloud is the fastest always-on path for a solo developer who still wants the sandbox workflow. It preserves the current app loop while making the backend reachable outside the phone.",
+				Reasoning: "AwakePC Cloud is the fastest always-on path for a solo developer who still wants the sandbox workflow. It preserves the current app loop while making the backend reachable outside the phone.",
 			},
 		)
 		if selfHostedRuntimeBaseURL() != "" {
@@ -334,7 +334,7 @@ func generateAISuggestions(projectPath, projectName string) []VibingSuggestion {
 				VibingSuggestion{
 					ID:   "phone-runtime-self-hosted",
 					Icon: "\U0001F5A5", Label: "Deploy Self-Hosted",
-					Desc:     "Push this sandbox to the configured self-hosted Yaver runtime",
+					Desc:     "Push this sandbox to the configured self-hosted AwakePC runtime",
 					Category: "deploy", Priority: 1,
 					Prompt: vibingRuntimeDeployPrompt(vibingRuntimeDeployAction{
 						Slug:    phoneSlug,
@@ -343,7 +343,7 @@ func generateAISuggestions(projectPath, projectName string) []VibingSuggestion {
 						Project: projectName,
 						Path:    projectPath,
 					}),
-					Reasoning: "A self-hosted Yaver runtime is the lowest-opex path when you already own the hardware or VPS. It keeps the sandbox portable while moving the backend onto infrastructure you control.",
+					Reasoning: "A self-hosted AwakePC runtime is the lowest-opex path when you already own the hardware or VPS. It keeps the sandbox portable while moving the backend onto infrastructure you control.",
 				},
 				VibingSuggestion{
 					ID:   "phone-runtime-self-hosted-cloud",
@@ -357,7 +357,7 @@ func generateAISuggestions(projectPath, projectName string) []VibingSuggestion {
 						Project: projectName,
 						Path:    projectPath,
 					}),
-					Reasoning: "Dual deploy gives the solo developer an owned runtime plus a peace-of-mind managed fallback. That is the exact product posture Yaver is aiming for: self-host most of the time, keep cloud for confidence and reachability.",
+					Reasoning: "Dual deploy gives the solo developer an owned runtime plus a peace-of-mind managed fallback. That is the exact product posture AwakePC is aiming for: self-host most of the time, keep cloud for confidence and reachability.",
 				},
 			)
 		}
@@ -897,7 +897,7 @@ func resolveVibingProjectPath(explicitPath, query, fallback string) (string, err
 	if query == "" {
 		return fallback, nil
 	}
-	// Phone projects are valid Yaver workspaces even before the background repo
+	// Phone projects are valid AwakePC workspaces even before the background repo
 	// discovery pass sees them. The SDK historically sends its argument as
 	// `query`, including when that argument is the absolute path returned by
 	// /phone/projects/create. Resolve an existing absolute directory directly;
@@ -1104,7 +1104,7 @@ func (s *HTTPServer) handleVibingEligibility(w http.ResponseWriter, r *http.Requ
 			"repoHost":          host,
 			"repoFullName":      repoFullName,
 			"repoBindingSource": repoBindingSource,
-			"reason":            fmt.Sprintf("Connect your %s account in Yaver before vibe coding.", strings.Title(string(providerKind))),
+			"reason":            fmt.Sprintf("Connect your %s account in AwakePC before vibe coding.", strings.Title(string(providerKind))),
 			"guidance":          "This project must be visible in your connected git account.",
 			"needsGitSetup":     true,
 		})
@@ -1134,7 +1134,7 @@ func (s *HTTPServer) handleVibingEligibility(w http.ResponseWriter, r *http.Requ
 			"repoFullName":      repoFullName,
 			"repoBindingSource": repoBindingSource,
 			"reason":            "Could not verify your repository access right now.",
-			"guidance":          "Reconnect your git account in Yaver and try again.",
+			"guidance":          "Reconnect your git account in AwakePC and try again.",
 			"needsGitSetup":     true,
 		})
 		return
@@ -1158,7 +1158,7 @@ func (s *HTTPServer) handleVibingEligibility(w http.ResponseWriter, r *http.Requ
 			"repoFullName":      repoFullName,
 			"repoBindingSource": repoBindingSource,
 			"reason":            "This project is not in your connected git account, so vibe coding is disabled.",
-			"guidance":          fmt.Sprintf("You need GitHub/GitLab access to %s before Yaver can vibe code on it.", repoFullName),
+			"guidance":          fmt.Sprintf("You need GitHub/GitLab access to %s before AwakePC can vibe code on it.", repoFullName),
 			"needsGitSetup":     true,
 		})
 		return
@@ -1519,7 +1519,7 @@ func (s *HTTPServer) handleVibingExecute(w http.ResponseWriter, r *http.Request)
 	// The task is NAMED by what the user asked for; the execution context is a
 	// briefing for the runner and rides TaskCreateOptions.PromptText, which no
 	// surface is ever sent. Before the split, `prompt` was both, so every vibe
-	// task in the list read "Yaver mobile execution context: - Project
+	// task in the list read "AwakePC mobile execution context: - Project
 	// framework: …" instead of "make the header sticky".
 	req.SessionSettings = mergeInferredClientSessionSettings(req.SessionSettings, sessionSurfaceFromRequest(r), "vibing")
 	runnerBriefing := clientSessionSettingsBriefing(normalizeClientSessionSettings(req.SessionSettings, 1, time.Now())) +

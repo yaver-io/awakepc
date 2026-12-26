@@ -458,7 +458,7 @@ func (s *TaskSupervisor) watchdogCheck() {
 			t.mu.Lock()
 			t.stalled = true
 			t.mu.Unlock()
-			title := "Yaver: task stalled"
+			title := "AwakePC: task stalled"
 			body := fmt.Sprintf("%s has not ticked in %s (interval %s). Check `yaver self-check`.",
 				t.name, stalledFor.Round(time.Second), t.interval)
 			log.Printf("[supervisor] STALL %s: no tick in %s (interval %s)", t.name, stalledFor, t.interval)

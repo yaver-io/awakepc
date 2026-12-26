@@ -26,7 +26,7 @@ func detectMeshRouteConflict(ifaceName string) (*mesh.Conflict, error) {
 
 // meshGuardAllowsBringUp returns "" when it is safe to bring the mesh data
 // plane up on this host, or a user-facing reason string when a Tailscale-like
-// route on another interface already covers Yaver Mesh's address range.
+// route on another interface already covers AwakePC Mesh's address range.
 //
 // The check is intentionally cheap (interface enumeration; no netlink watch)
 // so it is safe to call on every convergence tick and on every /mesh/up.

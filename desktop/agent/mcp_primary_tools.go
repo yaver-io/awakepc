@@ -8,7 +8,7 @@ package main
 // primary deviceId from Convex (`userSettings.primaryDeviceId`) once,
 // then delegates to the existing per-device MCP plumbing.
 //
-//   primary_auth   → device_reauth_start (Yaver token) OR
+//   primary_auth   → device_reauth_start (AwakePC token) OR
 //                    native runner PTY (claude / codex / opencode)
 //   primary_status → fetchRemoteAgentStatusByDeviceID
 //   primary_ping   → reachability + agent identity
@@ -106,7 +106,7 @@ func mcpMobileWorkspaceOnboardingStatus() map[string]interface{} {
 			"ok":     false,
 			"code":   "mobile_workspace.agent_upgrade_required",
 			"detail": "The selected remote agent does not expose Mobile Workspace readiness yet",
-			"action": map[string]interface{}{"label": "Update Yaver agent", "method": "POST", "path": "/agent/update", "stream": "/streams/agent-update"},
+			"action": map[string]interface{}{"label": "Update AwakePC agent", "method": "POST", "path": "/agent/update", "stream": "/streams/agent-update"},
 		}
 	}
 	for _, pref := range settings.PrimaryRunnerByDevice {
@@ -275,7 +275,7 @@ func resolvePrimaryDeviceIDForMCP() (string, error) {
 }
 
 // mcpPrimaryAuth re-auths the user's primary device. With runner=="",
-// this is Yaver-level reauth (refreshes the Yaver session token via
+// this is Yaver-level reauth (refreshes the AwakePC session token via
 // the same /auth/recover path device_reauth_start uses). With
 // runner=="claude" or "codex", this kicks off the runner's browser /
 // device-code login flow on the primary box; the response carries the

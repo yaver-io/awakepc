@@ -396,7 +396,7 @@ export async function clearQuickIconColorPreset(): Promise<void> {
 }
 
 // ── Preferred coding agent + model (used by the standalone feedback
-// SDK's vibe chat to mirror what Yaver mobile's Tasks tab would send.
+// SDK's vibe chat to mirror what AwakePC mobile's Tasks tab would send.
 // The agent on the remote DOES read userSettings.primaryRunnerByDevice
 // from Convex, but the standalone SDK has no DeviceContext to push the
 // per-device pick. We persist the user's last choice locally; first
@@ -475,7 +475,7 @@ export async function getPreferredDogfoodLane(appId: string): Promise<'browser' 
 
 export async function setPreferredDogfoodLane(appId: string, lane: 'browser' | 'hermes' | 'webrtc'): Promise<void> {
   if (!appId) return;
-  // Update memory before the first await. Yaver's Settings and Launch surfaces
+  // Update memory before the first await. AwakePC's Settings and Launch surfaces
   // are separate component instances; without this handoff, a fast Back +
   // Launch can observe the old lane while AsyncStorage is still writing.
   preferredDogfoodLaneCache.set(appId, lane);

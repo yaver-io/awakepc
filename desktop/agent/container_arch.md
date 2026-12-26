@@ -1,4 +1,4 @@
-# Container Architecture — Yaver Sandbox
+# Container Architecture — AwakePC Sandbox
 
 > **Status**: Design document  
 > **Scope**: Optional task-level containerization for security isolation and clean builds  
@@ -6,7 +6,7 @@
 
 ## Principle
 
-The Yaver agent is a **host-native control plane**. It binds ports, proxies dev servers,
+The AwakePC agent is a **host-native control plane**. It binds ports, proxies dev servers,
 accesses Xcode/Gradle/GPU, manages tmux sessions, and bridges mobile devices. None of
 that belongs in a container.
 
@@ -18,7 +18,7 @@ dangerous code runs inside.
 ┌─────────────────────────────────────────────────────────────────────────┐
 │  HOST (always native)                                                   │
 │                                                                         │
-│  Yaver Agent (:18080)                                                   │
+│  AwakePC Agent (:18080)                                                   │
 │  ├── HTTP server, auth, relay, beacon                                   │
 │  ├── Dev servers (Metro :8081, Vite :5173, Next :3000, Flutter :9100)   │
 │  ├── Builds (xcodebuild, gradlew, hermesc)                              │
@@ -170,7 +170,7 @@ ENTRYPOINT ["/bin/bash", "-c"]
 - Xcode, Android SDK, Flutter (too large, macOS-specific, not needed for tasks)
 - Ollama (needs GPU, runs on host)
 - User credentials (~/.ssh, ~/.aws — intentionally excluded)
-- Yaver agent itself (runs on host)
+- AwakePC agent itself (runs on host)
 
 ### Per-project images: `Dockerfile.yaver`
 
@@ -504,7 +504,7 @@ asked for containerization.
 | Containerize builds | Xcode is macOS-only, Gradle needs host SDK paths |
 | Ollama in container | Loses GPU on Mac; on Linux, host Ollama is simpler |
 | Nested containers (DinD) | Too complex, security risk, not needed |
-| Kubernetes/orchestration | Yaver runs on dev machines, not clusters |
+| Kubernetes/orchestration | AwakePC runs on dev machines, not clusters |
 
 ## Future: GPU Container Support (Linux Only)
 

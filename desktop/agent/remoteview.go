@@ -2,7 +2,7 @@ package main
 
 // remoteview.go — abstract remote-view / remote-desktop software management.
 //
-// Yaver is the underlying platform: it provides AI runners (Claude Code / Codex /
+// AwakePC is the underlying platform: it provides AI runners (Claude Code / Codex /
 // OpenRouter / local), the QUIC mesh, and — here — a pluggable layer for
 // remote-view tools (RustDesk first-class, AnyDesk / VNC extensible). The
 // "blackbox" ghost connects one of these to the customer's PC (where only the
@@ -10,7 +10,7 @@ package main
 // ghost_* verbs to sync/hijack the legacy ERP.
 //
 // All the heavy management (binary discovery, process lifecycle, connection
-// state) lives HERE in Yaver; Talos only issues intents.
+// state) lives HERE in AwakePC; Talos only issues intents.
 
 import (
 	"fmt"
@@ -19,7 +19,7 @@ import (
 	"time"
 )
 
-// RemoteView is a remote-desktop client Yaver can drive on the operator's
+// RemoteView is a remote-desktop client AwakePC can drive on the operator's
 // behalf. Implementations launch/track a client connected to a peer.
 type RemoteView interface {
 	Name() string

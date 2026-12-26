@@ -134,7 +134,7 @@ type RunnerConfig struct {
 	// opencode.json config). Empty = runner default. Other runners
 	// ignore it.
 	Mode string `json:"mode,omitempty"`
-	// Goal is the Yaver goal-mode objective (opencode goal plugin). When
+	// Goal is the AwakePC goal-mode objective (opencode goal plugin). When
 	// set on a task, startProcess wraps the opencode prompt so the runner
 	// opens a persistent goal (create_goal) and keeps working toward it.
 	Goal         string `json:"goal,omitempty"`
@@ -305,7 +305,7 @@ func firstInstalledBuiltinRunner() (RunnerConfig, bool) {
 // comes last so a working subscription binary still wins the default
 // fallback.
 // OpenCode is first because it is the release default. Other locally installed
-// runners remain selectable and are still eligible as explicit fallbacks; Yaver
+// runners remain selectable and are still eligible as explicit fallbacks; AwakePC
 // simply does not broker their OAuth anymore.
 var supportedRunnerIDs = []string{"opencode", "claude", "codex", "remoteless"}
 
@@ -352,7 +352,7 @@ func runnerModelCompatible(runnerID, model string) bool {
 // the task's pinned model first, the runner's configured fallback second —
 // and NOTHING when the pick is incompatible with the runner being spawned.
 // A compatible model that this account already refused routes to the current
-// Convex-managed Yaver default for that runner.
+// Convex-managed AwakePC default for that runner.
 func effectiveModelFor(runnerID, taskModel, runnerModel string) string {
 	m := strings.TrimSpace(taskModel)
 	if m == "" {
@@ -373,14 +373,14 @@ func effectiveModelFor(runnerID, taskModel, runnerModel string) string {
 	// Codex with a ChatGPT account". Without this the user re-ran the same
 	// doomed task forever, changing nothing, getting the identical error.
 	//
-	// Apply the current Yaver global default. See model_support_ledger.go.
+	// Apply the current AwakePC global default. See model_support_ledger.go.
 	if globalModelSupport.Refused(runnerID, m) {
 		fallback := yaverDefaultModelForRunner(runnerID)
 		if fallback != "" && !strings.EqualFold(fallback, m) && !globalModelSupport.Refused(runnerID, fallback) {
-			log.Printf("[task] model %q was refused by %s on this machine; using Yaver default %q", m, normalizeRunnerID(runnerID), fallback)
+			log.Printf("[task] model %q was refused by %s on this machine; using AwakePC default %q", m, normalizeRunnerID(runnerID), fallback)
 			return fallback
 		}
-		log.Printf("[task] dropping model %q — %s refused it and no unrefused Yaver default remains", m, normalizeRunnerID(runnerID))
+		log.Printf("[task] dropping model %q — %s refused it and no unrefused AwakePC default remains", m, normalizeRunnerID(runnerID))
 		return ""
 	}
 	return m
@@ -1029,7 +1029,7 @@ type TaskCreateOptions struct {
 	// GPT-5.6 Sol/Terra currently extend the core levels with max and ultra.
 	ReasoningEffort string
 	// SessionStartedFrom is the product entry point that created the shared
-	// Yaver session: tasks, vibing, new-application, or mobile-workspace.
+	// AwakePC session: tasks, vibing, new-application, or mobile-workspace.
 	// StartedFromSurface records the initiating client; neither changes when
 	// another surface later attaches to the same session.
 	SessionStartedFrom string
@@ -1044,7 +1044,7 @@ type TaskCreateOptions struct {
 	//
 	// Set it. Always. When it is empty the turn falls back to Description and
 	// then Title, and any producer that put scaffolding in those fields has
-	// just written Yaver's own briefing into the user's bubble.
+	// just written AwakePC's own briefing into the user's bubble.
 	InitialUserPrompt string
 	// InitialUserPromptHidden is for product-owned kickoff turns (for example,
 	// the mobile app builder handoff). The runner still receives the prompt,
@@ -1071,10 +1071,10 @@ type TaskCreateOptions struct {
 	ProjectName string
 
 	// MCPServers is the per-task external MCP allowlist. Empty means no
-	// external MCPs; the runner still gets Yaver's own MCP doorway.
+	// external MCPs; the runner still gets AwakePC's own MCP doorway.
 	MCPServers []string
 
-	// IncludeYaverMcp controls whether the runner sees Yaver's own `yaver mcp`
+	// IncludeYaverMcp controls whether the runner sees AwakePC's own `yaver mcp`
 	// doorway for this task. Defaults true. When the user explicitly deselects
 	// it on a surface (web/mobile MCP chips), the runner gets ONLY the external
 	// MCPs in MCPServers — possibly none, which is a real "no MCP tools" task.
@@ -1143,12 +1143,12 @@ type TaskCreateOptions struct {
 	RedactPII bool
 
 	// RawRunnerCommand sends a slash-command prompt directly to the selected
-	// runner. No Yaver project/context/policy prompt is appended. This is for
+	// runner. No AwakePC project/context/policy prompt is appended. This is for
 	// runner-native commands like /goal and /exit, where adding instructions
 	// changes the command semantics.
 	RawRunnerCommand bool
 
-	// Goal arms Yaver goal-mode on the task (opencode only, via the
+	// Goal arms AwakePC goal-mode on the task (opencode only, via the
 	// opencode-goal-plugin's create_goal tool / /goal command). When set, the
 	// opencode prompt frame is wrapped with the goal instruction so the
 	// runner opens a persistent goal and keeps working toward it across
@@ -1171,7 +1171,7 @@ type TaskResumeOptions struct {
 }
 
 // ClientSessionSettings is mutable provenance/capability state for the client
-// currently driving a Yaver session. It describes the real transport/render
+// currently driving a AwakePC session. It describes the real transport/render
 // lane instead of asking the agent to infer it from task source strings.
 type ClientSessionSettings struct {
 	AppName       string    `json:"appName,omitempty"`
@@ -1301,7 +1301,7 @@ type Task struct {
 	// Before this field existed the two were the same string. A producer that
 	// needed to brief the runner — the vibing execution context, the
 	// security context, the watch/car surface contract, the feedback-report
-	// body — had exactly one place to put it: Title. So Yaver's own briefing
+	// body — had exactly one place to put it: Title. So AwakePC's own briefing
 	// became the task's name in the list, and (because the first stored
 	// ConversationTurn falls back Title→Description when no InitialUserPrompt
 	// was given) it also became the user's own chat bubble. The user's report,
@@ -1325,7 +1325,7 @@ type Task struct {
 	// config.toml or another live conversation.
 	ReasoningEffort string `json:"reasoningEffort,omitempty"`
 	RunnerID        string `json:"runnerId,omitempty"` // which runner is executing this task
-	// YaverSessionID is Yaver's stable, entry-point-independent conversation
+	// YaverSessionID is AwakePC's stable, entry-point-independent conversation
 	// handle. Tasks/Chat, Vibing/render, and new-application/workspace views all
 	// attach to this identity; runner and tmux IDs remain child namespaces.
 	YaverSessionID       string                 `json:"yaverSessionId,omitempty"`
@@ -1351,7 +1351,7 @@ type Task struct {
 	// compatibility fallback. It is structured task state so every client can
 	// explain what happened without scraping logs or terminal output.
 	TransportReason string `json:"transportReason,omitempty"`
-	// Goal is the Yaver goal-mode objective (opencode goal plugin). Empty =
+	// Goal is the AwakePC goal-mode objective (opencode goal plugin). Empty =
 	// one-shot task. Set = persistent goal the runner keeps working toward.
 	Goal      string `json:"goal,omitempty"`
 	SessionID string `json:"session_id,omitempty"`
@@ -1493,7 +1493,7 @@ type Task struct {
 	// never persisted as a client-settable field.
 	RedactPII bool `json:"-"`
 
-	// RawRunnerCommand bypasses every Yaver prompt wrapper for runner-native
+	// RawRunnerCommand bypasses every AwakePC prompt wrapper for runner-native
 	// slash commands. See TaskCreateOptions.RawRunnerCommand.
 	RawRunnerCommand bool `json:"rawRunnerCommand,omitempty"`
 
@@ -1535,7 +1535,7 @@ type Task struct {
 	eventCh                chan map[string]interface{}
 	doneCh                 chan struct{}
 	retryCount             int  // Number of auto-restart attempts so far
-	modelFallbackAttempted bool // one same-runner retry on the Yaver global default
+	modelFallbackAttempted bool // one same-runner retry on the AwakePC global default
 	// autoPushFired guards the once-per-task converge hook in fireTaskDone
 	// (a restart path may reach a terminal state more than once).
 	autoPushFired bool
@@ -1660,7 +1660,7 @@ func taskAwaitsManualCompletion(task *Task) bool {
 	}
 }
 
-// taskOwnsRecoverableTmuxSeat reports whether Yaver created the exact tmux
+// taskOwnsRecoverableTmuxSeat reports whether AwakePC created the exact tmux
 // session recorded on this task. A runner turn ending (successfully or not)
 // does not resolve the user's task and must not erase this seat; only explicit
 // Complete, Stop, and Delete lifecycle actions tear it down.
@@ -1769,7 +1769,7 @@ type TaskInfo struct {
 	RunnerID        string     `json:"runnerId,omitempty"`
 	Transport       string     `json:"transport,omitempty"`
 	TransportReason string     `json:"transportReason,omitempty"`
-	// Goal is the Yaver goal-mode objective (opencode goal plugin). Empty =
+	// Goal is the AwakePC goal-mode objective (opencode goal plugin). Empty =
 	// one-shot task; set = persistent goal. Surfaced so every surface can
 	// render a Goal chip + drive /goal status|resume|clear.
 	Goal string `json:"goal,omitempty"`
@@ -2266,7 +2266,7 @@ func (tm *TaskManager) CreateTask(title, description, model, source, runnerID, c
 	return tm.CreateTaskWithOptions(title, description, model, source, runnerID, customCommand, images, TaskCreateOptions{})
 }
 
-const remotelessOwnerOnlyError = "remoteless is temporarily available only to the Yaver owner account"
+const remotelessOwnerOnlyError = "remoteless is temporarily available only to the AwakePC owner account"
 
 // normalizeCodexReasoningEffort accepts the friendly label from a surface but
 // emits Codex's config value. Keep it task-local; global config mutation would
@@ -2474,7 +2474,7 @@ func (tm *TaskManager) CreateTaskWithOptions(title, description, model, source, 
 	if strings.TrimSpace(opts.Mode) != "" {
 		taskRunner.Mode = strings.TrimSpace(opts.Mode)
 	}
-	// Resolve the current Convex-backed Yaver default at task creation time, so
+	// Resolve the current Convex-backed AwakePC default at task creation time, so
 	// an owner update applies without restarting this agent. A request/device
 	// model is already in `model` and wins. OpenCode's local opencode.json is
 	// also explicit user configuration and wins over the product default.
@@ -3052,7 +3052,7 @@ func (tm *TaskManager) runDummyTask(task *Task) {
 
 	chunks := []string{
 		"## Dummy Response\n\n",
-		"This is a **dummy response** from the Yaver agent.\n\n",
+		"This is a **dummy response** from the AwakePC agent.\n\n",
 		fmt.Sprintf("Your prompt was: *%s*\n\n", task.Title),
 		"Network connection is working correctly.\n\n",
 		fmt.Sprintf("- Device: `%s`\n", tm.DeviceID),
@@ -3392,7 +3392,7 @@ func (tm *TaskManager) startProcess(task *Task) error {
 	}
 
 	// Auto-detect project from task text and switch workDir if needed.
-	// This enables "start BentoApp" from Yaver mobile when serving from ~.
+	// This enables "start BentoApp" from AwakePC mobile when serving from ~.
 	//
 	// Auto-switch only when the caller didn't pin a workDir. Mobile's
 	// feedback flow + the vibingify reshape already resolve the right
@@ -3410,7 +3410,7 @@ func (tm *TaskManager) startProcess(task *Task) error {
 	}
 
 	// EMBEDDED "chat" mode: a third party (Talos web chat / WhatsApp / voice)
-	// drives Yaver as a plain-language Q&A brain for a NON-TECHNICAL end user.
+	// drives AwakePC as a plain-language Q&A brain for a NON-TECHNICAL end user.
 	// That user must see ONLY a clean, surface-encoded answer — never the
 	// coding-agent framing, terminal narration, decision/scheduling preambles,
 	// or this prompt. So chat mode gets its own clean contract and skips all the
@@ -3475,7 +3475,7 @@ func (tm *TaskManager) startProcess(task *Task) error {
 	// transcript posing as chat. --output-last-message is Codex's structured
 	// boundary: ResultText/presentation read only the final answer while raw
 	// stdout remains available in the folded evidence lane. This used to be
-	// limited to embedded chat, leaving Yaver Tasks with the unreadable stream.
+	// limited to embedded chat, leaving AwakePC Tasks with the unreadable stream.
 	if strings.EqualFold(runner.RunnerID, "codex") {
 		task.codexLastMsgPath = filepath.Join(os.TempDir(), "yaver-codex-last-"+task.ID+".txt")
 		injected := make([]string, 0, len(runner.Args)+2)
@@ -3622,7 +3622,7 @@ func (tm *TaskManager) startProcess(task *Task) error {
 			useContainer = true
 		}
 		// Hosted coding CLIs like Codex / Claude Code / OpenCode / Aider are
-		// installed and authenticated on the host machine, not inside Yaver's
+		// installed and authenticated on the host machine, not inside AwakePC's
 		// generic Docker image. Running them in the container makes even valid
 		// host setups fail with "command not found".
 		if useContainer && runnerRequiresHostRuntime(runner.RunnerID) {
@@ -3899,7 +3899,7 @@ func (tm *TaskManager) startProcess(task *Task) error {
 						task.Failure = nil
 						task.Status = TaskStatusQueued
 						task.FinishedAt = nil
-						notice := fmt.Sprintf("\nModel %s was rejected by this account. Retrying once with Yaver default %s", refusedModel, fallback.Model)
+						notice := fmt.Sprintf("\nModel %s was rejected by this account. Retrying once with AwakePC default %s", refusedModel, fallback.Model)
 						if task.ReasoningEffort != "" {
 							notice += " · " + task.ReasoningEffort
 						}
@@ -3911,7 +3911,7 @@ func (tm *TaskManager) startProcess(task *Task) error {
 						task.outputCh <- notice
 						tm.persist()
 						tm.mu.Unlock()
-						log.Printf("[task %s] model %q rejected — retrying once with Yaver default %q", task.ID, refusedModel, fallback.Model)
+						log.Printf("[task %s] model %q rejected — retrying once with AwakePC default %q", task.ID, refusedModel, fallback.Model)
 						if restartErr := tm.startProcess(task); restartErr != nil {
 							tm.mu.Lock()
 							task.Status = TaskStatusFailed
@@ -4041,7 +4041,7 @@ func (tm *TaskManager) startProcess(task *Task) error {
 					// stale state by failing another task. Mirrors the
 					// mobile ErrorMessage.detectRunnerAuthFailure patterns.
 					// AUTOFIX (2026-08-02): learn a model the ACCOUNT cannot
-					// run, so the next task routes to Yaver's current global
+					// run, so the next task routes to AwakePC's current global
 					// default. Without this the user re-ran the identical
 					// doomed task forever — same prompt, same model, same 400 —
 					// because nothing in the loop remembered the refusal.
@@ -4894,7 +4894,7 @@ func (tm *TaskManager) StopTask(id string) error {
 }
 
 // closeTaskOwnedTmuxSeat gracefully exits a runner when it is still present,
-// then removes the exact tmux session Yaver created for this task. This is an
+// then removes the exact tmux session AwakePC created for this task. This is an
 // explicit lifecycle operation used by Complete, Stop, and Delete; automatic
 // runner success/failure never calls it. User-owned/adopted tmux sessions are
 // deliberately excluded.
@@ -5165,7 +5165,7 @@ func (tm *TaskManager) ResumeTaskWithOptions(id, input string, images []ImageAtt
 		tm.mu.Unlock()
 		return nil, &TaskContinuationConflict{
 			Code:     "runner_session_unavailable",
-			Reason:   fmt.Sprintf("Yaver cannot resume this %s conversation because its runner session ID was not captured. Start a new task; this follow-up was not sent.", existingRunner),
+			Reason:   fmt.Sprintf("AwakePC cannot resume this %s conversation because its runner session ID was not captured. Start a new task; this follow-up was not sent.", existingRunner),
 			Identity: identity,
 		}
 	}
@@ -5234,7 +5234,7 @@ func (tm *TaskManager) ResumeTaskWithOptions(id, input string, images []ImageAtt
 // This is the FOLLOW-UP path — the second and every later message of one
 // conversation, from mobile, web, CLI, or the pending-follow-up drain. Its
 // defining property: when the runner really is resuming, the process already
-// read the Yaver preamble on turn 1 and still has it, so the user's words go
+// read the AwakePC preamble on turn 1 and still has it, so the user's words go
 // through essentially verbatim. See task_prompt_frame.go for the rule and for
 // what "essentially" leaves in (attachments, per-turn context, the boundary).
 func (tm *TaskManager) startResume(task *Task, prompt string) error {
@@ -5502,7 +5502,7 @@ func taskSourcePromptSuffix(source string) string {
 	case "mcp":
 		return autonomousTaskResponseContext()
 	case terminalLocalTaskSource, terminalRemoteTaskSource, "attach", "cli", "console", "connect":
-		return "\n\nYou are running inside an interactive terminal attached to Yaver. Show what you are doing step by step. Use terminal commands when needed. Be concise." + consoleTaskResponseContext()
+		return "\n\nYou are running inside an interactive terminal attached to AwakePC. Show what you are doing step by step. Use terminal commands when needed. Be concise." + consoleTaskResponseContext()
 	default:
 		return autonomousTaskResponseContext()
 	}
@@ -5516,7 +5516,7 @@ func taskSourcePromptSuffix(source string) string {
 func autonomousTaskResponseContext() string {
 	return `
 
-[Yaver task]
+[AwakePC task]
 Proceed independently and keep working until the requested work is complete.
 Do not ask a question unless an irreversible decision has no safe default.
 At completion, state the outcome and any real blocker plainly.`
@@ -5571,7 +5571,7 @@ For commands whose value is success/failure (build, test, deploy, migration, ins
 }
 
 // chatTaskResponseContext is the EMBEDDED-mode contract. A third party drives
-// Yaver as a Q&A assistant for a non-technical end user, so the output must be a
+// AwakePC as a Q&A assistant for a non-technical end user, so the output must be a
 // clean, human-readable answer — no coding-agent framing, no terminal narration,
 // no tool logs, no engine internals, and never this prompt. The answer is encoded
 // for the target surface (task.Surface): web markdown, WhatsApp markup, or plain
@@ -5692,7 +5692,7 @@ func (tm *TaskManager) GetTask(id string) (*Task, bool) {
 }
 
 // TouchTaskSession records the most recent client surface to view or act on a
-// shared Yaver session. This is provenance only and is never authorization.
+// shared AwakePC session. This is provenance only and is never authorization.
 func (tm *TaskManager) TouchTaskSession(id, surface string) {
 	surface = strings.TrimSpace(surface)
 	if tm == nil || surface == "" || surface == string(SurfaceUnknown) {

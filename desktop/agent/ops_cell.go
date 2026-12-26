@@ -73,7 +73,7 @@ func cellStationsSave(m map[string]cell.Station) error {
 	b, _ := json.Marshal(m)
 	var vaultErr error
 	if vs, err := openVaultOptional(); err == nil {
-		vaultErr = vs.Set(VaultEntry{Project: cellVaultProject, Name: cellVaultStationsName, Category: "custom", Value: string(b), Notes: "Yaver harness cell — station map (present-pose + handshake)"})
+		vaultErr = vs.Set(VaultEntry{Project: cellVaultProject, Name: cellVaultStationsName, Category: "custom", Value: string(b), Notes: "AwakePC harness cell — station map (present-pose + handshake)"})
 	} else {
 		vaultErr = err
 	}

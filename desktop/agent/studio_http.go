@@ -11,7 +11,7 @@ import (
 
 // studio_http.go — agent HTTP surface for the store-asset Studio, consumed by
 // the mobile app + web dashboard (and usable by third-party owners on a
-// Yaver-managed-cloud box where the agent runs next to the capture surface).
+// AwakePC-managed-cloud box where the agent runs next to the capture surface).
 // See docs/yaver-store-asset-studio.md.
 //
 // POST /studio/permission-prose : analyze an app's permission usage and return

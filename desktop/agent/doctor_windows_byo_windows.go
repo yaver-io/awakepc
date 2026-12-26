@@ -14,7 +14,7 @@ import (
 func windowsBYOPlatformChecks(ctx context.Context, _ WindowsBYODoctorOptions) []WindowsBYOCheck {
 	checks := []WindowsBYOCheck{windowsBYOCheck("platform.windows", windowsBYOPass, "NATIVE_WINDOWS_AGENT", true, "native "+runtime.GOOS+"/"+runtime.GOARCH, "")}
 	if runtime.GOARCH != "amd64" && runtime.GOARCH != "arm64" {
-		checks = append(checks, windowsBYOCheck("platform.architecture", windowsBYOFail, "WINDOWS_ARCH_UNSUPPORTED", true, runtime.GOARCH, "Install an amd64 or arm64 Yaver build matching the laptop."))
+		checks = append(checks, windowsBYOCheck("platform.architecture", windowsBYOFail, "WINDOWS_ARCH_UNSUPPORTED", true, runtime.GOARCH, "Install an amd64 or arm64 AwakePC build matching the laptop."))
 	} else {
 		checks = append(checks, windowsBYOCheck("platform.architecture", windowsBYOPass, "WINDOWS_ARCH_MATCHED", true, runtime.GOARCH, ""))
 	}

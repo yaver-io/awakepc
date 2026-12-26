@@ -314,7 +314,7 @@ func fetchRelayTURNCredentials(ctx context.Context, client *http.Client, endpoin
 	return out, nil
 }
 
-// turnAuthSecret is the self-hosted compatibility path. Managed Yaver relays
+// turnAuthSecret is the self-hosted compatibility path. Managed AwakePC relays
 // use GET /ice and never distribute their long-lived TURN secret to agents.
 func turnAuthSecret() string {
 	if v := strings.TrimSpace(os.Getenv("TURN_AUTH_SECRET")); v != "" {

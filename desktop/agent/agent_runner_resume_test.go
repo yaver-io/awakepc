@@ -36,7 +36,7 @@ func TestResumeTransform_Claude(t *testing.T) {
 // The behaviour is now the correct one and worth stating: an unknown/retired
 // runner with no ResumeArgs template CANNOT resume, so a follow-up on it spawns
 // a cold process — which is exactly why resumeCanCarryContext must report false
-// there and the prompt composer must re-arm the Yaver preamble
+// there and the prompt composer must re-arm the AwakePC preamble
 // (task_prompt_frame.go). A silent "yes it resumed" here would have shipped a
 // briefing-less runner.
 func TestResumeTransform_RetiredGLMCannotResume(t *testing.T) {

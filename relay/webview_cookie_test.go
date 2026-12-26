@@ -115,7 +115,7 @@ func TestWebviewCookieIsScopedAndHardened(t *testing.T) {
 		t.Fatal("TLS iframe cookie must use SameSite=None")
 	}
 	if !strings.Contains(rec.Header().Get("Set-Cookie"), "; Partitioned") {
-		t.Fatal("TLS iframe cookie must be partitioned to the top-level Yaver site")
+		t.Fatal("TLS iframe cookie must be partitioned to the top-level AwakePC site")
 	}
 	if c.MaxAge <= 0 || time.Duration(c.MaxAge)*time.Second > webviewCookieTTL {
 		t.Fatalf("cookie MaxAge %d must be positive and within the TTL", c.MaxAge)

@@ -128,7 +128,7 @@ func (m *DomainManager) Setup(domain, provider string) (string, error) {
 		sb.WriteString("Step 2 — Machine is behind NAT (private IP). Direct A record not possible.\n")
 		sb.WriteString("  Options:\n")
 		sb.WriteString("    1. Use Cloudflare Tunnel (zero-trust, no port forwarding): cloudflared tunnel …\n")
-		sb.WriteString("    2. Use Yaver Relay as reverse proxy: yaver relay route-add …\n")
+		sb.WriteString("    2. Use AwakePC Relay as reverse proxy: yaver relay route-add …\n")
 		sb.WriteString("    3. Configure port forwarding on your router, then add A record manually.\n")
 	}
 

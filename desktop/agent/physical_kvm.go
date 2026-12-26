@@ -535,7 +535,7 @@ func (m *physicalKVMManager) pairBinding(ctx context.Context, binding physicalKV
 		return status, err
 	}
 	if status.Protocol != physicalKVMProtocol || status.DeviceID == "" || status.PairingState != "paired" {
-		return status, fmt.Errorf("the device did not identify as a Yaver physical KVM bridge")
+		return status, fmt.Errorf("the device did not identify as a AwakePC physical KVM bridge")
 	}
 	binding.DeviceID = status.DeviceID
 	if err := m.saveBinding(binding); err != nil {

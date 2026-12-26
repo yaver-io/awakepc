@@ -128,7 +128,7 @@ func (s *HTTPServer) attachTmuxSessionPTY(conn *websocket.Conn, r *http.Request)
 			meta["taskId"] = taskID
 			meta["inputMode"] = VibeInputTaskFollowUp
 			meta["interactive"] = false
-			meta["inputReason"] = "This is a one-shot Yaver task runner, not an interactive coding-agent TUI. Reply from the task composer to queue or resume the same runner session."
+			meta["inputReason"] = "This is a one-shot AwakePC task runner, not an interactive coding-agent TUI. Reply from the task composer to queue or resume the same runner session."
 		}
 	}
 

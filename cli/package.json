@@ -4,6 +4,7 @@
   "mcpName": "io.github.yaver-io/yaver",
   "description": "Unified npm bootstrap for the AwakePC agent, SDK injection, and local-first developer runtime",
   "bin": {
+    "awakepc": "bin/yaver",
     "yaver": "bin/yaver",
     "yaver-push": "bin/yaver-push",
     "yaver-mcp": "bin/yaver-mcp",

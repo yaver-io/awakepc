@@ -1,7 +1,7 @@
 package main
 
 // task_acp_interaction.go bridges ACP's structured human-input request to the
-// existing Yaver question registry. The phone/web/CLI therefore keep one
+// existing AwakePC question registry. The phone/web/CLI therefore keep one
 // answer route regardless of whether a runner called yaver_ask_user over MCP
 // or sent ACP elicitation directly.
 
@@ -57,7 +57,7 @@ func (tm *TaskManager) acpTaskRequestHandler(task *Task) acpRequestHandler {
 // answerACPElicitation supports ACP form mode. URL mode is intentionally not
 // advertised: a coding runner must never make a phone open an arbitrary URL
 // or carry a credential through model context. Runner OAuth continues through
-// Yaver's dedicated, origin-checked headless login flow.
+// AwakePC's dedicated, origin-checked headless login flow.
 func (tm *TaskManager) answerACPElicitation(ctx context.Context, task *Task, raw json.RawMessage) (json.RawMessage, *acpJSONRPCError) {
 	if tm == nil || task == nil || strings.TrimSpace(task.ID) == "" {
 		return nil, &acpJSONRPCError{Code: -32602, Message: "task context is required for ACP elicitation"}
@@ -67,7 +67,7 @@ func (tm *TaskManager) answerACPElicitation(ctx context.Context, task *Task, raw
 		return nil, &acpJSONRPCError{Code: -32602, Message: "invalid ACP elicitation request"}
 	}
 	if request.Mode != "form" {
-		return nil, &acpJSONRPCError{Code: -32602, Message: "Yaver supports ACP form elicitation; runner OAuth uses Yaver sign-in"}
+		return nil, &acpJSONRPCError{Code: -32602, Message: "AwakePC supports ACP form elicitation; runner OAuth uses AwakePC sign-in"}
 	}
 	if request.RequestedSchema.Type != "object" || len(request.RequestedSchema.Properties) == 0 {
 		return nil, &acpJSONRPCError{Code: -32602, Message: "ACP form must contain top-level object properties"}

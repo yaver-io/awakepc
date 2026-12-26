@@ -1,20 +1,20 @@
 package main
 
 // Phone remote-control foundation: a single-frame screenshot of a PAIRED
-// physical phone, on demand, over Yaver's own blackbox channel.
+// physical phone, on demand, over AwakePC's own blackbox channel.
 //
 // Why this exists: every other screenshot primitive in the agent (vibe_preview
 // snapshot, sim clips, robot_camera) targets a browser/simulator/host-camera on
 // the BOX — none can see the physical iPhone. External tools don't help either
 // (libimobiledevice can't reach an iOS-26 device over the network). So the
-// capability has to live inside Yaver: the agent asks the phone to capture, the
+// capability has to live inside AwakePC: the agent asks the phone to capture, the
 // phone snapshots its own screen (react-native-view-shot captureScreen) and
 // POSTs the JPEG back here.
 //
-// This is the enabler for "develop Yaver with Yaver" — a closed-loop test where
+// This is the enabler for "develop AwakePC with AwakePC" — a closed-loop test where
 // the orchestrator changes code, reloads on the phone, screenshots the phone,
 // and asserts the pixels changed. It is equally a third-party-app-dev primitive:
-// drive + screenshot the paired phone over Yaver MCP.
+// drive + screenshot the paired phone over AwakePC MCP.
 //
 // The wire:
 //   agent → phone : BlackBoxCommand{Command:"capture_screenshot", Data:{turnId}}
@@ -175,7 +175,7 @@ func captureDeviceScreenshot(mgr *BlackBoxManager, deviceID string, timeoutMs in
 	if delivered == 0 {
 		return map[string]interface{}{"ok": false, "delivered": 0},
 			"no_listener",
-			"no phone is holding the command stream — open Yaver on the paired phone and retry"
+			"no phone is holding the command stream — open AwakePC on the paired phone and retry"
 	}
 
 	deadline := time.Now().Add(time.Duration(timeoutMs) * time.Millisecond)

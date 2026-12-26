@@ -9,7 +9,7 @@
 // and one tap resolves a reachable address and selects it. Typing a LAN IP by
 // hand (AddBoxView) stays as the fallback for an off-account / LAN-only box.
 //
-// Yaver-hosted Cloud Workspace rows are filtered at the registry boundary.
+// AwakePC-hosted Cloud Workspace rows are filtered at the registry boundary.
 // User-owned Macs, PCs and VPS nodes remain available here.
 
 import SwiftUI

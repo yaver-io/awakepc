@@ -114,7 +114,7 @@ func (s *HTTPServer) handleMobileProjectBuild(w http.ResponseWriter, r *http.Req
 // advertised a capability that then 404s — worse than not offering it.
 //
 // The diagnosis is pure inspection of a checkout: which native modules the
-// project needs, and whether the Yaver container can host them. That is
+// project needs, and whether the AwakePC container can host them. That is
 // intrinsically a question about the machine holding the code, which is exactly
 // why it has to be answerable remotely — the laptop asking is usually not the
 // box with the project on it.

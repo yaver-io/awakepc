@@ -269,10 +269,10 @@ export function resolveAppIdentity(opts?: {
 }
 
 /**
- * Is this JS running inside Yaver's own container as a pushed Hermes guest?
+ * Is this JS running inside AwakePC's own container as a pushed Hermes guest?
  *
- * The YaverInfo native module is registered only by Yaver's app, so its
- * presence means the ambient runtime describes Yaver rather than the app
+ * The YaverInfo native module is registered only by AwakePC's app, so its
+ * presence means the ambient runtime describes AwakePC rather than the app
  * whose code is executing. Mirrors the checks in YaverFeedback.ts,
  * ShakeDetector.ts and QuickActionIcon.tsx.
  */
@@ -286,15 +286,15 @@ function isInsideYaverContainer(): boolean {
 }
 
 /**
- * Read the guest project Yaver's host shell pinned for this bundle.
+ * Read the guest project AwakePC's host shell pinned for this bundle.
  *
- * When an app's JS is pushed into Yaver's container as a Hermes guest, the
+ * When an app's JS is pushed into AwakePC's container as a Hermes guest, the
  * ambient runtime describes the HOST — `expo-constants` and `SettingsManager`
- * both answer `Yaver` / `io.yaver.mobile`. Auto-resolution would therefore
- * file every guest report against Yaver's own repo, and the fix task would
+ * both answer `AwakePC` / `io.yaver.mobile`. Auto-resolution would therefore
+ * file every guest report against AwakePC's own repo, and the fix task would
  * edit the SDK instead of the app under test.
  *
- * Yaver already knows the right answer: picking a project in the Hot Reload
+ * AwakePC already knows the right answer: picking a project in the Hot Reload
  * tab calls `YaverInfo.setInheritedGuestProject(name, path)`. Only the name
  * is used here — the agent resolves the path itself and deliberately ignores
  * client-supplied ones on feedback reports.
@@ -305,7 +305,7 @@ function resolveInheritedGuestProjectName(): string | undefined {
     const name = String(NativeModules?.YaverInfo?.inheritedGuestProjectName || '').trim();
     return name || undefined;
   } catch {
-    // Not inside Yaver's container, or react-native unavailable (unit tests).
+    // Not inside AwakePC's container, or react-native unavailable (unit tests).
     return undefined;
   }
 }
@@ -323,8 +323,8 @@ function resolveInheritedGuestProjectName(): string | undefined {
  * Precedence, most to least trustworthy:
  *   1. What the host app declared (`FeedbackConfig.projectName`/`bundleId`).
  *      An app knows its own identity; nothing should override it.
- *   2. The guest project Yaver's host shell pinned, when running as a Hermes
- *      guest. Ambient lookups describe Yaver there, not the guest.
+ *   2. The guest project AwakePC's host shell pinned, when running as a Hermes
+ *      guest. Ambient lookups describe AwakePC there, not the guest.
  *   3. Ambient expo-constants / native modules — correct for a standalone
  *      build, which is the common case.
  *
@@ -362,10 +362,10 @@ export function resolveReportIdentity(opts?: {
 
   if (insideYaver) {
     // Every ambient lookup answers for the HOST here. Because the agent
-    // routes on bundle id first, letting Yaver's id through would resolve
-    // straight to Yaver's own repo and the guest's name would never be
+    // routes on bundle id first, letting AwakePC's id through would resolve
+    // straight to AwakePC's own repo and the guest's name would never be
     // consulted — so nothing ambient is trusted in the container. The
-    // version is Yaver's too, and reporting it would only mislabel which
+    // version is AwakePC's too, and reporting it would only mislabel which
     // build the report came from.
     projectName = projectName || resolveInheritedGuestProjectName();
   } else {
@@ -460,7 +460,7 @@ function friendlyReloadError(status: number, body: string): string {
 }
 
 /**
- * Lightweight P2P HTTP client for communicating with a Yaver agent.
+ * Lightweight P2P HTTP client for communicating with a AwakePC agent.
  *
  * Reuses the same endpoint patterns as the main upload module but adds
  * support for streaming feedback, listing builds, and triggering builds.
@@ -470,7 +470,7 @@ export class P2PClient {
   private authToken: string;
   /**
    * Shared relay password. Required when baseUrl points through the
-   * Yaver managed relay (e.g. https://public.yaver.io/d/<deviceId>) —
+   * AwakePC managed relay (e.g. https://public.yaver.io/d/<deviceId>) —
    * the relay rejects unauthenticated requests with 401. Attached as
    * X-Relay-Password on every agent request.
    */
@@ -610,7 +610,7 @@ export class P2PClient {
   }
 
   /** Discovered runnable projects on the selected owner machine. Paths stay
-   * on that machine/transport; they are never registered in Yaver's backend. */
+   * on that machine/transport; they are never registered in AwakePC's backend. */
   async listDogfoodProjects(): Promise<Array<{
     name: string;
     path: string;
@@ -1257,7 +1257,7 @@ export class P2PClient {
     const payload = await response.json().catch(() => ({} as Record<string, unknown>));
     if (!response.ok) {
       if (response.status === 404) {
-        throw new Error('DOGFOOD_AGENT_UPGRADE_REQUIRED: This box needs a newer Yaver agent before it can use Dogfood Reload.');
+        throw new Error('DOGFOOD_AGENT_UPGRADE_REQUIRED: This box needs a newer AwakePC agent before it can use Dogfood Reload.');
       }
       const message = typeof payload.message === 'string' ? payload.message : `Dogfood reload failed with HTTP ${response.status}`;
       const remedy = typeof payload.remedy === 'string' ? ` ${payload.remedy}` : '';
@@ -1295,8 +1295,8 @@ export class P2PClient {
     return typeof payload.message === 'string'
       ? payload.message
       : payload.started === false
-        ? 'The selected box already has the latest available Yaver agent.'
-        : 'Yaver agent update started. The box will reconnect after restart.';
+        ? 'The selected box already has the latest available AwakePC agent.'
+        : 'AwakePC agent update started. The box will reconnect after restart.';
   }
 
   async reloadApp(
@@ -1382,14 +1382,14 @@ export class P2PClient {
   }
 
   /**
-   * Open a vibing session on the connected agent. Vibing is the Yaver
+   * Open a vibing session on the connected agent. Vibing is the AwakePC
    * interactive coding-agent flow — `/vibing/execute` creates a task with
    * the project context plus the user's prompt. Returns the task id the
    * caller can poll via `/tasks/{id}` if needed.
    *
    * Requires an owner/CLI token — the `/vibing*` routes do not
    * currently accept SDK-minted tokens. Power users typically drive
-   * vibing from Claude Code / the Yaver mobile app; this method is a
+   * vibing from Claude Code / the AwakePC mobile app; this method is a
    * convenience for the SDK's one-tap bug-report-to-vibing path.
    */
   async vibing(
@@ -1807,7 +1807,7 @@ export class P2PClient {
     });
     const payload = await resp.json().catch(() => ({}));
     if (!resp.ok || payload?.ok === false) throw new Error(payload?.error || (resp.status === 404
-      ? 'Task controls are unavailable on this machine. Update its Yaver agent, reconnect, and try /model or /exit again.'
+      ? 'Task controls are unavailable on this machine. Update its AwakePC agent, reconnect, and try /model or /exit again.'
       : `Runner controls failed (${resp.status})`));
     return payload as TaskRunnerControlCatalog;
   }
@@ -1823,7 +1823,7 @@ export class P2PClient {
     });
     const payload = await resp.json().catch(() => ({}));
     if (!resp.ok || payload?.ok === false) throw new Error(payload?.error || (resp.status === 404
-      ? 'Task controls are unavailable on this machine. Update its Yaver agent, reconnect, and try again.'
+      ? 'Task controls are unavailable on this machine. Update its AwakePC agent, reconnect, and try again.'
       : `Runner control failed (${resp.status})`));
     return payload;
   }
@@ -2108,7 +2108,7 @@ export class P2PClient {
 
   /**
    * Reusable installable-web-app exporter. P2PClient intentionally implements
-   * BrowserShortcutDriver directly, so Yaver Mobile and third-party SDK hosts
+   * BrowserShortcutDriver directly, so AwakePC Mobile and third-party SDK hosts
    * run the same checked state machine instead of duplicating phase logic.
    */
   async preflightBrowserShortcut(

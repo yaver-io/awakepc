@@ -80,7 +80,7 @@ func forcedAutoUpdateConfig(cfg *Config) *Config {
 // Industry practice splits exactly along that line: Chrome ~5h, Sparkle 24h
 // (1h documented minimum), unattended-upgrades daily — all user-facing apps
 // where a late update costs nothing. Long-running agents that must carry fixes
-// (Tailscale and similar) sit at 1-4h jittered. Yaver is the second kind: a box
+// (Tailscale and similar) sit at 1-4h jittered. AwakePC is the second kind: a box
 // running a user's coding turns needs an agent fix the day it ships, not
 // sometime tomorrow.
 //

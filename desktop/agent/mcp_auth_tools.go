@@ -2,7 +2,7 @@ package main
 
 // mcp_auth_tools.go — headless auth MCP tools. Lets a coding agent (Claude
 // Code Remote over SSH / Claude Code local / Codex / Cursor / …) sign the
-// user into Yaver using Apple / GitHub / Google / Microsoft OAuth without ever
+// user into AwakePC using Apple / GitHub / Google / Microsoft OAuth without ever
 // opening a browser on the machine the daemon is running on.
 //
 // Flow for a vibe coder SSH'd into a headless Linux/WSL box:
@@ -13,9 +13,9 @@ package main
 //      phone or laptop browser and completes OAuth.
 //   3. Agent calls `auth_wait` (or loops `auth_poll`) with the device_code.
 //      Once Convex marks the device authorized, the agent receives the
-//      token; Yaver saves it to ~/.yaver/config.json, starts the daemon,
+//      token; AwakePC saves it to ~/.yaver/config.json, starts the daemon,
 //      and registers itself as an MCP server in every installed editor.
-//   4. Agent now has a fully configured Yaver on the remote box — no
+//   4. Agent now has a fully configured AwakePC on the remote box — no
 //      browser, no port forwarding, no copy-paste of tokens.
 //
 // Design rules:
@@ -98,7 +98,7 @@ func authStatusSnapshot() AuthStatusSnapshot {
 	cfg, err := LoadConfig()
 	if err != nil || cfg == nil {
 		snap.NeedsAuth = true
-		snap.Message = "no Yaver config found — run auth_start to sign in"
+		snap.Message = "no AwakePC config found — run auth_start to sign in"
 		return snap
 	}
 	if strings.TrimSpace(cfg.ConvexSiteURL) != "" {
@@ -268,7 +268,7 @@ type AuthPollResult struct {
 
 // authPollDeviceCode runs one poll against Convex and, if the device code
 // became authorized, persists the returned token to ~/.yaver/config.json,
-// starts the daemon in the background, and auto-registers Yaver as an MCP
+// starts the daemon in the background, and auto-registers AwakePC as an MCP
 // server in every installed editor. The caller decides whether to keep
 // polling.
 func authPollDeviceCode(ctx context.Context, convexURLOverride, deviceCode string) (AuthPollResult, error) {

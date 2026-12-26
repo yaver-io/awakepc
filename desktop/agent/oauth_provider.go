@@ -344,8 +344,8 @@ func (s *HTTPServer) handleOauthAuthorize(w http.ResponseWriter, r *http.Request
 	// hidden fields so the code minted at /oauth/login is bound to them.
 	w.Header().Set("Content-Type", "text/html; charset=utf-8")
 	fmt.Fprintf(w, `<!doctype html><html><body style="font-family:system-ui;max-width:360px;margin:64px auto;padding:24px">
-<h2>Sign in to Yaver</h2>
-<p style="color:#555;font-size:14px">Authorize <b>%s</b> to connect to your Yaver agent.</p>
+<h2>Sign in to AwakePC</h2>
+<p style="color:#555;font-size:14px">Authorize <b>%s</b> to connect to your AwakePC agent.</p>
 <form method="POST" action="/oauth/login">
 <input type="hidden" name="client_id" value="%s">
 <input type="hidden" name="redirect_uri" value="%s">

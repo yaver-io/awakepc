@@ -157,7 +157,7 @@ func runMonitor(args []string) {
 }
 
 func printMonitorUsage() {
-	fmt.Print(`Yaver uptime monitor — check your app's URLs on the dev's own agent.
+	fmt.Print(`AwakePC uptime monitor — check your app's URLs on the dev's own agent.
 
 Usage:
   yaver monitor add <url> [flags]     Register a URL to probe

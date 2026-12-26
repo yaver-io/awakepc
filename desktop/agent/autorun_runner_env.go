@@ -5,7 +5,7 @@ import "strings"
 // Subscription-only enforcement for the runners that have a subscription.
 //
 // claude and codex must run on the developer's OWN sub-login, never on a metered
-// API key. Yaver is a self-usage dev tool: an API key turns an unattended loop
+// API key. AwakePC is a self-usage dev tool: an API key turns an unattended loop
 // that kicks a runner every few minutes into an unbounded bill, and it does it
 // silently — the CLI just works, and the invoice arrives later.
 //

@@ -101,7 +101,7 @@ func registeredRealDevices(ctx context.Context) []RegisteredRealDevice {
 		capabilities := []string{"video", "touch", "keyboard", "install", "launch"}
 		if scrcpyErr == nil {
 			// Installation is reported separately from the active backend. The
-			// current stream remains Yaver WebRTC/ADB until the scrcpy server
+			// current stream remains AwakePC WebRTC/ADB until the scrcpy server
 			// protocol adapter itself passes the operation probe.
 			capabilities = append(capabilities, "scrcpy-installed")
 		}

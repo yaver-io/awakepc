@@ -185,7 +185,7 @@ func opsRuntimeTurnDeployPreflightHandler(c OpsContext, payload json.RawMessage)
 		Ready:    ready,
 		Blockers: blockers,
 		TurnID:   item.ItemID,
-		Note:     "Yaver does not deploy for you. Run the command yourself when you're ready.",
+		Note:     "AwakePC does not deploy for you. Run the command yourself when you're ready.",
 	}
 	if ready {
 		out.Command = cmd

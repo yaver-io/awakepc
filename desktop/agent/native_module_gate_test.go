@@ -10,11 +10,11 @@ import (
 // MISMATCHED one, and that conflation is the bug these tests exist to prevent
 // coming back.
 //
-// The incident: talos/mobile declares `expo-gl`, which Yaver's host does not
+// The incident: talos/mobile declares `expo-gl`, which AwakePC's host does not
 // register. Both of its call sites (Cell3D.tsx, SpatialBackdrop.tsx) wrap
 // `require("expo-gl")` in try/catch, and expo-gl binds its native module at
 // import time — so the throw lands inside the guest's own catch and the screen
-// renders a fallback. Nothing crashes. Yaver blocked the load anyway, telling the
+// renders a fallback. Nothing crashes. AwakePC blocked the load anyway, telling the
 // user "it would crash at runtime" and advising them to "guard unsupported call
 // sites before retrying" — which they had already done.
 //
@@ -63,7 +63,7 @@ func TestCompatGateStillBlocksOnVersionAndFamilyDrift(t *testing.T) {
 // declared module is absent, because it WILL throw if that code path runs.
 func TestCompatGateStillWarnsAboutMissingModules(t *testing.T) {
 	src := readSourceFile(t, "devserver_http.go")
-	if !strings.Contains(src, "are NOT in Yaver's super-host") {
+	if !strings.Contains(src, "are NOT in AwakePC's super-host") {
 		t.Error("the missing-module warning was removed: downgrading the block must not also drop the diagnosis")
 	}
 	if !strings.Contains(src, "meta.IncompatibleNativeModules") {

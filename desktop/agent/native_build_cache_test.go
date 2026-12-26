@@ -25,7 +25,7 @@ func TestNativeBuildCacheDecisionForConsumer(t *testing.T) {
 		if !decision.Valid {
 			t.Fatalf("expected valid cache decision, got %#v", decision)
 		}
-		if !strings.Contains(decision.Message, "matches this Yaver build") {
+		if !strings.Contains(decision.Message, "matches this AwakePC build") {
 			t.Fatalf("unexpected message: %q", decision.Message)
 		}
 	})

@@ -294,7 +294,7 @@ func (s *HTTPServer) handleWatchResult(w http.ResponseWriter, r *http.Request) {
 		case "passed":
 			spoken = fmt.Sprintf("Browser verified, %d of %d checks passed. The recording is ready on your phone.", verification.Passed, verification.Total)
 		case "failed":
-			spoken = "Browser verification failed. Open Yaver on your phone for the named check and recording."
+			spoken = "Browser verification failed. Open AwakePC on your phone for the named check and recording."
 		}
 	}
 	writeJSON(w, http.StatusOK, watchReply{

@@ -487,7 +487,7 @@ func runSourceMaps(args []string) {
 }
 
 func printSourceMapsUsage() {
-	os.Stdout.WriteString(`Yaver source maps — local symbolication for the Errors dashboard.
+	os.Stdout.WriteString(`AwakePC source maps — local symbolication for the Errors dashboard.
 
 Usage:
   yaver sourcemaps upload <file> --app <name> --version <ver>

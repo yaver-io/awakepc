@@ -4,7 +4,7 @@ package main
 //
 // Authority comes from an operator-configured SSH target and the remote OS
 // account's authorized_keys policy. The worker never registers with Convex,
-// opens a Yaver listener, or accepts a bearer token. The master invokes one
+// opens a AwakePC listener, or accepts a bearer token. The master invokes one
 // hidden CLI verb over SSH; prompts travel on stdin and runner credentials stay
 // in the remote account. This is not a relay/auth bypass: it is local SSH
 // configuration, usable only by a master that already has OS-level access.
@@ -140,7 +140,7 @@ func probeSSHFleetWorker(ctx context.Context, target SSHTarget) MachineInfo {
 	out, stderr, err := sshFleetCommand(probeCtx, &target, nil, "probe")
 	if err != nil {
 		row.StatusReason = "SSH worker probe failed: " + firstNonEmpty(firstErrLine(string(stderr)), err.Error())
-		row.Remedy = "Verify `yaver ssh " + target.Name + " -- true`, then install/update yaver-cli on that machine. Yaver account sign-in is not required."
+		row.Remedy = "Verify `yaver ssh " + target.Name + " -- true`, then install/update yaver-cli on that machine. AwakePC account sign-in is not required."
 		return remember(row)
 	}
 	var remote MachineInfo

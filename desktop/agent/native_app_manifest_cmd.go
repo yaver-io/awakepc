@@ -23,13 +23,13 @@ func runNativeAppManifest(args []string) {
 }
 
 func nativeAppManifestUsage() {
-	fmt.Print(`yaver app-manifest — Yaver-native app/game manifest tools.
+	fmt.Print(`yaver app-manifest — AwakePC-native app/game manifest tools.
 
 Usage:
   yaver app-manifest audit [--json] [path]
   yaver game-manifest audit [--json] [path]
 
-Path defaults to the current directory. Yaver scans yaver.app.yaml,
+Path defaults to the current directory. AwakePC scans yaver.app.yaml,
 yaver.game.yaml, yaver.app.yml, yaver.game.yml, yaver.app.json, and
 yaver.game.json in that order.
 `)
@@ -60,12 +60,12 @@ func runNativeAppManifestAudit(args []string) {
 			fmt.Printf("Manifest: %s\n", m.path)
 		}
 		if len(audit.Findings) == 0 {
-			fmt.Println("Yaver-native manifest audit passed with no findings.")
+			fmt.Println("AwakePC-native manifest audit passed with no findings.")
 		} else {
 			if audit.OK {
-				fmt.Println("Yaver-native manifest audit passed with warnings.")
+				fmt.Println("AwakePC-native manifest audit passed with warnings.")
 			} else {
-				fmt.Println("Yaver-native manifest audit failed.")
+				fmt.Println("AwakePC-native manifest audit failed.")
 			}
 			for _, finding := range audit.Findings {
 				fmt.Printf("- %s %s: %s\n", strings.ToUpper(finding.Severity), finding.Code, finding.Message)

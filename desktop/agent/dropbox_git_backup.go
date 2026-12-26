@@ -156,7 +156,7 @@ func saveDropboxToken(rec *dropboxTokenRecord) error {
 		Project:  dropboxVaultProject,
 		Category: "api-key",
 		Value:    string(data),
-		Notes:    "Dropbox OAuth token for Yaver Managed Git backups",
+		Notes:    "Dropbox OAuth token for AwakePC Managed Git backups",
 	})
 }
 

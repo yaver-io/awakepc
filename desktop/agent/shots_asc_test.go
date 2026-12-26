@@ -400,7 +400,7 @@ func TestShotsMetadataRefusesForeignBundleWithoutMetaFile(t *testing.T) {
 		t.Fatalf("refusing must not be an error (screenshots still uploaded): %v", err)
 	}
 	if len(f.calls) != 0 {
-		t.Errorf("must not touch App Store Connect at all — it would stamp Yaver's copy "+
+		t.Errorf("must not touch App Store Connect at all — it would stamp AwakePC's copy "+
 			"onto another developer's listing; calls = %v", f.calls)
 	}
 }
@@ -432,9 +432,9 @@ func TestShotsMetadataAppliesWhenMetaFileSupplied(t *testing.T) {
 	if f.patchedLoc["description"] != "An Acme app." || f.patchedLoc["keywords"] != "acme,tools" {
 		t.Errorf("the supplied listing must be what lands, got %#v", f.patchedLoc)
 	}
-	// And Yaver's built-in copy must NOT leak into it.
-	if strings.Contains(fmt.Sprint(f.patchedLoc["description"]), "Yaver") {
-		t.Error("Yaver's default description leaked onto another app's listing")
+	// And AwakePC's built-in copy must NOT leak into it.
+	if strings.Contains(fmt.Sprint(f.patchedLoc["description"]), "AwakePC") {
+		t.Error("AwakePC's default description leaked onto another app's listing")
 	}
 	// The rest of set-appstore-info.py's sequence must still happen natively.
 	if f.categories == nil {

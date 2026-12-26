@@ -37,4 +37,4 @@ approved.claimsPlayStationSupport = true;
 for (const gate of Object.keys(approved.releaseGates)) approved.releaseGates[gate] = true;
 assert.deepEqual(evaluateReadiness(approved), { publishable: true, blockers: [] });
 
-console.log("ok — Yaver PlayStation tvOS parity, voice, render, and publication gates");
+console.log("ok — AwakePC PlayStation tvOS parity, voice, render, and publication gates");

@@ -1334,7 +1334,7 @@ export default function RemoteBoxPickerModal({ visible, onClose, onSelected }: P
                   Sleeping machines
                 </Text>
                 <Text style={{ color: c.textMuted, fontSize: 12, marginBottom: 12 }}>
-                  Yaver-managed boxes parked to stop their meter. Wake one to use it as a remote box.
+                  AwakePC-managed boxes parked to stop their meter. Wake one to use it as a remote box.
                 </Text>
 
                 {managedJustWoke ? (

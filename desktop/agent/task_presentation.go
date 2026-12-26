@@ -1,6 +1,6 @@
 package main
 
-// task_presentation.go is the runner -> Yaver surface presentation contract.
+// task_presentation.go is the runner -> AwakePC surface presentation contract.
 //
 // Runner stdout is evidence, not a user interface. Codex, Claude Code and
 // OpenCode each render an excellent local TUI because their renderer still

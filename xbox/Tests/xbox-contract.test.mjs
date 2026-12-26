@@ -51,4 +51,4 @@ assert.match(packageWorkflow, /Inspect the built Store upload/);
 assert.match(packageWorkflow, /Windows[.]Xbox/);
 assert.doesNotMatch(packageWorkflow, /microsoft-store-submission|ALLOW_SUBMIT|submit.*Partner Center/i);
 
-console.log("ok — Yaver Xbox identity, auth, least-privilege, PC screen/keys/power, and manual Store package contract");
+console.log("ok — AwakePC Xbox identity, auth, least-privilege, PC screen/keys/power, and manual Store package contract");

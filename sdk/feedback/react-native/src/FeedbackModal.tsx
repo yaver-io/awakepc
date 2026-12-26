@@ -210,7 +210,7 @@ function normalizeRunnerStatusRows(rows: RunnerAuthStatusRow[]): RunnerCardState
 
 
 /**
- * Renders the "inside Yaver" mark unless the app opted out.
+ * Renders the "inside AwakePC" mark unless the app opted out.
  *
  * Lives here rather than in YaverModeBadge so the component stays a dumb view
  * and the DEFAULT (`modeBadge !== false` → on) is expressed in exactly one
@@ -228,7 +228,7 @@ const YaverModeBadgeGate: React.FC = () => {
   if (cfg?.modeBadge === false) return null;
   const dogfood = YaverFeedback.getDogfoodStatus();
   // DogfoodQuickControls is the single over-app affordance in standalone
-  // Dogfood, while the Yaver container owns its guest Y. Rendering this badge
+  // Dogfood, while the AwakePC container owns its guest Y. Rendering this badge
   // too creates two competing Y buttons with different menus.
   if (dogfood.active) return null;
   return (
@@ -330,7 +330,7 @@ export const FeedbackModal: React.FC = () => {
       if (enrolled.status !== 'active') return;
       let client = YaverFeedback.getP2PClient();
       if (!client && await YaverFeedback.reconnect()) client = YaverFeedback.getP2PClient();
-      if (!client) throw new Error('The selected Yaver machine is not reachable yet.');
+      if (!client) throw new Error('The selected AwakePC machine is not reachable yet.');
       const projects = await client.listDogfoodProjects();
       if (!mountedRef.current) return;
       setDogfoodProjects(projects);
@@ -1080,7 +1080,7 @@ export const FeedbackModal: React.FC = () => {
 
   // ─── Chat ──────────────────────────────────────────────────────────
   // First tap expands the input; second submit fires the actual
-  // /vibing/execute. Mirrors the Yaver mobile app's Vibing tab —
+  // /vibing/execute. Mirrors the AwakePC mobile app's Vibing tab —
   // user types what they want, hits Send, sees the task id back. If
   // left blank, we default to "pick the next small improvement"
   // so a one-tap workflow still works for lazy days.
@@ -1539,7 +1539,7 @@ export const FeedbackModal: React.FC = () => {
                     <View style={styles.dogfoodPendingBox}>
                       <Text style={styles.dogfoodPendingText}>
                         {dogfoodEnrollment?.error
-                          || 'Approve this installation from Yaver → Settings → Third-party app testing. A UUID alone never grants access.'}
+                          || 'Approve this installation from AwakePC → Settings → Third-party app testing. A UUID alone never grants access.'}
                       </Text>
                       <Pressable
                         onPress={() => void loadDogfoodOnboarding()}
@@ -1905,9 +1905,9 @@ export const FeedbackModal: React.FC = () => {
                   }}
                   style={({ pressed }) => [styles.yaverSignOutBtn, pressed && styles.buttonPressed]}
                   accessibilityRole="button"
-                  accessibilityLabel="Sign out of Yaver"
+                  accessibilityLabel="Sign out of AwakePC"
                 >
-                  <Text style={styles.yaverSignOutText}>Sign out of Yaver</Text>
+                  <Text style={styles.yaverSignOutText}>Sign out of AwakePC</Text>
                 </Pressable>
               ) : null}
 

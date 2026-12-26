@@ -12,10 +12,10 @@ import (
 	"time"
 )
 
-// base.go — the Yaver Base Image (`yaver-base`): a warm, snapshot-restorable
+// base.go — the AwakePC Base Image (`yaver-base`): a warm, snapshot-restorable
 // redroid /data volume so app-test runs skip the cold path. Cold boot loads
 // binder, pulls the image, boots Android (~12s on magara), and (for the Hermes
-// path) installs the Yaver container + signs into a test account — all invariant
+// path) installs the AwakePC container + signs into a test account — all invariant
 // across runs. Build pays that ONCE and tars /data into a versioned snapshot; Up
 // restores the snapshot and warm-boots (no install, no sign-in), so an agentic
 // test of an RN app becomes bundle-push → drive in seconds.
@@ -36,7 +36,7 @@ type BaseManifest struct {
 	SHA256      string `json:"sha256"`      // tar.gz digest (integrity, like the rootfs manifest)
 	Bytes       int64  `json:"bytes"`       // tar.gz size
 	CreatedAtMs int64  `json:"createdAtMs"` // build time
-	YaverBaked  bool   `json:"yaverBaked"`  // Yaver container installed in /data
+	YaverBaked  bool   `json:"yaverBaked"`  // AwakePC container installed in /data
 	Width       int    `json:"width"`
 	Height      int    `json:"height"`
 	DPI         int    `json:"dpi"`
@@ -51,7 +51,7 @@ type BaseSpec struct {
 	SnapshotDir string // host dir holding versioned snapshots (arch subdir added automatically)
 	Version     string // build: snapshot label; up: which version (empty → latest)
 	Container   string // container name; default "yaver-base"
-	YaverAPK    string // optional: Yaver mobile (or app) APK to bake into the base
+	YaverAPK    string // optional: AwakePC mobile (or app) APK to bake into the base
 	Width       int
 	Height      int
 	DPI         int

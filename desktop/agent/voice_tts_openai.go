@@ -1,6 +1,6 @@
 package main
 
-// OpenAI TTS streaming — the default Yaver TTS provider.
+// OpenAI TTS streaming — the default AwakePC TTS provider.
 //
 // /v1/audio/speech accepts {model, input, voice, response_format} and
 // returns the audio bytes. With response_format=pcm we get raw 16-bit
@@ -12,7 +12,7 @@ package main
 // the whole audio file. Matches the CartesiaFrame contract emitted
 // by SpeakCartesia.
 //
-// Same single user-owned API key as the Whisper STT path — Yaver
+// Same single user-owned API key as the Whisper STT path — AwakePC
 // itself does NOT ship a default key.
 
 import (

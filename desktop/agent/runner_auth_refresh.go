@@ -2,7 +2,7 @@ package main
 
 // runner_auth_refresh.go — the keep-alive leg the product never had.
 //
-// THE PREMISE THIS FILE CORRECTS. `runner_preflight.go` opens by asserting that Yaver
+// THE PREMISE THIS FILE CORRECTS. `runner_preflight.go` opens by asserting that AwakePC
 // "cannot silently refresh a subscription OAuth token (claude / codex tokens are
 // re-auth-only)". For Codex that is FALSE, and measurably so: codex-cli 0.142.5 speaks
 // a standard `grant_type=refresh_token` exchange against
@@ -15,7 +15,7 @@ package main
 // *inside* a running process — proactively during a session, reactively on a 401. The
 // gap is entirely "nothing runs between visits". There is no `codex login refresh`
 // subcommand to delegate to (`codex login` exposes only `status`), so the choice is
-// Yaver refreshing or nobody refreshing. The load-bearing safety fact is that Yaver
+// AwakePC refreshing or nobody refreshing. The load-bearing safety fact is that AwakePC
 // spawns a FRESH Codex process for every turn: refreshing before the spawn both keeps
 // the credential alive and sidesteps the open upstream bug where a live session cannot
 // pick up an external refresh (openai/codex#17041).
@@ -101,7 +101,7 @@ func (r codexRefreshResult) Healthy() bool {
 	return false
 }
 
-// codexRefreshMu serializes refreshes inside this process. Yaver runs concurrent
+// codexRefreshMu serializes refreshes inside this process. AwakePC runs concurrent
 // tasks; without this, two follow-up turns starting together would both refresh and
 // one would burn the other's token.
 var codexRefreshMu sync.Mutex

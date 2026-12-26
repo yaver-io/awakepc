@@ -58,7 +58,7 @@ type DevServerOpts struct {
 	WorkDir  string
 	Port     int               // override default port (0 = framework default)
 	Platform string            // "ios", "android", "web"
-	Target   DevServerTarget   // selected Yaver preview target, if any
+	Target   DevServerTarget   // selected AwakePC preview target, if any
 	Env      map[string]string // extra environment variables
 	Args     []string          // extra args passed to the dev server command
 }
@@ -84,7 +84,7 @@ type DevServerStatus struct {
 	// — but the user staring at a log line that says 9103 deserves to be told why.
 	Resources []VibeResourceView `json:"resources,omitempty"`
 	// PortSubstituted is true when the framework's canonical port was taken and
-	// Yaver bound a different one.
+	// AwakePC bound a different one.
 	PortSubstituted bool `json:"portSubstituted,omitempty"`
 	// PreferredPort is what the framework would have used by default. Only set
 	// when it differs from Port.
@@ -147,7 +147,7 @@ type PreviewHealth struct {
 
 // DevServerEvent is pushed via SSE on /dev/events.
 //
-// Type taxonomy (the "Yaver Protocol v1 lite" living on the existing SSE
+// Type taxonomy (the "AwakePC Protocol v1 lite" living on the existing SSE
 // channel — full envelope is a follow-up):
 //
 //	"phase"     — a discrete state transition for a topic
@@ -200,7 +200,7 @@ type DevServerEvent struct {
 	IdleSec    int    `json:"idleSec,omitempty"`    // seconds since last non-heartbeat event
 	BeatNumber int    `json:"beatNumber,omitempty"` // monotonically increasing beat counter
 
-	// Yaver Protocol v1 fields (type="phase" | "progress" | "snapshot").
+	// AwakePC Protocol v1 fields (type="phase" | "progress" | "snapshot").
 	// All are omitempty so legacy event shapes still serialize cleanly.
 	Topic       string  `json:"topic,omitempty"`       // "dev/start" | "webview/build" | "hermes/compile" | "bundle/push" | "webview/transport"
 	Phase       string  `json:"phase,omitempty"`       // see file header
@@ -645,7 +645,7 @@ func (m *DevServerManager) Start(framework, workDir, platform string, port int, 
 			defaultPort = 3000
 		}
 	}
-	// Reserve a port nobody else holds — Yaver session or otherwise. Done HERE,
+	// Reserve a port nobody else holds — AwakePC session or otherwise. Done HERE,
 	// once, for every framework: each lane used to hard-code its canonical port
 	// (Metro 8081, Expo Web 19006, Flutter 9100, Vite 5173, Next 3000) and then
 	// treat "something answers on it" as readiness, which on a busy machine
@@ -1691,7 +1691,7 @@ func (m *DevServerManager) EmitCapabilityGap(framework, message string, gap *Cap
 // iOS) can swap the running guest bridge directly via
 // YaverBundleLoader instead of waiting on the JS-side BlackBox
 // listener — which is dead the moment the bridge swapped to a guest
-// (the previous Yaver-side listener died with the host bridge, and
+// (the previous AwakePC-side listener died with the host bridge, and
 // the guest's yaver-feedback-react-native SDK is suppressed when
 // IS_HOST_MODE=true). Without this, reload_bundle was a tree-falls-
 // in-the-forest event: the agent broadcast it, no one listened, the
@@ -1966,7 +1966,7 @@ func (m *DevServerManager) recordRecentLog(line string) {
 	//   class 'IconData' can't be extended outside of its library …
 	//   Failed to compile application.
 	//
-	// Observed on a real project 2026-07-25, after two Yaver-side bugs had been
+	// Observed on a real project 2026-07-25, after two AwakePC-side bugs had been
 	// fixed and the preview STILL showed nothing. Promote it to a first-class
 	// failure with the offending lines attached, so the surface the user is
 	// looking at says "your app failed to compile: <reason>" instead of nothing.
@@ -1975,7 +1975,7 @@ func (m *DevServerManager) recordRecentLog(line string) {
 		// A DETAIL STRING IS NOT A ROUTE. This event used to carry the compiler's
 		// words and nothing else: no code to switch on, no button to press, so
 		// every surface rendered a wall of text and the user retyped the error
-		// into the chat by hand. A compile error is the one failure class Yaver
+		// into the chat by hand. A compile error is the one failure class AwakePC
 		// has no command for, which is exactly when escalating to a coding agent
 		// is the right answer rather than the expensive one.
 		gap := compileFailureGap(m.frameworkNameForEvents(), detail, collectInstalledRunnerIDs())
@@ -2524,9 +2524,9 @@ func (e *ExpoDevServer) Start(ctx context.Context, opts DevServerOpts) error {
 		gen.Run() // best-effort
 	}
 
-	// Always native dev-client mode — Yaver is a debugger tool.
+	// Always native dev-client mode — AwakePC is a debugger tool.
 	// The native app runs separately on the phone with full hardware access.
-	// Yaver mobile shows controls (Reload/Stop), never opens a WebView for this.
+	// AwakePC mobile shows controls (Reload/Stop), never opens a WebView for this.
 	hasNativeProject := fileExists(filepath.Join(opts.WorkDir, "ios", "Podfile")) ||
 		fileExists(filepath.Join(opts.WorkDir, "android", "build.gradle"))
 
@@ -2574,7 +2574,7 @@ func (e *ExpoDevServer) Start(ctx context.Context, opts DevServerOpts) error {
 
 	// HERMES-FIRST FLOW: never run `expo run:ios` from dev server start.
 	// Just start Metro with --host lan. The phone uses `/dev/build-native`
-	// to compile a Hermes bundle and load it inside Yaver's container.
+	// to compile a Hermes bundle and load it inside AwakePC's container.
 	// No native dev client install needed — super-host handles everything.
 	log.Printf("[dev:expo] Starting Metro (port %d, Hermes-push mode)", e.port)
 	e.devMode = "dev-client"
@@ -2651,7 +2651,7 @@ func expoDepsHash(workDir string) string {
 
 func (e *ExpoDevServer) BundleURL(platform string) string {
 	// In dev-client mode (super-host), return the platform-specific Metro bundle path
-	// so the Yaver app can load it natively via the secondary RCTBridge
+	// so the AwakePC app can load it natively via the secondary RCTBridge
 	if e.devMode == "dev-client" && (platform == "ios" || platform == "android") {
 		return fmt.Sprintf("/dev/index.bundle?platform=%s&dev=true&minify=false", platform)
 	}
@@ -2975,7 +2975,7 @@ func (e *ExpoDevServer) Reload() error {
 // ReactNativeDevServer handles bare React Native projects (without Expo).
 // Uses `npx react-native start` / Expo web fallback for browser-style preview
 // surfaces only. The first-class mobile path remains Hermes bundle reload
-// inside Yaver, not a WebView.
+// inside AwakePC, not a WebView.
 type ReactNativeDevServer struct {
 	baseDevServer
 	// metroOnly is set when the Expo-web attempt failed and we fell back to plain
@@ -3132,7 +3132,7 @@ func (f *FlutterDevServer) Start(ctx context.Context, opts DevServerOpts) error 
 		// is right for someone typing `yaver dev` at a terminal and wrong for
 		// every preview surface, because a native Flutter run produces nothing
 		// the requesting surface can display: Flutter is DevServerKindWeb and can
-		// never load into the Yaver container (Hermes is RN-only). So the phone
+		// never load into the AwakePC container (Hermes is RN-only). So the phone
 		// asked for a preview, the agent quietly started a native iOS build, and
 		// the card read `mode · native install · target · this device · Failed to
 		// compile application.` — a lane the user never chose, failing for
@@ -3178,9 +3178,9 @@ func (f *FlutterDevServer) Start(ctx context.Context, opts DevServerOpts) error 
 			}
 		}
 		// Port choice is brokered centrally (devserver_ports.go) before Start is
-		// called, so by here f.port is already a port no other Yaver session
+		// called, so by here f.port is already a port no other AwakePC session
 		// holds. Readiness below still verifies the listener is OURS — a
-		// reservation stops Yaver colliding with itself, not the whole machine.
+		// reservation stops AwakePC colliding with itself, not the whole machine.
 		args = append(args, "--web-port", fmt.Sprintf("%d", f.port), "--web-hostname", "0.0.0.0")
 	}
 
@@ -3226,7 +3226,7 @@ func flutterDeviceMatchesTarget(deviceName string, target DevServerTarget) bool 
 
 // detectFlutterMobileDevice runs `flutter devices --machine` and returns a mobile device ID.
 // If preferredPlatform is "ios" or "android", it prefers that class first.
-// If a Yaver preview target is selected, it tries to match by device name first.
+// If a AwakePC preview target is selected, it tries to match by device name first.
 func detectFlutterMobileDevice(ctx context.Context, preferredPlatform string, target DevServerTarget) string {
 	out, err := exec.CommandContext(ctx, resolveSpawnPath("flutter"), "devices", "--machine").Output()
 	if err != nil {
@@ -3266,7 +3266,7 @@ func detectFlutterMobileDevice(ctx context.Context, preferredPlatform string, ta
 				continue
 			}
 			if flutterDeviceMatchesTarget(d.Name, target) {
-				log.Printf("[dev:flutter] Matched selected Yaver target %q to Flutter device %s (%s) [%s]", target.DeviceName, d.Name, d.ID, d.TargetPlatform)
+				log.Printf("[dev:flutter] Matched selected AwakePC target %q to Flutter device %s (%s) [%s]", target.DeviceName, d.Name, d.ID, d.TargetPlatform)
 				return d.ID
 			}
 		}

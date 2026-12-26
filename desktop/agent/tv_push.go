@@ -8,7 +8,7 @@ package main
 //	yaver tv push --project App.xcodeproj --scheme App
 //	yaver tv push --device <udid>       when several TVs are paired
 //
-// Works for ANY tvOS Xcode project, not just Yaver's own — the project is
+// Works for ANY tvOS Xcode project, not just AwakePC's own — the project is
 // discovered by walking up from the working directory, exactly like
 // `yaver wire push` finds a mobile project. Third-party tvOS apps are the point.
 //
@@ -166,7 +166,7 @@ func isAppleTVDevice(platform, deviceType, deviceClass, productType string) bool
 //
 // "Can build for tvOS" is decided by the project file mentioning the appletvos
 // SDK or a TVOS deployment target — the same signal Xcode uses, and one a
-// third-party project sets without knowing Yaver exists.
+// third-party project sets without knowing AwakePC exists.
 func detectTVProject(dir string) (tvProject, error) {
 	abs, err := filepath.Abs(dir)
 	if err != nil {

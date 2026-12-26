@@ -211,7 +211,7 @@ func (s *TaskStore) Load() map[string]*Task {
 				Kind:       "agent_lifecycle",
 				Code:       ReasonTaskInterruptedByAgentRestart,
 				Title:      "Task interrupted by an agent restart",
-				Reason:     "The Yaver agent exited while this task was running, so its runner process is no longer attached.",
+				Reason:     "The AwakePC agent exited while this task was running, so its runner process is no longer attached.",
 				Remedy:     "Review any partial edits left in the project, then use Retry on this task. If it repeats, open machine diagnostics before retrying again.",
 				Probe:      "persisted_running_task_on_startup",
 				DetectedAt: *finishedAt,

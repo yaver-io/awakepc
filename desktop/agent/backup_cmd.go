@@ -463,7 +463,7 @@ func runBackup(args []string) {
 }
 
 func printBackupUsage() {
-	fmt.Print(`Yaver backup — local snapshots of ~/.yaver/.
+	fmt.Print(`AwakePC backup — local snapshots of ~/.yaver/.
 
 Usage:
   yaver backup create [--note "..."] [--sink "<cmd with {file}>"]

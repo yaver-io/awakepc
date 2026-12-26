@@ -13,7 +13,7 @@ import (
 	"github.com/yaver-io/agent/studio"
 )
 
-// runStudioBase dispatches `yaver studio base <build|up|ls|gc>` — the Yaver Base
+// runStudioBase dispatches `yaver studio base <build|up|ls|gc>` — the AwakePC Base
 // Image lifecycle (docs/yaver-ai-app-test-agent.md §14). CLI runs synchronously
 // in the foreground (the ops verbs in ops_qa.go run it async for the UI).
 func runStudioBase(args []string) {
@@ -41,7 +41,7 @@ func runStudioBase(args []string) {
 }
 
 func studioBaseUsage() {
-	fmt.Fprintln(os.Stderr, `yaver studio base — Yaver Base Image (warm golden redroid snapshot)
+	fmt.Fprintln(os.Stderr, `yaver studio base — AwakePC Base Image (warm golden redroid snapshot)
 
   build [--version V] [--yaver-apk APK] [--image IMG]   Cold-boot redroid, bake
                                                          the APK, snapshot /data.
@@ -97,7 +97,7 @@ func runStudioBaseBuild(args []string) {
 	fs, build := baseFlags("build")
 	fs.Parse(args)
 	spec := cliBaseSpec(build())
-	fmt.Fprintf(os.Stderr, "→ building Yaver Base Image on %s\n", spec.R.Label())
+	fmt.Fprintf(os.Stderr, "→ building AwakePC Base Image on %s\n", spec.R.Label())
 	man, err := spec.Build(context.Background())
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "build failed: %v\n", err)
@@ -110,7 +110,7 @@ func runStudioBaseUp(args []string) {
 	fs, build := baseFlags("up")
 	fs.Parse(args)
 	spec := cliBaseSpec(build())
-	fmt.Fprintf(os.Stderr, "→ restoring Yaver Base Image on %s\n", spec.R.Label())
+	fmt.Fprintf(os.Stderr, "→ restoring AwakePC Base Image on %s\n", spec.R.Label())
 	_, man, err := spec.Up(context.Background())
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "up failed: %v\n", err)

@@ -7,7 +7,7 @@ import (
 // setup_profile.go — "what's configurable on this machine?" inventory so
 // the mobile app can show the user what it can replay onto a freshly
 // provisioned box (git auth, coding-runner auth, cloud accounts, vault
-// projects). The user installs the Yaver agent on their real dev PC,
+// projects). The user installs the AwakePC agent on their real dev PC,
 // mobile fetches this inventory, and on a new managed/BYO box mobile
 // orchestrates the copy.
 //

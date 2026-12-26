@@ -20,7 +20,7 @@ import (
 )
 
 // Phone-first mini-backend: a constrained, portable backend hosted inside the
-// Yaver mobile app's agent. Each project is a regular Yaver project stored at
+// AwakePC mobile app's agent. Each project is a regular AwakePC project stored at
 // ~/.yaver/phone-projects/<slug>/ with a SQLite backend, so the existing
 // /backend/*, /switch/*, and /manifest/* routes work unchanged.
 //
@@ -516,7 +516,7 @@ func generatePhoneProjectFromPrompt(spec PhoneCreateSpec) (*generatedPhoneProjec
 		Model:   spec.Model,
 		Mode:    spec.Mode,
 		WorkDir: wd,
-		Prompt: fmt.Sprintf(`You are generating a phone-first Yaver mini-backend project.
+		Prompt: fmt.Sprintf(`You are generating a phone-first AwakePC mini-backend project.
 
 User project name: %s
 User prompt: %s
@@ -1145,7 +1145,7 @@ type PhoneExportOptions struct {
 	// phone_cost.go for the guardrail rationale.
 	MaxBundleBytes int64
 	// Containerize includes Dockerfile + compose scaffold so the exported
-	// Yaver-lite backend can run on remote hardware or Yaver Cloud via Docker.
+	// Yaver-lite backend can run on remote hardware or AwakePC Cloud via Docker.
 	Containerize bool
 }
 
@@ -1297,7 +1297,7 @@ func collectPhoneExportFiles(p *PhoneProject, opts PhoneExportOptions) []phoneEx
 	if opts.IncludeData {
 		if b, err := os.ReadFile(dbFilePath(p.Dir)); err == nil {
 			add("data/app.sqlite", b, 0o600)
-			// Legacy compatibility for older importers and tests. New Yaver
+			// Legacy compatibility for older importers and tests. New AwakePC
 			// Serverless bundles treat data/app.sqlite as canonical.
 			add("local.db", b, 0o600)
 		}
@@ -1322,7 +1322,7 @@ func collectPhoneExportFiles(p *PhoneProject, opts PhoneExportOptions) []phoneEx
 	add(".gitignore", []byte(phoneGitIgnore()), 0o644)
 	add("README.md", []byte(phoneReadme(p, opts)), 0o644)
 	// AGENTS.md — machine-oriented handoff. Drop this bundle into
-	// claude-code / codex / opencode (or onto a Yaver Cloud box) and
+	// claude-code / codex / opencode (or onto a AwakePC Cloud box) and
 	// the agent picks the project up with full context, zero ramp-up.
 	add("AGENTS.md", []byte(phoneAgentsDoc(p, opts)), 0o644)
 	return files
@@ -1401,11 +1401,11 @@ func ExportPhoneProjectZip(slug string, opts PhoneExportOptions) ([]byte, error)
 func phoneReadme(p *PhoneProject, opts PhoneExportOptions) string {
 	var b strings.Builder
 	fmt.Fprintf(&b, "# %s\n\n", p.Name)
-	fmt.Fprintf(&b, "Yaver Serverless Lite project (slug: `%s`).\n\n", p.Slug)
+	fmt.Fprintf(&b, "AwakePC Serverless Lite project (slug: `%s`).\n\n", p.Slug)
 	fmt.Fprintf(&b, "Created: %s  \nLast updated: %s\n\n", p.CreatedAt, p.UpdatedAt)
-	b.WriteString("This bundle is importable into the mobile sandbox, a self-hosted `yaver serve`, or Yaver managed cloud. It is not a Convex export.\n\n")
+	b.WriteString("This bundle is importable into the mobile sandbox, a self-hosted `yaver serve`, or AwakePC managed cloud. It is not a Convex export.\n\n")
 	b.WriteString("## Files\n\n")
-	b.WriteString("- `yaver.serverless.yaml` — portable Yaver Serverless Lite manifest\n")
+	b.WriteString("- `yaver.serverless.yaml` — portable AwakePC Serverless Lite manifest\n")
 	b.WriteString("- `.yaver/config.yaml` — backend config (SQLite)\n")
 	b.WriteString("- `.yaver/project.yaml` — declarative manifest (see `yaver apply`)\n")
 	b.WriteString("- `schema.yaml` — portable schema DSL\n")
@@ -1423,12 +1423,12 @@ func phoneReadme(p *PhoneProject, opts PhoneExportOptions) string {
 	}
 	b.WriteString("- `.gitignore` — short-path git repo hygiene for exported sandboxes\n\n")
 	b.WriteString("## Run it somewhere else\n\n")
-	b.WriteString("Self-hosted and Yaver managed cloud use the same receive endpoint:\n\n")
+	b.WriteString("Self-hosted and AwakePC managed cloud use the same receive endpoint:\n\n")
 	b.WriteString("```bash\nyaver phone push " + p.Slug + " --to http://127.0.0.1:18080 --include-data\n")
 	b.WriteString("yaver phone push " + p.Slug + " --to https://<your-yaver-cloud> --include-data\n```\n\n")
 	b.WriteString("External database/platform switches can still be planned later, but they are not the default sandbox lifecycle.\n\n")
 	b.WriteString("## Git + SQLite short path\n\n")
-	b.WriteString("```bash\ngit init\ngit add .\ngit commit -m \"Import Yaver mobile sandbox\"\n```\n\n")
+	b.WriteString("```bash\ngit init\ngit add .\ngit commit -m \"Import AwakePC mobile sandbox\"\n```\n\n")
 	b.WriteString("If `data/app.sqlite` is included, this is enough to move the same SQLite-backed sandbox onto your laptop or server.\n")
 	if opts.Containerize {
 		b.WriteString("\n## Containerized short path\n\n")
@@ -1440,13 +1440,13 @@ func phoneReadme(p *PhoneProject, opts PhoneExportOptions) string {
 
 // phoneAgentsDoc is the AI-coding-agent handoff. Unlike README.md
 // (human, "how to move this somewhere"), this tells an agent exactly
-// what the project IS and how to continue it — including the Yaver
+// what the project IS and how to continue it — including the AwakePC
 // Cloud / hosted-box backend story so an agent that resumes on a
 // provisioned box needs zero extra configuration.
 func phoneAgentsDoc(p *PhoneProject, opts PhoneExportOptions) string {
 	var b strings.Builder
 	fmt.Fprintf(&b, "# AGENTS.md — %s\n\n", p.Name)
-	b.WriteString("You are a coding agent picking up an app built in the Yaver mobile sandbox. ")
+	b.WriteString("You are a coding agent picking up an app built in the AwakePC mobile sandbox. ")
 	b.WriteString("This bundle is the complete, runnable source of truth. Read it, then continue building.\n\n")
 
 	if p.App != nil && strings.TrimSpace(p.App.Summary) != "" {
@@ -1454,8 +1454,8 @@ func phoneAgentsDoc(p *PhoneProject, opts PhoneExportOptions) string {
 	}
 
 	b.WriteString("## Stack\n\n")
-	b.WriteString("- Frontend: React Native (Expo). Runs inside the Yaver container via Hermes push, or standalone.\n")
-	b.WriteString("- Backend: Yaver Serverless Lite (SQLite now). Schema/auth/seed are declarative — see the files below.\n\n")
+	b.WriteString("- Frontend: React Native (Expo). Runs inside the AwakePC container via Hermes push, or standalone.\n")
+	b.WriteString("- Backend: AwakePC Serverless Lite (SQLite now). Schema/auth/seed are declarative — see the files below.\n\n")
 
 	if p.Schema != nil && len(p.Schema.Tables) > 0 {
 		b.WriteString("## Data model\n\n")
@@ -1479,8 +1479,8 @@ func phoneAgentsDoc(p *PhoneProject, opts PhoneExportOptions) string {
 	b.WriteString("## Backend / runtime\n\n")
 	b.WriteString("- **Mobile sandbox:** local adapter over Expo SQLite using the same schema and app plan.\n")
 	b.WriteString("- **Self-hosted:** `yaver serve` imports this bundle and serves the SQLite-backed `/data/<slug>/<table>` API.\n")
-	b.WriteString("- **Yaver managed cloud:** the managed Hetzner cell runs the same `yaver serve` receive path behind TLS.\n")
-	b.WriteString("- **No Convex import/export:** Convex can remain Yaver's control plane, but this app's runtime data stays in the Yaver Serverless bundle.\n\n")
+	b.WriteString("- **AwakePC managed cloud:** the managed Hetzner cell runs the same `yaver serve` receive path behind TLS.\n")
+	b.WriteString("- **No Convex import/export:** Convex can remain AwakePC's control plane, but this app's runtime data stays in the AwakePC Serverless bundle.\n\n")
 
 	b.WriteString("## Files\n\n")
 	b.WriteString("- `yaver.serverless.yaml` — portable runtime manifest\n")
@@ -1499,7 +1499,7 @@ func phoneAgentsDoc(p *PhoneProject, opts PhoneExportOptions) string {
 	b.WriteString("1. Import the bundle into the target `yaver serve` with `/phone/projects/receive` or `yaver phone push`.\n")
 	b.WriteString("2. Implement/extend the screens listed above against the data model.\n")
 	b.WriteString("3. Keep the schema in `schema.yaml` authoritative — regenerate DDL, don't hand-edit `schema.sql`.\n")
-	b.WriteString("4. On Yaver managed cloud, use the returned project URL as the app's HTTP adapter base.\n")
+	b.WriteString("4. On AwakePC managed cloud, use the returned project URL as the app's HTTP adapter base.\n")
 	return b.String()
 }
 
@@ -1722,7 +1722,7 @@ func templateSeed(name string) PhoneSeed {
 		return PhoneSeed{
 			"todos": []map[string]interface{}{
 				{"id": "t1", "title": "Buy milk", "done": false, "owner_id": "alice"},
-				{"id": "t2", "title": "Learn Yaver", "done": true, "owner_id": "alice"},
+				{"id": "t2", "title": "Learn AwakePC", "done": true, "owner_id": "alice"},
 				{"id": "t3", "title": "Ship mini-backend", "done": false, "owner_id": "bob"},
 			},
 		}

@@ -1,6 +1,6 @@
 package main
 
-// GET /ice is the credential broker for Yaver's colocated coturn service.
+// GET /ice is the credential broker for AwakePC's colocated coturn service.
 // The long-lived TURN secret never leaves this host: callers authenticate with
 // their existing per-account relay credential and receive a 60-second TURN
 // REST username/password. Web, mobile, tvOS and future native WebRTC stacks all

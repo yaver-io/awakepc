@@ -32,7 +32,7 @@ verify_android_native_tree() {
   require_file "gradle/wrapper/gradle-wrapper.properties"
   # Android shows colorPrimary while handing off from the system launch
   # window. Expo's default is blue, so a stale generated tree produces a blue
-  # flash. Keep the generated launch palette on Yaver's monochrome background.
+  # flash. Keep the generated launch palette on AwakePC's monochrome background.
   require_text "app/src/main/res/values/colors.xml" '<color name="colorPrimary">#050506</color>'
   # The splash background is owned by mobile/app.json (expo-splash-screen).
   # Read it from there rather than hardcoding a hex: d17bfaf intentionally moved
@@ -48,7 +48,7 @@ verify_android_native_tree() {
     require_text "app/src/main/res/values/colors.xml" "<color name=\"splashscreen_background\">$SPLASH_BG</color>"
   fi
 
-  # Force-tracked Yaver host overlays. `expo prebuild --clean` replaces these
+  # Force-tracked AwakePC host overlays. `expo prebuild --clean` replaces these
   # with Expo templates unless the release path restores them from HEAD.
   require_text "app/src/main/java/io/yaver/mobile/MainApplication.kt" "add(YaverDogfoodPackage())"
   require_text "app/src/main/java/io/yaver/mobile/MainApplication.kt" "add(YaverBundleLoaderPackage())"
@@ -75,15 +75,15 @@ mode="${1:-rebuild}"
 case "$mode" in
   --verify-only)
     verify_android_native_tree
-    echo "Android native scaffold and Yaver overlays are complete."
+    echo "Android native scaffold and AwakePC overlays are complete."
     exit 0
     ;;
   --ensure)
     if verify_android_native_tree 2>/dev/null; then
-      echo "Android native scaffold and Yaver overlays are already complete."
+      echo "Android native scaffold and AwakePC overlays are already complete."
       exit 0
     fi
-    echo "Android native scaffold is incomplete; regenerating it and restoring Yaver overlays..."
+    echo "Android native scaffold is incomplete; regenerating it and restoring AwakePC overlays..."
     ;;
   rebuild|"")
     ;;
@@ -125,4 +125,4 @@ if [ -n "$saved_keystore_properties" ]; then
 fi
 
 verify_android_native_tree
-echo "Android native prebuild complete: generated scaffold + Yaver overlays verified."
+echo "Android native prebuild complete: generated scaffold + AwakePC overlays verified."

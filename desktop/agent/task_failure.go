@@ -191,7 +191,7 @@ func runnerAuthTaskFailure(runnerID, model, text, reason, probe string, detected
 		title = "Runner OAuth grant was revoked"
 	}
 	// OpenCode providers are BYOK. A DeepSeek/z.ai/OpenAI provider rejection
-	// is never repaired by Yaver's Claude/Codex browser OAuth flow. The old
+	// is never repaired by AwakePC's Claude/Codex browser OAuth flow. The old
 	// generic route emitted runner_browser_auth for a scoped HTTP 401, which
 	// made the mobile failed-task card ask the user to open a browser even on a
 	// headless API-key-only box. Keep the failure structured, but route it to

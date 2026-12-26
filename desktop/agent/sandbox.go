@@ -168,7 +168,7 @@ var dangerousHomeSubdirs = []string{
 var rmCommandRegex = regexp.MustCompile(`(?i)(^|[\s;&|(])((?:/[^\s]+/)?rm)(\s|$)`)
 
 // resolveShellPath expands the portion of a shell-style path that
-// Yaver cares about for dangerous-deletion detection: leading `~`,
+// AwakePC cares about for dangerous-deletion detection: leading `~`,
 // `~/`, `$HOME`, and `${HOME}` are rewritten to the actual home
 // directory. It does NOT execute the shell and does NOT expand
 // arbitrary variables — only the home-directory forms. The result

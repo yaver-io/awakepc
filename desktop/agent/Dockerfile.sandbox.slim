@@ -1,4 +1,4 @@
-# Yaver Sandbox (slim) — distroless runner image. Same role as
+# AwakePC Sandbox (slim) — distroless runner image. Same role as
 # Dockerfile.sandbox, but optimized for cold-start size: distroless
 # nodejs22-debian12 base + only git + busybox + the three coding
 # runners (claude-code / codex / opencode). Target final size ~250MB
@@ -145,7 +145,7 @@ FROM gcr.io/distroless/nodejs22-debian12
 #   /etc/ssl/certs               merged (both stages ship them)
 COPY --from=toolbox /distroless-overlay/ /
 
-# Yaver Go agent — built static in stage 2.
+# AwakePC Go agent — built static in stage 2.
 COPY --from=agentbuild /out/yaver /usr/local/bin/yaver
 
 # Distroless's node is at /nodejs/bin/node. PATH needs that, our /bin

@@ -1,12 +1,12 @@
 import { DeviceEventEmitter, NativeModules, Platform } from 'react-native';
 
-// Detects that the surrounding runtime is Yaver's super-host bridge. The
-// YaverInfo native module is only registered inside Yaver's container
+// Detects that the surrounding runtime is AwakePC's super-host bridge. The
+// YaverInfo native module is only registered inside AwakePC's container
 // (see mobile/ios/Yaver/YaverInfo.{swift,m} and the Android equivalent),
 // so it is undefined in a standalone third-party app. When the SDK runs
-// inside Yaver we yield shake handling to Yaver's native
+// inside AwakePC we yield shake handling to AwakePC's native
 // ShakeDetectingWindow — the user should only ever see the 2-button
-// "Reload / Back to Yaver" overlay, never a FeedbackModal popped from
+// "Reload / Back to AwakePC" overlay, never a FeedbackModal popped from
 // inside the guest bundle.
 function isRunningInsideYaverHost(): boolean {
   try {
@@ -48,9 +48,9 @@ export class ShakeDetector {
 
   start(onShake: () => void): void {
     this.stop();
-    // When the app is loaded inside Yaver's super-host (Hermes push),
-    // Yaver owns the shake gesture and shows its own "Reload / Back to
-    // Yaver" overlay. We must not also fire the guest-side callback,
+    // When the app is loaded inside AwakePC's super-host (Hermes push),
+    // AwakePC owns the shake gesture and shows its own "Reload / Back to
+    // AwakePC" overlay. We must not also fire the guest-side callback,
     // otherwise the user gets both UIs at once.
     if (isRunningInsideYaverHost()) return;
     this.subscribeDevMenu(onShake);

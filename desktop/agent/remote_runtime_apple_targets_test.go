@@ -237,7 +237,7 @@ func TestBrowserFrameworkCapabilitiesIncludeDeclaredSiblingSurfaces(t *testing.T
 }
 
 func TestCapabilitiesFromMobileDirIncludeSiblingAppleSurfaceProjects(t *testing.T) {
-	// Yaver's dogfood app is scoped to mobile/, while the TV and Vision app
+	// AwakePC's dogfood app is scoped to mobile/, while the TV and Vision app
 	// packages live beside it as tvos/ and visionos/. A capability probe from
 	// mobile/ must not silently omit those streamable simulator lanes.
 	cleanup := setAppleRuntimeFamiliesForTest(map[string]bool{

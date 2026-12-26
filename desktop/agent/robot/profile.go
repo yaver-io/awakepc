@@ -6,7 +6,7 @@ import (
 )
 
 // Modular profiles: a robot device exposes only the modules its hardware has,
-// chosen by a profile the user picks in Yaver. "Control only the screwdriver" is
+// chosen by a profile the user picks in AwakePC. "Control only the screwdriver" is
 // just the screwdriver-only profile — same verbs, no XYZ required.
 // docs/yaver-robot-teach-motor-multicam.md §2b.
 
@@ -27,9 +27,9 @@ const (
 	KindCustom         = "custom"                // explicit module set
 )
 
-// Config is the robot cell's per-user configuration. It lives in the Yaver
+// Config is the robot cell's per-user configuration. It lives in the AwakePC
 // VAULT (encrypted, per-user, local-first) under project "robot", name "config"
-// — never in Yaver's platform Convex. Talos backup is optional. So a user can
+// — never in AwakePC's platform Convex. Talos backup is optional. So a user can
 // run the whole cell standalone with just this.
 type Config struct {
 	Profile string   `json:"profile"`           // one of the Kind* constants

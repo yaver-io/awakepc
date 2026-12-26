@@ -9,7 +9,7 @@ package main
 // TUI sessions started by `yaver <runner> --machine=<box>` (runner_pty.go) — the
 // ones a human talks to.
 //
-// Why as ops verbs and not just HTTP routes: the low-friction front door is Yaver
+// Why as ops verbs and not just HTTP routes: the low-friction front door is AwakePC
 // added as an MCP connector in the phone's Claude app (docs/yaver-phone-mcp-
 // connector.md). A connector reaches a box through the `ops` tool, never a raw
 // HTTP path. So "tell codex on my box to fix sfmg auth, read me one sentence

@@ -1,6 +1,6 @@
 package main
 
-// Relay-side fanout for the Yaver P2P bus (Tier 2). Every agent
+// Relay-side fanout for the AwakePC P2P bus (Tier 2). Every agent
 // under the same userId opens one SSE connection via GET
 // /bus/subscribe and POSTs events to /bus/publish. The relay
 // dispatches each POSTed event to every OTHER subscriber under

@@ -6,7 +6,7 @@ package main
 // it on someone's machine; this layer gives the RECORDED machine's owner
 // an explicit, local kill-switch + a remote-control gate + an audit trail.
 //
-// How it composes with the rest of Yaver's permission spine:
+// How it composes with the rest of AwakePC's permission spine:
 //
 //   - Same yaver account (your own devices): the owner token clears
 //     s.auth and reaches /screenlog/* by default. This policy adds the
@@ -15,7 +15,7 @@ package main
 //     allowed — your machines, your call — but every remote start is
 //     audited and (optionally) notified.
 //
-//   - Yaver mesh peer: the ACL
+//   - AwakePC mesh peer: the ACL
 //     layer (acl.go CallPeerTool) delivers the tools/call; this policy
 //     requires the peer id to be in AllowedPeers, so a mesh peering does
 //     NOT implicitly grant screen access — it must be granted per peer.

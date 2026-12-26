@@ -6,7 +6,7 @@ import { useColors } from "../context/ThemeContext";
 import { getWebBaseUrlSync } from "../lib/backendConfig";
 import { formatUserCode, startDeviceCodeSignIn, waitForDeviceCodeToken } from "../lib/deviceCodeSignIn";
 
-/** Optional Yaver-owned identity card. No navigation, SSH credentials, runner
+/** Optional AwakePC-owned identity card. No navigation, SSH credentials, runner
  * OAuth interception or remote-box enrollment. Closing it leaves SSH alone. */
 export default function YaverAccountCard({ onClose }: { onClose: () => void }) {
   const c = useColors();

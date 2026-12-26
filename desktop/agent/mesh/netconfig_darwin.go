@@ -56,7 +56,7 @@ func configureInterface(name, selfIPv4, meshCIDR string) error {
 // addPeerHostRoute installs a /32 for ONE peer instead of claiming the whole
 // mesh subnet.
 //
-// This is what lets Yaver Mesh coexist with Tailscale rather than fight it.
+// This is what lets AwakePC Mesh coexist with Tailscale rather than fight it.
 // Claiming 100.96.0.0/12 collides with Tailscale's single 100.64.0.0/10 route,
 // so mesh has to stand down entirely on any box running it. A /32 is the
 // longest possible prefix: it wins for exactly one address and touches nothing

@@ -13,7 +13,7 @@ import { YaverDiscovery, DiscoveryResult } from './Discovery';
 import { YaverFeedback } from './YaverFeedback';
 
 /**
- * Full-screen connection UI for discovering and connecting to a Yaver agent.
+ * Full-screen connection UI for discovering and connecting to a AwakePC agent.
  *
  * Shows connection status, auto-discovery, manual URL entry, and a
  * Start/Stop testing toggle with recording timer.
@@ -159,7 +159,7 @@ export const YaverConnectionScreen: React.FC = () => {
     <SafeAreaView style={styles.container}>
       <ScrollView contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">
         {/* Header */}
-        <Text style={styles.title}>Yaver Agent</Text>
+        <Text style={styles.title}>AwakePC Agent</Text>
 
         {/* Connection status */}
         <View style={styles.statusRow}>

@@ -9,7 +9,7 @@ import (
 )
 
 // BuiltinBackend is the pure-Go modified-nodal-analysis solver. Zero external
-// dependencies — it runs on any device Yaver's agent runs on. It supports
+// dependencies — it runs on any device AwakePC's agent runs on. It supports
 // linear R/L/C, independent V/I sources (DC, sine, pulse), linear controlled
 // sources (E/G) and nonlinear diodes (Newton-Raphson), across op/dc/tran/ac
 // analyses. For transistor/IC SPICE models, the ngspice pass-through takes over.

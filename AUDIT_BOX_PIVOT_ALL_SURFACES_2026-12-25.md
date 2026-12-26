@@ -61,16 +61,16 @@ Problems:
 - Agent commands: only `kvm` is about the box; it is in neither help text.
 
 Problems:
-1. Setup Wi-Fi password of the stick is guessable from the network name (`hardware/yaver-physical-kvm/firmware/src/main.cpp:963-967`).
-2. An unowned box gives its claim secret to any phone in Bluetooth range (`hardware/yaver-box/yaver_box_setup.py:163-165,245-257`).
+1. Setup Wi-Fi password of the stick is guessable from the network name (`hardware/awakepc-physical-kvm/firmware/src/main.cpp:963-967`).
+2. An unowned box gives its claim secret to any phone in Bluetooth range (`hardware/awakepc-box/yaver_box_setup.py:163-165,245-257`).
 3. The box runs plain `yaver serve`: the whole coding agent, plain HTTP on 0.0.0.0; `/dev/` and `/dev-web/` have no auth (`desktop/agent/httpserver.go:1055,1069,1685,1765`).
 4. Failure page: "Retry" reloads the error itself and the text shows a literal `\n` (`electron/src/main.js:1138,1154`).
 5. CLI help still says "your AI coding agent, on your phone" (`desktop/agent/main.go:917`); `yaver loop` and `yaver record` are in help but do not exist (`:1016-1041`).
 6. Video-off advice names the Apple TV command (`desktop/agent/capture.go:416`).
 7. Tray wording: "Task completed", "Task notifications", "Yaver node" (`electron/src/main.js:551,1183,1200`).
 8. No workflow or script builds a Pi image with the box screen and setup services.
-9. The box's own screen has a black background, not the new gray (`hardware/yaver-box/yaver_box_screen.py`).
-10. `hardware/yaver-box/README.md`: "Not tried on a real Raspberry Pi yet".
+9. The box's own screen has a black background, not the new gray (`hardware/awakepc-box/yaver_box_screen.py`).
+10. `hardware/awakepc-box/README.md`: "Not tried on a real Raspberry Pi yet".
 
 ## TV, headset, watch, console
 
@@ -107,7 +107,7 @@ Read from code 25.12.2026; nothing was run on a box.
 
 ### What exists
 
-- The stick is a real USB keyboard, relative mouse, absolute pointer and power-key device (`hardware/yaver-physical-kvm/firmware/src/main.cpp:88-176`). Actions: `text`, `strokes`, `key`, `key_repeat`, `power`, `move`, `click`, `button`, `tap`, `drag`, `wheel` (`:730-838`).
+- The stick is a real USB keyboard, relative mouse, absolute pointer and power-key device (`hardware/awakepc-physical-kvm/firmware/src/main.cpp:88-176`). Actions: `text`, `strokes`, `key`, `key_repeat`, `power`, `move`, `click`, `button`, `tap`, `drag`, `wheel` (`:730-838`).
 - It knows when the PC is in its BIOS (HID boot protocol, `:70`) and refuses the mouse there. It also receives the PC's Caps Lock light (`:1009-1011`).
 - Ctrl+Alt+Del is sent as a real chord (`mobile/src/lib/pcRescue.ts`, `RESTART_CHORD`, and the Keys tab).
 - Typed shortcuts live only in the phone (`mobile/src/lib/pcKeys.ts:97-164`): Win+R then a command, `taskmgr`, `cmd /k ipconfig /all`, a terminal on Mac and Linux, tmux. They use fixed waits (900, 1500, 2500 ms) and never look at the screen.

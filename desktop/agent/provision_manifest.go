@@ -3,7 +3,7 @@ package main
 // provision_manifest.go — `yaver.provision.yaml`, the builder's declarative
 // description of a provisioned-hardware product. This is the piece that
 // makes zero-touch "super easy for Talos-alike third parties": a builder
-// drops one file in their repo / image, and from it Yaver derives the
+// drops one file in their repo / image, and from it AwakePC derives the
 // product registration (what the buyer sees when scanning the QR) AND the
 // post-claim workload to bring up automatically once the box is owned.
 //

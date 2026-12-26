@@ -201,7 +201,7 @@ func buildProcessSkeleton(id string) (*ProcessModel, *ScreenlogSession, error) {
 // attached keyframes + the per-episode skeleton and emits a completed
 // ProcessModel, then saves it via screenlog_process_model_save.
 func processModelPrompt(id string) string {
-	return "You are the Yaver ghost analysing a screen recording to learn how an " +
+	return "You are the AwakePC ghost analysing a screen recording to learn how an " +
 		"operator uses their system and machinery (for risk-free ERP migration + SOP capture).\n" +
 		"Below is a deterministic skeleton of task EPISODES (already segmented by Go) plus " +
 		"sampled keyframe images and per-episode keystroke/click counts.\n\n" +

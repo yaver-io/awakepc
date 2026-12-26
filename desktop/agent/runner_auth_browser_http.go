@@ -137,7 +137,7 @@ type runnerBrowserAuthSessionState struct {
 	cmd    *exec.Cmd
 	cancel context.CancelFunc
 	// stdin is the spawned CLI's stdin pipe, captured at start time so
-	// the dashboard / mobile / Yaver mobile app can forward a pasted
+	// the dashboard / mobile / AwakePC mobile app can forward a pasted
 	// authentication code (the `claude auth login --claudeai` flow shows
 	// a URL, the user signs in on claude.ai, gets a long token, pastes
 	// it back). The token is forwarded once and discarded — it
@@ -501,7 +501,7 @@ func runnerBrowserAuthCommand(runner string, tr tenantRuntime) (method string, c
 			// spinning forever.
 			//
 			// Deliberately NOT falling back to --with-api-key or
-			// --with-access-token: Yaver is subscription-only.
+			// --with-access-token: AwakePC is subscription-only.
 			cmd = exec.Command(bin, "login", "--device-auth")
 			cmd.Env = append(cmd.Environ(), "CI=1", "NO_COLOR=1", "TERM=dumb")
 		}
@@ -527,7 +527,7 @@ func runnerBrowserAuthCommand(runner string, tr tenantRuntime) (method string, c
 		// The URL is caught by urlPattern and the XXXX-XXXX code by the shared
 		// device-code pattern, so no new capture logic is required.
 		//
-		// Subscription only, per Yaver's no-API-keys rule: `kimi login` is the
+		// Subscription only, per AwakePC's no-API-keys rule: `kimi login` is the
 		// OAuth path. Kimi also accepts a platform API key, and that belongs in
 		// OpenCode's provider config where a key is a deliberate choice — never
 		// here.
@@ -549,7 +549,7 @@ func runnerBrowserAuthCommand(runner string, tr tenantRuntime) (method string, c
 		// Use --claudeai (Claude Max / Pro subscription) — the default
 		// path. The previous `--console` flag was wrong: it's the
 		// "Anthropic Console (API usage billing)" flow, which mints a
-		// token that 401s against subscription endpoints. Yaver's
+		// token that 401s against subscription endpoints. AwakePC's
 		// no-API-keys constraint means we always want the subscription
 		// OAuth, never per-token billing.
 		//
@@ -1024,7 +1024,7 @@ func (s *HTTPServer) handleRunnerBrowserAuthStart(w http.ResponseWriter, r *http
 		return
 	}
 	if !remoteRunnerOAuthEnabled() {
-		jsonError(w, http.StatusGone, "Yaver-managed remote runner OAuth is disabled; sign in locally on the runner machine")
+		jsonError(w, http.StatusGone, "AwakePC-managed remote runner OAuth is disabled; sign in locally on the runner machine")
 		return
 	}
 	var req runnerBrowserAuthStartRequest
@@ -1119,7 +1119,7 @@ func (s *HTTPServer) handleRunnerBrowserAuthStatus(w http.ResponseWriter, r *htt
 // handleRunnerBrowserAuthSubmitCode forwards a user-pasted token to the
 // running CLI's stdin. Used by the Claude device-auth flow: the user
 // signs in on platform.claude.com, copies the long authentication code,
-// pastes it into the Yaver dashboard / mobile UI, and we feed it through
+// pastes it into the AwakePC dashboard / mobile UI, and we feed it through
 // to `claude auth login --claudeai` (which is blocked on its read).
 //
 // Privacy contract: the code is forwarded once to the spawned CLI's

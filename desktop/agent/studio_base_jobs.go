@@ -11,7 +11,7 @@ import (
 	"github.com/yaver-io/agent/studio"
 )
 
-// studio_base_jobs.go — async wrappers around the Yaver Base Image
+// studio_base_jobs.go — async wrappers around the AwakePC Base Image
 // (studio/base.go). Build (cold boot + bake + snapshot) and Up (restore + warm
 // boot) are minutes-long, so they run as studioJobs the mobile/web UI and an
 // agentic LLM poll via studio_job_status. List/GC are fast and exposed

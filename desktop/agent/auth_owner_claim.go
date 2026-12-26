@@ -1,6 +1,6 @@
 // One-click pair flow for boxes already in bootstrap mode and
 // reachable through the relay. The dashboard / mobile app calls
-// POST /auth/pair/owner-claim with the user's Yaver bearer; we
+// POST /auth/pair/owner-claim with the user's AwakePC bearer; we
 // verify ownership against Convex (NOT against any local agent
 // state — there is none worth trusting in bootstrap mode) and
 // then submit the bearer into the active pairing session

@@ -5,7 +5,7 @@ package main
 // the programs the owner chose (for example Claude in a terminal).
 //
 // It is off until the owner switches it on. A person who turns the PC off
-// through Yaver is respected: the box leaves it off until a person turns it on.
+// through AwakePC is respected: the box leaves it off until a person turns it on.
 // A PC that turned off any other way (power cut, crash, somebody's shutdown at
 // the PC) is brought back; that is what "keep on" means.
 //
@@ -30,7 +30,7 @@ type boxKeepUpConfig struct {
 	// box type after a start; typing into a sign-in screen helps nobody.
 	SignsIn bool     `json:"signsIn"`
 	Start   []string `json:"start,omitempty"` // recipes to run once the PC is up
-	// Rest: a person turned the PC off through Yaver; leave it off.
+	// Rest: a person turned the PC off through AwakePC; leave it off.
 	Rest bool `json:"rest,omitempty"`
 }
 
@@ -136,7 +136,7 @@ func (k *boxKeepUp) note(what string) {
 	}
 }
 
-// person records what a person asked through Yaver, so the box never fights it.
+// person records what a person asked through AwakePC, so the box never fights it.
 func (k *boxKeepUp) person(do string) {
 	c := k.config()
 	rest := do == "off" || do == "force_off"

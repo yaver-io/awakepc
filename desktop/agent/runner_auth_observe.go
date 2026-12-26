@@ -15,8 +15,8 @@ import (
 //
 //	Please run /login · API Error: 401 OAuth access token has been revoked.
 //
-// Yaver did not need a new API call to know this. The runner said it, out loud,
-// on a stream Yaver was already reading — and Yaver rendered a green chip over
+// AwakePC did not need a new API call to know this. The runner said it, out loud,
+// on a stream AwakePC was already reading — and AwakePC rendered a green chip over
 // the top of it. Three separate reasons, all fixed here or nearby:
 //
 //  1. The classifier did not match the sentence. Every claude branch of
@@ -27,7 +27,7 @@ import (
 //  3. Nothing ever recorded a POSITIVE. "Verified" was inferred from a local
 //     store that cannot see a revocation. See MarkRunnerAuthProven.
 //
-// The rule this file encodes: the streams Yaver already receives — task output,
+// The rule this file encodes: the streams AwakePC already receives — task output,
 // the PTY, the browser-auth session log — are the cheapest and most truthful
 // auth probe available, because they are the operation itself. Read them.
 
@@ -52,7 +52,7 @@ func ObserveRunnerAuthFromOutput(runnerID, output, status string) {
 	// THIS REPOSITORY'S OWN SOURCE contains every one of them. So a perfectly
 	// successful task that merely read the wrong file marked its runner signed-out
 	// for 30 minutes: AuthConfigured=false, Ready=false, dropped from every picker,
-	// with a valid credential on disk and no file changed. Yaver manufactured the
+	// with a valid credential on disk and no file changed. AwakePC manufactured the
 	// incident it was built to detect.
 	//
 	// A runner announcing its own auth death does so at the END, as it gives up.

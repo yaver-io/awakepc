@@ -13,7 +13,7 @@ package main
 //   yaver workspace list                     # apps declared in the manifest
 //   yaver workspace status                   # per-app on-disk + env + init.md status
 //   yaver workspace layout                   # managed repo/worktree destinations
-//   yaver workspace merge <repo...>          # merge multiple repos into a Yaver monorepo
+//   yaver workspace merge <repo...>          # merge multiple repos into a AwakePC monorepo
 
 import (
 	"fmt"
@@ -64,7 +64,7 @@ Usage:
   yaver workspace status                     Per-app on-disk + env + init.md status.
   yaver workspace layout                     Show managed repos/worktrees paths.
   yaver workspace merge [--root <dir>] [--name <workspace>] <repo-or-path>...
-                                             Merge separate git repos into one Yaver monorepo.
+                                             Merge separate git repos into one AwakePC monorepo.
                                              Preserves full git history and writes yaver.workspace.yaml.
                                              Optional per-source target override: <repo-or-path>=apps/web
 

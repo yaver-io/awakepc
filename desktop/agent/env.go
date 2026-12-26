@@ -129,7 +129,7 @@ func runEnv(args []string) {
 }
 
 func printEnvUsage() {
-	fmt.Print(`Yaver env — self-hosted secrets / env-var manager.
+	fmt.Print(`AwakePC env — self-hosted secrets / env-var manager.
 
 Usage:
   yaver env set <key> <value>        Set or update a variable

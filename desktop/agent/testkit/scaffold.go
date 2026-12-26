@@ -10,7 +10,7 @@ import (
 // Scaffold a new yaver-test-sdk project from zero.
 //
 // `yaver test init` drops a sensible default layout into the user's
-// repo so they can go from "just installed Yaver" to "my first spec
+// repo so they can go from "just installed AwakePC" to "my first spec
 // runs" in one command. The layout works for a React Native Expo
 // project, a Next.js web project, and anything else with a local
 // dev server on a port.

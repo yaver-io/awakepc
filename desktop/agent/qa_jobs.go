@@ -33,7 +33,7 @@ type qaRunRequest struct {
 	ConvexURL   string `json:"convexUrl"`   // override; else signed-in config, else default
 
 	// surface placement (mirrors studioBaseRequest)
-	Base        string `json:"base"`        // restore this Yaver Base Image instead of cold boot
+	Base        string `json:"base"`        // restore this AwakePC Base Image instead of cold boot
 	Image       string `json:"image"`       // redroid image
 	SSHHost     string `json:"sshHost"`     // empty = local farm box
 	SSHOpts     string `json:"sshOpts"`     //

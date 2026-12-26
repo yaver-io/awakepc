@@ -41,7 +41,7 @@ func TestUnspecifiedWorkDirIsNotScanned(t *testing.T) {
 
 // TestHomeDirectoryIsNotScannable — a home directory is not a repo, and is
 // unbounded to walk. Resolved via os.UserHomeDir so this holds for ANY user on
-// ANY box; Yaver is not single-user and must never assume a path layout.
+// ANY box; AwakePC is not single-user and must never assume a path layout.
 func TestHomeDirectoryIsNotScannable(t *testing.T) {
 	home, err := os.UserHomeDir()
 	if err != nil {

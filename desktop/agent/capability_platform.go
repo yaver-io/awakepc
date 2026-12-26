@@ -13,7 +13,7 @@ package main
 //     git-clone and then writes ~/.profile — a file no Windows shell reads.
 //     The install reports success and `flutter` is still not on PATH. A green
 //     install followed by the identical failure is worse than a refusal: the
-//     user now believes Yaver's buttons do not work.
+//     user now believes AwakePC's buttons do not work.
 //   - The reverse defect is just as real and cost just as much. Flutter
 //     publishes NO linux/arm64 tarball (verified against releases_linux.json),
 //     and the naive reading is "so Flutter is impossible on an arm64 box".
@@ -119,7 +119,7 @@ func appleToolchainConstraint(what string) func(goos, goarch string) string {
 	return func(goos, goarch string) string {
 		return fmt.Sprintf(
 			"%s only exists on macOS — Apple ships no Xcode or iOS simulator runtime for %s, so there is "+
-				"nothing Yaver could install here. Point this project at a Mac (`yaver primary set <device>`, "+
+				"nothing AwakePC could install here. Point this project at a Mac (`yaver primary set <device>`, "+
 				"then start the preview from there), or use the WebRTC native-preview lane, which streams a "+
 				"real device's screen instead of simulating one.",
 			what, goos)
@@ -135,8 +135,8 @@ func unixOnly(goos, _ string) bool { return goos == "darwin" || goos == "linux" 
 func wsl2Constraint(what string) func(goos, goarch string) string {
 	return func(goos, goarch string) string {
 		return fmt.Sprintf(
-			"Yaver's %s installer targets macOS and Linux; on native Windows (%s) it would report success "+
-				"while leaving nothing on PATH. Yaver's supported Windows path is WSL2 — install "+
+			"AwakePC's %s installer targets macOS and Linux; on native Windows (%s) it would report success "+
+				"while leaving nothing on PATH. AwakePC's supported Windows path is WSL2 — install "+
 				"`yaver-cli` inside your WSL2 distro and run the agent there, where this install works "+
 				"unchanged.",
 			what, goos)
@@ -158,7 +158,7 @@ func nodeRuntimePlatformSupported(goos, goarch string) bool {
 
 func nodeRuntimePlatformConstraint(goos, goarch string) string {
 	return fmt.Sprintf(
-		"Yaver's managed Node runtime ships official Linux/macOS archives and Windows zips on x64/arm64 — "+
+		"AwakePC's managed Node runtime ships official Linux/macOS archives and Windows zips on x64/arm64 — "+
 			"Node publishes no matching archive for %s/%s. Install Node %d+ from nodejs.org on this machine, "+
 			"then start again.",
 		goos, goarch, nodeMinimumMajor)
@@ -251,7 +251,7 @@ var capabilityToolMatrix = map[string]capabilityToolSpec{
 		Constraint: func(goos, _ string) string {
 			return fmt.Sprintf(
 				"redroid needs a Linux host with Android binder support in the kernel; %s has none, so no "+
-					"install can produce it here. Use a Linux box or a managed Yaver cloud machine for the "+
+					"install can produce it here. Use a Linux box or a managed AwakePC cloud machine for the "+
 					"Android clone, or attach a physical phone with `yaver wire detect`.",
 				goos)
 		},
@@ -277,7 +277,7 @@ var capabilityToolMatrix = map[string]capabilityToolSpec{
 	},
 
 	// MOBILE is the Hermes meta-install, not the browser lane. Native Windows
-	// can install Node and run Expo Web, but Yaver does not yet ship or build a
+	// can install Node and run Expo Web, but AwakePC does not yet ship or build a
 	// Windows hermesc, so advertising this button there would be a green install
 	// followed by the same Hermes failure.
 	"mobile": {
@@ -286,7 +286,7 @@ var capabilityToolMatrix = map[string]capabilityToolSpec{
 		Supported: unixOnly,
 		Constraint: func(goos, goarch string) string {
 			return fmt.Sprintf(
-				"Yaver can run the React Native browser lane on %s/%s with its managed Node runtime, but the "+
+				"AwakePC can run the React Native browser lane on %s/%s with its managed Node runtime, but the "+
 					"Hermes meta-install has no Windows compiler yet. Use Browser Reload now; use WSL2 or macOS "+
 					"only when you specifically need a Hermes bundle.", goos, goarch)
 		},
@@ -306,7 +306,7 @@ var capabilityToolMatrix = map[string]capabilityToolSpec{
 		Supported: unixOnly,
 		Constraint: func(goos, goarch string) string {
 			return fmt.Sprintf(
-				"Hermes has no prebuilt and no from-source path Yaver can drive on %s. Run the agent under "+
+				"Hermes has no prebuilt and no from-source path AwakePC can drive on %s. Run the agent under "+
 					"WSL2 (Linux) or on macOS to produce Hermes bundles; the browser preview lane needs no "+
 					"Hermes at all and works here.",
 				goos)
@@ -331,12 +331,12 @@ var capabilityToolMatrix = map[string]capabilityToolSpec{
 		},
 		Constraint: func(goos, goarch string) string {
 			if goos == "windows" {
-				return "Yaver cannot silently install a system browser on Windows. Microsoft Edge normally ships with Windows; repair Edge from Settings > Apps, or install Chrome, then try the preview again."
+				return "AwakePC cannot silently install a system browser on Windows. Microsoft Edge normally ships with Windows; repair Edge from Settings > Apps, or install Chrome, then try the preview again."
 			}
 			return fmt.Sprintf(
 				"Google publishes no Chrome build for %s/%s — its apt and rpm repos carry x86_64 only, so an "+
 					"install here would report success and add nothing. Install `chromium` with your package "+
-					"manager instead (`apt-get install -y chromium` / `pacman -S chromium`); Yaver's pixel "+
+					"manager instead (`apt-get install -y chromium` / `pacman -S chromium`); AwakePC's pixel "+
 					"preview uses it the same way.",
 				goos, goarch)
 		},
@@ -348,7 +348,7 @@ var capabilityToolMatrix = map[string]capabilityToolSpec{
 		Est:       "~120 MB · usually 1–3 min",
 		Supported: unixOnly,
 		Constraint: func(goos, goarch string) string {
-			return "Yaver has no native Windows Chromium installer. Microsoft Edge normally ships with Windows; repair Edge from Settings > Apps, or install Chrome, then try the preview again."
+			return "AwakePC has no native Windows Chromium installer. Microsoft Edge normally ships with Windows; repair Edge from Settings > Apps, or install Chrome, then try the preview again."
 		},
 		InstallBytes: 1 * gib,
 		RAMBytes:     2 * gib,
@@ -436,7 +436,7 @@ func capabilityFixSupportedOn(tool, goos, goarch string) (bool, string) {
 		// produce a silent dead end. The test above prevents this shipping,
 		// but the runtime must not be worse than the test.
 		return false, fmt.Sprintf(
-			"%s is not available on %s/%s, and Yaver has no install path for it here.",
+			"%s is not available on %s/%s, and AwakePC has no install path for it here.",
 			capabilityDisplayName(tool), goos, goarch)
 	}
 	return false, strings.TrimSpace(spec.Constraint(goos, goarch))
@@ -471,7 +471,7 @@ func capabilityInstallRoot(tool string) string {
 }
 
 // capabilityHomeDir is the fallback volume probe target. Resolved at runtime —
-// Yaver is not single-user and a literal /Users/<name> is a bug (CLAUDE.md).
+// AwakePC is not single-user and a literal /Users/<name> is a bug (CLAUDE.md).
 // Returns "" rather than "." when HOME is unknowable: an unknown path must not
 // silently become the agent's CWD.
 func capabilityHomeDir() string {
@@ -488,7 +488,7 @@ func capabilityHomeDir() string {
 // WRITE to, and that directory does not exist yet — statfs on it returns ENOENT
 // and the naive reading is "cannot measure", which degrades every fresh box to
 // no resource check at all. The nearest existing ancestor is on the same
-// filesystem in every layout Yaver installs into.
+// filesystem in every layout AwakePC installs into.
 func existingAncestor(path string) string {
 	p := strings.TrimSpace(path)
 	for i := 0; p != "" && i < 64; i++ {

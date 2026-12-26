@@ -108,7 +108,7 @@ export const DeployPanel: React.FC<DeployPanelProps> = ({ onClose }) => {
     setError(null);
     const cfg = YaverFeedback.getConfig();
     if (!cfg?.agentUrl) {
-      setError('Not connected to a Yaver agent yet.');
+      setError('Not connected to a AwakePC agent yet.');
       setLoading(false);
       return;
     }
@@ -233,7 +233,7 @@ export const DeployPanel: React.FC<DeployPanelProps> = ({ onClose }) => {
     setStatusTone('progress');
     const cfg = YaverFeedback.getConfig();
     if (!cfg?.agentUrl) {
-      setStatus('Not connected to a Yaver agent yet.');
+      setStatus('Not connected to a AwakePC agent yet.');
       setStatusTone('error');
       setShipping(false);
       return;

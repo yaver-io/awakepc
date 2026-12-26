@@ -55,7 +55,7 @@ func runMachine(args []string) {
 }
 
 func printMachineUsage() {
-	fmt.Print(`Yaver machine — your own cloud box + headless hardware management.
+	fmt.Print(`AwakePC machine — your own cloud box + headless hardware management.
 
 Own cloud box (BYO Hetzner, scale-to-zero — you pay your provider directly):
   yaver machine create <name> [--plan starter|pro|scale] [--region eu|us]

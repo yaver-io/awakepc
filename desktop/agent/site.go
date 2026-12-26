@@ -1,6 +1,6 @@
 package main
 
-// site.go — AI-powered static site generator for the Yaver workspace.
+// site.go — AI-powered static site generator for the AwakePC workspace.
 // Generates landing pages, blogs, and content sites using Astro + Tailwind.
 // Replaces WordPress / Webflow / Framer for developers who ship from the CLI.
 
@@ -1134,7 +1134,7 @@ func (m *SiteManager) generateCTA(text, style string) string {
 <section class="bg-gradient-to-r from-indigo-600 to-purple-600 py-20">
   <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
     <h2 class="text-4xl md:text-5xl font-extrabold text-white mb-4">Ready to ship?</h2>
-    <p class="text-indigo-200 text-xl mb-10">Join thousands of developers who build with Yaver.</p>
+    <p class="text-indigo-200 text-xl mb-10">Join thousands of developers who build with AwakePC.</p>
     <a href="#" class="inline-block bg-white text-indigo-700 font-bold text-lg px-10 py-4 rounded-2xl shadow-xl hover:shadow-2xl hover:-translate-y-1 transition-all duration-200">
       %s
     </a>

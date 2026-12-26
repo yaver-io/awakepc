@@ -84,7 +84,7 @@ func TestChromeAptScriptAddsTheRepoBeforeInstalling(t *testing.T) {
 	if !strings.Contains(chromeAptScript, "signed-by=/etc/apt/keyrings/") {
 		t.Error("must use a keyring — apt-key is removed on modern Debian/Ubuntu")
 	}
-	// An amd64-pinned line installs nothing on the arm boxes Yaver runs on.
+	// An amd64-pinned line installs nothing on the arm boxes AwakePC runs on.
 	if !strings.Contains(chromeAptScript, "dpkg --print-architecture") {
 		t.Error("architecture must be resolved at run time, not hardcoded")
 	}

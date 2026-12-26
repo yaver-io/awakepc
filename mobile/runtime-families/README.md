@@ -4,7 +4,7 @@ This directory is scaffolding for the eventual single-Yaver-shell / multi-host-f
 
 Current state (2026-05-02):
 
-- Only `family-a/` is shipped. It mirrors the default Yaver host contract.
+- Only `family-a/` is shipped. It mirrors the default AwakePC host contract.
 - `family-b/` was removed after build 297 crashed on TestFlight with a Hermes
   heap-corruption signature inside `JSError::setMessage` → `HiddenClass::addProperty`.
   The two families had been merged into the same compiled runtime weeks earlier

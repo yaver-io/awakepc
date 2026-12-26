@@ -4,7 +4,7 @@ package main
 //
 // The headline capability is MCP-over-MCP: a package's task can call another MCP
 // server (e.g. the owner's already-built yaver-bet MCP, remote on Hetzner) OR a
-// local Yaver ops verb, and capture the result. This is what makes a package
+// local AwakePC ops verb, and capture the result. This is what makes a package
 // "use my yaver-bet MCP to do something" rather than just static code.
 //
 // What the Go core run does today: declarative `fetch` sources (HTTP+JSON
@@ -174,7 +174,7 @@ func runPackageOnce(c OpsContext, p *TaskPackage, confirm bool) PackageRunResult
 }
 
 // runPackageMCP performs one MCP-over-MCP call: remote http MCP server, or a
-// local Yaver ops verb (so a package can compose existing Yaver capability).
+// local AwakePC ops verb (so a package can compose existing AwakePC capability).
 func runPackageMCP(c OpsContext, b PackageMCPBinding) (interface{}, error) {
 	switch b.transport() {
 	case "http":

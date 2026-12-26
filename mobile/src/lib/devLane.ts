@@ -6,7 +6,7 @@
 //  the phone dev-start hardcoded caller:"mobile" (Hermes-only) and DevPreview
 //  forced the native path for any expo/RN status. Hermes couples to the guest
 //  app's native modules (sfmg dies on `expo-gl`), is meaningless for Flutter,
-//  and is blocked for Yaver-self-dev. browserLaneStartBody() carries the
+//  and is blocked for AwakePC-self-dev. browserLaneStartBody() carries the
 //  web-lane intent so the agent serves the web target instead.
 //
 // NOTE: Browser Reload is NOT a coding task — the mobile handler calls

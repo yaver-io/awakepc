@@ -11,7 +11,7 @@ package main
 //     native-fingerprint deltas, talks to Metro, etc.) — useful when
 //     you're actually iterating on code.
 //   • device_broadcast_command does NOT need a dev-server. Just a
-//     paired Yaver agent with a BlackBox session for the target device.
+//     paired AwakePC agent with a BlackBox session for the target device.
 //     Lets Phone A trigger a reload (or any other SDK-recognised
 //     command) on Phone B via a shared managed-cloud agent — the
 //     Phase 8 "no dev box" scenario for users on the road.

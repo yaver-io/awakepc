@@ -1,8 +1,8 @@
 package main
 
 // bus_mqtt_access.go is a platform-neutral MQTT rendezvous transport. It uses
-// normal HTTPS Yaver account auth to discover an owner-registered broker,
-// enrolls only this already-owned device, then exchanges the Yaver bearer for a
+// normal HTTPS AwakePC account auth to discover an owner-registered broker,
+// enrolls only this already-owned device, then exchanges the AwakePC bearer for a
 // five-minute MQTT JWT. The bearer never reaches MQTT or disk.
 
 import (

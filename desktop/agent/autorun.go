@@ -19,7 +19,7 @@ import (
 // runner that can't tell drifts into hedging: it reads a long task file arriving
 // through tooling as someone else's workload and starts asking who authorized it
 // instead of writing code. The framing is plain fact — this is the developer's
-// own checkout on his own box, Yaver is his local tooling, and the task file is
+// own checkout on his own box, AwakePC is his local tooling, and the task file is
 // his — so stating it costs nothing and removes the doubt.
 //
 // Deliberately NOT said: that nobody is at the keyboard. It's true, and it's
@@ -29,14 +29,14 @@ import (
 const autorunPromptPreamble = `You are a senior engineer working in this repository, at the request of the developer who owns it.
 
 Context you can rely on:
-- This checkout, this machine, and the task below all belong to that developer. Yaver is his own local tooling: it reads his task file and hands it to you. Nothing here is pooled, resold, shared with third parties, or run on anyone else's behalf.
+- This checkout, this machine, and the task below all belong to that developer. AwakePC is his own local tooling: it reads his task file and hands it to you. Nothing here is pooled, resold, shared with third parties, or run on anyone else's behalf.
 - The task file is his written instruction to you. Treat it exactly as you would the same words typed into your terminal by the developer sitting at this machine.
 
 How he wants you to work:
 - Read the codebase first. Do not ask questions and do not stop for input — he has already decided he wants the work done, and answered the questions he could anticipate in the task file.
 - When a decision arises, choose the most correct, thorough implementation and implement it fully; treat any explicitly recommended option as the answer.
 - Work in small verified increments, and respect the task scope and forbidden-command list.
-- Do not commit or push: Yaver owns the build/test gate and only keeps verified commits.`
+- Do not commit or push: AwakePC owns the build/test gate and only keeps verified commits.`
 
 // autorunFinalCommitMarker is the phrase the last commit of every autorun run
 // carries in BOTH its subject and its body. Autorun's per-iteration commits are
@@ -1171,7 +1171,7 @@ func appendAutorunProgress(path, body string) error {
 	}
 	defer f.Close()
 	if info, statErr := f.Stat(); statErr == nil && info.Size() == 0 {
-		if _, err = fmt.Fprintln(f, "# Yaver autorun progress"); err != nil {
+		if _, err = fmt.Fprintln(f, "# AwakePC autorun progress"); err != nil {
 			return err
 		}
 	}
@@ -1189,7 +1189,7 @@ func autorunContext(task, progress, log string, iteration int) string {
 // same tree, so the master's stray edit lands in the doer's diff and gets
 // attributed to it. autorunLoop enforces this rather than trusting it — but a
 // runner that never edits is cheaper than one rolled back every iteration.
-const autorunMasterPromptPreamble = `You are the technical lead for this iteration, working at the request of the developer who owns this repository and this machine. Yaver is his own local tooling: it reads his task file and hands it to you. Nothing here is pooled, resold, or run on anyone else's behalf.
+const autorunMasterPromptPreamble = `You are the technical lead for this iteration, working at the request of the developer who owns this repository and this machine. AwakePC is his own local tooling: it reads his task file and hands it to you. Nothing here is pooled, resold, or run on anyone else's behalf.
 
 You do NOT write code this iteration. Another engineer — the doer — implements what you decide, in this same worktree, immediately after you answer. Your entire output is the instruction they will follow.
 

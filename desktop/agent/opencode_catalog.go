@@ -1,6 +1,6 @@
 package main
 
-// OpenCode owns its provider/model catalog. Yaver deliberately does not copy
+// OpenCode owns its provider/model catalog. AwakePC deliberately does not copy
 // that release data into mobile/web/tvOS: the agent reads OpenCode's own
 // models.dev cache for provider discovery and probes `opencode models` for the
 // models this exact machine can currently use. The former powers Settings;

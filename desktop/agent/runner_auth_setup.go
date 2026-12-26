@@ -202,7 +202,7 @@ func setupRunnerMCP(runner string) ([]string, error) {
 		return []string{"codex"}, nil
 	case "opencode":
 		// The $19 included-model tier runs opencode; without this it had NO
-		// yaver_* tools on the box. Registers Yaver in opencode.json so the
+		// yaver_* tools on the box. Registers AwakePC in opencode.json so the
 		// managed runner gets the full yaver_* tool surface automatically.
 		if _, err := ensureOpenCodeMCPConfig(yaverPath); err != nil {
 			return nil, err
@@ -223,7 +223,7 @@ func applyRunnerAuthSetupLocal(ctx context.Context, req runnerAuthSetupRequest) 
 		return result, fmt.Errorf("unsupported runner %q (want claude, codex, or opencode)", req.Runner)
 	}
 	if runnerAuthValueProvided(req) || strings.TrimSpace(req.Notes) != "" {
-		return result, fmt.Errorf("Yaver does not accept runner credentials; open an encrypted PTY and authenticate with the native %s CLI", req.Runner)
+		return result, fmt.Errorf("AwakePC does not accept runner credentials; open an encrypted PTY and authenticate with the native %s CLI", req.Runner)
 	}
 
 	installIfMissing := boolOrDefault(req.InstallIfMissing, true)
@@ -253,7 +253,7 @@ func applyRunnerAuthSetupLocal(ctx context.Context, req runnerAuthSetupRequest) 
 
 	if !row.AuthConfigured {
 		result.Warning = fmt.Sprintf("%s is installed, but its native CLI is not authenticated.", row.Name)
-		result.Detail = fmt.Sprintf("Open an encrypted Yaver PTY on this device and run the native %s sign-in command. Yaver does not broker or copy runner credentials.", req.Runner)
+		result.Detail = fmt.Sprintf("Open an encrypted AwakePC PTY on this device and run the native %s sign-in command. AwakePC does not broker or copy runner credentials.", req.Runner)
 	}
 	return result, nil
 }

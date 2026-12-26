@@ -1,6 +1,6 @@
 package main
 
-// package_store.go — local-first store + manifest types for Yaver Task Packages:
+// package_store.go — local-first store + manifest types for AwakePC Task Packages:
 // portable, declarative, consent-gated units of work an owner authors and runs
 // on their own phone, agent, or worker box.
 // See docs/yaver-task-packages.md.
@@ -88,14 +88,14 @@ type PackageStep struct {
 
 // PackageMCPBinding is "MCP over MCP": a task uses another MCP server (e.g. the
 // owner's already-built yaver-bet MCP) to do work. The server can be remote
-// (http) or a local Yaver ops verb (verb). The result is captured into the
+// (http) or a local AwakePC ops verb (verb). The result is captured into the
 // run's fields under `as` (default the binding name).
 type PackageMCPBinding struct {
 	Name      string                 `json:"name"`
 	URL       string                 `json:"url,omitempty"`       // remote http MCP endpoint
 	AuthToken string                 `json:"authToken,omitempty"` // resolved on-device; not included in Convex bookkeeping
 	Tool      string                 `json:"tool,omitempty"`      // tools/call name (http transport)
-	Verb      string                 `json:"verb,omitempty"`      // local Yaver ops verb (local transport)
+	Verb      string                 `json:"verb,omitempty"`      // local AwakePC ops verb (local transport)
 	Arguments map[string]interface{} `json:"arguments,omitempty"`
 	As        string                 `json:"as,omitempty"`
 }

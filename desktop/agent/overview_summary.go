@@ -94,7 +94,7 @@ func BuildOverviewSummary(ctx context.Context) OverviewSummary {
 	}
 
 	// Cost — sum existing known hosts. For the solo vibe coder this is
-	// rough: $0 for own hardware, Hetzner line items, $9 Yaver Cloud, etc.
+	// rough: $0 for own hardware, Hetzner line items, $9 AwakePC Cloud, etc.
 	// We piggyback on the per-target cost catalog.
 	for _, m := range machines {
 		switch m.Provider {

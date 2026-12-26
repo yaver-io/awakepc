@@ -8,8 +8,8 @@ import (
 )
 
 // TestLiveManagedGitProviderRoundTrip is opt-in because it creates or updates
-// public, explicitly named Yaver example repositories on GitHub and GitLab.
-// It proves the same commit through all three paths: the Yaver Managed Git bare
+// public, explicitly named AwakePC example repositories on GitHub and GitLab.
+// It proves the same commit through all three paths: the AwakePC Managed Git bare
 // repo, the GitHub mirror, and the GitLab mirror. No credential is logged or
 // written into the project worktree.
 func TestLiveManagedGitProviderRoundTrip(t *testing.T) {
@@ -27,23 +27,23 @@ func TestLiveManagedGitProviderRoundTrip(t *testing.T) {
 	}
 
 	slug := filepath.Base(workDir)
-	meta, err := EnsureManagedGitForProject(workDir, slug, "Yaver Mobile Workspace Todo Example", &ManagedGitCreateOptions{
+	meta, err := EnsureManagedGitForProject(workDir, slug, "AwakePC Mobile Workspace Todo Example", &ManagedGitCreateOptions{
 		Enabled: true, Visibility: "public",
 	})
 	if err != nil {
-		t.Fatalf("enable Yaver Managed Git: %v", err)
+		t.Fatalf("enable AwakePC Managed Git: %v", err)
 	}
 	if _, err := ManagedGitCheckpoint(workDir, "chore: initialize mobile workspace example"); err != nil {
-		t.Fatalf("initial Yaver Git checkpoint: %v", err)
+		t.Fatalf("initial AwakePC Git checkpoint: %v", err)
 	}
 
-	marker := "Yaver Mobile Workspace git plumbing verified through Yaver Git, GitHub, and GitLab.\n"
+	marker := "AwakePC Mobile Workspace git plumbing verified through AwakePC Git, GitHub, and GitLab.\n"
 	if err := os.WriteFile(filepath.Join(workDir, "git-plumbing.txt"), []byte(marker), 0o644); err != nil {
 		t.Fatal(err)
 	}
 	commit, err := ManagedGitCheckpoint(workDir, "test: verify three-provider git plumbing")
 	if err != nil {
-		t.Fatalf("Yaver Git checkpoint: %v", err)
+		t.Fatalf("AwakePC Git checkpoint: %v", err)
 	}
 
 	for _, provider := range []struct {
@@ -54,7 +54,7 @@ func TestLiveManagedGitProviderRoundTrip(t *testing.T) {
 	} {
 		mirror, mirrorErr := ManagedGitMirrorToProvider(
 			workDir, provider.kind, provider.host, provider.repo, "public",
-			"Yaver Mobile Workspace todo example created and rendered on a remote development box.",
+			"AwakePC Mobile Workspace todo example created and rendered on a remote development box.",
 		)
 		if mirrorErr != nil {
 			t.Fatalf("%s mirror: %v", provider.kind, mirrorErr)
@@ -72,6 +72,6 @@ func TestLiveManagedGitProviderRoundTrip(t *testing.T) {
 
 	bareCommit, err := managedGitCmd("", "--git-dir", meta.BarePath, "rev-parse", "refs/heads/main")
 	if err != nil || strings.TrimSpace(bareCommit) != commit {
-		t.Fatalf("Yaver Git main = %q, want %q: %v", strings.TrimSpace(bareCommit), commit, err)
+		t.Fatalf("AwakePC Git main = %q, want %q: %v", strings.TrimSpace(bareCommit), commit, err)
 	}
 }

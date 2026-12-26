@@ -7,7 +7,7 @@ import { urlHost } from "./urlHost";
 // capture layer lives in desktop/agent/studio/).
 //
 // Works against any device that holds the app's repo — the owner's own box
-// (on-prem, free) or a Yaver-managed-cloud farm box.
+// (on-prem, free) or an AwakePC-managed-cloud farm box.
 
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { quicClient } from "./quic";

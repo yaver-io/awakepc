@@ -1,6 +1,6 @@
 package main
 
-// workspace_layout.go defines the placement contract for repositories Yaver
+// workspace_layout.go defines the placement contract for repositories AwakePC
 // manages itself. It does not restrict user-selected paths: an existing repo
 // under ~/src, on an attached disk, or anywhere else remains a valid project.
 

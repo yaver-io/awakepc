@@ -11,8 +11,8 @@ import (
 //
 //  1. Slice after the LAST occurrence of any agent-injected
 //     system-context-block end marker. Codex (and any other runner
-//     that echoes stdin) repeats the entire `[Yaver Agent Context]` /
-//     `[Yaver wrapper capabilities]` / `[AUTOPILOT MODE …]` blocks we
+//     that echoes stdin) repeats the entire `[AwakePC Agent Context]` /
+//     `[AwakePC wrapper capabilities]` / `[AUTOPILOT MODE …]` blocks we
 //     append to the prompt. Each marker is the last sentence of one
 //     of the `yaver*Context()` raw strings in task_context.go — keep
 //     this list in sync if those strings change.
@@ -336,7 +336,7 @@ func collapseRepeatedLeadInFence(s string) string {
 // system-context block. KEEP IN SYNC with task_context.go:
 //
 //	yaverDevServerContext         → "Kill any stale expo/metro processes before retrying."
-//	yaverWrapperCapabilityContext → "or related Yaver preview tools instead of asking them to guess."
+//	yaverWrapperCapabilityContext → "or related AwakePC preview tools instead of asking them to guess."
 //	autopilotContext              → "pick up where you left off."
 //
 // promptEchoSentinel is appended as the LAST line of every assembled prompt
@@ -349,7 +349,8 @@ const promptEchoSentinel = "⟦YAVER_PROMPT_BOUNDARY_9F3A⟧"
 var systemContextEndMarkers = []string{
 	promptEchoSentinel,
 	"Kill any stale expo/metro processes before retrying.",
-	"or related Yaver preview tools instead of asking them to guess.",
+	"or related AwakePC preview tools instead of asking them to guess.",
+	"or related Yaver preview tools instead of asking them to guess.", // transcripts from before the new name
 	"pick up where you left off.",
 }
 

@@ -5,7 +5,7 @@
 /**
  * Device dedup, merging, freshness, and target-picking.
  *
- * Phase-2 extract of the Yaver-mobile logic that lives at
+ * Phase-2 extract of the AwakePC-mobile logic that lives at
  * mobile/src/context/DeviceContext.tsx:193-413. Ported faithfully —
  * mobile's collapseAliasDevices has been battle-tested through
  * multiple Convex schema changes and the re-pair edge cases; this

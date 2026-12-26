@@ -242,7 +242,7 @@ func serviceFromWrapRequest(req MicroserviceWrapRequest, repo, project string) (
 		Name:       name,
 		Status:     "configured",
 		Confidence: 1,
-		Reason:     "explicit microservice wrapper request; Yaver will run this command as a companion service",
+		Reason:     "explicit microservice wrapper request; AwakePC will run this command as a companion service",
 	}
 	return svc, item
 }
@@ -328,20 +328,20 @@ func microserviceMCPTools() []map[string]interface{} {
 				"type": "object",
 				"properties": map[string]interface{}{
 					"repo":    repoProp,
-					"project": map[string]interface{}{"type": "string", "description": "Optional Yaver companion project slug."},
+					"project": map[string]interface{}{"type": "string", "description": "Optional AwakePC companion project slug."},
 				},
 			},
 		},
 		{
 			"name":        "microservice_wrap",
-			"description": "Create or update yaver.companion.yaml for a microservice and optionally arm it as a durable Yaver companion service (systemd user unit on Linux, launchd on macOS).",
+			"description": "Create or update yaver.companion.yaml for a microservice and optionally arm it as a durable AwakePC companion service (systemd user unit on Linux, launchd on macOS).",
 			"inputSchema": map[string]interface{}{
 				"type": "object",
 				"properties": map[string]interface{}{
 					"repo":          repoProp,
 					"project":       map[string]interface{}{"type": "string"},
 					"name":          map[string]interface{}{"type": "string", "description": "Service name. Defaults to project slug."},
-					"command":       map[string]interface{}{"type": "string", "description": "Command to run, e.g. npm run worker. If omitted, Yaver uses detected services."},
+					"command":       map[string]interface{}{"type": "string", "description": "Command to run, e.g. npm run worker. If omitted, AwakePC uses detected services."},
 					"args":          map[string]interface{}{"type": "array", "items": map[string]interface{}{"type": "string"}},
 					"workdir":       map[string]interface{}{"type": "string", "description": "Working directory, absolute or repo-relative. Defaults to repo."},
 					"port":          map[string]interface{}{"type": "integer"},
@@ -362,7 +362,7 @@ func microserviceMCPTools() []map[string]interface{} {
 		},
 		{
 			"name":        "microservice_status",
-			"description": "Show the live Yaver companion status for a wrapped microservice project.",
+			"description": "Show the live AwakePC companion status for a wrapped microservice project.",
 			"inputSchema": map[string]interface{}{
 				"type":     "object",
 				"required": []string{"project"},

@@ -33,7 +33,7 @@ const (
 	SurfaceDesktop ClientSurface = "desktop"
 )
 
-// The header every Yaver client sends to name its surface.
+// The header every AwakePC client sends to name its surface.
 const surfaceHeader = "X-Yaver-Surface"
 
 // normalizeSurface maps common aliases to the canonical set so a client that
@@ -81,7 +81,7 @@ func surfaceFromRequest(r *http.Request) ClientSurface {
 }
 
 // sessionSurfaceFromRequest preserves the concrete client that entered or
-// most recently touched a Yaver session. Runtime policy intentionally groups
+// most recently touched a AwakePC session. Runtime policy intentionally groups
 // tvOS/Android TV as "tv" and watchOS/Wear OS as "watch"; provenance must not,
 // because users move one conversation between those exact surfaces.
 func sessionSurfaceFromRequest(r *http.Request) string {

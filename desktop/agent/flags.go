@@ -287,7 +287,7 @@ func runFlags(args []string) {
 }
 
 func printFlagsUsage() {
-	fmt.Print(`Yaver feature flags — self-hosted LaunchDarkly alternative.
+	fmt.Print(`AwakePC feature flags — self-hosted LaunchDarkly alternative.
 
 Usage:
   yaver flags list

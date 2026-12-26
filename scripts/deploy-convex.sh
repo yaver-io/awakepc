@@ -41,7 +41,7 @@ fi
 
 # 2. No deploy key: the Convex CLI sign-in on this machine (`npx convex login`,
 #    stored by the CLI in ~/.convex/config.json). The deployment is named here,
-#    never guessed, so the sign-in can only reach Yaver's production backend.
+#    never guessed, so the sign-in can only reach AwakePC's production backend.
 #    A deploy that says "no key" while a working sign-in sits on the machine is
 #    a false stop.
 CONVEX_CLI_LOGIN=0

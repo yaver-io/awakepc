@@ -2,7 +2,7 @@ package main
 
 // host_wsl.go — Windows, and the WSL question.
 //
-// Yaver treats Windows as a second-class DEVELOPER host but there is no reason
+// AwakePC treats Windows as a second-class DEVELOPER host but there is no reason
 // it should be a second-class REMOTE MACHINE: a Windows box with WSL2 is an
 // ordinary Linux workspace wearing a Windows badge, and plenty of people have
 // exactly that machine sitting idle.

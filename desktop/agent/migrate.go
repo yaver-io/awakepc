@@ -256,10 +256,10 @@ func (m *MigrateManager) ListTargets() []MigrationTarget {
 		},
 		{
 			Name:        "yaver-cloud",
-			Description: "Yaver-managed VPS — same as self-hosted but provisioned and monitored for you",
+			Description: "AwakePC-managed VPS — same as self-hosted but provisioned and monitored for you",
 			CostRange:   "$49/mo (CPU) / $449/mo (GPU)",
 			Pros:        []string{"Managed infra", "Auto-update agent", "Includes relay + GPU tier"},
-			Cons:        []string{"Higher cost than raw VPS", "Yaver account required"},
+			Cons:        []string{"Higher cost than raw VPS", "AwakePC account required"},
 		},
 		{
 			Name:        "vercel",
@@ -826,8 +826,8 @@ func localToSelfHosted(a map[string]interface{}) []migrateStepDef {
 
 func localToYaverCloud(a map[string]interface{}) []migrateStepDef {
 	steps := localToSelfHosted(a)
-	// Replace first step with Yaver-specific provisioning.
-	steps[0] = migrateStepDef{"provision-yaver-cloud", "Provision Yaver Cloud machine via API (CPU or GPU tier)", true}
+	// Replace first step with AwakePC-specific provisioning.
+	steps[0] = migrateStepDef{"provision-yaver-cloud", "Provision AwakePC Cloud machine via API (CPU or GPU tier)", true}
 	return steps
 }
 
@@ -913,8 +913,8 @@ func localToRailway(a map[string]interface{}) []migrateStepDef {
 func selfHostedToYaverCloud(a map[string]interface{}) []migrateStepDef {
 	return []migrateStepDef{
 		{"snapshot-server", "Create a Docker volume snapshot on the current server", true},
-		{"provision-yaver-cloud", "Provision Yaver Cloud machine", true},
-		{"transfer-snapshot", "rsync snapshot to Yaver Cloud machine", true},
+		{"provision-yaver-cloud", "Provision AwakePC Cloud machine", true},
+		{"transfer-snapshot", "rsync snapshot to AwakePC Cloud machine", true},
 		{"restore-services", "Restore docker-compose on new machine", true},
 		{"update-dns", "Re-point DNS to new machine IP", false},
 		{"update-oauth-uris", "Update OAuth redirect URIs if domain changed", false},
@@ -925,7 +925,7 @@ func selfHostedToYaverCloud(a map[string]interface{}) []migrateStepDef {
 
 func yaverCloudToSelfHosted(a map[string]interface{}) []migrateStepDef {
 	return []migrateStepDef{
-		{"export-data", "Export DB dump + file storage from Yaver Cloud", true},
+		{"export-data", "Export DB dump + file storage from AwakePC Cloud", true},
 		{"provision-vps", "User provisions a VPS and installs Docker + Caddy", false},
 		{"copy-docker-compose", "Copy docker-compose.yml + .env to new server", true},
 		{"restore-database", "Restore DB dump on new server", true},
@@ -935,14 +935,14 @@ func yaverCloudToSelfHosted(a map[string]interface{}) []migrateStepDef {
 		{"docker-compose-up", "Run docker compose up -d on new server", true},
 		{"update-oauth-uris", "Update OAuth redirect URIs if domain changed", false},
 		{"smoke-test", "Verify new server health", false},
-		{"cancel-yaver-cloud", "Cancel Yaver Cloud subscription", false},
+		{"cancel-yaver-cloud", "Cancel AwakePC Cloud subscription", false},
 	}
 }
 
 func yaverCloudToVercel(a map[string]interface{}) []migrateStepDef {
 	steps := localToVercel(a)
 	// Prepend export step.
-	export := migrateStepDef{"export-from-cloud", "Export DB dump + files from Yaver Cloud", true}
+	export := migrateStepDef{"export-from-cloud", "Export DB dump + files from AwakePC Cloud", true}
 	return append([]migrateStepDef{export}, steps...)
 }
 

@@ -65,7 +65,7 @@ func screwRunsLoad() []screwRun {
 func screwRunsSave(runs []screwRun) error {
 	b, _ := json.Marshal(runs)
 	if vs, err := openVaultOptional(); err == nil {
-		if serr := vs.Set(VaultEntry{Project: screwVaultProject, Name: screwVaultRunsName, Category: "custom", Value: string(b), Notes: "Yaver screw-cell PASS/FAIL runs"}); serr == nil {
+		if serr := vs.Set(VaultEntry{Project: screwVaultProject, Name: screwVaultRunsName, Category: "custom", Value: string(b), Notes: "AwakePC screw-cell PASS/FAIL runs"}); serr == nil {
 			return nil
 		}
 	}

@@ -86,7 +86,7 @@ func TestDetectAppiumCrashSignal(t *testing.T) {
 		{`<dialog>Unhandled JS Exception: TypeError</dialog>`, "rn-redbox"},
 		{`<msg>undefined is not a function — line 42</msg>`, "rn-redbox"},
 		{`<dialog>com.example has stopped</dialog>`, "android-anr"},
-		{`<dialog>Yaver isn't responding. Wait or close.</dialog>`, "android-anr"},
+		{`<dialog>AwakePC isn't responding. Wait or close.</dialog>`, "android-anr"},
 		{`<view>welcome to my app</view>`, ""},
 	}
 	for _, c := range cases {

@@ -9,7 +9,7 @@ import (
 // SubnetRouteConflict reports whether some interface other than our own mesh
 // device already carries an address inside a range that covers MeshSubnetCIDR.
 //
-// Why this exists: Yaver Mesh's 100.96.0.0/12 sits INSIDE Tailscale's
+// Why this exists: AwakePC Mesh's 100.96.0.0/12 sits INSIDE Tailscale's
 // 100.64.0.0/10 (see the MeshSubnetCIDR comment — the old claim that it was
 // "outside" was false). A host running Tailscale installs one route for the
 // whole /10, so bringing mesh up there means two things want the same
@@ -18,7 +18,7 @@ import (
 //
 // Deliberately conservative in BOTH directions:
 //   - It reports, it does not remediate. Tailscale is the user's own software
-//     and usually predates Yaver; we never tear down their route to win.
+//     and usually predates AwakePC; we never tear down their route to win.
 //   - It only flags an interface holding an address in CGNAT space that is NOT
 //     ours. A plain RFC1918 LAN cannot collide with our overlay, so a laptop on
 //     192.168.x is never flagged.
@@ -87,18 +87,18 @@ type Conflict struct {
 }
 
 // Reason renders a user-facing explanation. Phrased so the user can act on it
-// without knowing what CGNAT is, and never implies Yaver will fix it for them
+// without knowing what CGNAT is, and never implies AwakePC will fix it for them
 // by removing their VPN.
 func (c *Conflict) Reason() string {
 	if c == nil {
 		return ""
 	}
-	what := "shares the address range Yaver Mesh uses"
+	what := "shares the address range AwakePC Mesh uses"
 	if c.OverlapsMeshSubnet {
-		what = "is using an address inside Yaver Mesh's own range"
+		what = "is using an address inside AwakePC Mesh's own range"
 	}
 	return fmt.Sprintf(
-		"interface %s (%s) %s (%s overlaps %s). Yaver Mesh stays off so it does not fight an existing VPN for routes; connections use your LAN or relay instead.",
+		"interface %s (%s) %s (%s overlaps %s). AwakePC Mesh stays off so it does not fight an existing VPN for routes; connections use your LAN or relay instead.",
 		c.Interface, c.Address, what, TailscaleCGNATCIDR, MeshSubnetCIDR,
 	)
 }

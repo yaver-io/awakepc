@@ -2,9 +2,9 @@
 set -e
 
 REPO_ROOT="$(cd "$(dirname "$0")/.." && pwd)"
-# A fresh checkout intentionally contains only force-tracked Yaver native
+# A fresh checkout intentionally contains only force-tracked AwakePC native
 # overlays; Expo owns the ignored scaffold. Ensure the actual build tree exists
-# and still contains both generated config-plugin sources and Yaver's dogfood,
+# and still contains both generated config-plugin sources and AwakePC's dogfood,
 # bundle-loader, and on-device sandbox host before touching signing or Play.
 "$REPO_ROOT/scripts/prebuild-android-native.sh" --ensure
 cd "$REPO_ROOT/mobile/android"
@@ -269,12 +269,12 @@ if [ "${YAVER_SKIP_SANDBOX:-0}" != "1" ]; then
       [ -f "app/src/main/jniLibs/.sandbox-payload.txt" ] && \
         sed 's/^/  sandbox: /' "app/src/main/jniLibs/.sandbox-payload.txt" || true
     else
-      echo "ERROR: sandbox payload build failed; refusing to publish a silently degraded Yaver AAB." >&2
+      echo "ERROR: sandbox payload build failed; refusing to publish a silently degraded AwakePC AAB." >&2
       echo "Fix the streamed build failure or explicitly set YAVER_SKIP_SANDBOX=1." >&2
       exit 1
     fi
   else
-    echo "ERROR: 'go' is required for the on-device Yaver sandbox payload." >&2
+    echo "ERROR: 'go' is required for the on-device AwakePC sandbox payload." >&2
     echo "Install Go or explicitly set YAVER_SKIP_SANDBOX=1." >&2
     exit 1
   fi
@@ -405,7 +405,7 @@ echo "  versionCode: $NEW_VERSION_CODE"
 echo ""
 echo "Upload to Google Play Console:"
 echo "  1. Go to https://play.google.com/console"
-echo "  2. Select 'Yaver' app (io.yaver.mobile)"
+echo "  2. Select 'AwakePC' app (io.yaver.mobile)"
 echo "  3. Go to Testing > Internal testing"
 echo "  4. Create new release and upload the AAB"
 echo ""

@@ -13,7 +13,7 @@ package main
 // "your codex login expired — re-authenticate" up front, instead of launching a
 // doomed task.
 //
-// CORRECTION (2026-08-02 audit). This header used to assert that Yaver "cannot
+// CORRECTION (2026-08-02 audit). This header used to assert that AwakePC "cannot
 // silently refresh a subscription OAuth token (claude / codex tokens are
 // re-auth-only)". For Codex that is FALSE, and the mistake was load-bearing: it is
 // why the product only ever detected-and-reported a problem that was PREVENTABLE.
@@ -25,7 +25,7 @@ package main
 // So "proactive" now means what it should have meant: RENEW silently first, and fall
 // back to an actionable CTA only for the one case a machine genuinely cannot fix —
 // a refresh lineage that is gone (see ReasonRunnerCodexRefreshLineageLost). Claude
-// remains detect-and-report; it has no refresh lineage Yaver can drive today.
+// remains detect-and-report; it has no refresh lineage AwakePC can drive today.
 
 import "strings"
 
@@ -89,7 +89,7 @@ func runnerReauthCommand(id string) string {
 		// SSH-only server — where that flow cannot complete at all. Handing a user
 		// on a phone a command that is structurally impossible on the machine it
 		// names is a route-to-fix that routes into a wall. The device-code flow is
-		// the one that works from any browser, and Yaver already knows it (it is in
+		// the one that works from any browser, and AwakePC already knows it (it is in
 		// the classifier and in detectCodexStatus's error text).
 		return "codex login --device-auth"
 	case "claude":

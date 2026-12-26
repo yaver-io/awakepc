@@ -13,7 +13,7 @@ package main
 //
 //   2. ensureRunnerCredentialFreshForTurn — the pre-spawn hook. Answers the case the
 //      user actually hit: the task finished, they typed a follow-up, and the runner
-//      was signed out. Because Yaver spawns a fresh Codex process per turn, renewing
+//      was signed out. Because AwakePC spawns a fresh Codex process per turn, renewing
 //      HERE is both the keep-alive and the workaround for openai/codex#17041 (a live
 //      Codex session cannot pick up an externally refreshed credential — but a
 //      process that has not started yet has nothing to pick up).
@@ -109,7 +109,7 @@ func (s *HTTPServer) codexCredentialKeepaliveLoop(ctx context.Context) {
 //     that will 401.
 //
 // Runners other than codex are pass-through: this is the only one with a refresh
-// lineage Yaver can drive today.
+// lineage AwakePC can drive today.
 func ensureRunnerCredentialFreshForTurn(ctx context.Context, runnerID string) codexRefreshResult {
 	if normalizeRunnerID(runnerID) != "codex" {
 		return codexRefreshResult{Outcome: codexRefreshNotNeeded}

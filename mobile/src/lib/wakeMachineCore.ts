@@ -500,7 +500,7 @@ export type WakeTone = "parked" | "waking" | "online" | "error";
 
 export interface WakeView {
   tone: WakeTone;
-  /** Headline for the card, e.g. "Waking up…" / "Yaver-managed · Parked". */
+  /** Headline for the card, e.g. "Waking up…" / "AwakePC-managed · Parked". */
   title: string;
   /** Index into WAKE_STAGES of the CURRENT stage (0..3), or -1 when parked. */
   stageIndex: number;
@@ -621,7 +621,7 @@ export function deriveWakeView(
   if (phase === "asleep" && !optimisticWaking) {
     return {
       tone: "parked",
-      title: "Yaver-managed · Parked",
+      title: "AwakePC-managed · Parked",
       stageIndex: -1,
       percent: 0,
       inFlight: false,

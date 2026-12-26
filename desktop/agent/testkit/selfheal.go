@@ -21,7 +21,7 @@ import (
 //
 // Privacy posture: same as visual_llm.go — the dev brings their own
 // API key, the request goes straight from the agent to the chosen
-// provider, no Yaver server is in the path.
+// provider, no AwakePC server is in the path.
 
 // SelfHealRequest is the input to SelfHealSelector.
 type SelfHealRequest struct {

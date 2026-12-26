@@ -1,4 +1,4 @@
-# Yaver PlayStation adapter boundary
+# AwakePC PlayStation adapter boundary
 
 This directory is the public, SDK-free part of the proposed PlayStation client.
 The executable contract treats tvOS as the interaction reference while keeping

@@ -41,7 +41,7 @@ export interface BlackBoxConfig {
 }
 
 /**
- * Flight-recorder-style streaming from the device to the Yaver agent.
+ * Flight-recorder-style streaming from the device to the AwakePC agent.
  *
  * Captures logs, errors, navigation, lifecycle events, network requests,
  * and state changes — then streams them continuously to the agent's
@@ -358,7 +358,7 @@ export class BlackBox {
   /**
    * Register a handler for commands pushed by the agent.
    * The primary use case is receiving "reload" commands when the vibe coder
-   * triggers a reload from the Yaver mobile app.
+   * triggers a reload from the AwakePC mobile app.
    *
    * @example
    * BlackBox.onCommand((cmd) => {

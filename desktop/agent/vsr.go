@@ -91,7 +91,7 @@ func vsrAvailability() (bool, string) {
 		return false, "AUTO_AVSR_ROOT does not point to an installed Auto-AVSR checkout."
 	}
 	if _, err := os.Stat(filepath.Join(root, "infer.py")); err != nil {
-		return false, "AUTO_AVSR_ROOT does not contain the infer.py operation Yaver needs."
+		return false, "AUTO_AVSR_ROOT does not contain the infer.py operation AwakePC needs."
 	}
 	if _, err := os.Stat(model); err != nil {
 		return false, "AUTO_AVSR_MODEL does not point to a readable, locally licensed checkpoint."
@@ -129,7 +129,7 @@ func (s *HTTPServer) handleVSRCapabilities(w http.ResponseWriter, r *http.Reques
 				Capability: "vsr-model",
 				Summary:    reason,
 				Detail:     reason,
-				Constraint: "Configure a working YAVER_VSR_COMMAND or a locally licensed Auto-AVSR checkout, config, and checkpoint on this machine; Yaver cannot download or license that model for you.",
+				Constraint: "Configure a working YAVER_VSR_COMMAND or a locally licensed Auto-AVSR checkout, config, and checkpoint on this machine; AwakePC cannot download or license that model for you.",
 			}
 		}
 		payload["capabilityGap"] = gap

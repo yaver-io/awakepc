@@ -8,9 +8,9 @@ mesh, vault). The hardware here is just how the bytes reach the machine bus. Thr
 
 | Widget | Brain | Camera | Bus link | Best for |
 |---|---|---|---|---|
-| **A — Pi Edge** (`yaver-edge-pi/`) | Raspberry Pi (runs the agent) | none | isolated RS485 HAT/dongle → machine | always-on, headless, unattended monitoring |
-| **B — Pi + Phone** (`yaver-edge-pi/`) | Raspberry Pi (bus) + phone (camera/vision) | phone | Pi RS485 → machine | vibing/teaching a machine with vision, attended |
-| **C — Phone + Box** (`yaver-connector-box/`) | phone (USB-host, runs the app) | phone | **passive** isolated USB-RS485 box + cable | grab-and-go, one technician, no extra compute |
+| **A — Pi Edge** (`awakepc-edge-pi/`) | Raspberry Pi (runs the agent) | none | isolated RS485 HAT/dongle → machine | always-on, headless, unattended monitoring |
+| **B — Pi + Phone** (`awakepc-edge-pi/`) | Raspberry Pi (bus) + phone (camera/vision) | phone | Pi RS485 → machine | vibing/teaching a machine with vision, attended |
+| **C — Phone + Box** (`awakepc-connector-box/`) | phone (USB-host, runs the app) | phone | **passive** isolated USB-RS485 box + cable | grab-and-go, one technician, no extra compute |
 
 > **Why Pi for A/B and not an MCU?** A Pi runs the **full AwakePC agent unchanged**
 > (no custom firmware) — `netcapture`, `machine`, `robot`, `mesh`, `vault`, the
@@ -31,7 +31,7 @@ configures nothing:
    a known SSID (or the phone's hotspot); the agent API + camera run over local IP.
    Full bandwidth (camera works).
 3. **No Wi-Fi at all (locked-down floor) → BLE.** The Pi runs a **BLE GATT bridge**
-   (`yaver-edge-pi/ble-bridge/`) that tunnels the agent's HTTP/ops API over
+   (`awakepc-edge-pi/ble-bridge/`) that tunnels the agent's HTTP/ops API over
    Bluetooth LE. The phone talks control + Modbus + `netcapture` findings over BLE
    (low bandwidth: control/data yes, live video no — camera degrades to stills or
    waits for tier 2). Pairing is automatic from the provisioning identity.
@@ -50,9 +50,9 @@ bridge — no SSH, no typing.
 
 | Path | What |
 |---|---|
-| `yaver-edge-pi/` | Widgets **A & B** — Pi image/setup, BLE bridge, enclosure |
-| `yaver-connector-box/` | Widget **C** — the box (now passive for phone-brain; ESP firmware kept but deprecated as a brain) |
-| `yaver-kits/` | the cheap RS485 cable/adapter ladder (K0–K3) that feeds any widget |
+| `awakepc-edge-pi/` | Widgets **A & B** — Pi image/setup, BLE bridge, enclosure |
+| `awakepc-connector-box/` | Widget **C** — the box (now passive for phone-brain; ESP firmware kept but deprecated as a brain) |
+| `awakepc-kits/` | the cheap RS485 cable/adapter ladder (K0–K3) that feeds any widget |
 
 Pick A/B when you want a box that thinks at the machine; pick C when the phone is
 enough. They interoperate over the same mesh — a Pi widget and a phone can be on

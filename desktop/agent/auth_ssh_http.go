@@ -3,7 +3,7 @@ package main
 // auth_ssh_http.go — POST /auth/ssh/authorized-keys.
 //
 // Same-Convex-user trust channel for bootstrapping SSH keys. Once two
-// boxes are signed in as the same Yaver user, either side can ask the
+// boxes are signed in as the same AwakePC user, either side can ask the
 // other to append its pubkey to ~/.ssh/authorized_keys without anyone
 // touching ssh-copy-id, an out-of-band paste, or a prior SSH session.
 //

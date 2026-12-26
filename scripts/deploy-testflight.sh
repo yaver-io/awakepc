@@ -67,8 +67,8 @@ if [ -f "$HOME/.appstoreconnect/yaver.env" ]; then
 fi
 if [ -n "${YAVER_SIGNING_KEYCHAIN:-}" ]; then
   if [ ! -f "$YAVER_SIGNING_KEYCHAIN" ]; then
-    echo "ERROR: configured Yaver signing keychain does not exist: $YAVER_SIGNING_KEYCHAIN" >&2
-    echo "       Remove the stale setting or provision a Yaver-owned signing keychain before deploying." >&2
+    echo "ERROR: configured AwakePC signing keychain does not exist: $YAVER_SIGNING_KEYCHAIN" >&2
+    echo "       Remove the stale setting or provision an AwakePC-owned signing keychain before deploying." >&2
     exit 1
   fi
   if [ -z "${YAVER_SIGNING_KEYCHAIN_PASSWORD:-}" ]; then
@@ -93,7 +93,7 @@ if [ -n "$SIGNING_PROBE_IDENTITY" ]; then
   if ! /usr/bin/codesign --force --sign "$SIGNING_PROBE_IDENTITY" "$SIGNING_PROBE" >/dev/null 2>&1; then
     rm -f "$SIGNING_PROBE"
     echo "ERROR: the Apple signing private key is present but locked or unavailable to this process." >&2
-    echo "       Unlock login.keychain-db or configure a Yaver-owned signing keychain, then retry." >&2
+    echo "       Unlock login.keychain-db or configure an AwakePC-owned signing keychain, then retry." >&2
     exit 1
   fi
   rm -f "$SIGNING_PROBE"
@@ -130,7 +130,7 @@ fi
 if [ "$AVAILABLE_KB" -lt "$REQUIRED_KB" ]; then
   AVAILABLE_GIB=$((AVAILABLE_KB / 1024 / 1024))
   echo "ERROR: TestFlight build storage needs at least ${MIN_FREE_GIB} GiB free (${CACHE_STATE}); ${AVAILABLE_GIB} GiB is available at $DERIVED." >&2
-  echo "       Inspect Yaver's generated cache: du -sh '$DERIVED' '$ROOT/mobile/ios/build'" >&2
+  echo "       Inspect AwakePC's generated cache: du -sh '$DERIVED' '$ROOT/mobile/ios/build'" >&2
   echo "       Reclaim only reviewed generated artifacts, then rerun ./deploy/deploy.sh ios." >&2
   exit 1
 fi
@@ -211,7 +211,7 @@ NODE
 
   if ! command -v npm >/dev/null 2>&1; then
     echo "ERROR: mobile dependencies are incomplete and npm is unavailable." >&2
-    echo "       Install Node.js/npm, then rerun the deploy; Yaver will restore the lockfile." >&2
+    echo "       Install Node.js/npm, then rerun the deploy; AwakePC will restore the lockfile." >&2
     exit 1
   fi
   if [ ! -f "$mobile_dir/package-lock.json" ]; then
@@ -261,7 +261,7 @@ ensure_generated_ios_project() {
     return 0
   fi
 
-  echo "Generated iOS project is incomplete — running Expo prebuild and preserving Yaver's tracked native overlays."
+  echo "Generated iOS project is incomplete — running Expo prebuild and preserving AwakePC's tracked native overlays."
   IOS_OVERLAY_SNAPSHOT="$(mktemp "$ARTIFACT_ROOT/yaver-ios-overlays.XXXXXX.tar")"
   git -C "$ROOT" ls-files -z mobile/ios \
     | tar --null -T - -cf "$IOS_OVERLAY_SNAPSHOT" -C "$ROOT"
@@ -285,7 +285,7 @@ ensure_generated_ios_project() {
   trap - EXIT HUP INT TERM
   if [ "$prebuild_rc" -ne 0 ]; then
     echo "ERROR: Expo could not regenerate the missing iOS project (exit $prebuild_rc)." >&2
-    echo "       Yaver's tracked native overlays were restored; fix the prebuild error and rerun the deploy." >&2
+    echo "       AwakePC's tracked native overlays were restored; fix the prebuild error and rerun the deploy." >&2
     exit "$prebuild_rc"
   fi
 }
@@ -297,7 +297,7 @@ ensure_generated_ios_project
 # real paired watch app install alongside the iPhone app.
 node "$ROOT/scripts/add-watch-ios-target.js"
 
-# Same deal for the Live Activity widget extension: it is what puts Yaver on the
+# Same deal for the Live Activity widget extension: it is what puts AwakePC on the
 # CarPlay Dashboard (and the Lock Screen / Dynamic Island / Watch Smart Stack).
 # Idempotent — a no-op when the target is already in the committed pbxproj.
 node "$ROOT/scripts/add-liveactivity-ios-target.js"
@@ -371,7 +371,7 @@ node "$ROOT/scripts/restore-ios-splash-storyboard.js"
 # The native project is generated state, but deploys deliberately do not rerun
 # Expo prebuild because it can rewrite the hand-maintained companion targets.
 # Reapply config-plugin Podfile repairs directly before CocoaPods regenerates
-# Yaver does not use VisionCamera frame processors. A warm CocoaPods cache hid
+# AwakePC does not use VisionCamera frame processors. A warm CocoaPods cache hid
 # the missing optional react-native-worklets-core pod until 2026-08-30; a clean
 # deploy then failed before archiving. Keep the generated Podfile aligned with
 # app.json even when the project already exists and Expo prebuild is skipped.
@@ -414,7 +414,7 @@ apple_ensure_pods_node_modules_layout \
   "$ROOT/mobile/ios/Pods" \
   "$ROOT/mobile/node_modules"
 
-# Load secrets from the Yaver vault (project="mobile" + globals). Vault
+# Load secrets from the AwakePC vault (project="mobile" + globals). Vault
 # values win when present; values not in the vault fall through from the
 # parent env. Locally: `yaver vault add APP_STORE_KEY_PATH --project mobile`.
 # In CI: just don't put the secret in the vault — GitHub Actions env vars
@@ -470,7 +470,7 @@ fi
 # `launchctl asuser` needs root, and the login password does not help when the
 # cert sits in a *different* keychain with its own password.
 #
-# Set YAVER_SIGNING_KEYCHAIN (+ _PASSWORD) via the Yaver vault or the gitignored
+# Set YAVER_SIGNING_KEYCHAIN (+ _PASSWORD) via the AwakePC vault or the gitignored
 # ~/.appstoreconnect/yaver.env. Unset = no-op, so local GUI deploys, where the
 # login keychain is already unlocked, behave exactly as before.
 if [ -n "${YAVER_SIGNING_KEYCHAIN:-}" ]; then
@@ -765,7 +765,7 @@ if [ "$ARCHIVE_EXIT" -ne 0 ]; then
   fi
   if grep -q "deployment target.*18.4.*supported deployment target.*18.2" "$ARCHIVE_LOG"; then
     echo "DIAGNOSIS: this Xcode SDK predates iOS 18.4." >&2
-    echo "  Yaver's widget source must compile its pre-18.4 fallback on this toolchain," >&2
+    echo "  AwakePC's widget source must compile its pre-18.4 fallback on this toolchain," >&2
     echo "  or Xcode must be upgraded before the CarPlay supplemental family is enabled." >&2
   fi
   exit "$ARCHIVE_EXIT"

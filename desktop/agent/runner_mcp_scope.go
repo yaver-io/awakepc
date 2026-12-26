@@ -10,8 +10,8 @@ import (
 )
 
 // runnerMCPScope is the launch-time MCP view for a runner process spawned by
-// Yaver. It is deliberately per-invocation/per-task: the user's global Codex,
-// Claude, or OpenCode config can keep any MCPs they use by hand, while a Yaver
+// AwakePC. It is deliberately per-invocation/per-task: the user's global Codex,
+// Claude, or OpenCode config can keep any MCPs they use by hand, while a AwakePC
 // task sees one stable doorway: `yaver mcp`, plus exactly the external MCPs
 // the task explicitly allowed.
 type runnerMCPScope struct {
@@ -27,7 +27,7 @@ func prepareRunnerMCPScope(runnerID, workDir string, allowed ...[]string) runner
 	// Missing scope defaults to No MCP. Current task dispatch supplies an
 	// explicit "0"/"1" sentinel; false here protects future call sites from
 	// silently broadening a runner's tools. When the user deselects
-	// Yaver's own MCP doorway on a surface, skip the injection entirely so
+	// AwakePC's own MCP doorway on a surface, skip the injection entirely so
 	// the runner sees ONLY the external MCPs the task allowed (possibly
 	// none). The flag rides in the allowlist as a sentinel: the first list
 	// element is the external-MCP allowlist; a second element carries the

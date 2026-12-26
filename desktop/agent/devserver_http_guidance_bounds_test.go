@@ -4,7 +4,7 @@ package main
 // bounds" contract in devserver_http.go.
 //
 // Incident 2026-07-28 (build-482 regression): /dev/compatibility joined ~90
-// "<dep> requires native code but is not present in the Yaver app." sentences
+// "<dep> requires native code but is not present in the AwakePC app." sentences
 // into one 8,212-character `guidance` string. The mobile action sheet rendered
 // it unbounded, pushing the only offered routes ("WebRTC Reload" / "Browser
 // Reload") 280–340px below a fold the user could not scroll past. Advisory
@@ -28,7 +28,7 @@ func TestGuidanceBoundedWith90MissingModules(t *testing.T) {
 	for i := 0; i < 90; i++ {
 		dep := fmt.Sprintf("react-native-fake-native-module-%02d", i)
 		missing = append(missing, dep)
-		errs = append(errs, fmt.Sprintf("%s requires native code but is not present in the Yaver app.", dep))
+		errs = append(errs, fmt.Sprintf("%s requires native code but is not present in the AwakePC app.", dep))
 	}
 	// Non-module errors ride along in real payloads too.
 	errs = append(errs, "Missing local build tools: hermesc.")

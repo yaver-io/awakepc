@@ -38,7 +38,7 @@ fields; treat a missing field (older stick) as "unknown", not as `false`.
 
 `scripts/build-box-image.sh`: Raspberry Pi OS Lite 64-bit (trixie, 2026-12-15, pinned and
 SHA-256 checked) for Raspberry Pi 4, with the box installed through
-`hardware/yaver-box/install-box.sh` (agent for linux-arm64 built by the script, tesseract-ocr,
+`hardware/awakepc-box/install-box.sh` (agent for linux-arm64 built by the script, tesseract-ocr,
 box services enabled, `YAVER_BOX=1`, Wi-Fi unblocked, Bluetooth on). On macOS it runs in its own
 Colima VM; it checks free disk (14 GB) and prints the flash command. No user, password or Wi-Fi
 is baked in; `--ssh-key` optionally adds a key-only login.

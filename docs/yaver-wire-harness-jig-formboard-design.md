@@ -8,7 +8,7 @@
 **Reuses, does not redesign:** `desktop/agent/robot/` (`Backend`,
 `Controller`, `VerifyMotion`, `GstCamera`, `LineCompanion`, `Envelope`,
 e-stop latch, encoder/torque cross-check), `firmware/yaver-companion`
-(HX711 + INA219 + GPIO over serial), `hardware/yaver-connector-box`
+(HX711 + INA219 + GPIO over serial), `hardware/awakepc-connector-box`
 (KF2EDGK terminals, ADM2587E isolation, force ADC), Talos
 `machineRecipes`/`roboticsCommands` bridge.
 
@@ -83,7 +83,7 @@ each insertion is precisely where AwakePC's loop earns its keep.
 >   click is a force signature, retention is a pull-force spec.
 > - **B. Ferrule/stripped wire → screw or spring terminal block** (KF2EDGK /
 >   Phoenix / pluggable-terminal-block SBDK 5.08, the family already in
->   `hardware/yaver-connector-box`): wire end is *landed* in the cage, then the
+>   `hardware/awakepc-connector-box`): wire end is *landed* in the cage, then the
 >   **block clamps it** (screw torque or spring-lever push). Insertion is
 >   axial-into-cage, retention is screw torque (you already do torque
 >   termination in `robot/screw.go`) or lever-snap.
@@ -448,7 +448,7 @@ bus via pogo pads**. Every nest/comb has a tiny **EEPROM (e.g. DS28E07)** storin
 it powers up, the agent reads its identity *and the grid cell it's sitting on*
 → **the board map builds itself**. No manual layout entry, no "is nest A really
 at (3,7)?" drift. Changeover = rearrange nests; the board re-describes itself.
-This is the most Yaver-native idea — fixtures that **onboard themselves** the
+This is the most AwakePC-native idea — fixtures that **onboard themselves** the
 way `netcapture`/provisioning onboard machines. Buildable now (1-wire EEPROM +
 pogo grid is cheap; reuse the connector-box's `+5V` rail + I²C patterns).
 

@@ -497,7 +497,7 @@ func getWorkspaceMCPTools() []map[string]interface{} {
 		// --- Cloud Deploy ---
 		{
 			"name":        "cloud_deploy",
-			"description": "Deploy app to Yaver Cloud (managed Hetzner VPS). Provisions server, deploys Docker containers, sets up SSL/DNS/backups.",
+			"description": "Deploy app to AwakePC Cloud (managed Hetzner VPS). Provisions server, deploys Docker containers, sets up SSL/DNS/backups.",
 			"inputSchema": map[string]interface{}{
 				"type": "object", "required": []string{"plan"},
 				"properties": map[string]interface{}{
@@ -510,7 +510,7 @@ func getWorkspaceMCPTools() []map[string]interface{} {
 		},
 		{
 			"name":        "cloud_status",
-			"description": "Show Yaver Cloud deployment status (containers, CPU, memory, SSL, backups).",
+			"description": "Show AwakePC Cloud deployment status (containers, CPU, memory, SSL, backups).",
 			"inputSchema": map[string]interface{}{"type": "object", "properties": map[string]interface{}{}},
 		},
 		{
@@ -531,7 +531,7 @@ func getWorkspaceMCPTools() []map[string]interface{} {
 		},
 		{
 			"name":        "cloud_scale",
-			"description": "Change Yaver Cloud plan tier.",
+			"description": "Change AwakePC Cloud plan tier.",
 			"inputSchema": map[string]interface{}{
 				"type": "object", "required": []string{"plan"},
 				"properties": map[string]interface{}{
@@ -546,7 +546,7 @@ func getWorkspaceMCPTools() []map[string]interface{} {
 		},
 		{
 			"name":        "cloud_destroy",
-			"description": "Tear down Yaver Cloud deployment (exports data first).",
+			"description": "Tear down AwakePC Cloud deployment (exports data first).",
 			"inputSchema": map[string]interface{}{
 				"type": "object",
 				"properties": map[string]interface{}{
@@ -556,7 +556,7 @@ func getWorkspaceMCPTools() []map[string]interface{} {
 		},
 		{
 			"name":        "cloud_plans",
-			"description": "List available Yaver Cloud plans with specs and pricing.",
+			"description": "List available AwakePC Cloud plans with specs and pricing.",
 			"inputSchema": map[string]interface{}{"type": "object", "properties": map[string]interface{}{}},
 		},
 		// --- Migration ---
@@ -616,7 +616,7 @@ func getWorkspaceMCPTools() []map[string]interface{} {
 		// --- Remote Machine ---
 		{
 			"name":        "remote_setup",
-			"description": "First-time setup of a remote dev machine (installs Docker, Node.js, Git, Yaver agent).",
+			"description": "First-time setup of a remote dev machine (installs Docker, Node.js, Git, AwakePC agent).",
 			"inputSchema": map[string]interface{}{
 				"type": "object", "required": []string{"host"},
 				"properties": map[string]interface{}{
@@ -660,7 +660,7 @@ func getWorkspaceMCPTools() []map[string]interface{} {
 		},
 		{
 			"name":        "remote_exec",
-			"description": "Execute SSH on a provisioned machine from remote_list. For a Yaver mesh device from list_machines, use exec_command with device_id instead.",
+			"description": "Execute SSH on a provisioned machine from remote_list. For a AwakePC mesh device from list_machines, use exec_command with device_id instead.",
 			"inputSchema": map[string]interface{}{
 				"type": "object", "required": []string{"machine_id", "command"},
 				"properties": map[string]interface{}{
@@ -799,7 +799,7 @@ func getWorkspaceMCPTools() []map[string]interface{} {
 		// --- Platform (Self-hosted PaaS) ---
 		{
 			"name":        "platform_init",
-			"description": "Initialize Yaver Platform on current machine or remote (self-hosted PaaS like Vercel).",
+			"description": "Initialize AwakePC Platform on current machine or remote (self-hosted PaaS like Vercel).",
 			"inputSchema": map[string]interface{}{
 				"type": "object",
 				"properties": map[string]interface{}{
@@ -810,7 +810,7 @@ func getWorkspaceMCPTools() []map[string]interface{} {
 		},
 		{
 			"name":        "platform_deploy",
-			"description": "Deploy an app to Yaver Platform.",
+			"description": "Deploy an app to AwakePC Platform.",
 			"inputSchema": map[string]interface{}{
 				"type": "object", "required": []string{"directory"},
 				"properties": map[string]interface{}{
@@ -992,7 +992,7 @@ func getWorkspaceMCPTools() []map[string]interface{} {
 		},
 		{
 			"name":        "site_deploy",
-			"description": "Deploy the site to Yaver Platform.",
+			"description": "Deploy the site to AwakePC Platform.",
 			"inputSchema": map[string]interface{}{"type": "object", "properties": map[string]interface{}{}},
 		},
 		{

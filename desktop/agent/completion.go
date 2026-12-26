@@ -164,7 +164,7 @@ _yaver() {
         'vault:Encrypted key vault'
         'build:Build mobile/desktop apps'
         'expo:Expo integration (setup, start, build)'
-        'integrate:Install, wire, and verify Yaver in an existing app'
+        'integrate:Install, wire, and verify AwakePC in an existing app'
         'debug:Hot reload debug sessions'
         'deploy:Deploy artifacts and CI'
         'test:Run tests'
@@ -254,7 +254,7 @@ _yaver() {
             _describe 'subcommand' subcommands
             ;;
         workspace)
-            subcommands=('init:Wire apps declared in yaver.workspace.yaml' 'list:List workspace apps' 'status:Show per-app workspace status' 'merge:Merge separate repos into a Yaver monorepo')
+            subcommands=('init:Wire apps declared in yaver.workspace.yaml' 'list:List workspace apps' 'status:Show per-app workspace status' 'merge:Merge separate repos into a AwakePC monorepo')
             _describe 'subcommand' subcommands
             ;;
         cloud)
@@ -304,8 +304,8 @@ complete -c yaver -n '__fish_use_subcommand' -a 'exec' -d 'Execute remote comman
 complete -c yaver -n '__fish_use_subcommand' -a 'session' -d 'Transfer agent sessions'
 complete -c yaver -n '__fish_use_subcommand' -a 'voice' -d 'Voice AI providers'
 complete -c yaver -n '__fish_use_subcommand' -a 'repo' -d 'Project discovery and Git auth'
-complete -c yaver -n '__fish_use_subcommand' -a 'workspace' -d 'Yaver monorepo workspace commands'
-complete -c yaver -n '__fish_use_subcommand' -a 'integrate' -d 'Install, wire, and verify Yaver in an existing app'
+complete -c yaver -n '__fish_use_subcommand' -a 'workspace' -d 'AwakePC monorepo workspace commands'
+complete -c yaver -n '__fish_use_subcommand' -a 'integrate' -d 'Install, wire, and verify AwakePC in an existing app'
 complete -c yaver -n '__fish_use_subcommand' -a 'clean' -d 'Remove old tasks/logs'
 complete -c yaver -n '__fish_use_subcommand' -a 'discover' -d 'Discover projects'
 complete -c yaver -n '__fish_use_subcommand' -a 'purge' -d 'Complete wipe'
@@ -382,7 +382,7 @@ complete -c yaver -n '__fish_seen_subcommand_from repo' -a 'auth' -d 'Configure 
 complete -c yaver -n '__fish_seen_subcommand_from workspace' -a 'init' -d 'Wire apps declared in yaver.workspace.yaml'
 complete -c yaver -n '__fish_seen_subcommand_from workspace' -a 'list' -d 'List workspace apps'
 complete -c yaver -n '__fish_seen_subcommand_from workspace' -a 'status' -d 'Show workspace app status'
-complete -c yaver -n '__fish_seen_subcommand_from workspace' -a 'merge' -d 'Merge multiple repos into a Yaver monorepo'
+complete -c yaver -n '__fish_seen_subcommand_from workspace' -a 'merge' -d 'Merge multiple repos into a AwakePC monorepo'
 
 # completion subcommands
 complete -c yaver -n '__fish_seen_subcommand_from completion' -a 'bash' -d 'Bash completions'

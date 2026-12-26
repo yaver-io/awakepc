@@ -274,7 +274,7 @@ func convexStreamImport(projectDir, dump string, target *SwitchTarget) (string, 
 		return "", fmt.Errorf("no data snapshot to import")
 	}
 	if target.Host == HostConvexCloud {
-		return fmt.Sprintf("To import into Convex Cloud, run:\n  npx convex import --replace %s\nYaver cannot run this without your cloud deployment URL.", dump), nil
+		return fmt.Sprintf("To import into Convex Cloud, run:\n  npx convex import --replace %s\nAwakePC cannot run this without your cloud deployment URL.", dump), nil
 	}
 	// local docker import → use streaming_import
 	client := NewConvexAdminClient(projectDir)
@@ -324,7 +324,7 @@ func execSchemaTranslate(state *SwitchState, step *SwitchStep) (string, error) {
 	if _, err := os.Stat(filepath.Join(state.ProjectDir, "drizzle.config.ts")); err == nil {
 		return runSwitchCmd(state.ProjectDir, "npx", "drizzle-kit", "push")
 	}
-	return "No drizzle.config.ts found. Translate your schema manually; this step is a no-op until Yaver can read your ORM layer.", nil
+	return "No drizzle.config.ts found. Translate your schema manually; this step is a no-op until AwakePC can read your ORM layer.", nil
 }
 
 // ---- migrate-auth ----
@@ -350,10 +350,10 @@ func execUpdateEnv(state *SwitchState, step *SwitchStep) (string, error) {
 	var additions []string
 	switch target.Host {
 	case HostConvexCloud:
-		additions = append(additions, "# Yaver switch: Convex Cloud", "# CONVEX_URL=<run `npx convex deploy` and copy the URL here>")
+		additions = append(additions, "# AwakePC switch: Convex Cloud", "# CONVEX_URL=<run `npx convex deploy` and copy the URL here>")
 	case HostSupabaseCloud:
 		additions = append(additions,
-			"# Yaver switch: Supabase Cloud",
+			"# AwakePC switch: Supabase Cloud",
 			"# NEXT_PUBLIC_SUPABASE_URL=https://<project>.supabase.co",
 			"# NEXT_PUBLIC_SUPABASE_ANON_KEY=<from Supabase dashboard>",
 			"# SUPABASE_SERVICE_ROLE_KEY=<from Supabase dashboard>",
@@ -460,7 +460,7 @@ func buildRewritePrompt(projectDir string, from *YaverProjectConfig, to *SwitchT
 	fromFam := backendFamily(from.Backend)
 	toFam := to.Family
 	var sb strings.Builder
-	sb.WriteString("# Yaver Switch: Paradigm Rewrite\n\n")
+	sb.WriteString("# AwakePC Switch: Paradigm Rewrite\n\n")
 	sb.WriteString("Generated: " + time.Now().Format(time.RFC3339) + "\n\n")
 	sb.WriteString("## Task\n")
 	sb.WriteString(fmt.Sprintf("Rewrite this project's data layer to switch from **%s** (%s) to **%s** (%s).\n\n", from.Backend, fromFam, to.Backend, toFam))

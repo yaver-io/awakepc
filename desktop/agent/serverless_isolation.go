@@ -9,7 +9,7 @@ import (
 //
 // ─── What this is, and what it is NOT ───────────────────────────────────────
 //
-// Yaver Serverless runs several tenants' deployed backends on one box, because
+// AwakePC Serverless runs several tenants' deployed backends on one box, because
 // a backend cannot park (it must serve requests) and a dedicated always-on box
 // is 14% gross against $29. Pooling is therefore forced — see
 // backend/convex/serverlessPool.ts.

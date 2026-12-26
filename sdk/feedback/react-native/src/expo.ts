@@ -1,5 +1,5 @@
 /**
- * Expo-specific auto-initialization for the Yaver Feedback SDK.
+ * Expo-specific auto-initialization for the AwakePC Feedback SDK.
  *
  * Reads agent URL from Expo Constants manifest extra if available,
  * otherwise falls back to LAN auto-discovery.
@@ -24,7 +24,7 @@ import { YaverFeedback } from './YaverFeedback';
 import type { FeedbackConfig } from './types';
 
 /**
- * Initialize the Yaver Feedback SDK for Expo projects.
+ * Initialize the AwakePC Feedback SDK for Expo projects.
  *
  * Attempts to read the agent URL from Expo Constants (`expo.extra.yaverAgentUrl`
  * in app.json). If not set, the SDK auto-discovers agents on the local network.

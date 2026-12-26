@@ -35,7 +35,7 @@ func runConnectivityStatus(args []string) {
 		if jsonOutput {
 			_ = json.NewEncoder(os.Stdout).Encode(map[string]interface{}{"running": false, "error": err.Error()})
 		} else {
-			fmt.Fprintf(os.Stderr, "Yaver status unavailable: %v\n", err)
+			fmt.Fprintf(os.Stderr, "AwakePC status unavailable: %v\n", err)
 		}
 		os.Exit(1)
 	}

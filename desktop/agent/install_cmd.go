@@ -10,7 +10,7 @@ package main
 //
 //   - Most installs shell out to the user's existing package manager
 //     (brew on macOS, apt/dnf on Linux). Agent-managed runtimes such
-//     as Node are the exception: Yaver downloads them into
+//     as Node are the exception: AwakePC downloads them into
 //     ~/.yaver/runtimes so headless boxes do not need sudo.
 //   - We only support macOS and Linux. Windows users are out of scope
 //     for the local-CI persona.
@@ -56,7 +56,7 @@ type linuxStep struct {
 var integrations = []installPlan{
 	{
 		name:        "git",
-		description: "Git — required for repo sync, worktrees, and nearly every Yaver coding loop",
+		description: "Git — required for repo sync, worktrees, and nearly every AwakePC coding loop",
 		macOS:       []string{"brew install git"},
 		linux: []linuxStep{
 			{"apt-get", "sudo apt-get install -y git"},
@@ -203,7 +203,7 @@ var integrations = []installPlan{
 	},
 	{
 		name:        "go",
-		description: "Go toolchain — build/test Go services, CLIs, and Yaver backend helpers",
+		description: "Go toolchain — build/test Go services, CLIs, and AwakePC backend helpers",
 		macOS:       []string{"brew install go"},
 		linux: []linuxStep{
 			{"apt-get", "sudo apt-get install -y golang-go"},
@@ -380,7 +380,7 @@ var integrations = []installPlan{
 			}
 			if progress != nil {
 				progress("Embedded hermesc ready: " + summary)
-				progress("Hermes reload stack ready for Open in Yaver on Linux, WSL, or macOS.")
+				progress("Hermes reload stack ready for Open in AwakePC on Linux, WSL, or macOS.")
 			}
 			return nil
 		},
@@ -415,14 +415,14 @@ var integrations = []installPlan{
 	// /peer/<id>/install/<runner>.
 	{
 		name:        "claude",
-		description: "Claude Code — Anthropic's coding agent (subscription OAuth via Yaver). Installs @anthropic-ai/claude-code globally.",
+		description: "Claude Code — Anthropic's coding agent (subscription OAuth via AwakePC). Installs @anthropic-ai/claude-code globally.",
 		runFunc: func(ctx context.Context, progress func(string)) error {
 			return ensureRunnerInstalledStream(ctx, "claude", progress)
 		},
 	},
 	{
 		name:        "codex",
-		description: "OpenAI Codex — code-execution agent (ChatGPT Plus OAuth via Yaver). Installs @openai/codex globally.",
+		description: "OpenAI Codex — code-execution agent (ChatGPT Plus OAuth via AwakePC). Installs @openai/codex globally.",
 		runFunc: func(ctx context.Context, progress func(string)) error {
 			return ensureRunnerInstalledStream(ctx, "codex", progress)
 		},
@@ -1267,7 +1267,7 @@ func metaInstallPlan(name string) (installPlan, bool) {
 	case "git":
 		return installPlan{
 			name:        "git",
-			description: "Git — required for repo sync, worktrees, and nearly every Yaver coding loop",
+			description: "Git — required for repo sync, worktrees, and nearly every AwakePC coding loop",
 			macOS:       []string{"brew install git"},
 			linux: []linuxStep{
 				{"apt-get", "sudo apt-get install -y git"},
@@ -1432,7 +1432,7 @@ func metaInstallPlan(name string) (installPlan, bool) {
 						label = "System hermesc"
 					}
 					progress(label + " ready: " + summary)
-					progress("Hermes reload stack ready for Open in Yaver on Linux, WSL, or macOS.")
+					progress("Hermes reload stack ready for Open in AwakePC on Linux, WSL, or macOS.")
 				}
 				return nil
 			},
@@ -1549,7 +1549,7 @@ func metaInstallPlan(name string) (installPlan, bool) {
 	case "flutter":
 		return installPlan{
 			name:        "flutter",
-			description: "Flutter SDK (stable) — required to build/run Flutter projects + drive Flutter hot reload from the Yaver remote-runtime emulator stream",
+			description: "Flutter SDK (stable) — required to build/run Flutter projects + drive Flutter hot reload from the AwakePC remote-runtime emulator stream",
 			runFunc:     runFlutterInstall,
 		}, true
 	case "webrtc-stack":
@@ -1575,7 +1575,7 @@ func metaInstallPlan(name string) (installPlan, bool) {
 	case "claude":
 		return installPlan{
 			name:        "claude",
-			description: "Claude Code — Anthropic's coding agent (subscription OAuth via Yaver). Installs @anthropic-ai/claude-code globally.",
+			description: "Claude Code — Anthropic's coding agent (subscription OAuth via AwakePC). Installs @anthropic-ai/claude-code globally.",
 			runFunc: func(ctx context.Context, progress func(string)) error {
 				return ensureRunnerInstalledStream(ctx, "claude", progress)
 			},
@@ -1583,7 +1583,7 @@ func metaInstallPlan(name string) (installPlan, bool) {
 	case "codex":
 		return installPlan{
 			name:        "codex",
-			description: "OpenAI Codex — code-execution agent (ChatGPT Plus OAuth via Yaver). Installs @openai/codex globally.",
+			description: "OpenAI Codex — code-execution agent (ChatGPT Plus OAuth via AwakePC). Installs @openai/codex globally.",
 			runFunc: func(ctx context.Context, progress func(string)) error {
 				return ensureRunnerInstalledStream(ctx, "codex", progress)
 			},

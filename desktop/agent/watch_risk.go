@@ -35,9 +35,9 @@ func buildWatchPrompt(transcript string) watchPromptPlan {
 	mode := classifyWatchPrompt(clean)
 	shared := strings.Join([]string{
 		"Surface: Apple Watch / smartwatch voice command.",
-		"The user is invoking Yaver through STT on a tiny wrist screen and will hear the reply through TTS.",
+		"The user is invoking AwakePC through STT on a tiny wrist screen and will hear the reply through TTS.",
 		"Treat the transcript as an instruction to act, not as normal chat, unless it is clearly a question or idea.",
-		"Input may be short, noisy, under-specified, or missing app names; infer from the active Yaver device, current repo, selected project, and recent session when that is safer than asking.",
+		"Input may be short, noisy, under-specified, or missing app names; infer from the active AwakePC device, current repo, selected project, and recent session when that is safer than asking.",
 		"Do not ask for long clarification on the watch; ask only for credentials, irreversible/destructive authorization, payment, CAPTCHA/consent, or truly ambiguous target selection.",
 		"Optimize for an async wrist workflow: start useful work, keep detailed reasoning/logs/code on phone/desktop, and make the first/final watch reply one short spoken sentence.",
 		"Never put code, diffs, secrets, tokens, file dumps, or long logs in the watch summary.",
@@ -45,7 +45,7 @@ func buildWatchPrompt(transcript string) watchPromptPlan {
 	var instruction string
 	switch mode {
 	case "implementation":
-		instruction = "Treat this as permission to work on the remote runtime after the watch risk gate has passed. Resolve ambiguous app/repo references from current Yaver context before asking; if multiple plausible targets remain, prepare a concise plan and hand the choice to phone. For code changes, make focused edits, run the smallest useful check, leave detailed results in the task output, and summarize the outcome in one sentence for the watch."
+		instruction = "Treat this as permission to work on the remote runtime after the watch risk gate has passed. Resolve ambiguous app/repo references from current AwakePC context before asking; if multiple plausible targets remain, prepare a concise plan and hand the choice to phone. For code changes, make focused edits, run the smallest useful check, leave detailed results in the task output, and summarize the outcome in one sentence for the watch."
 	case "browser-automation":
 		instruction = "Treat this as a remote browser/runtime automation request. Use visible or auditable browser automation where possible. Stop for login, payment, CAPTCHA, consent, destructive actions, or private data exposure; hand off the exact next step to phone. For read-only browsing, run the session and summarize the result in one watch-safe sentence."
 	case "remote-runtime-question":

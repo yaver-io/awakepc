@@ -1,6 +1,6 @@
 package main
 
-// mesh_http.go — owner-authed P2P control surface for Yaver Mesh, mirroring the
+// mesh_http.go — owner-authed P2P control surface for AwakePC Mesh, mirroring the
 // companion route style (s.auth, JSON in/out). The daemon owns the long-lived
 // WireGuard device, so `yaver mesh up/down/status` from the CLI drive these
 // routes rather than touching the TUN directly.
@@ -199,7 +199,7 @@ func (s *HTTPServer) autoEnableMesh(cfg *Config) (warning string) {
 		s.meshMu.Unlock()
 	}()
 
-	// Never fight an existing VPN for routes. Yaver Mesh's 100.96.0.0/12 lives
+	// Never fight an existing VPN for routes. AwakePC Mesh's 100.96.0.0/12 lives
 	// INSIDE Tailscale's 100.64.0.0/10 (see mesh.MeshSubnetCIDR — the old claim
 	// that it was "outside" was false), and a Tailscale host installs one route
 	// for the whole /10. Because mesh is DEFAULT-ON, claiming the overlay

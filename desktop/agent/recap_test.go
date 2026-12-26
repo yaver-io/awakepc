@@ -790,14 +790,14 @@ func TestAutorunRunLooksBad(t *testing.T) {
 		return taskPath, progressPath
 	}
 
-	incompleteTask, incompleteProgress := writeEvidenceTask(t, 9, `# Yaver autorun progress
+	incompleteTask, incompleteProgress := writeEvidenceTask(t, 9, `# AwakePC autorun progress
 ## 2026-07-17T10:00:00Z
 
 DOER REPORT (iteration 1, runner "codex"):
 
 Implemented the first P0 increment.
 `)
-	completeTask, completeProgress := writeEvidenceTask(t, 2, `# Yaver autorun progress
+	completeTask, completeProgress := writeEvidenceTask(t, 2, `# AwakePC autorun progress
 ## 2026-07-17T10:00:00Z
 
 DOER REPORT (iteration 1, runner "codex"):
@@ -859,7 +859,7 @@ func TestRecapCompletion_ed9311d1aTwoCommitsAgainstNinePriorityTaskIsNotComplete
 	for i := 0; i < 9; i++ {
 		task += fmt.Sprintf("## P%d — priority\n\n", i)
 	}
-	progress := `# Yaver autorun progress
+	progress := `# AwakePC autorun progress
 ## 2026-07-17T09:52:44Z
 
 DOER REPORT (iteration 1, runner "codex"):

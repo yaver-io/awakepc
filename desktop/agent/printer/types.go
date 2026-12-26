@@ -1,4 +1,4 @@
-// Package printer drives 3D printers as a first-class Yaver device cell, the
+// Package printer drives 3D printers as a first-class AwakePC device cell, the
 // sibling of the robot (Cartesian/Marlin) and arm (multi-DOF cobot) packages.
 //
 // The first driver is Bambu Lab (P1/P1S/P1P/A1/X1) over its LAN protocols:
@@ -10,7 +10,7 @@
 //     password = the printer's 8-digit LAN access code (mqtt.go + backend_bambu.go).
 //   - Implicit FTPS on 990 — upload sliced .3mf/.gcode before a print (backend_bambu.go).
 //   - Chamber camera on 6000 — TLS JPEG push stream (camera_bambu.go). It feeds
-//     the same robot.Camera path as every other Yaver cell, so printer_snapshot /
+//     the same robot.Camera path as every other AwakePC cell, so printer_snapshot /
 //     the MJPEG stream / mobile + web all reuse the existing eye.
 //
 // Everything is parametric and vault-backed (Config), mirroring arm.Config: a new

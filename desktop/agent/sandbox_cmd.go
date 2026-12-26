@@ -90,7 +90,7 @@ func runSandboxBuild(args []string) {
 func runSandboxStatus() {
 	cr := NewContainerRunner()
 
-	fmt.Println("Yaver Sandbox Status")
+	fmt.Println("AwakePC Sandbox Status")
 	fmt.Println()
 
 	if !cr.IsAvailable() {

@@ -239,7 +239,7 @@ var buildTargets = map[string]buildTarget{
 	"tvos": {
 		Name:        "tvos",
 		Stack:       "tvos",
-		Description: "Archive and upload the standalone Yaver tvOS app with xcodebuild and App Store Connect API.",
+		Description: "Archive and upload the standalone AwakePC tvOS app with xcodebuild and App Store Connect API.",
 		Tools: []buildTool{
 			{Name: "xcodebuild", VersionFlag: "-version", Required: true, Platforms: []string{"darwin"}, InstallHint: "install full Xcode with the tvOS platform component"},
 			{Name: "xcodegen", VersionFlag: "version", Required: false, Platforms: []string{"darwin"}, InstallHint: "brew install xcodegen (required when tvos/YaverTV.xcodeproj has not been generated)"},

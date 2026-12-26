@@ -105,7 +105,7 @@ func findProvider(host string) *GitProvider {
 // Auto-detect tokens from dev machine's existing tooling
 // ---------------------------------------------------------------------------
 
-// gitProviderExternalAuth describes auth state detected outside Yaver's
+// gitProviderExternalAuth describes auth state detected outside AwakePC's
 // own stores: gh/glab CLIs, env vars, ssh keys configured for the host.
 // Used by `yaver status` so the Git block doesn't show "not configured"
 // when the user has perfectly working git auth via standard tooling.
@@ -116,7 +116,7 @@ type gitProviderExternalAuth struct {
 }
 
 // detectGitHubExternalAuth probes gh CLI, env vars, and ~/.ssh for a
-// working GitHub identity that lives outside Yaver's own stores.
+// working GitHub identity that lives outside AwakePC's own stores.
 func detectGitHubExternalAuth() gitProviderExternalAuth {
 	var out gitProviderExternalAuth
 	if user, ok := readGhAuthStatus("github.com"); ok {
@@ -300,12 +300,12 @@ func detectGitHubToken() string {
 		return token
 	}
 
-	// 4. Yaver's own git-credentials.json
+	// 4. AwakePC's own git-credentials.json
 	if cred := findCredentialForHost("github.com"); cred != nil && cred.Token != "" {
 		return cred.Token
 	}
 
-	// 5. Yaver's git-providers.json
+	// 5. AwakePC's git-providers.json
 	if p := findProvider("github.com"); p != nil && p.Token != "" {
 		return p.Token
 	}
@@ -335,7 +335,7 @@ func detectGitLabToken(host string) string {
 		return token
 	}
 
-	// 4. Yaver's own stores
+	// 4. AwakePC's own stores
 	if cred := findCredentialForHost(host); cred != nil && cred.Token != "" {
 		return cred.Token
 	}
@@ -590,7 +590,7 @@ func yaverSSHKeyDir() string {
 	return filepath.Join(home, ".yaver", "ssh")
 }
 
-// yaverSSHKeyPaths returns the private/public key paths Yaver manages.
+// yaverSSHKeyPaths returns the private/public key paths AwakePC manages.
 func yaverSSHKeyPaths() (privPath, pubPath string) {
 	dir := yaverSSHKeyDir()
 	return filepath.Join(dir, "yaver_ed25519"), filepath.Join(dir, "yaver_ed25519.pub")
@@ -699,7 +699,7 @@ func (s *HTTPServer) handleGitProviderSSHKeyPost(w http.ResponseWriter, r *http.
 		if provider == nil || provider.Token == "" {
 			uploadErr = "no provider token configured for " + host + " — save a token first, or copy the public key manually"
 		} else {
-			title := fmt.Sprintf("Yaver Agent (%s)", hostname())
+			title := fmt.Sprintf("AwakePC Agent (%s)", hostname())
 			switch provider.Provider {
 			case "github":
 				err = addSSHKeyToGitHub(provider.Token, title, pubKey)
@@ -741,7 +741,7 @@ func (s *HTTPServer) handleGitProviderSSHKeyPost(w http.ResponseWriter, r *http.
 	})
 }
 
-// generateYaverSSHKey creates an ed25519 SSH keypair for Yaver.
+// generateYaverSSHKey creates an ed25519 SSH keypair for AwakePC.
 // Returns (privatePath, publicKeyString, error).
 func generateYaverSSHKey(label string) (string, string, error) {
 	dir := yaverSSHKeyDir()
@@ -843,7 +843,7 @@ func addSSHKeyToGitLab(host, token, title, pubKey string) error {
 }
 
 // configureSSHForProvider ensures ~/.ssh/config has an entry for the provider
-// using the Yaver SSH key.
+// using the AwakePC SSH key.
 func configureSSHForProvider(host, keyPath string) error {
 	home, _ := os.UserHomeDir()
 	sshDir := filepath.Join(home, ".ssh")
@@ -858,8 +858,9 @@ func configureSSHForProvider(host, keyPath string) error {
 	content := string(existing)
 
 	// Check if entry already exists
-	marker := fmt.Sprintf("# Yaver — %s", host)
-	if strings.Contains(content, marker) {
+	marker := fmt.Sprintf("# AwakePC — %s", host)
+	// Entries written before the new name count too, or the host would be added twice.
+	if strings.Contains(content, marker) || strings.Contains(content, fmt.Sprintf("# Yaver — %s", host)) {
 		return nil // already configured
 	}
 
@@ -1245,7 +1246,7 @@ func (s *HTTPServer) handleGitProviderSetup(w http.ResponseWriter, r *http.Reque
 			// Non-fatal — continue without SSH
 		} else {
 			// Add public key to provider
-			title := fmt.Sprintf("Yaver Agent (%s)", hostname())
+			title := fmt.Sprintf("AwakePC Agent (%s)", hostname())
 			switch req.Provider {
 			case "github":
 				err = addSSHKeyToGitHub(req.Token, title, pubKey)
@@ -1660,7 +1661,7 @@ func hostname() string {
 // recorded but never acted on. Now we look up the matching provider
 // (already authed via /git-providers/setup), call the provider's
 // repo-create API, write a starter `yaver.workspace.yaml` so future
-// Yaver tooling recognises the repo as a sandbox-aware workspace,
+// AwakePC tooling recognises the repo as a sandbox-aware workspace,
 // commit + push that yaml, and return the clone URL the mobile flow
 // can display + use for the project's gitRemote field.
 //
@@ -1822,7 +1823,7 @@ func createRepoOnGitHubWithInit(token, name, description string, private, initia
 // githubCreateRepoTarget resolves `name` or `owner/name` to GitHub's correct
 // creation endpoint. The old user-only endpoint rejected organization-qualified
 // names even when the authenticated user could create repositories there,
-// forcing Mobile Workspace users to leave Yaver for the most common team case.
+// forcing Mobile Workspace users to leave AwakePC for the most common team case.
 func githubCreateRepoTarget(authUser, name string) (endpoint, repoName string, err error) {
 	name = strings.Trim(strings.TrimSpace(name), "/")
 	parts := strings.Split(name, "/")
@@ -1930,7 +1931,7 @@ func seedSandboxWorkspaceYaml(provider, host, username, token, fullName, project
 		return fmt.Errorf("git add: %s — %v", string(out), err)
 	}
 
-	cfgUserName := osexec.Command("git", "-C", tmp, "config", "user.name", "Yaver Agent")
+	cfgUserName := osexec.Command("git", "-C", tmp, "config", "user.name", "AwakePC Agent")
 	_ = cfgUserName.Run()
 	cfgUserEmail := osexec.Command("git", "-C", tmp, "config", "user.email", "agent@yaver.io")
 	_ = cfgUserEmail.Run()
@@ -1949,10 +1950,10 @@ func seedSandboxWorkspaceYaml(provider, host, username, token, fullName, project
 }
 
 // buildMobileWorkspaceYaml declares the predetermined Mobile Workspace stack.
-// Git provider selection is intentionally outside the manifest: Yaver Git is
+// Git provider selection is intentionally outside the manifest: AwakePC Git is
 // always available and GitHub/GitLab are account-scoped mirrors.
 func buildMobileWorkspaceYaml(projectName string) string {
-	return fmt.Sprintf(`# yaver.workspace.yaml — generated by Yaver Mobile Workspace.
+	return fmt.Sprintf(`# yaver.workspace.yaml — generated by AwakePC Mobile Workspace.
 version: 1
 name: %s
 mobile_workspace:

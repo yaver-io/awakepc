@@ -9,7 +9,7 @@ func TestPeerProxyContentTypePreservesBrowserDogfoodAssets(t *testing.T) {
 		body string
 		want string
 	}{
-		{name: "expo document", path: "/dev/", body: "<!DOCTYPE html><html><head><title>Yaver</title></head></html>", want: "text/html; charset=utf-8"},
+		{name: "expo document", path: "/dev/", body: "<!DOCTYPE html><html><head><title>AwakePC</title></head></html>", want: "text/html; charset=utf-8"},
 		{name: "metro bundle", path: "/dev/node_modules/expo-router/entry.bundle?platform=web", body: "globalThis.__expo = true;", want: "application/javascript; charset=utf-8"},
 		{name: "stylesheet", path: "/dev/assets/app.css", body: "body { color: black; }", want: "text/css; charset=utf-8"},
 		{name: "agent json", path: "/agent/runners", body: `{"ok":true}`, want: "application/json"},

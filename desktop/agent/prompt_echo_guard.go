@@ -1,6 +1,6 @@
 package main
 
-// prompt_echo_guard.go — the Yaver prompt frame never reaches a human eye.
+// prompt_echo_guard.go — the AwakePC prompt frame never reaches a human eye.
 //
 // THE COMPLAINT (2026-07-27, user's words): "in web UI / mobile UI, do NOT
 // pollute the UI with our prefix prompt … Still pass it as the initial prompt
@@ -29,7 +29,7 @@ package main
 // real runner output: it arrives on the same pipe as the answer, gets appended
 // to task.Output, and streams live to every surface through TaskManager.emit.
 // So on the phone, the web transcript, and the car readback, the first ~11 KB
-// of a codex task was the Yaver preamble — verbatim, as if the assistant had
+// of a codex task was the AwakePC preamble — verbatim, as if the assistant had
 // said it.
 //
 // Until now that was only cleaned at COMPLETION (task.ResultText =

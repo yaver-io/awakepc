@@ -93,7 +93,7 @@ func hashRawToken(raw string) string {
 
 // MintPhoneProjectToken issues a new full-access token. Returns the raw token
 // in the response ONCE — callers must display it to the user immediately;
-// Yaver never stores or re-surfaces the plaintext.
+// AwakePC never stores or re-surfaces the plaintext.
 func MintPhoneProjectToken(slug, label string) (*PhoneProjectTokenMint, error) {
 	return MintPhoneProjectTokenScoped(slug, label, false)
 }

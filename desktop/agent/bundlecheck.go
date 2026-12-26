@@ -102,7 +102,7 @@ func ValidateHBC(filePath string, expectedBCVersion int) (*BundleMetadata, error
 	bcVersion := uint32(header[8]) | uint32(header[9])<<8 | uint32(header[10])<<16 | uint32(header[11])<<24
 	if expectedBCVersion > 0 && int(bcVersion) != expectedBCVersion {
 		return nil, fmt.Errorf(
-			"bytecode version mismatch: bundle has BC%d, Yaver app expects BC%d. "+
+			"bytecode version mismatch: bundle has BC%d, AwakePC app expects BC%d. "+
 				"Use the embedded hermesc, not the third-party app's",
 			bcVersion, expectedBCVersion,
 		)

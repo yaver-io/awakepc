@@ -14,8 +14,8 @@ import (
 	"github.com/yaver-io/agent/ghost"
 )
 
-// MachineInfo is the universal descriptor for anything that runs a Yaver agent.
-// Spans: local Mac Mini, home Linux box, Hetzner VPS, Yaver Cloud instance, etc.
+// MachineInfo is the universal descriptor for anything that runs a AwakePC agent.
+// Spans: local Mac Mini, home Linux box, Hetzner VPS, AwakePC Cloud instance, etc.
 type MachineInfo struct {
 	DeviceID       string               `json:"deviceId"`
 	Name           string               `json:"name"`
@@ -79,7 +79,7 @@ type MachineCapabilities struct {
 	Profile                  *MachineProfile `json:"profile,omitempty"`
 }
 
-// listAllMachines returns every Yaver-managed machine this user owns — the
+// listAllMachines returns every AwakePC-managed machine this user owns — the
 // agent running this call first, then every other registered device. Browsers
 // already know how to re-target a specific device via the existing relay
 // connection (`{relay}/d/{deviceId}`), so this list is what the machine picker

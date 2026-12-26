@@ -7,7 +7,7 @@ import (
 )
 
 // The public relay must always start in official mode so an absent local
-// shared password still routes authentication through Yaver's per-user
+// shared password still routes authentication through AwakePC's per-user
 // backend. Without this directive, a deploy replaces the live unit and the
 // relay correctly refuses to start rather than exposing an open relay.
 func TestCanonicalServiceEnablesOfficialAuthentication(t *testing.T) {

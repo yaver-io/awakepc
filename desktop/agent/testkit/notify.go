@@ -21,8 +21,8 @@ import (
 //   - The agent writes a notification JSON line into an in-memory
 //     ring buffer + a local file under <spec>/.yaver-test-results/notifications.jsonl.
 //   - The mobile app polls /testkit/notifications over the existing
-//     P2P transport every few seconds while the user has the Yaver
-//     app open. When closed, the OS-level Yaver push channel that
+//     P2P transport every few seconds while the user has the AwakePC
+//     app open. When closed, the OS-level AwakePC push channel that
 //     already runs for AI tasks delivers the same payload.
 //   - For users who want webhook delivery (Slack, Discord, ntfy.sh,
 //     a self-hosted Gotify), the agent reads YAVER_TEST_NOTIFY_URL

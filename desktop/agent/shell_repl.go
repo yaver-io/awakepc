@@ -85,7 +85,7 @@ var replCatalog = []replCommand{
 	{"tmux", "List/adopt tmux sessions"},
 	{"push", "Push-to-device (RN/Expo)"},
 	{"deploy", "Deploy backend/frontend/mobile"},
-	{"cloud", "Yaver managed cloud (buy/create/status/ssh)"},
+	{"cloud", "AwakePC managed cloud (buy/create/status/ssh)"},
 	{"install", "Provision tool stacks"},
 	{"2fa", "Two-factor auth setup/challenge"},
 	{"set-runner", "Set the default AI runner"},

@@ -1,9 +1,9 @@
-# Yaver on Steam
+# AwakePC on Steam
 
 Steam is a Windows/macOS/Linux and SteamOS distribution channel. It does not
-publish Yaver to Xbox or PlayStation.
+publish AwakePC to Xbox or PlayStation.
 
-The Steam edition is the desktop application plus its matching embedded Yaver
+The Steam edition is the desktop application plus its matching embedded AwakePC
 agent. Steam owns updates for this edition; the app's normal auto-updater must
 be disabled by `YAVER_DISTRIBUTION=steam` before a retail depot is approved.
 
@@ -38,6 +38,6 @@ text entry, suspend/resume, offline errors, sign-in, task streaming, preview,
 and updater ownership pass on real Steam Deck hardware.
 
 `surface-contract.json` also pins chat, push-to-talk STT, interruptible/replayable
-TTS, and both Yaver render sources. Browser and Hermes-native apps run on the
+TTS, and both AwakePC render sources. Browser and Hermes-native apps run on the
 authorized render machine and reach Steam as authenticated remote-runtime
 frames; the Steam shell does not execute an arbitrary Hermes guest bundle.

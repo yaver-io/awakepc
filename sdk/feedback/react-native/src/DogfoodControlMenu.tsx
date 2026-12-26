@@ -18,7 +18,7 @@ export interface DogfoodControlMenuProps {
   onDismiss: () => void;
 }
 
-/** Shared Y-menu contract for SDK hosts and Yaver's own dogfood runtime. */
+/** Shared Y-menu contract for SDK hosts and AwakePC's own dogfood runtime. */
 export const DogfoodControlMenu: React.FC<DogfoodControlMenuProps> = ({
   visible,
   usageMode,

@@ -67,7 +67,7 @@ func canonicalAccessDeviceProof(deviceID string, timestamp int64, nonce string) 
 }
 
 // startAccessRequestConsumer turns the tiny control-plane verbs into local,
-// deterministic actions. `auth` starts the existing one-tap Yaver device-code
+// deterministic actions. `auth` starts the existing one-tap AwakePC device-code
 // self-nomination; the code itself stays on the established Convex approval
 // path and never enters the Access Channel. Wake/access requests only prove
 // presence. No arbitrary command can be represented here.

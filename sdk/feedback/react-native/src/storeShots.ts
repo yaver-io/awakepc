@@ -4,7 +4,7 @@
  * The desktop `yaver shots` flow drives a simulator with Maestro. This is
  * the in-app counterpart: the SDK, living inside the real running app,
  * walks the app's own routes and screenshots each one with
- * `react-native-view-shot`, then uploads the frames to the Yaver agent
+ * `react-native-view-shot`, then uploads the frames to the AwakePC agent
  * (POST /shots/upload). The agent normalizes them and runs the same App
  * Store Connect backend (upload → metadata → submit).
  *
@@ -26,7 +26,7 @@ export interface StoreShotFrame {
 }
 
 export interface CaptureStoreScreenshotsOptions {
-  /** Yaver agent base URL (e.g. http://192.168.1.5:18080 or a relay URL). */
+  /** AwakePC agent base URL (e.g. http://192.168.1.5:18080 or a relay URL). */
   agentUrl: string;
   /** Bearer token for the agent (same-user envelope). */
   authToken: string;

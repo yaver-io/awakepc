@@ -37,12 +37,12 @@ func opsHetznerPowerHandler(c OpsContext, payload json.RawMessage) OpsResult {
 	// The legacy /d/<device> reverse proxy can read the HTTP body. Until this
 	// verb is carried inside the endpoint E2EE envelope, refuse that transport:
 	// infrastructure intent (action + server id) is application plaintext too.
-	// Local MCP, LAN/TLS and Yaver Mesh/WireGuard calls do not carry this header.
+	// Local MCP, LAN/TLS and AwakePC Mesh/WireGuard calls do not carry this header.
 	if c.RequestHeaders.Get("X-Yaver-Via-Relay") == "1" {
 		return OpsResult{
 			OK:    false,
 			Code:  "secure_transport_required",
-			Error: "Hetzner control requires a direct or Yaver Mesh encrypted connection",
+			Error: "Hetzner control requires a direct or AwakePC Mesh encrypted connection",
 		}
 	}
 	if surfaceFromHeaders(c.RequestHeaders) == SurfaceWeb {

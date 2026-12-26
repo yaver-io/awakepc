@@ -36,7 +36,7 @@ func canDoNativeInstall() bool {
 func nativeInstallUnavailableReason() string {
 	if runtime.GOOS != "darwin" {
 		if isWSL() {
-			return "bundle: WSL cannot run Xcode; using Hermes push into Yaver on iPhone"
+			return "bundle: WSL cannot run Xcode; using Hermes push into AwakePC on iPhone"
 		}
 		return fmt.Sprintf("bundle: host OS is %s; native iOS install requires macOS + Xcode", runtime.GOOS)
 	}

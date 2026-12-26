@@ -1,6 +1,6 @@
 package main
 
-// Optional Talos backup for the robot cell. OFF by default — Yaver is fully
+// Optional Talos backup for the robot cell. OFF by default — AwakePC is fully
 // usable standalone (vault-local config + edge-file programs). When the user
 // configures a Talos target, robot_backup pushes the config + program list there
 // for safekeeping. This is the ONLY Talos touch-point and it is entirely opt-in;
@@ -41,7 +41,7 @@ func robotBackupToken() string {
 }
 
 // robotBackup pushes config + programs to the configured Talos target. No-op
-// (clear "not configured") when no target is set — Yaver works as is without it.
+// (clear "not configured") when no target is set — AwakePC works as is without it.
 func robotBackup(c OpsContext, _ json.RawMessage) OpsResult {
 	target := robotBackupTarget()
 	if target == "" {

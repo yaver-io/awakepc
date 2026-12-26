@@ -8,11 +8,11 @@ import (
 
 // Escape routes — curated "I'm on X, get me to Y" options.
 //
-// Positioning: the main use case of Yaver is the phone-first vibe coder
+// Positioning: the main use case of AwakePC is the phone-first vibe coder
 // working on a monorepo. Escape routes are NOT the headline feature —
 // they're a trust signal. The existence of this surface, plus one-click
 // migrations that actually work, reassures users ("no lock-in") so they'll
-// commit to the Yaver-native continuum without worrying about being stuck.
+// commit to the AwakePC-native continuum without worrying about being stuck.
 //
 // Routes include both escape-FROM-Yaver (where you'd expect) AND
 // escape-INTO-Yaver (the inbound path that matches the YC pitch: "we'll
@@ -29,8 +29,8 @@ type EscapeRoute struct {
 	FromBackend BackendKind      `json:"fromBackend"`          // inferred from project dir
 	FromLabel   string           `json:"fromLabel"`            // "Convex"
 	ToTargetID  string           `json:"toTargetId"`           // SwitchEngine target id ("yaver-cloud")
-	ToLabel     string           `json:"toLabel"`              // "Yaver Cloud"
-	Label       string           `json:"label"`                // "Convex → Yaver Cloud"
+	ToLabel     string           `json:"toLabel"`              // "AwakePC Cloud"
+	Label       string           `json:"label"`                // "Convex → AwakePC Cloud"
 	Blurb       string           `json:"blurb"`                // one-liner what happens
 	Complexity  SwitchComplexity `json:"complexity,omitempty"` // trivial/easy/medium/hard (computed)
 	Highlight   bool             `json:"highlight,omitempty"`  // one of the top-surfaced routes
@@ -39,7 +39,7 @@ type EscapeRoute struct {
 // escapeRouteCatalog is the single source of truth for the curated
 // list. Trimmed 2026-04-28 to match the lean target set in
 // switch_targets.go (5 targets: Convex Cloud, Supabase Cloud,
-// Yaver Cloud, Vercel, Cloudflare Workers).
+// AwakePC Cloud, Vercel, Cloudflare Workers).
 //
 // Routes that referenced dropped targets (Neon, Turso, D1, Hetzner,
 // Render, Fly) and dropped backends (PocketBase, Appwrite) were
@@ -47,17 +47,17 @@ type EscapeRoute struct {
 // the routes would 404 at /escape/plan time anyway. Trust signal +
 // pitch routes preserved.
 var escapeRouteCatalog = []EscapeRoute{
-	// ---- Into Yaver (the pitch: "come home, no migration drama") ----
-	{ID: "convex-to-yaver-cloud", FromBackend: BackendConvex, FromLabel: "Convex", ToTargetID: "yaver-cloud", ToLabel: "Yaver Cloud", Label: "Convex → Yaver Cloud", Blurb: "Leave Convex. Same data, same URLs, one manifest.", Highlight: true},
-	{ID: "supabase-to-yaver-cloud", FromBackend: BackendSupabase, FromLabel: "Supabase", ToTargetID: "yaver-cloud", ToLabel: "Yaver Cloud", Label: "Supabase → Yaver Cloud", Blurb: "Pull your Supabase schema + data into Yaver's managed tier.", Highlight: true},
-	{ID: "postgres-to-yaver-cloud", FromBackend: BackendPostgres, FromLabel: "Postgres", ToTargetID: "yaver-cloud", ToLabel: "Yaver Cloud", Label: "Postgres → Yaver Cloud", Blurb: "Dump + restore — no driver rewrite, just point your app at the new URL."},
-	{ID: "sqlite-to-yaver-cloud", FromBackend: BackendSQLite, FromLabel: "SQLite", ToTargetID: "yaver-cloud", ToLabel: "Yaver Cloud", Label: "SQLite → Yaver Cloud", Blurb: "Single-file local backend promoted to hosted. Trivial."},
+	// ---- Into AwakePC (the pitch: "come home, no migration drama") ----
+	{ID: "convex-to-yaver-cloud", FromBackend: BackendConvex, FromLabel: "Convex", ToTargetID: "yaver-cloud", ToLabel: "AwakePC Cloud", Label: "Convex → AwakePC Cloud", Blurb: "Leave Convex. Same data, same URLs, one manifest.", Highlight: true},
+	{ID: "supabase-to-yaver-cloud", FromBackend: BackendSupabase, FromLabel: "Supabase", ToTargetID: "yaver-cloud", ToLabel: "AwakePC Cloud", Label: "Supabase → AwakePC Cloud", Blurb: "Pull your Supabase schema + data into AwakePC's managed tier.", Highlight: true},
+	{ID: "postgres-to-yaver-cloud", FromBackend: BackendPostgres, FromLabel: "Postgres", ToTargetID: "yaver-cloud", ToLabel: "AwakePC Cloud", Label: "Postgres → AwakePC Cloud", Blurb: "Dump + restore — no driver rewrite, just point your app at the new URL."},
+	{ID: "sqlite-to-yaver-cloud", FromBackend: BackendSQLite, FromLabel: "SQLite", ToTargetID: "yaver-cloud", ToLabel: "AwakePC Cloud", Label: "SQLite → AwakePC Cloud", Blurb: "Single-file local backend promoted to hosted. Trivial."},
 
-	// ---- Escape OUT of Yaver (trust signal: "we're not holding you hostage") ----
-	{ID: "yaver-to-convex-cloud", FromBackend: BackendSQLite, FromLabel: "Yaver", ToTargetID: "convex-cloud", ToLabel: "Convex", Label: "Yaver → Convex Cloud", Blurb: "Hard switch — paradigm shift from SQL to Convex reactivity. AI rewrite prompt included."},
-	{ID: "yaver-to-supabase-cloud", FromBackend: BackendSQLite, FromLabel: "Yaver", ToTargetID: "supabase-cloud", ToLabel: "Supabase Cloud", Label: "Yaver → Supabase Cloud", Blurb: "Postgres-family move. Schema + data transferred; Supabase-specific features (RLS, Realtime) need a light touch."},
-	{ID: "yaver-to-vercel", FromBackend: BackendSQLite, FromLabel: "Yaver", ToTargetID: "vercel", ToLabel: "Vercel", Label: "Yaver → Vercel", Blurb: "Deploy the Yaver runtime to Vercel's managed tier."},
-	{ID: "yaver-to-cloudflare-workers", FromBackend: BackendSQLite, FromLabel: "Yaver", ToTargetID: "cloudflare-workers", ToLabel: "Cloudflare Workers", Label: "Yaver → Cloudflare Workers", Blurb: "Yaver Lite on the Cloudflare edge. Best for read-heavy + globally distributed apps."},
+	// ---- Escape OUT of AwakePC (trust signal: "we're not holding you hostage") ----
+	{ID: "yaver-to-convex-cloud", FromBackend: BackendSQLite, FromLabel: "AwakePC", ToTargetID: "convex-cloud", ToLabel: "Convex", Label: "AwakePC → Convex Cloud", Blurb: "Hard switch — paradigm shift from SQL to Convex reactivity. AI rewrite prompt included."},
+	{ID: "yaver-to-supabase-cloud", FromBackend: BackendSQLite, FromLabel: "AwakePC", ToTargetID: "supabase-cloud", ToLabel: "Supabase Cloud", Label: "AwakePC → Supabase Cloud", Blurb: "Postgres-family move. Schema + data transferred; Supabase-specific features (RLS, Realtime) need a light touch."},
+	{ID: "yaver-to-vercel", FromBackend: BackendSQLite, FromLabel: "AwakePC", ToTargetID: "vercel", ToLabel: "Vercel", Label: "AwakePC → Vercel", Blurb: "Deploy the AwakePC runtime to Vercel's managed tier."},
+	{ID: "yaver-to-cloudflare-workers", FromBackend: BackendSQLite, FromLabel: "AwakePC", ToTargetID: "cloudflare-workers", ToLabel: "Cloudflare Workers", Label: "AwakePC → Cloudflare Workers", Blurb: "AwakePC Lite on the Cloudflare edge. Best for read-heavy + globally distributed apps."},
 
 	// ---- Third-party to third-party (Yaver-as-transit) ----
 	{ID: "convex-to-supabase-cloud", FromBackend: BackendConvex, FromLabel: "Convex", ToTargetID: "supabase-cloud", ToLabel: "Supabase Cloud", Label: "Convex → Supabase Cloud", Blurb: "Paradigm shift to Postgres. AI rewrite prompt for functions + auth."},
@@ -84,12 +84,12 @@ func computeEscapeRouteComplexities(routes []EscapeRoute) []EscapeRoute {
 
 // EscapeRoutes returns the curated list with live complexities. Optional
 // filters: fromBackend (e.g. "convex") narrows the list; yaver-as-source
-// matches the synthetic SQLite fromBackend since Yaver projects are SQLite.
+// matches the synthetic SQLite fromBackend since AwakePC projects are SQLite.
 func EscapeRoutes(fromBackend, toTargetID string) []EscapeRoute {
 	filtered := make([]EscapeRoute, 0, len(escapeRouteCatalog))
 	for _, r := range escapeRouteCatalog {
 		if fromBackend != "" && string(r.FromBackend) != fromBackend &&
-			!(strings.EqualFold(fromBackend, "yaver") && r.FromLabel == "Yaver") {
+			!(strings.EqualFold(fromBackend, "yaver") && r.FromLabel == "AwakePC") {
 			continue
 		}
 		if toTargetID != "" && r.ToTargetID != toTargetID {
@@ -150,8 +150,8 @@ func (s *HTTPServer) handleEscapePlan(w http.ResponseWriter, r *http.Request) {
 	cfg, err := LoadProjectConfig(body.ProjectDir)
 	warning := ""
 	if err == nil && cfg.Backend != "" && cfg.Backend != route.FromBackend {
-		// Yaver routes use SQLite as the FromBackend synthetic — still OK.
-		if !(route.FromLabel == "Yaver" && cfg.Backend == BackendSQLite) {
+		// AwakePC routes use SQLite as the FromBackend synthetic — still OK.
+		if !(route.FromLabel == "AwakePC" && cfg.Backend == BackendSQLite) {
 			warning = "project backend is " + string(cfg.Backend) + " but route expects " + string(route.FromBackend) + " — proceed only if you're sure"
 		}
 	}

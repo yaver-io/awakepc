@@ -379,7 +379,7 @@ func installAutoStartDarwin(exePath, workDir string) error {
 	}
 
 	fmt.Printf("LaunchAgent installed: %s\n", plistPath)
-	fmt.Println("Yaver will start automatically on login.")
+	fmt.Println("AwakePC will start automatically on login.")
 	return nil
 }
 
@@ -400,7 +400,7 @@ func installAutoStartLinux(exePath, workDir string) error {
 	unitPath := filepath.Join(unitDir, "yaver.service")
 
 	unit := fmt.Sprintf(`[Unit]
-Description=Yaver Agent
+Description=AwakePC Agent
 After=network-online.target
 Wants=network-online.target
 
@@ -443,7 +443,7 @@ WantedBy=default.target
 	}
 
 	fmt.Printf("Systemd user service installed: %s\n", unitPath)
-	fmt.Println("Yaver will start automatically on login.")
+	fmt.Println("AwakePC will start automatically on login.")
 	return nil
 }
 
@@ -594,7 +594,7 @@ func rewriteLaunchdProgramBinary(plistPath, newBinary string) (string, bool) {
 	if old == newBinary {
 		return "", false
 	}
-	// This is a repair for Yaver's own cached binary layout, not a general
+	// This is a repair for AwakePC's own cached binary layout, not a general
 	// launchd editor. A malformed or replaced plist must fail closed.
 	if filepath.Base(old) != "yaver" || !strings.Contains(filepath.ToSlash(old), "/.yaver/bin/") {
 		return "", false
@@ -741,7 +741,7 @@ func ensureAutoStartLinux(exePath, workDir string) (string, error) {
 	unitPath := filepath.Join(unitDir, "yaver.service")
 
 	unit := fmt.Sprintf(`[Unit]
-Description=Yaver Agent — AI coding from your phone
+Description=AwakePC Agent — AI coding from your phone
 After=network-online.target
 Wants=network-online.target
 
@@ -933,7 +933,7 @@ func installLaunchdDaemonService() {
 	workDir, _ := os.Getwd()
 	account, err := launchdInstallAccount(os.Geteuid(), os.Getenv("SUDO_USER"), user.Current, user.Lookup)
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Cannot resolve the Yaver account for reboot startup: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Cannot resolve the AwakePC account for reboot startup: %v\n", err)
 		return
 	}
 	home, userName := account.HomeDir, account.Username
@@ -972,22 +972,22 @@ func installLaunchdDaemonService() {
 	}
 	removeStaleDarwinLaunchAgentFor(home, account.Uid)
 	fmt.Printf("LaunchDaemon installed: %s\n", darwinLaunchDaemonPath)
-	fmt.Println("Yaver will start at boot before login.")
+	fmt.Println("AwakePC will start at boot before login.")
 }
 
 // sudo must preserve the approving OS user's saved identity, never silently
-// start a new root-owned Yaver account after reboot.
+// start a new root-owned AwakePC account after reboot.
 func launchdInstallAccount(euid int, sudoUser string, current func() (*user.User, error), lookup func(string) (*user.User, error)) (*user.User, error) {
 	if euid == 0 {
 		if strings.TrimSpace(sudoUser) == "" || sudoUser == "root" {
-			return nil, fmt.Errorf("run sudo from the OS account already signed in to Yaver")
+			return nil, fmt.Errorf("run sudo from the OS account already signed in to AwakePC")
 		}
 		account, err := lookup(sudoUser)
 		if err != nil {
 			return nil, err
 		}
 		if account.Uid == "0" || account.HomeDir == "" {
-			return nil, fmt.Errorf("a non-root Yaver account with a home directory is required")
+			return nil, fmt.Errorf("a non-root AwakePC account with a home directory is required")
 		}
 		return account, nil
 	}

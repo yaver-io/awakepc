@@ -5,8 +5,8 @@ import "context"
 // CaptureSurface is the device-like target Studio drives to produce store
 // assets: a redroid Android container (redroid.go), an iOS Simulator on a Mac
 // runner (ios.go seam), or a real device. The agent orchestrates a surface the
-// same way regardless of where it physically lives — on a Yaver-managed-cloud
-// farm box (the third-party flow: the user picks "Yaver cloud", we provision a
+// same way regardless of where it physically lives — on an AwakePC-managed-cloud
+// farm box (the third-party flow: the user picks "AwakePC cloud", we provision a
 // box, run the surface, bill the run) or on the owner's own on-prem box (free).
 //
 // All methods take a context so a hung job is bounded; Teardown MUST be safe to
@@ -20,7 +20,7 @@ type CaptureSurface interface {
 	// built it; the surface handles transferring it to its host).
 	Install(ctx context.Context, artifactPath string) error
 
-	// Driver exposes the high-level automation verbs (the "Yaver layer").
+	// Driver exposes the high-level automation verbs (the "AwakePC layer").
 	Driver() Driver
 
 	// Teardown stops + removes the surface. Idempotent. Always defer this.
@@ -92,7 +92,7 @@ type App struct {
 }
 
 // AccountSpec describes how to put the app into a signed-in state so a feature
-// behind auth (Yaver's sandbox, most apps' main UI) is reachable for capture.
+// behind auth (AwakePC's sandbox, most apps' main UI) is reachable for capture.
 // The actual provider flow is app-specific; AccountFlow (flow.go) turns this
 // into Driver verbs. For shared/managed runners NEVER use the owner's real
 // account — provision a throwaway, capture, then RemoveAccount on teardown.

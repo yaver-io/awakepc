@@ -49,8 +49,8 @@ Examples:
   yaver sdk add core                    Auto-detect project and add the programmatic SDK
   yaver sdk add core --platform python
 
-Yaver is the single entry point:
-  1. Install Yaver once (for example: npm install -g yaver-cli)
+AwakePC is the single entry point:
+  1. Install AwakePC once (for example: npm install -g yaver-cli)
   2. Use 'yaver sdk add ...' to inject the right SDK into each project
   3. Use 'yaver ci add ...' to drop a GitHub Actions workflow that runs the same umbrella install on CI
   4. Use 'yaver install ...' for machine-wide toolchains like Hermes, CI tools, browsers, and Android SDK
@@ -61,7 +61,7 @@ func printSDKList() {
 	fmt.Println("Available SDK families:")
 	fmt.Println("  feedback   In-app visual feedback loop, black box recorder, hot reload control")
 	fmt.Println("             Platforms: expo, react-native, flutter, web, unity")
-	fmt.Println("  core       Programmatic Yaver client SDK")
+	fmt.Println("  core       Programmatic AwakePC client SDK")
 	fmt.Println("             Platforms: js, python, flutter, go")
 }
 
@@ -184,7 +184,7 @@ func buildFeedbackInstallPlan(dir, platform string) (*sdkInstallPlan, error) {
 			Args:           args,
 			NextSteps: []string{
 				"Add `initExpo()` and `<FeedbackModal />` to your root app component.",
-				"Run `yaver expo start` to launch the dev session through Yaver.",
+				"Run `yaver expo start` to launch the dev session through AwakePC.",
 			},
 		}, nil
 	case "react-native", "rn":
@@ -227,7 +227,7 @@ func buildFeedbackInstallPlan(dir, platform string) (*sdkInstallPlan, error) {
 			Args:           args,
 			NextSteps: []string{
 				"Call `YaverFeedback.init({ trigger: 'floating-button' })` in development mode.",
-				"The first time the user clicks the feedback button, they sign in to Yaver via the SDK's in-app modal (Apple / Google / GitHub / GitLab / Microsoft / email).",
+				"The first time the user clicks the feedback button, they sign in to AwakePC via the SDK's in-app modal (Apple / Google / GitHub / GitLab / Microsoft / email).",
 				"Run `yaver serve` on your dev machine if the agent is not already running.",
 			},
 		}, nil

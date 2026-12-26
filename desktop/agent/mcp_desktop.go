@@ -12,7 +12,7 @@ package main
 // 2026 remote-PC audit named this exactly — "the semantic layer is present but
 // unused". These three tools are the advertisement: they make the capability
 // visible to the model, so a plain "look at my screen and click Save" works
-// without the caller knowing Yaver's verb protocol.
+// without the caller knowing AwakePC's verb protocol.
 //
 // WHAT THEY ARE (and are not)
 // Thin adapters over the existing ghost ops verbs, dispatched through

@@ -34,7 +34,7 @@ func runExpo(args []string) {
 
 func printExpoUsage() {
 	fmt.Print(`Usage:
-  yaver expo setup [--dir <path>]                Inject Yaver Feedback SDK into Expo project
+  yaver expo setup [--dir <path>]                Inject AwakePC Feedback SDK into Expo project
   yaver expo start [--dir <path>] [--port 8081]  Start Expo Metro + P2P tunnel for hot reload
   yaver expo build android [--dir <path>]        Build Android (local Expo)
   yaver expo build ios [--dir <path>]            Build iOS (local Expo)
@@ -47,8 +47,8 @@ Vibe coding workflow:
   2. yaver expo start        → Metro bundler tunneled to your phone via P2P
   3. Shake phone → send visual feedback → AI fixes code → hot reload
 
-Works on any machine (Linux, Mac, Yaver Cloud). No Mac needed for iOS via --eas.
-Credentials (EAS tokens, Apple certs) stay on your machine — never sent to Yaver servers.
+Works on any machine (Linux, Mac, AwakePC Cloud). No Mac needed for iOS via --eas.
+Credentials (EAS tokens, Apple certs) stay on your machine — never sent to AwakePC servers.
 `)
 }
 
@@ -163,7 +163,7 @@ func runExpoStart(args []string) {
 	fmt.Printf("  Build output: yaver build status %s\n", build.ID)
 	fmt.Printf("  Tunnel: localhost:%d → your phone via P2P\n", *port)
 	fmt.Println()
-	fmt.Println("  Your phone connects through Yaver — Metro hot reload just works.")
+	fmt.Println("  Your phone connects through AwakePC — Metro hot reload just works.")
 	fmt.Println("  Shake to send feedback → AI agent fixes → changes hot reload.")
 	fmt.Println()
 	fmt.Println("  yaver logs       View Metro output")
@@ -191,7 +191,7 @@ func runExpoBuild(args []string) {
 		}
 		fmt.Println("Starting EAS Build (cloud)...")
 		fmt.Println("  Credentials are read from your local machine (~/.expo/, env vars).")
-		fmt.Println("  They are sent directly to EAS — never to Yaver servers.")
+		fmt.Println("  They are sent directly to EAS — never to AwakePC servers.")
 		fmt.Println()
 		cmd := fmt.Sprintf("npx eas-cli build --platform %s --non-interactive", easPlatform)
 		startBuildViaAgent(PlatformCustom, *dir, []string{cmd})

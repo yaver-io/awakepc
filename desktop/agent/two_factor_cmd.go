@@ -29,7 +29,7 @@ import (
 //     OAuth, and the bootstrap pairing flow are all untouched.
 //
 // This file only knows how to drive the Convex endpoints — the actual
-// TOTP algorithm lives in backend/convex/totp.ts. The Yaver agent never
+// TOTP algorithm lives in backend/convex/totp.ts. The AwakePC agent never
 // stores TOTP secrets or recovery codes; the user manages the secret in
 // their authenticator app (Microsoft Authenticator, Google Authenticator,
 // 1Password, Authy, etc.) and keeps the recovery codes themselves.

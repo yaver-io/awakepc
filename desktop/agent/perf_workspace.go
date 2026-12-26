@@ -1,6 +1,6 @@
 package main
 
-// perf_workspace.go — Performance and load testing manager for the Yaver workspace.
+// perf_workspace.go — Performance and load testing manager for the AwakePC workspace.
 //
 // Provides Lighthouse audits via Chrome DevTools Protocol and load testing via
 // hey/k6/ab. Named perf_workspace.go to avoid conflicts with Linux perf counter
@@ -415,7 +415,7 @@ func (pm *PerfManager) Report() (string, error) {
 
 	var sb strings.Builder
 	sb.WriteString("═══════════════════════════════════════════════════\n")
-	sb.WriteString("  Yaver Performance Report\n")
+	sb.WriteString("  AwakePC Performance Report\n")
 	sb.WriteString(fmt.Sprintf("  Generated: %s\n", time.Now().Format(time.RFC1123)))
 	sb.WriteString("═══════════════════════════════════════════════════\n\n")
 

@@ -70,7 +70,7 @@ func runReboot(args []string) {
 	verb := "Reboot"
 	if restartAgent {
 		action = "agent_restart"
-		verb = "Restart the Yaver agent on"
+		verb = "Restart the AwakePC agent on"
 	}
 
 	// A reboot kills every task, build and runner on the box. Never do that off
@@ -123,7 +123,7 @@ func printRebootUsage() {
 	fmt.Println()
 	fmt.Println("  --check           Dry run: report what power actions the target can ACTUALLY")
 	fmt.Println("                    perform, and why not when it cannot. Changes nothing.")
-	fmt.Println("  --restart-agent   Restart just the Yaver agent instead of the machine. Works")
+	fmt.Println("  --restart-agent   Restart just the AwakePC agent instead of the machine. Works")
 	fmt.Println("                    on boxes where a host reboot is impossible (containers, WSL,")
 	fmt.Println("                    unprivileged agents) and clears most stuck states.")
 	fmt.Println("  --yes, -y         Skip the confirmation prompt.")

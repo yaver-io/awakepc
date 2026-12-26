@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-# Yaver deploy front door. This is the one canonical human/agent path:
+# AwakePC deploy front door. This is the one canonical human/agent path:
 #   ./deploy/deploy.sh <target> [options]
 #
 # Keep this file as a thin layer over the maintained deploy machinery in
@@ -144,7 +144,7 @@ for arg in "$@"; do
 done
 
 # Android's official Linux host tools are x86_64. On an ARM64 Linux release
-# worker, preserve this canonical entrypoint but execute it inside Yaver's
+# worker, preserve this canonical entrypoint but execute it inside AwakePC's
 # bounded hybrid builder. The marker prevents recursion inside the container.
 if [ "${YAVER_ANDROID_CONTAINER:-0}" != 1 ] && [ "$(uname -s)" = Linux ]; then
   case "$(uname -m):$target" in
@@ -267,7 +267,7 @@ case "$target" in
   relay)
     require_deploy_boundary
     if [ "${1:-}" = "" ]; then
-      echo "ERROR: relay deploy requires the verified Yaver relay host or IP." >&2
+      echo "ERROR: relay deploy requires the verified AwakePC relay host or IP." >&2
       exit 2
     fi
     run "$ROOT/relay/deploy/up.sh" ${pass_args[@]+"${pass_args[@]}"}

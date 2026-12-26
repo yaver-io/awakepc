@@ -254,7 +254,7 @@ func runProvisionMint(args []string) {
 	fmt.Printf("  Seed (flash to SD boot partition as 'yaver-provision.json'): %s\n", out)
 	fmt.Println()
 	fmt.Println("  Print this QR on the device label. The buyer scans it in the")
-	fmt.Println("  Yaver app to take ownership — even before powering the box on:")
+	fmt.Println("  AwakePC app to take ownership — even before powering the box on:")
 	fmt.Println()
 	printProvisionQR(uri)
 	fmt.Println()
@@ -400,7 +400,7 @@ func writeLabelSheet(path, productID, model string, rows []labelRow) error {
 	}
 	b.WriteString("<!doctype html><html><head><meta charset=\"utf-8\"><title>")
 	b.WriteString(html.EscapeString(title))
-	b.WriteString(" — Yaver provisioning labels</title><style>")
+	b.WriteString(" — AwakePC provisioning labels</title><style>")
 	b.WriteString("body{font-family:system-ui,sans-serif;margin:16px}")
 	b.WriteString(".grid{display:flex;flex-wrap:wrap;gap:10px}")
 	b.WriteString(".label{border:1px solid #ccc;border-radius:8px;padding:10px;width:200px;text-align:center;page-break-inside:avoid}")

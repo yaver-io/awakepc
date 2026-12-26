@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""yaver_atv_bridge.py — pyatv sidecar for the Yaver agent.
+"""yaver_atv_bridge.py — pyatv sidecar for the AwakePC agent.
 
 The Go agent (desktop/agent/appletv.go) embeds this file, extracts it to
 ~/.yaver/appletv/, and launches it as `python3 yaver_atv_bridge.py --port N`.

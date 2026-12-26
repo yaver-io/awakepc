@@ -100,11 +100,11 @@ func playwrightChromePath() string {
 // system Chrome/Chromium profile whose cookies are encrypted with the macOS
 // login keychain. chromedp's defaults force --password-store=basic and
 // --use-mock-keychain; that makes a profile visibly signed in when opened by
-// the user but signed out when Yaver opens the exact same bytes. This happened
+// the user but signed out when AwakePC opens the exact same bytes. This happened
 // during an App Store Connect deploy on 2026-08-18.
 //
 // Only explicit profiles under the native browser roots get this exception.
-// Yaver's own ~/.yaver/browser-profiles remain isolated on the mock keychain.
+// AwakePC's own ~/.yaver/browser-profiles remain isolated on the mock keychain.
 func nativeKeychainBrowserProfile(profileDir, home, goos string) bool {
 	if goos != "darwin" || profileDir == "" || home == "" {
 		return false
@@ -157,8 +157,8 @@ func nativeBrowserExecutableForProfile(profileDir, home, goos string) string {
 // defaultNativeBrowserDataDir reports whether profileDir is the browser's
 // actual default user-data-dir. Chromium 136+ deliberately ignores remote
 // debugging switches for that directory, so attempting to automate it waits
-// for the DevTools endpoint until Yaver's boot timeout expires. A dedicated
-// persistent Yaver profile remains visible, reusable, and keychain-backed
+// for the DevTools endpoint until AwakePC's boot timeout expires. A dedicated
+// persistent AwakePC profile remains visible, reusable, and keychain-backed
 // without weakening Chromium's protection of the user's daily profile.
 func defaultNativeBrowserDataDir(profileDir, home, goos string) bool {
 	if goos != "darwin" || profileDir == "" || home == "" {

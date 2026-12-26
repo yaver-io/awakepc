@@ -12,7 +12,7 @@ import (
 const yaverNodePathMarker = "# yaver-node-path"
 
 // ensureUserShellPathSetup makes the user-facing shells aware of the
-// sudo-free Node/npm locations Yaver manages on fresh Linux/WSL/macOS
+// sudo-free Node/npm locations AwakePC manages on fresh Linux/WSL/macOS
 // boxes. We write the same export to the common startup files so zsh
 // on WSL does not get left behind when the machine defaults away from
 // bash.

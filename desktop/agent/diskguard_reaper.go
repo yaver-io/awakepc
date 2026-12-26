@@ -8,7 +8,7 @@ package main
 //	chrome failed to start: cannot create temporary directory for the root
 //	file system: No such file or directory
 //
-// The box was at 75G/75G — **0 bytes free**. And 237 MB of that was Yaver's
+// The box was at 75G/75G — **0 bytes free**. And 237 MB of that was AwakePC's
 // OWN leaked Chrome profiles: /tmp/yaver-browser-window-* from three earlier
 // runs, 133M + 52M + 52M. The lane creates one per launch and removes it on a
 // clean stop — but a crash, a kill, or an agent restart strands it forever, so
@@ -25,7 +25,7 @@ package main
 //     silent one: the cutoff was reported nowhere, so the operator saw an empty
 //     class and concluded the disk was full of something else.
 //  3. The failure never mentioned disk. Chrome's message names a temp
-//     directory; Yaver's remedy string blamed the dev server's port. The user
+//     directory; AwakePC's remedy string blamed the dev server's port. The user
 //     was routed to check /dev/status on a box whose real problem was that
 //     nothing could write a byte anywhere.
 //

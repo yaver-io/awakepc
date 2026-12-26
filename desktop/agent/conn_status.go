@@ -68,7 +68,7 @@ func currentConnStatus(ctx context.Context) mesh.DeviceConnStatus {
 
 	// meshOK means the data plane is genuinely usable — not merely compiled in.
 	// A box that is deferring to an incumbent VPN reports false, because for
-	// the purpose of "can a peer reach me over Yaver Mesh" that is the truth.
+	// the purpose of "can a peer reach me over AwakePC Mesh" that is the truth.
 	meshOK := false
 	if conflict, err := detectMeshRouteConflict(""); err == nil && conflict == nil {
 		meshOK = true

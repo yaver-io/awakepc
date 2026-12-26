@@ -7,7 +7,7 @@ export interface DogfoodNativeMenuProps {
   active: boolean;
   busy?: boolean;
   status?: string;
-  /** Yaver supplies its checkout-aware launch control; normal apps can use onLaunch. */
+  /** AwakePC supplies its checkout-aware launch control; normal apps can use onLaunch. */
   launchContent?: React.ReactNode;
   onLaunch?: () => void;
   onReload: () => void;
@@ -27,7 +27,7 @@ export interface DogfoodNativeMenuProps {
   };
 }
 
-/** Shared native Dogfood home used by Yaver and SDK host apps. */
+/** Shared native Dogfood home used by AwakePC and SDK host apps. */
 export const DogfoodNativeMenu: React.FC<DogfoodNativeMenuProps> = ({
   active,
   busy = false,
@@ -61,7 +61,7 @@ export const DogfoodNativeMenu: React.FC<DogfoodNativeMenuProps> = ({
         <View style={styles.runtimeCopy}>
           <Text style={[styles.eyebrow, { color: colors?.accent }]}>DOGFOOD ACTIVE</Text>
           <Text style={[styles.title, { color: colors?.text }]}>Test the live app</Text>
-          <Text style={[styles.detail, { color: colors?.muted }]}>{status || 'Your app stays open while Yaver prepares updates.'}</Text>
+          <Text style={[styles.detail, { color: colors?.muted }]}>{status || 'Your app stays open while AwakePC prepares updates.'}</Text>
         </View>
         <Pressable
           testID="dogfood-native-reload"

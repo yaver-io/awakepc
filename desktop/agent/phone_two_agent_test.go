@@ -2,7 +2,7 @@ package main
 
 // phone_two_agent_test.go — end-to-end proof that a phone-project
 // bundle exported from agent A imports cleanly on agent B. Mirrors
-// the real "Deploy to my Mac" / "Deploy to Yaver Cloud" flow:
+// the real "Deploy to my Mac" / "Deploy to AwakePC Cloud" flow:
 //
 //   A: POST /phone/projects/create  → slug `demo`
 //   A: GET  /phone/projects/export?slug=demo → gzipped bundle

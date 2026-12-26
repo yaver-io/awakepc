@@ -1,7 +1,7 @@
 package main
 
 // git_operation_lock.go coordinates repository access across every HTTP/MCP
-// client of one Yaver Go agent. Desktop, web, mobile, and a standalone CLI can
+// client of one AwakePC Go agent. Desktop, web, mobile, and a standalone CLI can
 // all address that same agent concurrently; a multi-command transaction such
 // as add -> commit -> fetch -> rebase -> push must not interleave with another
 // checkout, stash, or sync on the same repository.

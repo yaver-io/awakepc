@@ -68,7 +68,7 @@ func generateTLSCert(dir, certPath, keyPath string) (tls.Certificate, string, er
 	template := &x509.Certificate{
 		SerialNumber: serial,
 		Subject: pkix.Name{
-			Organization: []string{"Yaver Agent"},
+			Organization: []string{"AwakePC Agent"},
 			CommonName:   "yaver-agent",
 		},
 		NotBefore:             time.Now().Add(-1 * time.Hour),

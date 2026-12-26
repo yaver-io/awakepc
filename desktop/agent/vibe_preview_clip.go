@@ -9,7 +9,7 @@ package main
 //   sim-ios     — `xcrun simctl io booted recordVideo --codec=h264 <out>.mp4`
 //   sim-android — `adb shell screenrecord --time-limit=N /sdcard/<id>.mp4` + adb pull
 //   browser     — Phase 2 frame stream, no clip (a frame burst already exists)
-//   phone       — driven from the Yaver mobile app side (Phase 5)
+//   phone       — driven from the AwakePC mobile app side (Phase 5)
 
 import (
 	"context"

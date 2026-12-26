@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Packaging preflight for the Yaver GUI (audit pass-2 DP10).
+ * Packaging preflight for the AwakePC GUI (audit pass-2 DP10).
  *
  * electron-builder fails obscurely — or silently bundles an absent agent —
  * when the embedded Go agent binary is missing from resources/bin. This

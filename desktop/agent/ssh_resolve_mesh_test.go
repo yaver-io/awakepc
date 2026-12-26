@@ -2,7 +2,7 @@ package main
 
 import "testing"
 
-// The Yaver mesh overlay (100.96/12) is a subset of Tailscale's CGNAT
+// The AwakePC mesh overlay (100.96/12) is a subset of Tailscale's CGNAT
 // block (100.64/10). These tests pin the classification split so the
 // SSH resolver can gate mesh and Tailscale routes independently — a
 // user who dropped Tailscale but ran `yaver mesh up` must keep
@@ -13,7 +13,7 @@ func TestMeshVsTailscaleClassification(t *testing.T) {
 		mesh      bool
 		tailscale bool
 	}{
-		// Yaver mesh overlay 100.96.0.0/12 → 100.96–111.x.y
+		// AwakePC mesh overlay 100.96.0.0/12 → 100.96–111.x.y
 		{ip: "100.96.0.2", mesh: true, tailscale: false},
 		{ip: "100.96.5.17", mesh: true, tailscale: false},
 		{ip: "100.111.255.254", mesh: true, tailscale: false},

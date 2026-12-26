@@ -95,7 +95,7 @@ func runPipeline(args []string) {
 		case "p2p":
 			if build.ArtifactName != "" {
 				fmt.Printf("Artifact ready for P2P transfer: %s (%s)\n", build.ArtifactName, formatSize(build.ArtifactSize))
-				fmt.Println("Open Yaver mobile app → Builds → Download & Install")
+				fmt.Println("Open AwakePC mobile app → Builds → Download & Install")
 			} else {
 				fmt.Println("No artifact detected. Check build output.")
 			}

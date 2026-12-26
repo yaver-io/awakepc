@@ -288,17 +288,17 @@ func boxTunnelReasonText(reason string) string {
 	case "no_cloudflared":
 		return "This box cannot be reached from outside: a program it needs for that is missing. Update the box."
 	case "no_token_yet":
-		return "This box is not ready to be reached from outside yet. Add it to your account again from the Yaver app, next to the box."
+		return "This box is not ready to be reached from outside yet. Add it to your account again from the AwakePC app, next to the box."
 	case "coordination_unreachable":
-		return "This box cannot reach Yaver right now, so it cannot be reached from outside. It still works on its own network."
+		return "This box cannot reach AwakePC right now, so it cannot be reached from outside. It still works on its own network."
 	case "clock_wrong":
 		return "This box's clock is wrong, so it cannot be reached from outside. It sets its clock when it has internet."
 	case "box_not_known":
-		return "Yaver does not know this box. Add it to your account again from the Yaver app, next to the box."
+		return "AwakePC does not know this box. Add it to your account again from the AwakePC app, next to the box."
 	case "token_unreadable", "token_not_saved":
-		return "This box could not take in what it needs to be reached from outside. Add it to your account again from the Yaver app, next to the box."
+		return "This box could not take in what it needs to be reached from outside. Add it to your account again from the AwakePC app, next to the box."
 	case "box_removed":
-		return "This box was removed from its account. Add it to an account again from the Yaver app, next to the box."
+		return "This box was removed from its account. Add it to an account again from the AwakePC app, next to the box."
 	case "connecting":
 		return "This box is connecting so that it can be reached from outside."
 	case "tunnel_stopped", "tunnel_not_connecting":
@@ -754,7 +754,7 @@ func boxRemoteDoctor() []boxDoctorLine {
 	fi, err := os.Stat(filepath.Join(dir, boxTunnelTokenFile))
 	switch {
 	case err != nil || fi.Size() == 0:
-		out = append(out, boxDoctorLine{false, "no_token_yet: this box has not received its tunnel credential. Add it to an account from the Yaver app, next to the box."})
+		out = append(out, boxDoctorLine{false, "no_token_yet: this box has not received its tunnel credential. Add it to an account from the AwakePC app, next to the box."})
 	case fi.Mode().Perm()&0o077 != 0:
 		out = append(out, boxDoctorLine{false, "the tunnel credential can be read by others on this box; it must be owner-only (0600)"})
 	default:

@@ -20,7 +20,7 @@ import zipfile
 socket.setdefaulttimeout(int(os.environ.get("PLAY_UPLOAD_SOCKET_TIMEOUT", "1800")))
 
 # Package + track are env-overridable for multi-tenant customer deploys;
-# defaults keep Yaver's own self-deploy working unchanged.
+# defaults keep AwakePC's own self-deploy working unchanged.
 PACKAGE = os.environ.get("PLAY_PACKAGE_NAME", "io.yaver.mobile")
 KEY_FILE = os.environ.get("PLAY_STORE_KEY_FILE", "")
 AAB_PATH = os.path.join(os.path.dirname(__file__), "..", "mobile", "android", "app", "build", "outputs", "bundle", "release", "app-release.aab")

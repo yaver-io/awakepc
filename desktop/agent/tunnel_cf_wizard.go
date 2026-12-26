@@ -41,11 +41,11 @@ import (
 func runTunnelCFWizard() {
 	r := bufio.NewReader(os.Stdin)
 
-	fmt.Println("Yaver — Cloudflare Tunnel Wizard")
+	fmt.Println("AwakePC — Cloudflare Tunnel Wizard")
 	fmt.Println("--------------------------------")
 	fmt.Println()
 	fmt.Println("This wizard turns this machine into a publicly-reachable")
-	fmt.Println("Yaver endpoint via your Cloudflare account. Requires:")
+	fmt.Println("AwakePC endpoint via your Cloudflare account. Requires:")
 	fmt.Println("  • a Cloudflare account with at least one domain (zone)")
 	fmt.Println("  • the cloudflared binary installed locally")
 	fmt.Println()
@@ -197,7 +197,7 @@ ingress:
 		fmt.Printf("  cloudflared --config %s tunnel run %s\n", configPath, tunnelName)
 	}
 	fmt.Println()
-	fmt.Printf("The Yaver mobile app will pick up %s automatically.\n", url)
+	fmt.Printf("The AwakePC mobile app will pick up %s automatically.\n", url)
 }
 
 func extractTunnelUUID(out string) string {

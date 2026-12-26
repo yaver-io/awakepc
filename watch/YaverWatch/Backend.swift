@@ -227,7 +227,7 @@ enum AgentUpdate {
 }
 
 /// Account-level removal for the standalone watch Settings surface. The
-/// backend refuses this route for an active Yaver-hosted cloud box, so the
+/// backend refuses this route for an active AwakePC-hosted cloud box, so the
 /// wrist cannot orphan provider resources or billing.
 enum DeviceRemoval {
     static func remove(deviceId: String, token: String) async throws {

@@ -1,6 +1,6 @@
 package main
 
-// deploy_all_cmd.go — `yaver deploy all` ships the entire Yaver stack
+// deploy_all_cmd.go — `yaver deploy all` ships the entire AwakePC stack
 // in one command, in a fixed order chosen for "fail loudly on the
 // surface that's most likely to fail":
 //
@@ -15,7 +15,7 @@ package main
 // This is intentionally NOT `yaver deploy ship --targets ...` — that
 // command runs through the agent's HTTP API for shared-machine deploys
 // of projects with vault-supplied credentials. `deploy all` is
-// for shipping Yaver itself: it shells out to the canonical
+// for shipping AwakePC itself: it shells out to the canonical
 // scripts/*.sh files directly so the same code path that works
 // manually works here, and the output is identical to running each
 // script by hand.

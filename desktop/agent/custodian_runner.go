@@ -7,9 +7,9 @@ package main
 // ── Why autonomous is the right default here ────────────────────────────────
 //
 // The user is not sitting at a terminal. They are on a phone looking at a
-// preview that will not load, or on a TV, or asleep. "Yaver noticed something
+// preview that will not load, or on a TV, or asleep. "AwakePC noticed something
 // broke and is waiting for permission to look at it" is not a product; it is a
-// pager. So the runner acts, and the contract is that Yaver NARRATES the whole
+// pager. So the runner acts, and the contract is that AwakePC NARRATES the whole
 // thing — what it saw, what it is trying, what it changed — into the same
 // custodian feed the wardens use. Consent lives in the SCOPE, not in a prompt:
 //
@@ -23,7 +23,7 @@ package main
 //
 // ── Why the prompt is composed here, not by the runner ──────────────────────
 //
-// A runner handed "the build failed, fix it" re-derives context Yaver already
+// A runner handed "the build failed, fix it" re-derives context AwakePC already
 // has — which machine, which project, which command, which exit code, what was
 // already tried automatically. That rediscovery is the expensive part, and it is
 // where a runner invents plausible-but-wrong causes. Composing the prompt from
@@ -76,7 +76,7 @@ func escalationPrompt(e CustodianEscalation) string {
 	}
 
 	b.WriteString("\nALREADY TRIED AUTOMATICALLY\n")
-	b.WriteString("  Yaver's deterministic housekeeping ran first and did not recognise this\n")
+	b.WriteString("  AwakePC's deterministic housekeeping ran first and did not recognise this\n")
 	b.WriteString("  failure. Its lookup table already covers: orphaned dev-server processes\n")
 	b.WriteString("  holding ports, abandoned streaming sessions holding simulators, npm peer\n")
 	b.WriteString("  resolution, Metro cache staleness, the Flutter startup lock, CocoaPods\n")
@@ -90,7 +90,7 @@ func escalationPrompt(e CustodianEscalation) string {
 	b.WriteString("  2. Fix it in this project or this machine's configuration.\n")
 	b.WriteString("  3. Verify by RE-RUNNING the failing command above and showing the output.\n")
 	b.WriteString("     An unverified fix is a guess.\n")
-	b.WriteString("  4. If the real fix belongs in Yaver itself rather than this machine, say\n")
+	b.WriteString("  4. If the real fix belongs in AwakePC itself rather than this machine, say\n")
 	b.WriteString("     so explicitly and describe the change — do not paper over it locally.\n")
 
 	b.WriteString("\nBOUNDARIES\n")
@@ -118,7 +118,7 @@ func (s *HTTPServer) EscalateToRunner(e CustodianEscalation) string {
 			Outcome: OutcomeNeedsHuman,
 			Problem: e.Finding.Problem,
 			Action:  "could not start an automatic repair — no task runner is available on this machine",
-			Remedy:  "configure a coding runner (yaver runner auth) so Yaver can diagnose failures like this by itself",
+			Remedy:  "configure a coding runner (yaver runner auth) so AwakePC can diagnose failures like this by itself",
 		})
 		return ""
 	}

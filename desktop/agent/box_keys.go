@@ -1,6 +1,6 @@
 package main
 
-// box_keys.go: what to press on the PC, kept on the box so every Yaver app
+// box_keys.go: what to press on the PC, kept on the box so every AwakePC app
 // (phone, web, desktop, TV, headset) gets the same typing and the same ready
 // key sequences. The tables match mobile/src/lib/pcKeys.ts.
 

@@ -27,8 +27,8 @@ PC ◀── USB ── stick (M5Stack, keyboard and mouse) ◀── AwakePC Bo
 
 | Folder | What it is |
 |---|---|
-| `hardware/yaver-box` | Bluetooth setup and hotspot on the box |
-| `hardware/yaver-physical-kvm` | Stick software, parts list, case, Raspberry Pi installer |
+| `hardware/awakepc-box` | Bluetooth setup and hotspot on the box |
+| `hardware/awakepc-physical-kvm` | Stick software, parts list, case, Raspberry Pi installer |
 | `desktop/agent` | The program that runs on the box |
 | `signin` | The small service for sign-in, boxes and sharing |
 | `cloudflare/box-gate` | The gate in front of each box's tunnel |
@@ -40,7 +40,7 @@ PC ◀── USB ── stick (M5Stack, keyboard and mouse) ◀── AwakePC Bo
 
 ## Build one
 
-Start with [the stick and box guide](hardware/yaver-physical-kvm/README.md), then [the first test](docs/BOX_FIRST_TEST.md). `scripts/build-box-image.sh` makes a ready image for a Raspberry Pi 4.
+Start with [the stick and box guide](hardware/awakepc-physical-kvm/README.md), then [the first test](docs/BOX_FIRST_TEST.md). `scripts/build-box-image.sh` makes a ready image for a Raspberry Pi 4.
 
 ## History
 

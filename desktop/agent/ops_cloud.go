@@ -53,7 +53,7 @@ type opsScalePayload struct {
 func init() {
 	registerOpsVerb(opsVerbSpec{
 		Name:        "provision",
-		Description: "Provision a new Yaver-managed cloud machine (Hetzner CPU or GPU, pre-loaded with node/go/rust/docker/expo/eas/yaver). Routes to cloud_provision MCP tool; minutes-long — subscribe to its stream.",
+		Description: "Provision a new AwakePC-managed cloud machine (Hetzner CPU or GPU, pre-loaded with node/go/rust/docker/expo/eas/yaver). Routes to cloud_provision MCP tool; minutes-long — subscribe to its stream.",
 		Schema: map[string]interface{}{
 			"type":     "object",
 			"required": []string{"plan"},
@@ -125,7 +125,7 @@ func init() {
 	})
 	registerOpsVerb(opsVerbSpec{
 		Name:        "cloud_checkout",
-		Description: "Start buying a Yaver managed-cloud box: returns a LemonSqueezy checkout URL to open in a browser. machineType=cpu (RN/Hermes + web + deploy, default) | gpu. Proxies the Convex /billing/yaver-cloud/checkout route with the user's token; the token never appears in the payload.",
+		Description: "Start buying a AwakePC managed-cloud box: returns a LemonSqueezy checkout URL to open in a browser. machineType=cpu (RN/Hermes + web + deploy, default) | gpu. Proxies the Convex /billing/yaver-cloud/checkout route with the user's token; the token never appears in the payload.",
 		Schema: map[string]interface{}{
 			"type": "object",
 			"properties": map[string]interface{}{
@@ -140,7 +140,7 @@ func init() {
 	})
 	registerOpsVerb(opsVerbSpec{
 		Name:        "cloud_status",
-		Description: "List the user's Yaver managed-cloud boxes + subscription. Read-side counterpart to cloud_checkout: authed proxy to the Convex /subscription route (token from agent config, never payload). Returns {machines, subscription, relay}.",
+		Description: "List the user's AwakePC managed-cloud boxes + subscription. Read-side counterpart to cloud_checkout: authed proxy to the Convex /subscription route (token from agent config, never payload). Returns {machines, subscription, relay}.",
 		Schema: map[string]interface{}{
 			"type":                 "object",
 			"properties":           map[string]interface{}{},
@@ -158,7 +158,7 @@ func init() {
 			"required": []string{"serverId", "confirm"},
 			"properties": map[string]interface{}{
 				"serverId":       map[string]interface{}{"type": "string", "description": "Provider numeric server id (explicit — never fuzzy-matched)"},
-				"targetDeviceId": map[string]interface{}{"type": "string", "description": "Optional: Yaver deviceId of the box this resource belongs to. If it equals the agent running this verb, the remove is refused (self-destruct guard) — decommission must run from a different control device."},
+				"targetDeviceId": map[string]interface{}{"type": "string", "description": "Optional: AwakePC deviceId of the box this resource belongs to. If it equals the agent running this verb, the remove is refused (self-destruct guard) — decommission must run from a different control device."},
 				"snapshot":       map[string]interface{}{"type": "boolean", "description": "Take a recovery snapshot before deleting. Default false — a snapshot is a paid, lingering disk image; opt in only if you want a recovery point."},
 				"confirm":        map[string]interface{}{"type": "boolean"},
 			},

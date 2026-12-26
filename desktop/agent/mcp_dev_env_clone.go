@@ -7,8 +7,8 @@ import (
 
 func devEnvironmentCloneMCPTools() []map[string]interface{} {
 	props := map[string]interface{}{
-		"sourceDeviceId": map[string]interface{}{"type": "string", "description": "Optional source Yaver device id; empty means this machine."},
-		"targetDeviceId": map[string]interface{}{"type": "string", "description": "Existing target Yaver device id/name/alias."},
+		"sourceDeviceId": map[string]interface{}{"type": "string", "description": "Optional source AwakePC device id; empty means this machine."},
+		"targetDeviceId": map[string]interface{}{"type": "string", "description": "Existing target AwakePC device id/name/alias."},
 		"target": map[string]interface{}{
 			"type": "object",
 			"properties": map[string]interface{}{
@@ -47,11 +47,11 @@ func devEnvironmentCloneMCPTools() []map[string]interface{} {
 	return []map[string]interface{}{
 		{
 			"name":        "remote_dev_prepare",
-			"description": "One-shot remote/self-hosted dev setup: clone or update a repo on an owned Yaver device, set that repo as the target's yaver-code workdir, optionally install mobile dependencies, and return next MCP actions for browser/mobile testing. This is the preferred flow when a user says to develop on Magara or another self-hosted machine instead of the local computer.",
+			"description": "One-shot remote/self-hosted dev setup: clone or update a repo on an owned AwakePC device, set that repo as the target's yaver-code workdir, optionally install mobile dependencies, and return next MCP actions for browser/mobile testing. This is the preferred flow when a user says to develop on Magara or another self-hosted machine instead of the local computer.",
 			"inputSchema": map[string]interface{}{
 				"type": "object",
 				"properties": map[string]interface{}{
-					"targetDeviceId":        map[string]interface{}{"type": "string", "description": "Target owned Yaver device id/name/alias. Defaults to primary when omitted."},
+					"targetDeviceId":        map[string]interface{}{"type": "string", "description": "Target owned AwakePC device id/name/alias. Defaults to primary when omitted."},
 					"repoUrl":               map[string]interface{}{"type": "string", "description": "Git repo URL. Defaults to the current MCP cwd's origin when inferable."},
 					"branch":                map[string]interface{}{"type": "string", "description": "Branch to clone/checkout. Defaults to current branch when inferable."},
 					"dir":                   map[string]interface{}{"type": "string", "description": "Target directory on the remote machine. Defaults to the target agent's repo clone policy."},
@@ -67,12 +67,12 @@ func devEnvironmentCloneMCPTools() []map[string]interface{} {
 		},
 		{
 			"name":        "dev_environment_clone_plan",
-			"description": "Plan cloning a coding-focused Yaver dev environment to an existing Yaver device, SSH host, or managed-cloud target. No side effects.",
+			"description": "Plan cloning a coding-focused AwakePC dev environment to an existing AwakePC device, SSH host, or managed-cloud target. No side effects.",
 			"inputSchema": map[string]interface{}{"type": "object", "properties": props},
 		},
 		{
 			"name":        "dev_environment_clone_start",
-			"description": "Start cloning a coding-focused Yaver dev environment. Reuses toolchain sync, repo clone, runner auth verification, and yaver code config.",
+			"description": "Start cloning a coding-focused AwakePC dev environment. Reuses toolchain sync, repo clone, runner auth verification, and yaver code config.",
 			"inputSchema": map[string]interface{}{"type": "object", "properties": props},
 		},
 		{

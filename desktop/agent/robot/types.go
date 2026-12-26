@@ -1,4 +1,4 @@
-// Package robot implements the Yaver Robot Protocol (docs/robot-protocol.md):
+// Package robot implements the AwakePC Robot Protocol (docs/robot-protocol.md):
 // drive a Cartesian motion machine (Ender-3 / Marlin), then look through a
 // camera and verify the commanded motion actually happened. It is transport-
 // agnostic — the same logic backs the agent `robot_*` ops verbs and the

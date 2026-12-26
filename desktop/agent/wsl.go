@@ -51,7 +51,7 @@ func printWSL2RequirementWarning() {
 	}
 
 	fmt.Println("Warning: detected WSL1.")
-	fmt.Println("Yaver depends on WSL2 on Windows hosts.")
+	fmt.Println("AwakePC depends on WSL2 on Windows hosts.")
 	fmt.Println("Upgrade this distro to WSL2, then rerun this command.")
 	fmt.Println()
 }
@@ -91,11 +91,11 @@ func maybeRunWSL2NetworkTuning() {
 	rOk := trySetSysctl("net.core.rmem_max", quicMinUDPBuffer)
 	wOk := trySetSysctl("net.core.wmem_max", quicMinUDPBuffer)
 	if rOk && wOk {
-		fmt.Println("Yaver: raised WSL2 UDP buffers to 7.5 MB for QUIC relay.")
+		fmt.Println("AwakePC: raised WSL2 UDP buffers to 7.5 MB for QUIC relay.")
 		return
 	}
 	fmt.Println()
-	fmt.Println("Yaver: WSL2 detected — UDP buffers too small for the QUIC relay.")
+	fmt.Println("AwakePC: WSL2 detected — UDP buffers too small for the QUIC relay.")
 	fmt.Printf("  current rmem_max=%d wmem_max=%d (need %d)\n", rmem, wmem, quicMinUDPBuffer)
 	fmt.Println("Fix once (requires sudo):")
 	fmt.Println("  sudo sysctl -w net.core.rmem_max=7500000 net.core.wmem_max=7500000")

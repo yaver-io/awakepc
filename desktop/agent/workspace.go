@@ -92,11 +92,11 @@ type WorkspaceApp struct {
 	Stack string `yaml:"stack" json:"stack,omitempty"`
 	// Stacks declares every UI/backend/runtime stack this app owns. Stack is
 	// the primary label for older clients; Stacks lets monorepos describe
-	// Solito/RN-web, Yaver XML, backend-adjacent apps, and other hybrid
+	// Solito/RN-web, AwakePC XML, backend-adjacent apps, and other hybrid
 	// layouts without hiding the secondary targets.
 	Stacks []string `yaml:"stacks,omitempty" json:"stacks,omitempty"`
 	// Surfaces are product targets: mobile, web, backend, watch, tv, car,
-	// vision. TestSurfaces are how Yaver should exercise them: browser,
+	// vision. TestSurfaces are how AwakePC should exercise them: browser,
 	// rn-hermes, simulator, emulator, webrtc, cli/http.
 	Surfaces     []string `yaml:"surfaces,omitempty" json:"surfaces,omitempty"`
 	TestSurfaces []string `yaml:"test_surfaces,omitempty" json:"testSurfaces,omitempty"`

@@ -566,7 +566,7 @@ enum MachineRegistry {
 
 /// One fail-closed filter shared by tvOS and visionOS (which compiles this
 /// source directly). BYO/self-hosted machines and user-owned VPS nodes remain
-/// visible; only Yaver-hosted Cloud Workspace rows are suppressed.
+/// visible; only AwakePC-hosted Cloud Workspace rows are suppressed.
 func appleVisibleDevices(_ devices: [RegisteredDevice]) -> [RegisteredDevice] {
     devices.filter { !$0.isHostedCloudSurfaceDevice }
 }

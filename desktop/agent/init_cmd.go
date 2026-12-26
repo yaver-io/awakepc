@@ -29,7 +29,7 @@ func runInit(args []string) {
 	_ = args
 	r := bufio.NewReader(os.Stdin)
 
-	fmt.Println("Yaver — first-run wizard")
+	fmt.Println("AwakePC — first-run wizard")
 	fmt.Println("------------------------")
 	fmt.Println("This walks you through everything a fresh machine needs.")
 	fmt.Println("Press Enter to accept the default for each step.")
@@ -63,7 +63,7 @@ func runInit(args []string) {
 	fmt.Println("Step 3 of 7 — bootstrap secret")
 	fmt.Println("  Used by the mobile app to recover this agent from outside")
 	fmt.Println("  the LAN if auth expires. Store the plaintext in your password")
-	fmt.Println("  manager and paste it into Yaver mobile → Settings → Recovery.")
+	fmt.Println("  manager and paste it into AwakePC mobile → Settings → Recovery.")
 	if promptYes(r, "Generate + save a new bootstrap secret?", true) {
 		secret := generateBootstrapSecret()
 		if err := SetBootstrapSecret(secret); err != nil {
@@ -100,7 +100,7 @@ func runInit(args []string) {
 	} else if runtime.GOOS == "darwin" {
 		if promptYes(r, "Install launchd agent so yaver starts on login?", true) {
 			// Desktop installer handles this; show instructions.
-			fmt.Println("  macOS: launch the Yaver desktop installer or run `yaver serve` to fork.")
+			fmt.Println("  macOS: launch the AwakePC desktop installer or run `yaver serve` to fork.")
 		}
 	} else {
 		fmt.Println("  (Manual: start `yaver serve` at boot.)")

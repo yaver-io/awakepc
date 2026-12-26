@@ -12,7 +12,7 @@ import (
 // byo_golden.go — per-account "bake once, boot many" golden image.
 //
 // A Hetzner snapshot is PRIVATE to the account that created it, so we
-// can't ship Yaver's golden image into a BYO user's own account. Instead:
+// can't ship AwakePC's golden image into a BYO user's own account. Instead:
 // bake a ready BYO box into a snapshot in THE USER'S OWN account once
 // (cloud_bake), cache the resulting image id here, and have
 // cloud_provision boot from it thereafter (seconds instead of a 3–5 min

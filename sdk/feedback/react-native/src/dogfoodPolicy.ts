@@ -1,10 +1,10 @@
 export interface DogfoodAccessSnapshot {
   appId: string;
-  /** A Yaver session exists locally; not itself an authorization decision. */
+  /** A AwakePC session exists locally; not itself an authorization decision. */
   yaverAuthenticated: boolean;
   /** Backend-confirmed owner/maintainer of this exact appId. */
   ownerAuthorized: boolean;
-  /** Backend-confirmed app assignment for this Yaver account. App owners are
+  /** Backend-confirmed app assignment for this AwakePC account. App owners are
    * assigned implicitly; other accounts require an active owner grant. */
   accountAuthorized: boolean;
   installationId?: string;
@@ -94,13 +94,13 @@ export interface SDKDogfoodConfig {
   canShow?: (access: DogfoodAccessSnapshot) => boolean | Promise<boolean>;
   /** Optional callback alternative to onDogfoodFlowState(). */
   onStateChange?: (state: DogfoodFlowSnapshot) => void;
-  /** ACL-backed Home Screen/App Shortcut. Dynamic and absent until Yaver
+  /** ACL-backed Home Screen/App Shortcut. Dynamic and absent until AwakePC
    * owner auth or this installation's approved key authorizes it. */
   appShortcut?: boolean | { label?: string };
   /** Smart in-app quick controls. On supported standalone iOS/Android builds,
    * a three-finger hold opens a two-action card with no persistent overlay.
    * Unsupported/accessibility-conflicted devices may show a minimized,
-   * draggable Y fallback. Yaver host/container mode suppresses both. */
+   * draggable Y fallback. AwakePC host/container mode suppresses both. */
   controlGesture?: boolean | {
     /** Hold duration, clamped to 650–2000 ms. Default 900 ms. */
     durationMs?: number;
@@ -121,7 +121,7 @@ export interface SDKDogfoodStatus {
 }
 
 /** Pure, fail-closed account gate shared by init, the Y badge and tests.
- * This controls SDK UX only; every task/reload still requires Yaver auth. */
+ * This controls SDK UX only; every task/reload still requires AwakePC auth. */
 export function resolveSDKDogfood(config?: SDKDogfoodConfig | null): SDKDogfoodStatus {
   const label = String(config?.label || 'Dogfood').trim() || 'Dogfood';
   if (config?.enabled !== true) return { active: false, code: 'SDK_DOGFOOD_DISABLED', label };

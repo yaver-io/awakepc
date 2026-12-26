@@ -7,7 +7,7 @@ package main
 //
 // These are home_* ops verbs — a deliberately separate namespace from the
 // coding-agent surface, so the remote/appliance/camera features never pollute
-// the main Yaver dev UI. The mobile/web "Home" section calls these over the
+// the main AwakePC dev UI. The mobile/web "Home" section calls these over the
 // mesh (callOpsOnDevice, machine="<hub>"), LAN-direct first, relay fallback.
 
 import (

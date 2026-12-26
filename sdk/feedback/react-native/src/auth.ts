@@ -1,5 +1,5 @@
 /**
- * Authentication + device/agent discovery API used by the Yaver Feedback SDK.
+ * Authentication + device/agent discovery API used by the AwakePC Feedback SDK.
  *
  * Mirrors mobile/src/lib/auth.ts:
  *
@@ -7,7 +7,7 @@
  *     `expo-apple-authentication`.
  *   - In-app browser OAuth for Google/Microsoft/GitHub/GitLab via
  *     `expo-web-browser`'s `openAuthSessionAsync` — same callback URL
- *     (`yaver://oauth-callback`) the Yaver mobile app uses.
+ *     (`yaver://oauth-callback`) the AwakePC mobile app uses.
  *   - Email / password sign-up + login (no 2FA flow — for SDK simplicity).
  *   - Token validation.
  *   - `/devices/list` → owner remote dev machines.
@@ -251,7 +251,7 @@ export async function clearSelectedDeviceId(): Promise<void> {
   }
 }
 
-/** Verify that this full Yaver session owns the exact registered Dogfood app.
+/** Verify that this full AwakePC session owns the exact registered Dogfood app.
  * Any login is not enough, and installation-scoped SDK tokens return false. */
 export async function getDogfoodAccountAccess(appId: string, token: string, installationId?: string): Promise<{
   authenticated: boolean;
@@ -418,7 +418,7 @@ export async function signInWithApple(): Promise<{ token: string; userId: string
 // ─── In-app browser OAuth (Google / GitHub / GitLab / Microsoft) ──────
 
 /**
- * Default OAuth redirect — the same callback the Yaver mobile app uses
+ * Default OAuth redirect — the same callback the AwakePC mobile app uses
  * (`yaver://oauth-callback`). `WebBrowser.openAuthSessionAsync` intercepts
  * this redirect inside the auth session, so the host app does not need to
  * register the scheme on iOS. On Android, add an `<intent-filter>` for
@@ -548,7 +548,7 @@ export interface RemoteDevice {
   /**
    * Every LAN IP the agent reported in its last heartbeat. Useful on
    * multi-homed hosts — probing all of them in parallel is the same
-   * trick the Yaver mobile app uses to "just work" on the same Wi-Fi.
+   * trick the AwakePC mobile app uses to "just work" on the same Wi-Fi.
    */
   localIps?: string[];
 }

@@ -243,7 +243,7 @@ describe('Dogfood lanes and console events', () => {
     });
   });
 
-  test('keeps Yaver self-development on the same RN three-lane contract', () => {
+  test('keeps AwakePC self-development on the same RN three-lane contract', () => {
     const options = dogfoodLaneOptions('expo', { nativeRuntimeAvailable: true, selfDevelopment: true });
     expect(options).toHaveLength(3);
     expect(options.find((option) => option.lane === 'hermes')).toMatchObject({ supported: true });

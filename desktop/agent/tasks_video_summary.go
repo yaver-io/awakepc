@@ -118,7 +118,7 @@ func autoDetectVideoSource(t *Task) string {
 		return string(VibeClipSourceSimIOS)
 	}
 	if hasFile(wd, "build.gradle") || hasDir(wd, "android") {
-		// Prefer sim-ios when both ios/ and android/ exist (Yaver's
+		// Prefer sim-ios when both ios/ and android/ exist (AwakePC's
 		// own fleet skews iOS-first); detect that here so a typical
 		// RN project doesn't accidentally route to adb.
 		if hasDir(wd, "ios") {

@@ -1,9 +1,9 @@
-# Yaver Cloud — the "yaver image" a bought managed box runs.
+# AwakePC Cloud — the "yaver image" a bought managed box runs.
 #
 # A managed-cloud purchase provisions a cpx42 VM whose only job is:
 #   install Docker → `docker run ghcr.io/kivanccakmak/yaver-cloud`
 # with a per-user config volume mounted. The container IS the box:
-# the Yaver Go agent plus every tool a RN/Expo + web + deploy dev
+# the AwakePC Go agent plus every tool a RN/Expo + web + deploy dev
 # loop needs, so cold provisions are fast and the env is identical
 # everywhere. For multi-tenant (Phase 2) the container is also the
 # per-tenant boundary — but plain Docker is NOT a strong boundary
@@ -16,11 +16,11 @@
 # Run  :  docker run -d --name yaver -p 18080:18080 \
 #           -v yaver-home:/root ghcr.io/kivanccakmak/yaver-cloud:latest
 #
-# The /root volume persists native CLI state across image upgrades. Yaver never
+# The /root volume persists native CLI state across image upgrades. AwakePC never
 # reads, copies, or brokers runner OAuth material; owners authenticate each CLI
 # directly in an encrypted PTY.
 
-# ── Stage 1: build the Yaver Go agent FROM SOURCE ────────────────────
+# ── Stage 1: build the AwakePC Go agent FROM SOURCE ────────────────────
 # The image build context is desktop/agent (see
 # .github/workflows/build-yaver-cloud-image.yml) — i.e. the agent
 # source + go.mod. Building from source (not fetching a release
@@ -119,21 +119,21 @@ RUN HERMESC_PATH="$(find /usr/local/lib/node_modules/react-native/sdks/hermesc -
     && if [ -n "$HERMESC_PATH" ]; then install -m 0755 "$HERMESC_PATH" /usr/local/bin/hermesc; fi
 
 # ── Coding runner binaries (native CLI auth at runtime) ───────────────
-# No token is baked in or transported by Yaver. Users run each CLI's own login
+# No token is baked in or transported by AwakePC. Users run each CLI's own login
 # command in the endpoint PTY; its state persists only in the mounted home.
 RUN npm install -g \
       @anthropic-ai/claude-code@latest \
       @openai/codex@latest \
       opencode-ai@latest 2>/dev/null || true
 
-# ── Yaver Go agent (built from source in stage 1) ────────────────────
+# ── AwakePC Go agent (built from source in stage 1) ────────────────────
 # Deterministic per image: this is the agent on the building commit,
 # so provisioned boxes get new ops verbs (runner_auth, …) immediately
 # on the next image build — no cli/v* release dependency.
 COPY --from=agentbuild /out/yaver /usr/local/bin/yaver
 RUN chmod +x /usr/local/bin/yaver && /usr/local/bin/yaver --version >/dev/null 2>&1
 
-# ── Yaver Relay (Phase 2 — managed box doubles as user's relay) ──────
+# ── AwakePC Relay (Phase 2 — managed box doubles as user's relay) ──────
 # Bundled inside this same image so a managed box is ONE container, not
 # two: the entrypoint wrapper backgrounds `yaver-relay serve` when
 # RELAY_PASSWORD is set, then `exec yaver "$@"` so the agent stays PID 1
@@ -167,7 +167,7 @@ ENTRYPOINT_SH
 RUN chmod +x /usr/local/bin/yaver-cloud-entrypoint.sh
 
 # Persisted native CLI dirs + caches. These are endpoint-local files on the
-# user's own volume, not Yaver control-plane data.
+# user's own volume, not AwakePC control-plane data.
 RUN mkdir -p /root/.yaver /root/.claude /root/.codex \
       /root/.config/opencode /root/.config/gh /root/.config/glab \
       /root/.npm /root/.cargo/registry /root/go/pkg/mod \

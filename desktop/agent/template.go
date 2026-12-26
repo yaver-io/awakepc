@@ -142,13 +142,13 @@ func (tm *TemplateManager) List() ([]ProjectTemplate, error) {
 		},
 		{
 			Name:        "survey-app",
-			Description: "Survey product starter on the Yaver stack: Next.js + Convex + simple analytics/admin flow",
-			Stack:       "Next.js 15, React 19, Convex, Tailwind CSS, Yaver local services",
+			Description: "Survey product starter on the AwakePC stack: Next.js + Convex + simple analytics/admin flow",
+			Stack:       "Next.js 15, React 19, Convex, Tailwind CSS, AwakePC local services",
 			Features: []string{
 				"Public survey landing page with live response count",
 				"Convex-backed survey definitions, submissions, and summaries",
 				"Lightweight admin dashboard for survey results",
-				"Single-command local Yaver stack via convex + convex-dashboard",
+				"Single-command local AwakePC stack via convex + convex-dashboard",
 				"Mesh-friendly repo shape for distributed coding sessions",
 			},
 			Includes: []string{
@@ -280,7 +280,7 @@ func buildSummary(templateName, projectName, projectDir string, files []Template
 		sb.WriteString("  3. Build for production: npm run build\n")
 	case "survey-app":
 		sb.WriteString("  1. Copy .env.local.example to .env.local\n")
-		sb.WriteString("  2. Start local Yaver services: yaver services start\n")
+		sb.WriteString("  2. Start local AwakePC services: yaver services start\n")
 		sb.WriteString("  3. Push Convex functions: npm run convex:dev\n")
 		sb.WriteString("  4. Start the web app: npm run dev\n")
 	}
@@ -408,8 +408,8 @@ backend/.convex
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Yaver Survey Stack",
-  description: "A local-first survey starter on the Yaver stack with Convex running on your own hardware.",
+  title: "AwakePC Survey Stack",
+  description: "A local-first survey starter on the AwakePC stack with Convex running on your own hardware.",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
@@ -615,13 +615,13 @@ export default async function HomePage() {
     <main className="mx-auto max-w-6xl px-6 py-12">
       <section className="grid gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:items-start">
         <div className="pt-8">
-          <p className="text-xs uppercase tracking-[0.32em] text-[var(--accent)]">Yaver local stack</p>
+          <p className="text-xs uppercase tracking-[0.32em] text-[var(--accent)]">AwakePC local stack</p>
           <h1 className="mt-5 max-w-3xl text-6xl font-semibold leading-[0.96] tracking-[-0.04em]">
             Build feedback loops before you build the product.
           </h1>
           <p className="mt-6 max-w-2xl text-lg text-[var(--muted)]">
             This starter keeps the stack intentionally small: Next.js for the public flow, local Convex for
-            realtime data and ops, and Yaver for local services plus mesh-aware development.
+            realtime data and ops, and AwakePC for local services plus mesh-aware development.
           </p>
           <div className="mt-10 grid gap-4 sm:grid-cols-3">
             <div className="rounded-[1.6rem] bg-[var(--card)] p-5 shadow-[0_18px_60px_rgba(0,0,0,0.05)]">
@@ -638,13 +638,13 @@ export default async function HomePage() {
             </div>
           </div>
           <div className="mt-8 rounded-[2rem] border border-black/5 bg-[var(--card)] p-6 shadow-[0_18px_60px_rgba(0,0,0,0.05)]">
-            <p className="text-xs uppercase tracking-[0.28em] text-[var(--accent)]">Why Yaver</p>
+            <p className="text-xs uppercase tracking-[0.28em] text-[var(--accent)]">Why AwakePC</p>
             <p className="mt-3 max-w-3xl text-sm leading-7 text-[var(--muted)]">
-              Yaver aims to be a one-stop developer tool that still stays on the developer&apos;s hardware. Your repo,
+              AwakePC aims to be a one-stop developer tool that still stays on the developer&apos;s hardware. Your repo,
               your Convex backend, your mesh workers, and your coding workflow stay under your control while still being shareable with strict policy.
             </p>
             <p className="mt-3 max-w-3xl text-sm leading-7 text-[var(--muted)]">
-              Use Yaver directly as the agent, or expose the same mesh capabilities over MCP so Codex, Claude Code,
+              Use AwakePC directly as the agent, or expose the same mesh capabilities over MCP so Codex, Claude Code,
               OpenCode, or other tools can target the same local-first stack.
             </p>
           </div>
@@ -699,7 +699,7 @@ export default async function AdminPage() {
         </div>
       </div>
       <div className="mt-8 rounded-[2rem] border border-black/5 bg-[var(--card)] p-6 text-sm leading-7 text-[var(--muted)] shadow-[0_18px_60px_rgba(0,0,0,0.05)]">
-        Keep orchestration local, share only selected infra, and expose the same mesh capabilities through MCP when you want external coding tools to drive Yaver.
+        Keep orchestration local, share only selected infra, and expose the same mesh capabilities through MCP when you want external coding tools to drive AwakePC.
       </div>
 
       <section className="mt-10 rounded-[2rem] border border-black/5 bg-[var(--card)] p-8 shadow-[0_24px_80px_rgba(0,0,0,0.06)]">
@@ -1023,13 +1023,13 @@ export default http;
 			Path: "README.md",
 			Content: `# Survey App
 
-Survey app starter generated by Yaver.
+Survey app starter generated by AwakePC.
 
 ## Stack
 
 - Web: Next.js
 - Backend: local Convex
-- Local services: Yaver services for Convex + dashboard
+- Local services: AwakePC services for Convex + dashboard
 - Mesh development: local orchestrator can stay on Codex while remote nodes use cheaper runners like Ollama or OpenCode
 
 ## Run
@@ -1043,7 +1043,7 @@ Survey app starter generated by Yaver.
 				"```\n\n" +
 				"## Mesh note\n\n" +
 				"Use `yaver code --mesh --allowed-runners ollama,opencode,codex` to keep remote nodes on cheaper runners while preserving a richer local orchestrator.\n" +
-				"The app is intentionally local-first: Convex runs on your machine, the dashboard stays local, and Yaver can expose the same infra over MCP or act as the coding agent directly.\n" +
+				"The app is intentionally local-first: Convex runs on your machine, the dashboard stays local, and AwakePC can expose the same infra over MCP or act as the coding agent directly.\n" +
 				"Optionally run `cd backend && npx convex run surveys:seedDefaultSurvey` once to persist the default survey in Convex.\n",
 		},
 	}

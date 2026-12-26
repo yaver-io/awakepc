@@ -8,7 +8,7 @@ import (
 )
 
 func TestWireIOSBuildArgsCapsParallelJobs(t *testing.T) {
-	got := wireIOSBuildArgs("Yaver", "Release", "phone-id", "/tmp/derived")
+	got := wireIOSBuildArgs("AwakePC", "Release", "phone-id", "/tmp/derived")
 	wantPair := []string{"-jobs", "2"}
 	found := false
 	for i := 0; i+1 < len(got); i++ {

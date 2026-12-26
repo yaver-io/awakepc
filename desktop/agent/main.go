@@ -75,7 +75,7 @@ func augmentAgentPATH() {
 	// /infra/summary report can no longer disagree about which tools
 	// are installed. This used to be a separate hardcoded list that
 	// omitted ~/go/bin, ~/.cargo/bin, ~/.bun/bin, ~/.deno/bin,
-	// ~/google-cloud-sdk/bin, /snap/bin, and the Yaver runtime paths —
+	// ~/google-cloud-sdk/bin, /snap/bin, and the AwakePC runtime paths —
 	// a binary in any of those was invisible to any subprocess shelled
 	// out by bare name, even while /infra/summary cheerfully reported
 	// it as installed.
@@ -455,7 +455,7 @@ func synthRelayServerInfoFromURL(rawURL string) (RelayServerInfo, bool) {
 // even though the free shared relay is fine.
 //
 // The per-user relay password is validated at /relay/validate against the
-// user's row on ANY Yaver relay, so it pairs with every free fallback entry
+// user's row on ANY AwakePC relay, so it pairs with every free fallback entry
 // too (the /config server contract now ships it on all free entries for the
 // same reason). Never duplicates the primary relay. Pure — unit-testable.
 func appendFreeRelayFallbacks(
@@ -591,7 +591,7 @@ func main() {
 	case "__ssh-worker":
 		// Internal stdin/stdout protocol used only inside an operator-configured
 		// SSH connection. It needs runner credentials on this OS account but no
-		// Yaver account session, listener, Convex row, or relay registration.
+		// AwakePC account session, listener, Convex row, or relay registration.
 		os.Exit(runSSHFleetWorker(os.Args[2:]))
 	case "config":
 		runConfig(os.Args[2:])
@@ -747,7 +747,7 @@ func main() {
 	case "clean":
 		runClean(os.Args[2:])
 	case "cloud":
-		fmt.Fprintln(os.Stderr, "Cloud Workspace is not offered. Run Yaver on your own machine or VPS; Relay Pro is the optional managed connectivity plan.")
+		fmt.Fprintln(os.Stderr, "Cloud Workspace is not offered. Run AwakePC on your own machine or VPS; Relay Pro is the optional managed connectivity plan.")
 		os.Exit(1)
 	case "primary":
 		runPrimary(os.Args[2:])
@@ -830,7 +830,7 @@ func main() {
 			return
 		}
 		// `yaver doctor surfaces` answers "what can this box actually preview"
-		// across every surface Yaver claims: iOS/iPadOS/watchOS/tvOS/visionOS
+		// across every surface AwakePC claims: iOS/iPadOS/watchOS/tvOS/visionOS
 		// simulators, CarPlay, Android emulator/device, Redroid, and the browser.
 		if len(os.Args) > 2 && (os.Args[2] == "surfaces" || os.Args[2] == "surface") {
 			runDoctorSurfaces(os.Args[3:])
@@ -898,25 +898,25 @@ func main() {
 }
 
 func printUsage() {
-	fmt.Print(`Yaver — connectivity for your devices
+	fmt.Print(`AwakePC — connectivity for your devices
 
 Usage:
-  yaver up           Connect Yaver Mesh
-  yaver down         Disconnect Yaver Mesh
+  yaver up           Connect AwakePC Mesh
+  yaver down         Disconnect AwakePC Mesh
   yaver status       Show live connectivity (--json for scripts)
-  yaver auth         Sign in to Yaver
-  yaver auth --headless  Get a code to approve from another Yaver device
+  yaver auth         Sign in to AwakePC
+  yaver auth --headless  Get a code to approve from another AwakePC device
   yaver ssh <device>  Open a remote SSH session
   yaver kvm status   Can the box see the PC's screen and press its keys
   yaver kvm doctor   Check the box, its USB stick and the PC's picture, step by step
 
-Existing SSH over Tailscale works independently of Yaver sign-in.
+Existing SSH over Tailscale works independently of AwakePC sign-in.
 Run yaver help --all for additional commands.
 `)
 }
 
 func printAdvancedUsage() {
-	fmt.Print(`Yaver — a box next to your PC: see its screen and use its keys from your phone
+	fmt.Print(`AwakePC — a box next to your PC: see its screen and use its keys from your phone
 
 Usage:
   yaver kvm status  Can the box see the PC's screen and press its keys
@@ -959,14 +959,14 @@ Usage:
   yaver tunnel setup  Show Cloudflare Tunnel setup guide
   yaver set-runner  Set default AI agent (also settable from mobile app, per task)
   yaver tmux list   List all tmux sessions (with agent detection)
-  yaver tmux adopt <session>  Adopt an existing tmux session as a Yaver task
+  yaver tmux adopt <session>  Adopt an existing tmux session as a AwakePC task
   yaver tmux detach <task-id>  Stop monitoring an adopted session (session keeps running)
   yaver mcp         Start MCP server (local stdio or network HTTP)
   yaver mcp setup <client>  Auto-configure MCP for Claude Code, Codex, or opencode
   yaver email       Email connector setup and management (Office 365 / Gmail)
   yaver acl         Agent Communication Layer — connect to other MCP servers
-  yaver up          Connect Yaver Mesh
-  yaver down        Disconnect Yaver Mesh
+  yaver up          Connect AwakePC Mesh
+  yaver down        Disconnect AwakePC Mesh
   yaver status      Show live connectivity (--json for scripts)
   yaver devices [remove <device-id>]  List your registered devices or remove one
   yaver flight [--device <alias|id>]  Read a machine's black box: did it stop gracefully, or die?
@@ -1012,10 +1012,10 @@ Usage:
   yaver repo auth setup <github|gitlab> [--token <pat>]  Save clone + CI auth together
   yaver repo switch <name>  Switch working directory to a project
   yaver repo refresh   Re-run project discovery
-  yaver workspace merge <repo-or-path>...  Merge split repos into a Yaver monorepo with preserved history
+  yaver workspace merge <repo-or-path>...  Merge split repos into a AwakePC monorepo with preserved history
   yaver workspace status   Show monorepo app status from yaver.workspace.yaml
-  yaver app-manifest audit [path]  Audit yaver.app.yaml / yaver.game.yaml for Yaver-native catalog compatibility
-  yaver microservice wrap --command "npm run worker" --write [--arm]  Wrap a repo worker as a durable Yaver companion
+  yaver app-manifest audit [path]  Audit yaver.app.yaml / yaver.game.yaml for AwakePC-native catalog compatibility
+  yaver microservice wrap --command "npm run worker" --write [--arm]  Wrap a repo worker as a durable AwakePC companion
   yaver microservice detect [--repo DIR]  Propose yaver.companion.yaml for repo workers/crons
   yaver pipeline --test --deploy <target>  Build → test → deploy in one command
   yaver voice setup [--provider <name>]  Set up a voice provider (personaplex, openai)
@@ -1024,10 +1024,10 @@ Usage:
   yaver voice test       Record & transcribe a test clip
   yaver voice providers  List available voice providers
   yaver feedback list   List visual bug reports from device testing
-  yaver integrate [--dir <path>] [--framework expo] [--verify none|quick|web]  Install, wire, and verify Yaver in an existing app
+  yaver integrate [--dir <path>] [--framework expo] [--verify none|quick|web]  Install, wire, and verify AwakePC in an existing app
   yaver feedback show <id>  Show feedback details + transcript
   yaver feedback fix <id>   Create AI task from feedback report
-  yaver sdk add <core|feedback>  Inject the Yaver SDK into this project
+  yaver sdk add <core|feedback>  Inject the AwakePC SDK into this project
   yaver dogfood apps|app-set|testers|tester-set|installations|approve|cancel|revoke  Manage account-bound third-party app testing
   yaver ci add <hermes|feedback|push-to-device|publish-runner>  Scaffold a GitHub Actions workflow
   yaver ci list             List available CI targets
@@ -1077,7 +1077,7 @@ Examples:
   yaver runner-auth status [--target <deviceId>]   Show runner auth readiness
   yaver runner-auth setup <runner> [flags]         Install a native runner CLI; authenticate it inside the endpoint PTY
   (Agent is also selectable per task from the mobile app)
-  yaver config set auto-start true  Start Yaver on login
+  yaver config set auto-start true  Start AwakePC on login
   yaver config set auto-update true Check for updates on startup
   yaver config set headless-keep-awake true  Block sleep while yaver serve runs
 
@@ -1565,7 +1565,7 @@ func runPurge() {
 	}
 
 	// List what will be removed
-	fmt.Println("This will remove ALL local Yaver data:")
+	fmt.Println("This will remove ALL local AwakePC data:")
 	fmt.Println()
 	entries, _ := os.ReadDir(yaverDir)
 	for _, e := range entries {
@@ -2138,7 +2138,7 @@ func warnAutoStartUnavailable() {
 }
 
 // printHeadlessNextSteps runs at the end of a successful headless
-// `yaver auth`. Surfaces the Yaver mobile app install (required for
+// `yaver auth`. Surfaces the AwakePC mobile app install (required for
 // the P2P client end) and the bootstrap-secret nudge for remote
 // re-auth. Reboot persistence is now registered earlier in
 // finalizeAuthConfig (via maybeRegisterAutoStartAfterAuth) so it
@@ -2146,7 +2146,7 @@ func warnAutoStartUnavailable() {
 // no longer touches systemd/launchd directly.
 func printHeadlessNextSteps() {
 	fmt.Println("Next — on your phone:")
-	fmt.Println("  Open the Yaver app and sign in with the same account you just used.")
+	fmt.Println("  Open the AwakePC app and sign in with the same account you just used.")
 	fmt.Println("    iPhone:            https://apps.apple.com/us/app/yaver-io/id6760467669")
 	fmt.Println("    Android (Play):    https://play.google.com/store/apps/details?id=io.yaver.mobile")
 	fmt.Println("  This machine will appear in its device list automatically.")
@@ -2163,11 +2163,11 @@ func printHeadlessNextSteps() {
 		fmt.Println()
 	}
 	if shouldEnableHeadlessKeepAwake(cfgOrEmpty()) {
-		fmt.Println("While the agent is running, Yaver will ask the OS not to sleep this box.")
+		fmt.Println("While the agent is running, AwakePC will ask the OS not to sleep this box.")
 		fmt.Println("Opt out: `yaver config set headless-keep-awake false`")
 		fmt.Println()
 	} else if isWSL() {
-		fmt.Println("WSL note: Yaver cannot block Windows sleep from inside WSL.")
+		fmt.Println("WSL note: AwakePC cannot block Windows sleep from inside WSL.")
 		fmt.Println("Use the WSL startup helper plus Windows power settings / Tailscale service.")
 		fmt.Println()
 	}
@@ -2207,10 +2207,10 @@ func startServeIfStopped() {
 		fmt.Fprintln(os.Stderr, "Run `yaver serve` manually.")
 		return
 	}
-	fmt.Println("Starting Yaver agent automatically...")
+	fmt.Println("Starting AwakePC agent automatically...")
 	cmd := osexec.Command(execPath, "serve")
-	// Inherit stdio so the user sees the "Restarting Yaver agent" /
-	// "Starting Yaver agent…" line the server prints before it
+	// Inherit stdio so the user sees the "Restarting AwakePC agent" /
+	// "Starting AwakePC agent…" line the server prints before it
 	// forks into the background. Once the parent serve process
 	// returns, we're done.
 	cmd.Stdout = os.Stdout
@@ -2310,7 +2310,7 @@ func installSystemdService() {
 	if isWSL() {
 		fmt.Println("WSL detected.")
 		fmt.Println("Systemd user service install is not available in WSL.")
-		fmt.Println("Installing the Yaver WSL startup helper instead.")
+		fmt.Println("Installing the AwakePC WSL startup helper instead.")
 		exePath, err := os.Executable()
 		if err != nil {
 			fmt.Fprintf(os.Stderr, "Error: %v\n", err)
@@ -2342,7 +2342,7 @@ func installSystemdService() {
 	servicePath := filepath.Join(serviceDir, "yaver.service")
 
 	unit := fmt.Sprintf(`[Unit]
-Description=Yaver Agent — AI coding from your phone
+Description=AwakePC Agent — AI coding from your phone
 After=network-online.target
 Wants=network-online.target
 
@@ -2417,7 +2417,7 @@ WantedBy=default.target
 	}
 
 	fmt.Println()
-	fmt.Println("Yaver agent installed as systemd user service.")
+	fmt.Println("AwakePC agent installed as systemd user service.")
 	fmt.Println("  Status:  systemctl --user status yaver")
 	fmt.Println("  Logs:    journalctl --user -u yaver -f")
 	fmt.Println("  Stop:    systemctl --user stop yaver")
@@ -2504,11 +2504,11 @@ func runServe(args []string) {
 	builderPlatformsArg := fs.String("builder-platforms", "", "Advertise this agent as a builder for the listed platforms (e.g. ios,macos). Empty = not a builder.")
 	containerNetwork := fs.String("container-network", "", "Container network mode: host (default), bridge, none")
 	containerReadOnly := fs.Bool("container-read-only", false, "Read-only container root filesystem (only /workspace and /tmp writable)")
-	// Operator-fleet mode: this box is part of a Yaver-operated public
+	// Operator-fleet mode: this box is part of an AwakePC-operated public
 	// compute fleet (docs/yaver-public-compute-operator-fleet.md). Tenant jobs
 	// remain scoped, containerized, and auto-wiped. Pair with --relay-only on a
 	// home/office LAN.
-	operator := fs.Bool("operator", false, "Run as a Yaver public-compute fleet node (multi-tenant; tenants are scoped+containerized+auto-wiped; never owner-equivalent)")
+	operator := fs.Bool("operator", false, "Run as a AwakePC public-compute fleet node (multi-tenant; tenants are scoped+containerized+auto-wiped; never owner-equivalent)")
 	relayOnly := fs.Bool("relay-only", false, "Bind direct HTTP/TLS listeners to loopback so the box is reachable only via the relay (recommended for operator nodes on a home/office LAN)")
 	containerizeTenants := fs.Bool("containerize-tenants", false, "Force every non-owner (tenant) task into a Docker container, fail-closed if Docker is unavailable (implied by --operator)")
 	allowRoot := fs.Bool("allow-root", false, "Permit --operator to run as root (NOT recommended; an operator node should run as an unprivileged user so a tenant escape never lands on root)")
@@ -2585,7 +2585,7 @@ func runServe(args []string) {
 	if shouldTrackPrimaryAgent(*httpPort) {
 		if health := probeLocalAgentHealthInfo(*httpPort); health != nil {
 			refreshExistingLocalAgent(authTokenForReuse, *httpPort, *workDir)
-			fmt.Printf("Yaver agent already running on :%d", *httpPort)
+			fmt.Printf("AwakePC agent already running on :%d", *httpPort)
 			if health.Version != "" {
 				fmt.Printf(" (v%s)", health.Version)
 			}
@@ -2593,7 +2593,7 @@ func runServe(args []string) {
 			return
 		}
 		if pid, running := isAgentRunning(); running {
-			fmt.Printf("Restarting stale Yaver agent (stopping PID %d)...\n", pid)
+			fmt.Printf("Restarting stale AwakePC agent (stopping PID %d)...\n", pid)
 			runStop()
 			time.Sleep(500 * time.Millisecond)
 		}
@@ -2674,7 +2674,7 @@ func runServe(args []string) {
 		log.Printf("[BOOTSTRAP] Fix: run `yaver auth --headless` on this machine and approve the code, then restart the agent.")
 
 		// On Android the SandboxService supervises THIS process and holds the
-		// foreground "Yaver sandbox running" notification. Forking the bootstrap
+		// foreground "AwakePC sandbox running" notification. Forking the bootstrap
 		// server to the background makes the parent exit → the service sees
 		// running=false (drops the FGS + shows "Agent running: stopped") and the
 		// in-app probe races the re-exec. Stay foreground under the sandbox
@@ -2853,7 +2853,7 @@ func runServe(args []string) {
 
 		lf.Close()
 
-		fmt.Printf("Yaver agent started (PID %d).\n", cmd.Process.Pid)
+		fmt.Printf("AwakePC agent started (PID %d).\n", cmd.Process.Pid)
 		fmt.Println()
 
 		// Auto-register as system service (launchd/systemd/schtasks)
@@ -2874,7 +2874,7 @@ func runServe(args []string) {
 	}
 
 	// Debug mode: run in foreground with full logging
-	log.Println("Yaver agent starting...")
+	log.Println("AwakePC agent starting...")
 	stopKeepAwake := startHeadlessKeepAwake(cfg)
 	if stopKeepAwake != nil {
 		defer stopKeepAwake()
@@ -3129,7 +3129,7 @@ func runServe(args []string) {
 				log.Printf("Using user's managed relay (synthesised from settings): %s → QUIC %s", synth.HttpURL, synth.QuicAddr)
 				// JOINT-INCLUSIVE Free + Relay Pro: keep the shared free
 				// relays as working OFF-LAN fallbacks (per-user password is
-				// valid on every Yaver relay). A private relay that is down
+				// valid on every AwakePC relay). A private relay that is down
 				// must not make the device unreachable.
 				if platformErr == nil {
 					before := len(relayServers)
@@ -3368,7 +3368,7 @@ func runServe(args []string) {
 
 	// Initialize tmux management if available. Agent boot never creates a shell
 	// or runner seat, but it DOES promote an already-running Codex/Claude/
-	// OpenCode pane into an ordinary Yaver task. This makes local process truth
+	// OpenCode pane into an ordinary AwakePC task. This makes local process truth
 	// visible on every task surface without a separate Attach/session roster.
 	//
 	// tmux is a hard dependency of the runner surface, not a garnish, so a box
@@ -3399,7 +3399,7 @@ func runServe(args []string) {
 		if taskMgr.TmuxMgr != nil {
 			log.Println("Tmux: available — session adoption enabled")
 			taskMgr.TmuxMgr.ReAdoptOnStartup()
-			// A runner started outside Yaver is still a live token-spending seat. Keep
+			// A runner started outside AwakePC is still a live token-spending seat. Keep
 			// the Tasks ledger complete without creating or prompting any runner.
 			// Reconciliation is background-only so process inspection cannot delay
 			// task listing or creation.
@@ -3972,7 +3972,7 @@ func runServe(args []string) {
 	if !isYaverBox() {
 		cleanStaleMeshArtifacts()
 
-		// Yaver Mesh — DEFAULT-ON. The WireGuard overlay comes up automatically on
+		// AwakePC Mesh — DEFAULT-ON. The WireGuard overlay comes up automatically on
 		// serve unless explicitly opted out (`yaver mesh down` sets cfg.Mesh.Disabled,
 		// or the YAVER_MESH_DISABLE env forces it off — the escape hatch for
 		// unprivileged / no-TUN / UDP-blocked environments). It ALWAYS degrades: if
@@ -4239,7 +4239,7 @@ func runServe(args []string) {
 		registerBuiltinJobHandlers()
 		StartJobQueue()
 
-		// Relay source worker — opt-in branch-prep worker for Yaver Git relay
+		// Relay source worker — opt-in branch-prep worker for AwakePC Git relay
 		// tasks. It only claims prompt-free metadata and prepares scoped yaver/*
 		// branches; client-held prompt/files still go through work-once directly.
 		StartRelaySourceWorker(ctx, httpServer, cfg)
@@ -4383,7 +4383,7 @@ func runStop() {
 			runShutdown()
 			return
 		}
-		fmt.Println("Yaver agent is not running.")
+		fmt.Println("AwakePC agent is not running.")
 		return
 	}
 
@@ -4407,7 +4407,7 @@ func runStop() {
 	}
 
 	os.Remove(pidFilePath())
-	fmt.Printf("Yaver agent stopped (was PID %d).\n", pid)
+	fmt.Printf("AwakePC agent stopped (was PID %d).\n", pid)
 
 	// Stop system service so it doesn't auto-restart
 	stopAutoStartService()
@@ -4445,13 +4445,13 @@ func runShutdown() {
 			runStop()
 			return
 		}
-		fmt.Println("Yaver agent is not running.")
+		fmt.Println("AwakePC agent is not running.")
 		return
 	}
 
 	pid, running := isAgentRunning()
 	if !running && probeLocalAgentHealthInfo(18080) == nil {
-		fmt.Println("Yaver agent is not running.")
+		fmt.Println("AwakePC agent is not running.")
 		return
 	}
 
@@ -4652,12 +4652,12 @@ func runConfigSet(key, value string) {
 			}
 			if isWSL() {
 				fmt.Println("WSL detected.")
-				fmt.Println("Installed the Yaver WSL startup helper.")
+				fmt.Println("Installed the AwakePC WSL startup helper.")
 				fmt.Println("This is not a native systemd service; it uses your shell profile and can also write a Windows Startup wrapper when available.")
 			}
 		} else {
 			removeAutoStart()
-			fmt.Println("Auto-start disabled. Yaver will no longer start on login.")
+			fmt.Println("Auto-start disabled. AwakePC will no longer start on login.")
 		}
 
 	case "auto-update":
@@ -4668,7 +4668,7 @@ func runConfigSet(key, value string) {
 			os.Exit(1)
 		}
 		if enabled {
-			fmt.Println("Auto-update enabled. Yaver keeps itself on the latest release.")
+			fmt.Println("Auto-update enabled. AwakePC keeps itself on the latest release.")
 		} else {
 			fmt.Println("Auto-update disabled. Run `yaver update` when you want a new version.")
 		}
@@ -4686,7 +4686,7 @@ func runConfigSet(key, value string) {
 				fmt.Println("Headless keep-awake preference saved, but WSL cannot block host sleep.")
 				fmt.Println("Use Windows power settings and keep Tailscale running as a Windows service.")
 			case runtime.GOOS == "linux" || runtime.GOOS == "darwin":
-				fmt.Println("Headless keep-awake enabled. Yaver will block system sleep while `yaver serve` is running.")
+				fmt.Println("Headless keep-awake enabled. AwakePC will block system sleep while `yaver serve` is running.")
 			default:
 				fmt.Printf("Headless keep-awake saved, but %s does not support it.\n", runtime.GOOS)
 			}
@@ -5044,7 +5044,7 @@ func runRelayClearPassword() {
 
 func runTunnel(args []string) {
 	if len(args) == 0 {
-		fmt.Print(`Yaver Tunnel — Cloudflare Tunnel configuration
+		fmt.Print(`AwakePC Tunnel — Cloudflare Tunnel configuration
 
 Usage:
   yaver tunnel add <url> [--cf-client-id <id>] [--cf-client-secret <secret>] [--label <name>]
@@ -5342,7 +5342,7 @@ to your machine. No port forwarding, works through any firewall.
 
 ── Mobile App ────────────────────────────────────────────────────
 
-  In the Yaver mobile app:
+  In the AwakePC mobile app:
     Settings → Cloudflare Tunnel → + Add
     Enter the same tunnel URL (and CF Access credentials if used).
 
@@ -5995,7 +5995,7 @@ func runSetRunner(args []string) {
 		fmt.Println("  yaver set-runner opencode         Use opencode (BYOK)")
 		fmt.Printf("  yaver set-runner custom \"cmd\"      Use a custom command\n")
 		fmt.Println()
-		fmt.Println("Tip: You can also pick the AI agent from the Yaver mobile app when")
+		fmt.Println("Tip: You can also pick the AI agent from the AwakePC mobile app when")
 		fmt.Println("creating a task. Each task can use a different agent — this command")
 		fmt.Println("sets the default for new tasks.")
 		fmt.Println()
@@ -6207,7 +6207,7 @@ func runStatus() {
 		// a token over the LAN beacon or the relay tunnel. Show
 		// the user what's actually up so they know what to do
 		// next instead of just "Run yaver auth".
-		fmt.Printf("Yaver:    v%s\n", version)
+		fmt.Printf("AwakePC:    v%s\n", version)
 
 		// If we're mid-device-code-flow (the human is about to tap
 		// the URL on their phone, or hasn't yet), surface that up
@@ -6260,7 +6260,7 @@ func runStatus() {
 		fmt.Println()
 		fmt.Println("To sign in, either:")
 		fmt.Println("  • Run 'yaver auth' here (opens browser for Apple/GitHub/Google/Microsoft sign-in), or")
-		fmt.Println("  • Open the Yaver mobile app — this machine will be auto-paired:")
+		fmt.Println("  • Open the AwakePC mobile app — this machine will be auto-paired:")
 		fmt.Println("      - Same Wi-Fi: detected via LAN beacon, paired in ~5 seconds")
 		fmt.Println("      - Any network: detected via relay, paired with encrypted token push")
 		return
@@ -6280,7 +6280,7 @@ func runStatus() {
 	} else if pid, running := isAgentRunning(); running {
 		agentStatus = fmt.Sprintf("\033[33m●\033[0m pidfile says running (PID %d, port 18080 unreachable)", pid)
 	}
-	fmt.Printf("Yaver:    v%s\n", version)
+	fmt.Printf("AwakePC:    v%s\n", version)
 
 	// Print local info immediately
 	fmt.Printf("Agent:    %s\n", agentStatus)
@@ -6516,7 +6516,7 @@ func runTmux(args []string) {
 	if len(args) == 0 {
 		fmt.Print(`Usage:
   yaver tmux list                 List all tmux sessions (with agent detection)
-  yaver tmux adopt <session>      Adopt a tmux session as a Yaver task
+  yaver tmux adopt <session>      Adopt a tmux session as a AwakePC task
   yaver tmux detach <task-id>     Stop monitoring an adopted session (keeps running)
 `)
 		return
@@ -6830,7 +6830,7 @@ func runTmuxDetach(taskID string) {
 // ---------------------------------------------------------------------------
 
 func runDoctor() {
-	fmt.Println("Yaver Doctor")
+	fmt.Println("AwakePC Doctor")
 	fmt.Printf("  Version: %s\n\n", version)
 	printWSL2RequirementWarning()
 
@@ -7399,9 +7399,9 @@ func runDoctor() {
 
 	check("Hermes reload path")
 	if nodePath != "" && hermesReady {
-		pass("ready for React Native / Expo bundle reload into Yaver mobile from Linux, WSL, or macOS")
+		pass("ready for React Native / Expo bundle reload into AwakePC mobile from Linux, WSL, or macOS")
 	} else {
-		warning("install the mobile stack with `yaver install mobile` to enable Open in Yaver bundle reload")
+		warning("install the mobile stack with `yaver install mobile` to enable Open in AwakePC bundle reload")
 	}
 
 	check("SDK manifest BC version")
@@ -8176,7 +8176,7 @@ func runAlias(args []string) {
 // prefix > name), operation-probes every inferred direct route, then
 // execs OpenSSH or uses the relay PTY when no direct TCP/22 route works:
 //
-//  1. Same-LAN, Yaver Mesh, routed-private, and Tailscale addresses.
+//  1. Same-LAN, AwakePC Mesh, routed-private, and Tailscale addresses.
 //     A locally-up overlay and a returned address are inventory only;
 //     TCP/22 must answer inside the short route-probe budget.
 //  2. Public device endpoints and explicit ~/.ssh/config mappings,
@@ -8319,10 +8319,10 @@ func runSSHWrap(args []string) {
 		os.Exit(1)
 	}
 
-	// Remote Yaver agent offline? When the device row says the agent
+	// Remote AwakePC agent offline? When the device row says the agent
 	// isn't heartbeating but we resolved a real ssh host (not the raw
 	// string the user typed), `yaver ssh` should still get a shell AND
-	// bring Yaver back up: connect over plain ssh and, if the agent is
+	// bring AwakePC back up: connect over plain ssh and, if the agent is
 	// genuinely down on the box, run `yaver auth --headless` + `yaver
 	// serve` before dropping the user at a prompt. The remote script
 	// self-checks (`yaver status`), so this is a no-op when the Convex
@@ -8336,7 +8336,7 @@ func runSSHWrap(args []string) {
 		if name == "" {
 			name = host
 		}
-		fmt.Fprintf(os.Stderr, "→ %s's Yaver agent looks offline — connecting over ssh and bringing it up\n", name)
+		fmt.Fprintf(os.Stderr, "→ %s's AwakePC agent looks offline — connecting over ssh and bringing it up\n", name)
 		if code := runSSHWithRemoteRecovery(sshPath, dest); code >= 0 {
 			os.Exit(code)
 		}
@@ -8348,7 +8348,7 @@ func runSSHWrap(args []string) {
 		return
 	}
 	// Auto-bootstrap path: the SSH child told us "Permission denied
-	// (publickey)" against a device we have a Yaver-side handle on.
+	// (publickey)" against a device we have an AwakePC-side handle on.
 	// Push the local pubkey via the remote agent's same-Convex-user
 	// trust channel, then retry once. If the bootstrap is skipped or
 	// fails, fall through to the original ssh exit.
@@ -8467,7 +8467,7 @@ func sshRemoteCommandFailureMessage(exitCode int, passthrough []string) string {
 // refused connection doesn't leave the user guessing why we picked
 // the IP we did. Printed only when ssh exited non-zero AND we have a
 // device row to draw from. No-op when we ssh'd to a literal hostname
-// the user typed (no Yaver context to share).
+// the user typed (no AwakePC context to share).
 func printSSHResolutionDiagnostic(input, attempted string, dev *DeviceInfo) {
 	if dev == nil {
 		return
@@ -8671,7 +8671,7 @@ func runSSHCapturingAuthFailure(sshPath, dest string, passthrough []string, devi
 }
 
 // remoteYaverRecoveryScript runs on the far side when `yaver ssh
-// <device>` finds the device's agent offline. It is a no-op when Yaver
+// <device>` finds the device's agent offline. It is a no-op when AwakePC
 // is already healthy; otherwise it runs the headless auth flow (prints a
 // short code + URL the user completes in any browser) and starts the
 // agent in the background, then always execs the user's login shell so
@@ -8692,7 +8692,7 @@ exec "${SHELL:-/bin/sh}" -l
 `
 
 // runSSHWithRemoteRecovery opens an interactive ssh session that first
-// brings the remote Yaver agent back up (remoteYaverRecoveryScript) and
+// brings the remote AwakePC agent back up (remoteYaverRecoveryScript) and
 // then hands the user a login shell. Returns the ssh exit code, or -1 if
 // ssh could not be started at all (caller falls back to a normal ssh).
 func runSSHWithRemoteRecovery(sshPath, dest string) int {
@@ -8934,7 +8934,7 @@ func bareHostNoPort(ep string) string {
 	return strings.TrimSpace(ep)
 }
 
-// isYaverHTTPRelayHost reports whether host looks like one of Yaver's
+// isYaverHTTPRelayHost reports whether host looks like one of AwakePC's
 // HTTP relay gateways (<uuid>.yaver.io or <uuid>.dev.yaver.io). Those
 // endpoints terminate HTTPS only — SSH never works against them. Used
 // by resolveSSHHost to skip them when picking an SSH target.
@@ -9013,7 +9013,7 @@ func inferSSHUser(host string, dev DeviceInfo) string {
 	if u := recallSSHUser(dev); u != "" {
 		return u
 	}
-	// Fallback heuristic only for Linux boxes — historical Yaver
+	// Fallback heuristic only for Linux boxes — historical AwakePC
 	// targets where root-ssh / current-user-ssh probes are useful.
 	// For other platforms without /info.osUser we'd rather return ""
 	// (ssh uses the local user; the failure diagnostic explains how
@@ -9076,7 +9076,7 @@ func probeSSHUser(host, user string) bool {
 }
 
 // SetDeviceAlias calls POST /devices/alias to set or clear the
-// per-user alias for one of the caller's Yaver devices. Convex stores
+// per-user alias for one of the caller's AwakePC devices. Convex stores
 // the alias on the device row so `yaver devices`, `yaver ssh <alias>`,
 // web, and mobile all resolve the same short name. Pass alias="" to
 // clear it.
@@ -9204,7 +9204,7 @@ func runUninstall() {
 		case "--yes", "-y":
 			yes = true
 		case "--help", "-h":
-			fmt.Println("yaver uninstall [<alias|deviceId>] — entirely remove Yaver.")
+			fmt.Println("yaver uninstall [<alias|deviceId>] — entirely remove AwakePC.")
 			fmt.Println()
 			fmt.Println("Without arguments, uninstalls THIS machine. With a target,")
 			fmt.Println("triggers /machine/remove on the named remote box and streams")
@@ -9214,7 +9214,7 @@ func runUninstall() {
 			fmt.Println("Removes ~/.yaver (auth token, vault, logs, blobs), the systemd /")
 			fmt.Println("launchd unit, the shell-rc PATH block from .bashrc/.zshrc/.profile,")
 			fmt.Println("yaver-bootstrap entries from ~/.ssh/authorized_keys, and deletes")
-			fmt.Println("the device from the public Yaver Convex backend (cascading to")
+			fmt.Println("the device from the public AwakePC Convex backend (cascading to")
 			fmt.Println("its sdkTokens, projects, services, and primary-device pointer).")
 			fmt.Println()
 			fmt.Println("Flags:")
@@ -9233,8 +9233,8 @@ func runUninstall() {
 	}
 
 	if !yes {
-		fmt.Println("This will entirely remove Yaver from this machine and delete this")
-		fmt.Println("device's record on the public Yaver backend. Cannot be undone.")
+		fmt.Println("This will entirely remove AwakePC from this machine and delete this")
+		fmt.Println("device's record on the public AwakePC backend. Cannot be undone.")
 		fmt.Println()
 		fmt.Print("Type 'delete my machine' to confirm: ")
 		var resp string
@@ -9245,7 +9245,7 @@ func runUninstall() {
 		}
 	}
 
-	fmt.Println("Uninstalling Yaver...")
+	fmt.Println("Uninstalling AwakePC...")
 
 	// Single canonical cleanup path — same code that runs when web /
 	// mobile trigger remote uninstall via POST /machine/remove. The
@@ -9281,7 +9281,7 @@ func runUninstall() {
 	}
 
 	fmt.Println()
-	fmt.Println("Yaver has been uninstalled.")
+	fmt.Println("AwakePC has been uninstalled.")
 	fmt.Println()
 	fmt.Println("If the binary itself remains (rare — npm uninstall already handles this):")
 	fmt.Println("  npm uninstall -g yaver-cli")
@@ -9562,7 +9562,7 @@ func mustLoadAuthConfig() *Config {
 type DeviceInfo struct {
 	DeviceID string `json:"deviceId"`
 	Name     string `json:"name"`
-	// Alias is the caller's optional short name for this Yaver device,
+	// Alias is the caller's optional short name for this AwakePC device,
 	// stored in Convex and shared across CLI / web / mobile surfaces.
 	Alias           string   `json:"alias,omitempty"`
 	Platform        string   `json:"platform"`
@@ -9578,8 +9578,8 @@ type DeviceInfo struct {
 	LastTunnelEvent int64    `json:"lastTunnelEvent,omitempty"`
 	AgentVersion    string   `json:"agentVersion,omitempty"`
 	// Hosting provenance (populated by listMyDevices). "yaver-hosted" =
-	// a Yaver-managed cloud box (paid via LemonSqueezy or owner-adopted);
-	// "byo" = a bring-your-own cloud box provisioned through Yaver;
+	// an AwakePC-managed cloud box (paid via LemonSqueezy or owner-adopted);
+	// "byo" = a bring-your-own cloud box provisioned through AwakePC;
 	// "self-hosted" = a machine the user runs `yaver serve` on directly.
 	// Managed/BYO boxes also carry the cloudMachines row id + lifecycle
 	// status so the CLI can show "managed·paused" for an auto-offed box.
@@ -9591,8 +9591,8 @@ type DeviceInfo struct {
 }
 
 // deviceHostingLabel renders a device's provisioning provenance for the
-// CLI listings: "managed" (Yaver-hosted cloud box), "byo" (bring-your-own
-// cloud box provisioned through Yaver), or "self-hosted" (plain
+// CLI listings: "managed" (AwakePC-hosted cloud box), "byo" (bring-your-own
+// cloud box provisioned through AwakePC), or "self-hosted" (plain
 // `yaver serve`). For a managed/byo box that isn't currently running, the
 // lifecycle status is appended (e.g. "managed·paused") so an auto-offed
 // box doesn't read as live.
@@ -11968,7 +11968,7 @@ func relayConnectAndServe(ctx context.Context, relayAddr, agentAddr, deviceID, t
 		exposeMgr.SetConn(conn, deviceID)
 	}
 
-	// Attach the Yaver Mesh DERP transport to this relay connection so
+	// Attach the AwakePC Mesh DERP transport to this relay connection so
 	// symmetric-NAT peers can be bridged. No-op if the mesh isn't enabled.
 	if globalMeshDERP != nil {
 		globalMeshDERP.attach(conn, deviceID)
@@ -12389,7 +12389,7 @@ func runMCP(args []string) {
 		// path will default here. If a user complains "wireless_push
 		// kept building the wrong project", this is the first place
 		// to look.
-		fmt.Fprintf(os.Stderr, "Yaver MCP server (stdio) v%s — session cwd: %s\n", version, *workDir)
+		fmt.Fprintf(os.Stderr, "AwakePC MCP server (stdio) v%s — session cwd: %s\n", version, *workDir)
 		// Version-drift guard (2026-08-10): a long-lived `yaver mcp`
 		// process keeps serving the BINARY IT STARTED WITH — the npm
 		// launcher resolves `~/.yaver/bin/current` at spawn time, so an
@@ -12404,7 +12404,7 @@ func runMCP(args []string) {
 		warnStaleMCPProcess()
 		runMCPStdio(taskMgr, aclMgr, emailMgr)
 	case "http":
-		fmt.Printf("Yaver MCP server (HTTP) v%s on port %d — work dir: %s\n", version, *httpPort, *workDir)
+		fmt.Printf("AwakePC MCP server (HTTP) v%s on port %d — work dir: %s\n", version, *httpPort, *workDir)
 		hostname, _ := os.Hostname()
 		srv := NewHTTPServer(*httpPort, "", "", "", "", hostname, taskMgr)
 		srv.devServerMgr = NewDevServerManager()
@@ -12476,7 +12476,7 @@ func warnStaleMCPProcess() {
 	if !stale {
 		return
 	}
-	fmt.Fprintf(os.Stderr, "Yaver MCP WARNING: this process runs %s but `current` points to %s — RESTART the MCP server (opencode/claude session) to pick up the update; the tools keep working on the old version until then.\n",
+	fmt.Fprintf(os.Stderr, "AwakePC MCP WARNING: this process runs %s but `current` points to %s — RESTART the MCP server (opencode/claude session) to pick up the update; the tools keep working on the old version until then.\n",
 		running, current)
 }
 
@@ -12568,7 +12568,7 @@ func runMCPStdio(taskMgr *TaskManager, aclMgr *ACLManager, emailMgr *EmailManage
 
 func runEmail(args []string) {
 	if len(args) == 0 {
-		fmt.Print(`Yaver Email — inbox sync + transactional outbound mail
+		fmt.Print(`AwakePC Email — inbox sync + transactional outbound mail
 
 Usage:
   yaver email setup           Interactive email setup (inbox sync)
@@ -12673,7 +12673,7 @@ func runEmailTest() {
 	defer mgr.Close()
 
 	fmt.Printf("Sending test email to %s...\n", cfg.Email.SenderEmail)
-	if err := mgr.SendEmail(cfg.Email.SenderEmail, "Yaver Email Test", "This is a test email from Yaver.io email connector.", ""); err != nil {
+	if err := mgr.SendEmail(cfg.Email.SenderEmail, "AwakePC Email Test", "This is a test email from Yaver.io email connector.", ""); err != nil {
 		fmt.Fprintf(os.Stderr, "Send failed: %v\n", err)
 		os.Exit(1)
 	}
@@ -12896,9 +12896,9 @@ func mcpRemoteCmd(subcmd string, args []string) {
 
 func runACL(args []string) {
 	if len(args) == 0 {
-		fmt.Print(`Yaver ACL — Agent Communication Layer
+		fmt.Print(`AwakePC ACL — Agent Communication Layer
 
-Connect to other MCP servers (local or remote) to extend Yaver's capabilities.
+Connect to other MCP servers (local or remote) to extend AwakePC's capabilities.
 
 Usage:
   yaver acl add <name> <url> [--auth <token>]     Add HTTP MCP peer

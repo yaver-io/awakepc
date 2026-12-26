@@ -220,7 +220,7 @@ func allStepsPassed(steps []StepResult) bool {
 // in /Applications and on Linux falls back to PATH (`google-chrome`,
 // `chromium`, etc.). If no Chrome is found, the error message tells the
 // user how to install one — and stays out of the way of the rest of
-// Yaver, which is the priority on a solo dev's laptop.
+// AwakePC, which is the priority on a solo dev's laptop.
 
 // seedCookies sets each Spec.Cookie via CDP before the first navigation,
 // so authenticated pages can be tested without driving a login UI. httpOnly

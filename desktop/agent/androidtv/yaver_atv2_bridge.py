@@ -45,7 +45,7 @@ def _remote(host):
     if lib is None:
         raise RuntimeError("androidtvremote2 not installed: %s" % err)
     cert, key = _paths(host)
-    return lib.AndroidTVRemote("Yaver", cert, key, host)
+    return lib.AndroidTVRemote("AwakePC", cert, key, host)
 
 
 async def _pair_begin(host):

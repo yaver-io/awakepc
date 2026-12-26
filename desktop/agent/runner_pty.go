@@ -90,7 +90,7 @@ func (s *HTTPServer) handleRunnerPTYWS(w http.ResponseWriter, r *http.Request) {
 	// Claude Code runs its first-run wizard — theme picker, then "Select login
 	// method", then a browser OAuth URL — whenever ~/.claude.json lacks
 	// hasCompletedOnboarding, no matter how valid the credential is. A box
-	// provisioned by Yaver has never run `claude` by hand, so without this
+	// provisioned by AwakePC has never run `claude` by hand, so without this
 	// every remote TUI opens on a sign-in screen the box cannot complete.
 	// Gated on the runner actually being authenticated: on a signed-out box
 	// that wizard is the only thing that can still help its owner.

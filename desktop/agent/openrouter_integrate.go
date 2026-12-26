@@ -205,18 +205,18 @@ func resolveOpenRouterAuthMode(requested, convexDir, schema string) (string, err
 		case hasConvexAuth:
 			return "convex_identity", nil
 		default:
-			return "", fmt.Errorf("no supported Convex auth boundary detected; add auth.config.ts or pass auth_mode after wiring authentication (Yaver will not create a public OpenRouter proxy)")
+			return "", fmt.Errorf("no supported Convex auth boundary detected; add auth.config.ts or pass auth_mode after wiring authentication (AwakePC will not create a public OpenRouter proxy)")
 		}
 	}
 	switch mode {
 	case "starter_session":
 		if !hasStarterSession {
-			return "", fmt.Errorf("auth_mode starter_session requires sessions.by_token (Yaver will not create a public OpenRouter proxy)")
+			return "", fmt.Errorf("auth_mode starter_session requires sessions.by_token (AwakePC will not create a public OpenRouter proxy)")
 		}
 		return mode, nil
 	case "convex_identity":
 		if !hasConvexAuth {
-			return "", fmt.Errorf("auth_mode convex_identity requires Convex auth.config.ts (Yaver will not create a public OpenRouter proxy)")
+			return "", fmt.Errorf("auth_mode convex_identity requires Convex auth.config.ts (AwakePC will not create a public OpenRouter proxy)")
 		}
 		return mode, nil
 	default:
@@ -437,7 +437,7 @@ export const openRouterChat = httpAction(async (ctx, request) => {
       "Authorization": "Bearer " + apiKey,
       "Content-Type": "application/json",
       "HTTP-Referer": process.env.APP_URL || "https://yaver.io",
-      "X-OpenRouter-Title": process.env.OPENROUTER_APP_TITLE || "Yaver app",
+      "X-OpenRouter-Title": process.env.OPENROUTER_APP_TITLE || "AwakePC app",
     },
     body: JSON.stringify({
       model: process.env.OPENROUTER_MODEL || "openai/gpt-4.1-mini",

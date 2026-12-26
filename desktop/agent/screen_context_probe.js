@@ -1,4 +1,4 @@
-// screen_context_probe.js — the in-page probe that tells Yaver WHICH SCREEN the
+// screen_context_probe.js — the in-page probe that tells AwakePC WHICH SCREEN the
 // user is looking at.
 //
 // The agent injects this into every HTML document it serves for a preview
@@ -225,7 +225,7 @@
       if (text.indexOf('"status":"starting"') >= 0 || text.indexOf("did not become ready") >= 0) return;
       // Go's default ServeMux 404 is body text, not application paint. The
       // independent mobile probe rejects it too; both producers must agree or
-      // this injected probe can still emit a false "Yaver rendered" verdict.
+      // this injected probe can still emit a false "AwakePC rendered" verdict.
       if (/^404 page not found$/i.test(text)) return;
       var mount = document.getElementById("root") || document.getElementById("app");
       var flutter = document.querySelector("flutter-view,flt-glass-pane,flt-scene-host");
@@ -267,7 +267,7 @@
         window.ReactNativeWebView.postMessage(JSON.stringify(msg));
       }
       // targetOrigin "*" is correct here and not a leak: the only recipient of a
-      // frame's parent-post is its embedder, which by construction is the Yaver
+      // frame's parent-post is its embedder, which by construction is the AwakePC
       // surface that loaded this preview. The payload is app-authored UI text.
       if (window.parent && window.parent !== window) {
         window.parent.postMessage(msg, "*");

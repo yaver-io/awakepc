@@ -7,7 +7,7 @@ package main
 //
 // This is the data spine the home_* ops verbs route over. It is deliberately a
 // separate namespace from the coding-agent surfaces so the universal-remote /
-// camera / appliance features never pollute the main Yaver dev UI.
+// camera / appliance features never pollute the main AwakePC dev UI.
 
 import (
 	"encoding/json"

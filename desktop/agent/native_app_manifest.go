@@ -148,10 +148,10 @@ func AuditYaverNativeAppManifest(m *YaverNativeAppManifest) YaverNativeManifestA
 		add("error", "title_missing", "title is required.")
 	}
 	if strings.TrimSpace(m.Auth.Provider) != YaverNativeOAuthProvider {
-		add("error", "yaver_oauth_required", "Yaver-native apps must declare auth.provider: yaver-oauth.")
+		add("error", "yaver_oauth_required", "AwakePC-native apps must declare auth.provider: yaver-oauth.")
 	}
 	if !m.Auth.RequiredInYaverBuild {
-		add("error", "yaver_auth_must_be_required", "Yaver-native apps must require Yaver OAuth in Yaver builds.")
+		add("error", "yaver_auth_must_be_required", "AwakePC-native apps must require AwakePC OAuth in AwakePC builds.")
 	}
 	requiredScopes := []string{"openid", "profile", "yaver.apps.run", "yaver.apps.events.write", "yaver.ai.invoke"}
 	if strings.EqualFold(m.Kind, "game") || strings.Contains(m.Runtime.Kind, "game") {
@@ -170,7 +170,7 @@ func AuditYaverNativeAppManifest(m *YaverNativeAppManifest) YaverNativeManifestA
 		add("warning", "native_host_oauth_not_declared", "native.host.requiresYaverOAuth should be true for catalog builds.")
 	}
 	if len(m.Surfaces) == 0 {
-		add("warning", "surfaces_missing", "surfaces should list the Yaver runtime surfaces this app supports.")
+		add("warning", "surfaces_missing", "surfaces should list the AwakePC runtime surfaces this app supports.")
 	}
 	if len(m.Native.Apple.InfoPlist.RequiredKeys) == 0 && len(m.Native.Apple.InfoPlist.UsageDescriptions) == 0 {
 		add("warning", "apple_info_plist_requirements_missing", "native.apple.infoPlist should declare required host Info.plist keys or usage descriptions.")
