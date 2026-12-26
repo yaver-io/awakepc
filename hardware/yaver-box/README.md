@@ -25,9 +25,12 @@ Never connect the 5 V wire of the stick cable: the PC already powers the stick.
 ## Battery (planned)
 
 The box gets a small built-in battery for itself only. It never powers the PC; there is no UPS unit.
-Goal: about 4 hours. An estimate for a Raspberry Pi 4 with the capture card is 6 W, so about 25 Wh: two 18650 cells
-with their own protection and a charger that switches over without a restart. **Measure the real use on the prototype first.**
+Goal: about 4 hours. Two 18650 cells hold about 25 Wh, about 21 Wh after losses: 3.5 hours at 6 W, 4 hours at
+5.3 W or less. Use cells with their own protection, and a charger that switches over without a restart. **Measure the real use on the prototype first.**
 Not built yet: the power board, reading the battery level, and telling the phone that the wall power is gone.
+
+`enclosure/awakepc_box_v1.scad` is the size and layout study for the box with our own board (112 × 82 × 42 mm).
+It is not a print file: screw posts, antennas and cooling are still missing.
 
 ## Protocol
 
