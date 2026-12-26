@@ -1,6 +1,6 @@
-# Yaver Connector Box — ESP32-S3 firmware (the facade brain)
+# AwakePC Connector Box — ESP32-S3 firmware (the facade brain)
 
-**This is microcontroller firmware, not an OS. The box runs no Linux, no Yaver.**
+**This is microcontroller firmware, not an OS. The box runs no Linux, no AwakePC.**
 All intelligence (AI runner, vision, `netcapture`, `machine`/`robot`) stays on the
 **phone**. This firmware only: (1) bridges the phone link to the machine bus, and
 (2) reports the box's own health/identity + lets the app toggle bus options. That
@@ -34,7 +34,7 @@ path carries two multiplexed channels:
   CDC0 = DATA (raw bus), CDC1 = CONTROL. Single-CDC fallback: CONTROL lines are
   prefixed `#` and DATA is everything else (escape `#` as `##`).
 - VID/PID: use Espressif default or a registered pair; list it in
-  `../android/device_filter.xml` so the Yaver app auto-claims it.
+  `../android/device_filter.xml` so the AwakePC app auto-claims it.
 
 ### Wireless (SoftAP, no infrastructure Wi-Fi)
 - Boots a **SoftAP** `Yaver-Box-<chipid>` (WPA2, password on the QR label).
@@ -86,8 +86,8 @@ read, and reports which polarity yielded a CRC-valid reply — so the phone can
 - No firmware OTA from the bus side. OTA only over the SoftAP CONTROL channel with
   the label password, so the machine can't reflash the box.
 
-## Why not put Yaver on the box?
+## Why not put AwakePC on the box?
 Because then it's a PC: an OS to patch, a disk to corrupt, a thing to secure, a
 boot time, a BOM 5× higher. The phone already has the compute, the camera, the
-modem, the screen, and the Yaver runner. The box's job is to be the cheap,
+modem, the screen, and the AwakePC runner. The box's job is to be the cheap,
 certifiable, instant **wire facade** — and nothing more.

@@ -49,7 +49,7 @@ Change, smallest first:
 1. **Notification only (no review change):** when a PC the person watches turns off or
    stops answering, post a car-visible notification "Office PC is off" with one action
    "Turn on" (a `RemoteInput`-free action). The action asks once more on the phone screen
-   when the car is parked; while driving it only says "Open Yaver on your phone to turn it
+   when the car is parked; while driving it only says "Open AwakePC on your phone to turn it
    on". This fits the current messaging category.
 2. **Later, a Car App Library screen:** a `ListTemplate` with the same rows as CarPlay and
    a `MessageTemplate` for the yes. Needs `androidx.car.app`, a `CarAppService`, and a

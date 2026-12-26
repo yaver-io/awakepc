@@ -1,6 +1,6 @@
-# Yaver Licensing
+# AwakePC Licensing
 
-Yaver uses a **split-license model**.
+AwakePC uses a **split-license model**.
 
 | Component | License |
 |-----------|---------|
@@ -13,7 +13,7 @@ ships its own `LICENSE` at its package root.
 ## The Competing Use clause (core only)
 
 The FSL allows any use **except** hosting a commercial product or
-service that substitutes for Yaver or offers substantially similar
+service that substitutes for AwakePC or offers substantially similar
 functionality. Everything else — self-hosting, modifying, internal
 business use, consulting, research, building your own app on top
 — is explicitly permitted.
@@ -27,10 +27,10 @@ automatically becomes Apache-2.0 with no restrictions.
   is yours, any license, any distribution.
 - **Embedding the Feedback SDK / BlackBox / push client** → Apache-2.0,
   no restrictions ever.
-- **Self-hosting Yaver unmodified for your team or company** →
+- **Self-hosting AwakePC unmodified for your team or company** →
   Permitted, including commercially.
-- **Modifying Yaver for internal use** → Permitted.
-- **Hosting a paid SaaS that competes with Yaver Cloud** → Not
+- **Modifying AwakePC for internal use** → Permitted.
+- **Hosting a paid SaaS that competes with AwakePC Cloud** → Not
   permitted under FSL for 2 years per release. After that, the old
   version is Apache-2.0 and is fair game.
 

@@ -1,8 +1,8 @@
 # yaver-feedback-react-native
 
-Visual feedback SDK for Yaver. Lets testers and developers shake their phone and then keep a small quick-access icon on screen for hot reload, vibing, and screenshot & fix flows straight to a Yaver agent running on a dev machine.
+Visual feedback SDK for AwakePC. Lets testers and developers shake their phone and then keep a small quick-access icon on screen for hot reload, vibing, and screenshot & fix flows straight to an AwakePC agent running on a dev machine.
 
-Haptics ownership rule: when your app is paired with Yaver, app-level haptics should belong to Yaver Feedback alone. If the host app also fires its own `expo-haptics` calls, you risk duplicated tactile feedback and a larger native-module crash surface during guest/runtime flows.
+Haptics ownership rule: when your app is paired with AwakePC, app-level haptics should belong to AwakePC Feedback alone. If the host app also fires its own `expo-haptics` calls, you risk duplicated tactile feedback and a larger native-module crash surface during guest/runtime flows.
 
 ## Installation
 
@@ -55,7 +55,7 @@ iOS does not require any URL scheme registration — `ASWebAuthenticationSession
 
 ## Quick Start (0.6+: native auth)
 
-Starting with **0.6.0**, the SDK login screen mirrors the Yaver mobile app: native Apple Sign-In on iOS, in-app browser OAuth for Google / GitHub / GitLab / Microsoft (no codes, no leaving the app), and inline email + password. The user never sees a verification code or has to switch to a web browser.
+Starting with **0.6.0**, the SDK login screen mirrors the AwakePC mobile app: native Apple Sign-In on iOS, in-app browser OAuth for Google / GitHub / GitLab / Microsoft (no codes, no leaving the app), and inline email + password. The user never sees a verification code or has to switch to a web browser.
 
 Drop in `<FeedbackModal />` and the first time a user triggers feedback without a cached session, they get:
 
@@ -109,7 +109,7 @@ YaverFeedback.init({
 The match is exact and fails closed when the current account is absent. The
 small `Y` identifies Dogfood mode; tapping it offers a confirmed exit back to
 Feedback mode. This allowlist controls SDK presentation only—tasks and reloads
-still require the user's normal Yaver authentication.
+still require the user's normal AwakePC authentication.
 
 ### Device-enrolled Dogfood for apps without their own OAuth/backend
 
@@ -144,11 +144,11 @@ YaverFeedback.init({
 const onDogfoodPress = () => YaverFeedback.openDogfood();
 ```
 
-For first-time setup, a signed-in user opens the app from Yaver's Dogfood app
-catalog. The public deep link contains no token. The SDK runs stateful Yaver
+For first-time setup, a signed-in user opens the app from AwakePC's Dogfood app
+catalog. The public deep link contains no token. The SDK runs stateful AwakePC
 OAuth, machine, coding runner, and project/checkout setup.
 OAuth returns directly to that setup in the currently running app; it does not
-restart the host. A valid cached Yaver session and prior selections skip steps
+restart the host. A valid cached AwakePC session and prior selections skip steps
 that are already satisfied. Chat opens without starting or compiling a renderer;
 lane/model detail remains available to advanced runtime integrations.
 After the owner approves that exact account + app ID + phone key, iOS and
@@ -158,7 +158,7 @@ removes it on the next foreground sync.
 Every authorized standalone installation starts with a partially edge-docked,
 fading Y, even when the phone supports three-finger input. It stays visible
 until the user explicitly hides it. Control presentation is stored for the
-exact Yaver user + app + installation. Dogfood Settings owns the Chat/Reload
+exact AwakePC user + app + installation. Dogfood Settings owns the Chat/Reload
 slice, setup, and sign-out.
 
 In three-finger mode, a hold opens one compact action card. Its saved slice is
@@ -171,7 +171,7 @@ composer. Nothing is rendered merely by opening Chat or the card.
 The native observer does not consume ordinary app touches. If the native module
 is absent, the iOS Simulator cannot supply genuine three-finger input, or
 VoiceOver/TalkBack owns multi-touch, the SDK keeps the draggable Y and omits the
-irrelevant mode preference. Inside Yaver's own
+irrelevant mode preference. Inside AwakePC's own
 container both are suppressed: the host owns one bridge-safe native Y with the
 same compact action contract. Tablets follow the same host-vs-standalone rule
 as phones; viewport size never decides ownership.
@@ -179,7 +179,7 @@ as phones; viewport size never decides ownership.
 The app creates a random installation ID and Ed25519 key inside SecureStore.
 The ID is a public handle, not a credential: enrollment and each short session
 require a server challenge signed by the private key. An owner approves,
-cancels, or revokes from Yaver mobile, CLI, or MCP. Re-registering rotates the
+cancels, or revokes from AwakePC mobile, CLI, or MCP. Re-registering rotates the
 key/ID, preserves only the logical local slot, and atomically supersedes that
 slot's prior active generation when the replacement is approved, without
 disabling another phone.
@@ -188,7 +188,7 @@ Install `expo-secure-store` and `expo-crypto` in Expo hosts. Bare React Native
 hosts may provide a `secureStore` implementation. The OAuth bearer is restored
 from Keychain/Keystore-backed SecureStore and older AsyncStorage bearers are
 migrated out once; only explicit sign-out clears it. Runtime/build controls
-still require full Yaver OAuth; the account-bound installation token defaults
+still require full AwakePC OAuth; the account-bound installation token defaults
 to `feedback` + `blackbox` and cannot be rotated into a long-lived owner token.
 
 ### Embeddable Dogfood runtime
@@ -236,20 +236,20 @@ const onLeaveScreen = () => dogfood.stop();
 ```
 
 The default P2P driver calls the same `/dev/start`, `/dev/status`, `/dev/stop`,
-and `/dev/events` endpoints as Yaver's Projects browser lane. Package-manager
+and `/dev/events` endpoints as AwakePC's Projects browser lane. Package-manager
 and compiler output—including `$ npm install`, Expo/Metro, and Flutter web
 output—arrives uncollapsed in `snapshot.logs`. Starting tools requires the
-normal signed-in Yaver user token; a narrow feedback-only SDK token cannot
+normal signed-in AwakePC user token; a narrow feedback-only SDK token cannot
 spawn processes.
 
-For Yaver itself, installing `yaver-cli` supplies these agent endpoints. The
-native Yaver app checks the selected box for a real Yaver checkout and offers
-`Clone Yaver source` when it is absent; cloning still occurs only after that
+For AwakePC itself, installing `yaver-cli` supplies these agent endpoints. The
+native AwakePC app checks the selected box for a real AwakePC checkout and offers
+`Clone AwakePC source` when it is absent; cloning still occurs only after that
 explicit tap.
 
 ### Export an app as a Home Screen shortcut
 
-The same operation-driven exporter used by Yaver Mobile is available to SDK
+The same operation-driven exporter used by AwakePC Mobile is available to SDK
 hosts. Expo and Flutter projects publish an isolated static PWA. Swift and
 Kotlin projects publish a full-screen launcher that builds the native app on an
 available simulator/emulator host and streams only pixels plus touch input over
@@ -270,7 +270,7 @@ if (result.phase === 'ready') {
 ```
 
 Leaving `publicOrigin` empty asks the connected agent to reserve a stable,
-per-app relay hostname. An IP address, shared Yaver URL, path URL, or token in
+per-app relay hostname. An IP address, shared AwakePC URL, path URL, or token in
 the URL is refused. Export stops at preflight when the box, mapped Mac builder,
 simulator/emulator, checkout, or required toolchain cannot perform the real
 operation; progress phases never advance on timers.
@@ -288,7 +288,7 @@ The first launch of a native shortcut displays a short connection code. Show
 pending requests with `YaverFeedback.listBrowserShortcutEnrollments(appId)` and
 approve the matching code with
 `YaverFeedback.approveBrowserShortcutEnrollment(appId, code)`. The shortcut
-receives a one-app runtime token; the user's Yaver account token never enters
+receives a one-app runtime token; the user's AwakePC account token never enters
 that web origin.
 
 ### Quick Icon Styling
@@ -507,10 +507,10 @@ BlackBox.isStreaming;       // check if active
 
 ## Remote Reload (Agent Command Channel)
 
-The SDK maintains a persistent SSE connection to the agent that receives commands. The primary use case: a vibe coder is away from their desk, coding on their phone via the Yaver mobile app, and wants to hot-reload the third-party app (with this SDK) running on the same or a different device.
+The SDK maintains a persistent SSE connection to the agent that receives commands. The primary use case: a vibe coder is away from their desk, coding on their phone via the AwakePC mobile app, and wants to hot-reload the third-party app (with this SDK) running on the same or a different device.
 
 ```
-Yaver Mobile App                    Agent                     Third-Party App (SDK)
+AwakePC Mobile App                    Agent                     Third-Party App (SDK)
   tap "Reload"                                                
   ───POST /dev/reload-app──►  process reload                  
                                ├─ dev server reload           
@@ -531,7 +531,7 @@ YaverFeedback.init({
   authToken: 'your-sdk-token',
   agentUrl: 'http://192.168.1.10:18080',
 
-  // Called when the vibe coder triggers reload from Yaver mobile app
+  // Called when the vibe coder triggers reload from AwakePC mobile app
   onReload: () => {
     console.log('Remote reload triggered!');
     // Default behavior if omitted: DevSettings.reload() in dev mode
@@ -660,7 +660,7 @@ await YaverDiscovery.clear();
 
 ## Connection Screen
 
-A full-screen UI for discovering and connecting to a Yaver agent. Shows connection status, URL/token inputs, auto-discover button, and a Start/Stop testing toggle with recording timer.
+A full-screen UI for discovering and connecting to an AwakePC agent. Shows connection status, URL/token inputs, auto-discover button, and a Start/Stop testing toggle with recording timer.
 
 ```tsx
 import { YaverConnectionScreen } from 'yaver-feedback-react-native';
@@ -756,15 +756,15 @@ Capture JS errors with full stack traces and attach them to feedback reports. Th
 ```typescript
 import { ErrorUtils } from 'react-native';
 
-// Insert Yaver into the error chain — works alongside Sentry, Crashlytics, etc.
+// Insert AwakePC into the error chain — works alongside Sentry, Crashlytics, etc.
 const existing = ErrorUtils.getGlobalHandler();
 ErrorUtils.setGlobalHandler(YaverFeedback.wrapErrorHandler(existing));
 
 // Other tools can still wrap after this. The chain stays intact:
-// Sentry → Yaver wrapper → original RN handler
+// Sentry → AwakePC wrapper → original RN handler
 ```
 
-`wrapErrorHandler` returns a pass-through function that records the error in Yaver's ring buffer, then calls the next handler. It never swallows errors.
+`wrapErrorHandler` returns a pass-through function that records the error in AwakePC's ring buffer, then calls the next handler. It never swallows errors.
 
 ### Option 2: Manual attach (in catch blocks)
 
@@ -829,19 +829,19 @@ YaverFeedback.init({
   agentCommentaryLevel: 0,                 // 0-10 (default: 0, only relevant in live mode)
   maxCapturedErrors: 5,                    // Error ring buffer size (default: 5)
 
-  // Remote reload callbacks (from Yaver mobile app or another SDK device)
+  // Remote reload callbacks (from AwakePC mobile app or another SDK device)
   onReload: () => { ... },                 // Called on hot reload command (default: DevSettings.reload())
   onReloadBundle: (url, assets) => { ... },// Called on native bundle rebuild command
 });
 ```
 
-## Running Inside the Yaver Mobile App (super-host)
+## Running Inside the AwakePC Mobile App (super-host)
 
-When a third-party app is loaded through Yaver's Hermes-push flow (so the
-Yaver mobile app is the runtime container for your app), the SDK detects
+When a third-party app is loaded through AwakePC's Hermes-push flow (so the
+AwakePC mobile app is the runtime container for your app), the SDK detects
 that situation via the `YaverInfo` native module and suppresses guest-owned
 triggers and overlays: no three-finger listener, minimized Y, shake detector,
-or duplicate quick controls. Yaver owns the workspace, with the app preview
+or duplicate quick controls. AwakePC owns the workspace, with the app preview
 (Browser/WebRTC/Hermes lane) beside the chat/vibing surface on wider screens
 and in a responsive stacked layout on phones.
 
@@ -859,9 +859,9 @@ example, to compare behaviour in a super-host smoke test), set
 
 Shake the device to open the feedback modal. Uses the built-in shake event on iOS and `ShakeEvent` on Android.
 
-When the app is loaded inside the Yaver mobile app (super-host), the
-SDK yields shake handling to Yaver's native overlay — see the
-"Running Inside the Yaver Mobile App" section above.
+When the app is loaded inside the AwakePC mobile app (super-host), the
+SDK yields shake handling to AwakePC's native overlay — see the
+"Running Inside the AwakePC Mobile App" section above.
 
 ```typescript
 YaverFeedback.init({ authToken, trigger: 'shake' });
@@ -885,7 +885,7 @@ Effects:
 - If `quickIcon` was unset / `'auto'`, the SDK promotes it to `'always'`.
 - The user opens feedback through the draggable quick icon or your own manual trigger.
 
-This is useful when Yaver Feedback should remain the only haptic/shake owner and the host app should not bind its own motion-triggered entry point.
+This is useful when AwakePC Feedback should remain the only haptic/shake owner and the host app should not bind its own motion-triggered entry point.
 
 ### Floating Button
 
@@ -918,7 +918,7 @@ YaverFeedback.startReport();
 
 ## P2P Client
 
-For direct communication with the Yaver agent beyond feedback:
+For direct communication with the AwakePC agent beyond feedback:
 
 ```typescript
 import { P2PClient } from 'yaver-feedback-react-native';
@@ -964,7 +964,7 @@ client.setAuthToken('new-token');
 6. SDK uploads via multipart POST to `/feedback` (or streams to `/feedback/stream`)
 7. The agent receives the report and can create a task from it
 
-All data flows directly to your dev machine via the Yaver agent. Nothing goes through third-party servers.
+All data flows directly to your dev machine via the AwakePC agent. Nothing goes through third-party servers.
 
 ## Development vs Production
 
@@ -984,7 +984,7 @@ YaverFeedback.setEnabled(false);
 
 - React Native >= 0.70
 - React >= 18
-- Yaver CLI running on your dev machine (`yaver serve`)
+- AwakePC CLI running on your dev machine (`yaver serve`)
 - Optional: `@react-native-async-storage/async-storage` for device discovery persistence
 - Optional: `react-native-view-shot` for screenshots
 - Optional: `expo-document-picker` for file uploads
@@ -1102,7 +1102,7 @@ The SDK communicates with these agent HTTP endpoints:
 
 ```
 ┌──────────────────┐     HTTP (Bearer auth)     ┌──────────────────┐     HTTP/SSE      ┌──────────────────┐
-│  Your App        │────────────────────────────►│  Yaver Agent     │◄────────────────── │  Yaver Mobile    │
+│  Your App        │────────────────────────────►│  AwakePC Agent     │◄────────────────── │  AwakePC Mobile    │
 │  + Feedback SDK  │  feedback, blackbox events  │  (Go CLI)        │  tasks, reload     │  App (phone)     │
 │  + BlackBox      │  screenshots, voice, video  │  on your machine │  commands           │  vibe coding     │
 │                  │◄────────────────────────────│                  │                    │                  │
@@ -1118,7 +1118,7 @@ The SDK communicates with these agent HTTP endpoints:
 └──────────────────────────────────────────────────────────────────────────────────────────────────────────┘
 ```
 
-All feedback data flows P2P between your app and the agent. The Yaver mobile app can trigger remote reloads that reach your app via the agent's command channel. Convex handles only auth and device discovery.
+All feedback data flows P2P between your app and the agent. The AwakePC mobile app can trigger remote reloads that reach your app via the agent's command channel. Convex handles only auth and device discovery.
 
 ## License
 

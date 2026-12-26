@@ -1,4 +1,4 @@
-# Yaver Box: first test on real hardware
+# AwakePC Box: first test on real hardware
 
 **Nothing here has run on a real box yet.** Written 25.12.2026 from the code and the two hardware
 READMEs (`hardware/yaver-box/README.md`, `hardware/yaver-physical-kvm/README.md`). When a step does
@@ -12,8 +12,8 @@ Raspberry Pi OS, as below.
 
 - Raspberry Pi 4, SD card, power supply.
 - HDMI capture card (USB), HDMI cable from the PC.
-- M5Stack AtomS3U stick, flashed with the Yaver stick firmware.
-- A phone with the Yaver app that has the box screens (`app/pcs.tsx`, `app/add-box.tsx`).
+- M5Stack AtomS3U stick, flashed with the AwakePC stick firmware.
+- A phone with the AwakePC app that has the box screens (`app/pcs.tsx`, `app/add-box.tsx`).
 - Optional: 2 inch ST7789 screen, lock button, opto-isolator cable to the PC's power button,
   second network adapter. Wiring table: `hardware/yaver-box/README.md`.
 

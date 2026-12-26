@@ -22,6 +22,13 @@ It also runs `../yaver-physical-kvm/install-pi.sh`, so keep both folders togethe
 
 Never connect the 5 V wire of the stick cable: the PC already powers the stick.
 
+## Battery (planned)
+
+The box gets a small built-in battery for itself only. It never powers the PC; there is no UPS unit.
+Goal: about 4 hours. An estimate for a Raspberry Pi 4 with the capture card is 6 W, so about 25 Wh: two 18650 cells
+with their own protection and a charger that switches over without a restart. **Measure the real use on the prototype first.**
+Not built yet: the power board, reading the battery level, and telling the phone that the wall power is gone.
+
 ## Protocol
 
 Service `59415645-0011-…`, write `0012`, notify `0013`. A message is split into frames: `[id][number, 2 bytes][1 = last]` + part.

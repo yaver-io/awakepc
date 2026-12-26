@@ -1,4 +1,4 @@
-# Yaver — Wire-Harness Assembly Jigs, Fixtures & Formboard (formalama) Design
+# AwakePC — Wire-Harness Assembly Jigs, Fixtures & Formboard (formalama) Design
 
 **Status:** design-only, 2026-06-06. Branch `feat/yaver-robot-cell`.
 **Builds on:** [robot-screwdriver-cell](robot-screwdriver-cell.md),
@@ -72,7 +72,7 @@ Where the labor and the defects live:
 
 The "insertion" defects (wrong cavity / unseated / bent / back-out) are the
 expensive ones — they pass visual and fail in the field. Vision + force gating
-each insertion is precisely where Yaver's loop earns its keep.
+each insertion is precisely where AwakePC's loop earns its keep.
 
 > **Two insertion classes — fixture differs, loop is identical.** Your phrase
 > "crimped cables → connector terminal block" spans both; we design both:
@@ -275,7 +275,7 @@ A harness is a **recipe** in the same shape as `machineRecipes`/Talos config.
 Work-derived (from/to lists, customer part numbers) → lives in the **user's
 Talos org**, per the privacy split already established
 ([yaver-robot-teach-motor-multicam](yaver-robot-teach-motor-multicam.md));
-only a capability + program **index** lives in Yaver for discovery.
+only a capability + program **index** lives in AwakePC for discovery.
 
 ```jsonc
 // harnessRecipe (Talos) — analogous to machineRecipes
@@ -500,7 +500,7 @@ multiple pallets; stations specialize. This is the scale-up topology once one
 cell is proven — and each pallet is just another tagged board the agent already
 knows how to register.
 
-### 10.3 Why this is a Yaver feature, not a one-off rig
+### 10.3 Why this is an AwakePC feature, not a one-off rig
 
 Every innovation above reduces to **"a fixture that describes/reconfigures/tests
 itself and is driven by the agent through existing verbs"** — the same posture
@@ -597,7 +597,7 @@ semi-auto crimp (2TP·F3·press) ──┘   (sequenced     (insert·screw·shri
    └─ converts semi-auto → lights-out                └─ stations merged, portable reusable base
 ```
 
-Both roles = the same Yaver robot stack, the same compiler-emitted fixtures, the
+Both roles = the same AwakePC robot stack, the same compiler-emitted fixtures, the
 same mesh. Role A feeds Role B. Together = **0 labor after cut/crimp.**
 
 ---

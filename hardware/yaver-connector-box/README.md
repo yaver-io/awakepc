@@ -1,4 +1,4 @@
-# Yaver Connector Box (a.k.a. Yaver Machine Connector)
+# AwakePC Connector Box (a.k.a. AwakePC Machine Connector)
 
 > **Status note (read `../README.md` first).** This is **Widget C** of three edge
 > form factors. For the **phone-brain** path (the common case) the box is now
@@ -6,20 +6,20 @@
 > PD charging) breakout — **no MCU, no firmware**. The ESP32-S3 design + firmware
 > below are **kept but deprecated as a brain** ("ESP is trouble"): when you want
 > compute/wireless at the edge, use the **Raspberry Pi** widget (`../yaver-edge-pi/`,
-> Widgets A & B) which runs the full Yaver agent with zero custom firmware. The
+> Widgets A & B) which runs the full AwakePC agent with zero custom firmware. The
 > isolation/RS485/charging hardware design here is still the reference for the
 > passive box.
 
-A plug-and-play **facade box** between a phone running the Yaver mobile app and an
+A plug-and-play **facade box** between a phone running the AwakePC mobile app and an
 industrial machine. The technician connects the phone to the box (USB-C **or**
 Wi-Fi), the box breaks out to the machine's bus (RS485 / RS232 / USB / optional
-CAN), and from the Yaver app they can observe, deep-analyze, and *drive* the
+CAN), and from the AwakePC app they can observe, deep-analyze, and *drive* the
 machine — a 3D printer used as a Cartesian robot, a real robot arm, a Modbus/S7
 PLC, or any industrial controller — with the phone's camera watching the work.
 
 > **Core design principle — the box is a FACADE, not a PC.**
 > It contains a microcontroller (ESP32-S3) + serial transceivers + a USB hub +
-> power. It runs **no operating system and never runs Yaver itself**. All
+> power. It runs **no operating system and never runs AwakePC itself**. All
 > intelligence — the AI runner (Claude Code), vision, the `netcapture`
 > deep-analysis engine, `machine`/`robot` control — lives on the **phone**. The
 > box only bridges the wire and brokers power. This keeps it cheap, certifiable,
@@ -29,7 +29,7 @@ This pairs with the software already in the repo:
 - `desktop/agent/netcapture/` — wire-observe & deep-analysis (Modbus/S7/OPC-UA/TDS/HTTP + RS232/RS485). See [project memory `project_netcapture_wire_analysis`].
 - `desktop/agent/machine/` — Modbus read/sniff/write.
 - `desktop/agent/robot/` — Marlin/G-code Cartesian control + camera-verify loop + companion force/torque MCU.
-- The Yaver mobile app — the brain that does the "vibe with the machine" loop.
+- The AwakePC mobile app — the brain that does the "vibe with the machine" loop.
 
 ---
 
@@ -55,14 +55,14 @@ bench/panel case. Both are the same hardware; firmware picks the path.
 
 ```mermaid
 flowchart LR
-  subgraph PHONE["📱 Phone — the BRAIN (Yaver app: AI runner, vision, netcapture, machine/robot control)"]
+  subgraph PHONE["📱 Phone — the BRAIN (AwakePC app: AI runner, vision, netcapture, machine/robot control)"]
     CAM["camera → vision loop"]
   end
 
   PHONE -- "USB-C (host + charge)" --> UC[USB-C upstream port + PD source]
   PHONE -. "Wi-Fi (SoftAP)" .-> ESP
 
-  subgraph BOX["🔌 Yaver Connector Box — FACADE (no OS)"]
+  subgraph BOX["🔌 AwakePC Connector Box — FACADE (no OS)"]
     UC --> HUB[USB 2.0 hub FE1.1s]
     HUB --> ESP[ESP32-S3<br/>Wi-Fi/BLE + UART bridge<br/>+ sensing + A/B-swap + LEDs]
     HUB --> FT[FT232 USB→serial<br/>raw redundant path]
@@ -139,7 +139,7 @@ dropping cost.
 
 **Deep-analysis hooks for charging:** the ESP32 reads VBUS/IBUS via the PD
 controller's I²C telemetry and the DC-in via an INA219, and reports them on the
-companion link — so the Yaver app can show "charging 9 V @ 1.6 A, box draw 0.7 A,
+companion link — so the AwakePC app can show "charging 9 V @ 1.6 A, box draw 0.7 A,
 input 23.9 V" live and flag brown-outs/over-temp the same way `netcapture` flags
 bus faults. (See `firmware/README.md`.)
 
@@ -148,7 +148,7 @@ bus faults. (See `firmware/README.md`.)
 ## How "vibing with the machine" works end-to-end
 
 1. **Plug in** — phone → box (USB-C or join the box's `Yaver-Box-XXXX` SoftAP).
-2. **Yaver app auto-claims the link** — `android/device_filter.xml` matches the
+2. **AwakePC app auto-claims the link** — `android/device_filter.xml` matches the
    FTDI/CP210x/CH340 VID (wired) or the app finds the SoftAP gateway (wireless).
 3. **Observe** — `netcapture` taps the bus: live Modbus/S7/RS485 frames + deep
    findings (exceptions, CRC errors, resets, latency, disconnect timeline).
@@ -194,7 +194,7 @@ is **no off-the-shelf integrated product** — so:
 | `pcb.md` | board outline, stackup, placement, isolation/RF rules, JLCPCB fab notes |
 | `firmware/README.md` | ESP32-S3 facade firmware **spec** (USB-CDC bridge + SoftAP gateway + companion sensing) |
 | `firmware/platformio.ini` + `firmware/src/` | the actual buildable firmware (`pio run -t upload`) |
-| `android/device_filter.xml` | Android USB-host VID/PID filter so the Yaver app auto-claims the wired bridges |
+| `android/device_filter.xml` | Android USB-host VID/PID filter so the AwakePC app auto-claims the wired bridges |
 | `NO_PCB_QUICKSTART.md` | breadboard quick test (ESP32-S3 DevKit + modules, **no PCB**) — start here |
 | `TRAVELER.md` | Rev-A modules build + QA route (the dogfood production traveler) |
 

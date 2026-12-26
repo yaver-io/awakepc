@@ -1,7 +1,7 @@
 # Managed Cloud Companion Declaration
 
-Yaver mobile is a free companion app for Yaver developer machines. It can
-connect to self-hosted machines or to a Yaver managed cloud machine that the
+AwakePC mobile is a free companion app for AwakePC developer machines. It can
+connect to self-hosted machines or to an AwakePC managed cloud machine that the
 user already has on their account.
 
 Store-build rules:
@@ -21,5 +21,5 @@ Google Play positioning: consumption-only companion. Users may sign in and use
 managed cloud machines acquired elsewhere, but cannot purchase access to the
 cloud service from inside the Play-distributed app.
 
-Yaver remains usable without managed cloud through self-hosted local or remote
+AwakePC remains usable without managed cloud through self-hosted local or remote
 developer machines running `yaver serve`.

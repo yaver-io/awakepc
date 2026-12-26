@@ -1,12 +1,12 @@
-# Yaver Pi Edge — Widgets A & B
+# AwakePC Pi Edge — Widgets A & B
 
-A Raspberry Pi that **is** the Yaver agent at the machine. No custom firmware —
+A Raspberry Pi that **is** the AwakePC agent at the machine. No custom firmware —
 the Pi runs `yaver serve --netcapture` and brings the full stack (`netcapture`
 deep wire-analysis, `machine` Modbus read/sniff/write, `robot` G-code +
 camera-verify, `mesh`, `vault`, the runner) to the bus. Two configs off one build:
 
 - **Widget A — Pi only (no camera):** unattended monitoring/control. Headless,
-  DIN-mounted, reached over Yaver mesh (or BLE on a no-Wi-Fi floor).
+  DIN-mounted, reached over AwakePC mesh (or BLE on a no-Wi-Fi floor).
 - **Widget B — Pi + phone-as-camera:** the Pi owns the bus; a phone on the same
   mesh lends its **camera** to the vision loop (camera-verify gating each move,
   reading an HMI screen, defect QA). Attended "vibe with the machine."
@@ -18,7 +18,7 @@ camera-verify, `mesh`, `vault`, the runner) to the bus. Two configs off one buil
 
 | Part | ~$ | Notes |
 |---|---|---|
-| **Raspberry Pi 3B/3B+** (Wi-Fi + **BLE** built in) | used/cheap | Recommended cheap IoT edge target for machine IO. Run Raspberry Pi OS Lite **64-bit** so the npm-distributed Yaver Go agent uses the linux-arm64 binary. |
+| **Raspberry Pi 3B/3B+** (Wi-Fi + **BLE** built in) | used/cheap | Recommended cheap IoT edge target for machine IO. Run Raspberry Pi OS Lite **64-bit** so the npm-distributed AwakePC Go agent uses the linux-arm64 binary. |
 | Raspberry Pi Zero 2 W | 15 | Works for very small monitor-only installs, but Pi 3B/3B+ is easier to wire/debug. |
 | Raspberry Pi 4/5 | varies | Best as a dev/headroom board. Use remote machines for GPUs, models, and coding agents; the edge Pi should stay small. |
 | Isolated RS485 for Pi — **Waveshare RS485 CAN HAT** (isolated) *or* an isolated USB-RS485 dongle (DSD TECH SH-U11F) | 15–25 | isolation mandatory on a factory floor |
@@ -28,7 +28,7 @@ camera-verify, `mesh`, `vault`, the runner) to the bus. Two configs off one buil
 | 3-wire harness to the PLC (A/B/GND) | 2 | see `../yaver-kits/KITS.md` pinouts |
 
 **Widget B** adds nothing on the Pi — the camera is the **phone** (any phone with
-the Yaver app), mounted on the `../yaver-connector-box/phone_mount.scad` rig
+the AwakePC app), mounted on the `../yaver-connector-box/phone_mount.scad` rig
 pointed at the machine.
 
 ## Setup (zero-config)
@@ -45,17 +45,17 @@ curl -fsSL https://yaver.io/pi | sudo bash         # or: sudo ./setup-pi.sh
    `yaver auth --headless`) and enables autostart (`yaver serve --netcapture`),
 4. installs the **BLE bridge** systemd service (`ble-bridge/`) so the phone can
    reach the Pi even with no Wi-Fi,
-5. joins **Yaver mesh** so you reach it from anywhere as the same user.
+5. joins **AwakePC mesh** so you reach it from anywhere as the same user.
 
 After this the Pi comes up on every boot, on mesh, with BLE up — no SSH, no typing.
 
-## Pi 3B / Yaver agent compatibility
+## Pi 3B / AwakePC agent compatibility
 
 Use **Raspberry Pi OS Lite 64-bit** on Pi 3B/3B+. The npm package currently
-downloads `linux-arm64` Yaver agent assets; 32-bit `armv7/armhf` Pi OS is not
-the supported Yaver IoT lane. This is intentional for V0: the Pi is an edge IO
+downloads `linux-arm64` AwakePC agent assets; 32-bit `armv7/armhf` Pi OS is not
+the supported AwakePC IoT lane. This is intentional for V0: the Pi is an edge IO
 appliance for RS485/GPIO/USB and mesh, while LLMs, GPUs, browser automation,
-and coding agents run on remote machines reached through Yaver.
+and coding agents run on remote machines reached through AwakePC.
 
 The lightweight install path is:
 

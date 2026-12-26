@@ -1,6 +1,6 @@
-# Yaver Relay Server
+# AwakePC Relay Server
 
-Application-layer P2P relay for Yaver. Enables mobile-to-desktop connectivity without Tailscale, VPN, or TUN/TAP — works through carrier-grade NAT, firewalls, and roaming.
+Application-layer P2P relay for AwakePC. Enables mobile-to-desktop connectivity without Tailscale, VPN, or TUN/TAP — works through carrier-grade NAT, firewalls, and roaming.
 
 ## Architecture
 
@@ -39,7 +39,7 @@ Application-layer P2P relay for Yaver. Enables mobile-to-desktop connectivity wi
 
 ### Remote Runtime compatibility
 
-Yaver's native `Remote Runtime` lane is relay-compatible.
+AwakePC's native `Remote Runtime` lane is relay-compatible.
 
 - `direct-webrtc` sessions still prefer direct host reachability when available.
 - `relay-jpeg-poll` sessions deliberately use the relay's normal authenticated HTTP proxy path.
@@ -77,7 +77,7 @@ relay hostnames, or secrets.
 | **Auto-detected public IP** | Agent probes `api.ipify.org` / `icanhazip.com` / `ifconfig.me` on heartbeat (cached 5 min) and appends `http://<ip>:<port>` to `publicEndpoints`. Default ON; opt out via `disable_auto_public_ip: true`. | CLI/manual diagnostics for public-IP boxes. Mobile skips cleartext public HTTP and falls back to HTTPS tunnel/relay unless you publish an HTTPS endpoint. |
 | **Yaver-hosted relay (free)** | Agent registers with the public relay (`relay.yaver.io:4433`) on startup and is auto-assigned `https://<deviceId>.dev.yaver.io`. Published as `publicUrl` in the heartbeat. | No public IP, no Tailscale, no setup. Pass-through QUIC tunnel. Bandwidth shared. |
 | **Yaver-hosted managed relay (paid)** | Same as the free relay but provisioned per-team via `yaver-cli managed-relay provision`. Reserved bandwidth, custom subdomain. | Teams who want isolation from the shared free pool. |
-| **Self-hosted Yaver relay** | Run `yaver-relay serve --expose-domain dev.your-zone.com` on your own VPS, point `*.dev.your-zone.com` DNS at it, terminate TLS via wildcard cert. Agent connects per the `relay_servers` Convex entry. | Fleet operators who want everything under their own DNS + TLS. |
+| **Self-hosted AwakePC relay** | Run `yaver-relay serve --expose-domain dev.your-zone.com` on your own VPS, point `*.dev.your-zone.com` DNS at it, terminate TLS via wildcard cert. Agent connects per the `relay_servers` Convex entry. | Fleet operators who want everything under their own DNS + TLS. |
 
 Mobile reads `device.publicEndpoints` from the Convex device row +
 `device.localIps` (also from heartbeat) + the active relay servers.
@@ -164,7 +164,7 @@ This automatically:
 
 **Requirements:** Linux VPS with root access, domain pointing to the server's IP (A record), ports 80/443/4433 open.
 
-Then add it to your Yaver CLI:
+Then add it to your AwakePC CLI:
 ```bash
 yaver relay add https://relay.example.com --password your-secret-password
 ```
@@ -179,7 +179,7 @@ The relay has built-in abuse controls with conservative defaults. Operators can 
 |---|---:|---|
 | `RELAY_HTTP_RATE_PER_IP_PER_MIN` / `RELAY_HTTP_BURST_PER_IP` | `600` / `120` | General HTTP requests per source IP |
 | `RELAY_PROXY_RATE_PER_IP_PER_MIN` / `RELAY_PROXY_BURST_PER_IP` | `240` / `80` | `/d/{deviceId}/...` proxy requests per source IP |
-| `RELAY_PROXY_RATE_PER_USER_PER_MIN` / `RELAY_PROXY_BURST_PER_USER` | `240` / `80` | `/d/{deviceId}/...` proxy requests per validated Yaver user on the official free relay |
+| `RELAY_PROXY_RATE_PER_USER_PER_MIN` / `RELAY_PROXY_BURST_PER_USER` | `240` / `80` | `/d/{deviceId}/...` proxy requests per validated AwakePC user on the official free relay |
 | `RELAY_BUS_RATE_PER_IP_PER_MIN` / `RELAY_BUS_BURST_PER_IP` | `120` / `40` | `/bus/*` event requests per source IP |
 | `RELAY_ADMIN_RATE_PER_IP_PER_MIN` / `RELAY_ADMIN_BURST_PER_IP` | `60` / `20` | `/admin/*`, `/presence`, `/tunnels` requests per source IP |
 | `RELAY_QUIC_REGISTER_RATE_PER_IP_PER_MIN` / `RELAY_QUIC_REGISTER_BURST_PER_IP` | `60` / `20` | Agent QUIC registration attempts per source IP |

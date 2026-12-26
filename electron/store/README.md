@@ -24,7 +24,7 @@ architecture; the separately signed EXE remains a direct-download alternative.
 
 1. Reserve the name **AwakePC** on the existing `Yaver.io` **MSIX or PWA app**
    product (Partner Center, Manage app names). Same product, same package
-   identity; do not create a second product. The old `Yaver` EXE/MSI draft
+   identity; do not create a second product. The old `AwakePC` EXE/MSI draft
    cannot accept this package family; leave it and talos.works alone.
 2. Copy the exact case-sensitive Package/Identity/Name, Publisher, and
    Publisher display name from Partner Center Product identity into the

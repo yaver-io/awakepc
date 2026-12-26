@@ -7,7 +7,7 @@ import Logo from "./Logo";
 import { useAuth } from "@/lib/use-auth";
 import { isAppSurfacePath } from "@/lib/app-surface";
 
-const LINKS = [["How it works", "/#setup"], ["Security", "/#security"], ["Questions", "/#questions"], ["Download", "/download"]];
+const LINKS = [["The box", "/#box"], ["How it works", "/#setup"], ["Security", "/#security"], ["Questions", "/#questions"], ["Download", "/download"]];
 
 function UserMenu({ user, logout }: { user: { email: string; name?: string; avatarUrl?: string }; logout: () => void }) {
   const [open, setOpen] = useState(false);

@@ -1,14 +1,14 @@
 # Yaver.io — Claude Code Project Guide
 
-## Yaver is the box (owner, 2026-12-26)
+## AwakePC is the box (owner, 2026-12-26)
 
-**Yaver pivoted. It is one product: the Yaver Box.** A Raspberry Pi, a USB
+**AwakePC pivoted. It is one product: the AwakePC Box.** A Raspberry Pi, a USB
 stick that acts as keyboard and mouse, and an HDMI capture card next to a PC.
 It keeps the PC on, starts the owner's AI tools again, and shows and controls
 the PC's real screen from phone, web, TV and watch, also in the BIOS.
 
-- **Yaver has no AI of its own.** The owner already uses AI tools on the PC
-  (console or desktop apps). Yaver keeps that PC alive and reachable; it does
+- **AwakePC has no AI of its own.** The owner already uses AI tools on the PC
+  (console or desktop apps). AwakePC keeps that PC alive and reachable; it does
   not run, wrap or bill any model.
 - **Everything else in this file describes the OLD product** (coding agents,
   runners, tasks, Hermes push, hot reload, feedback SDKs, relay, cloud
@@ -51,7 +51,7 @@ changing those.
 ## Hard rules
 
 - **THE SNOWBALL PRINCIPLE — fix the PRODUCT, never the machine.** This is
-  Yaver's development philosophy and it outranks finishing the immediate task.
+  AwakePC's development philosophy and it outranks finishing the immediate task.
   When something is stuck — a box, a phone, a build, a variable, a piece of
   state — the tempting move is to unstick *that instance* and move on. Don't.
   Mutating one machine back to health teaches the product nothing and
@@ -102,7 +102,7 @@ changing those.
   `runtime_render_requested` are render *recommendations*, not permission.
   **Auto-render Vibing mode defaults off**: after a visible UI change, show a
   compact `Render updates` action beside the response and leave the last good
-  surface alone. When the account setting is on, Yaver may act on one
+  surface alone. When the account setting is on, AwakePC may act on one
   structured agent recommendation after `completed`/`review`; mere completion
   never renders. A whole-message `reload`/`re-render`/`refresh the preview`
   command or an explicit Fast/Full Reload tap always queues one user-requested
@@ -121,7 +121,7 @@ changing those.
   In RN-web the same command pins the project into a `web-js-bundle` build and
   refreshes the browser surface; native and browser lanes share the intent but
   execute the artifact their surface can actually consume.
-- **LESS IS MORE — every UI/UX surface earns its pixels or it's cut.** Yaver
+- **LESS IS MORE — every UI/UX surface earns its pixels or it's cut.** AwakePC
   shows a lot: devices, runners, transports, previews, statuses, incidents. The
   default failure mode of a control surface is *accretion* — one more chip, one
   more status line, one more banner — until the thing the user actually came for
@@ -153,7 +153,7 @@ changing those.
   debug a real failure — yours, a user's, or a past session's — fixing the
   immediate symptom is only half the job. Before you call it done, ask: *"what
   would have told me this in ten seconds instead of an hour?"* and then build
-  that into Yaver. This is not optional cleanup; it is the deliverable. The
+  that into AwakePC. This is not optional cleanup; it is the deliverable. The
   standing pattern:
   1. **Encode the diagnosis where the agent already looks.** A new `doctor`
      probe (`desktop/agent/doctor_*.go`), an ops verb, a preflight in the
@@ -222,22 +222,22 @@ changing those.
   path exists; delete every test/builder box the moment it's done. The user's
   standing directive (2026-06-20): "always pay metered, never ever launch
   something Hetzner will charge monthly automatically."
-  **One exception (owner, 2026-12-25): the Yaver Box coordination service**
+  **One exception (owner, 2026-12-25): the AwakePC Box coordination service**
   (sign-in, boxes, shares, grants, Cloudflare tunnel provisioning) is one small
   always-on Hetzner server, because sign-in must answer at any time. It is the
   only one. Everything else stays scale-to-zero. See `docs/BOX_REMOTE_PATH.md`.
-- **Repo/resource boundary: touch only Yaver project resources.** When working
+- **Repo/resource boundary: touch only AwakePC project resources.** When working
   in this `yaver.io` repo, agents may modify only files, cloud resources,
   Convex rows, Hetzner servers/snapshots/volumes, LemonSqueezy state, and other
-  external resources that are clearly owned by the Yaver project. Do **not**
+  external resources that are clearly owned by the AwakePC project. Do **not**
   delete, revoke, rename, stop, snapshot, migrate, or otherwise mutate personal
   machines, private sibling-project resources, generic `ubuntu-*` boxes, or
   storage volumes unless the user explicitly says that exact resource belongs
-  to the Yaver task and should be changed. Before any destructive provider or
+  to the AwakePC task and should be changed. Before any destructive provider or
   Convex cleanup, list the candidates and verify their Yaver-specific labels,
   names, IDs, subscription links, or `cloudMachines` rows. Ambiguity means stop
   and ask.
-- **Do no harm to third parties — it is not our purpose.** Yaver exists to lower
+- **Do no harm to third parties — it is not our purpose.** AwakePC exists to lower
   the *user's own* dev/ops cost, not to attack, scrape-abuse, or burden anyone
   else's infrastructure. A datacenter IP (Hetzner/AWS/…) that hammers a third
   party gets the whole account suspended — and it's wrong regardless. Concretely:
@@ -262,17 +262,17 @@ changing those.
      cap concurrency, jitter + back off, make it killable, and stop on a block.
      When in doubt, don't. See `desktop/agent/access_policy.go` (Policy Guard)
      and `egress_proxy.go` (anti-pivot). Mirrored in `../yaver-bet/CLAUDE.md`.
-- **Streaming is a neutral tool — like OBS.** Yaver *helps you stream* whatever
+- **Streaming is a neutral tool — like OBS.** AwakePC *helps you stream* whatever
   source you point it at (capture card / satellite / set-top box / console /
   camera / screen) to devices signed into your **own account** — never public
-  by default. Yaver is **content-agnostic**: it does
+  by default. AwakePC is **content-agnostic**: it does
   not inspect, classify, block, or police what's on the wire. If a source is
-  dark or HDCP-blanks itself, Yaver streams that as-is (a terse diagnostic hint
+  dark or HDCP-blanks itself, AwakePC streams that as-is (a terse diagnostic hint
   is fine; do **not** litter the code/UI with warnings). **What you capture and
   stream, and the right to do so, is the user's responsibility** — exactly as
-  with OBS. The one line in *our* code: Yaver adds **no** DRM/HDCP
+  with OBS. The one line in *our* code: AwakePC adds **no** DRM/HDCP
   circumvention (no stripper); it passes through exactly what the hardware
-  gives. Note: Yaver's aim is utility, **not** privacy — don't sell or gate
+  gives. Note: AwakePC's aim is utility, **not** privacy — don't sell or gate
   streaming features on a privacy promise (the Convex privacy contract below is
   a separate, data-storage constraint and still holds).
 - **Destructive paths**: before `rm -rf`, `git clean -fdx`, `find -delete`,
@@ -393,7 +393,7 @@ changing those.
      pair gets one (`beaconParity.test.ts` is the model) — Metro picks between two
      INDEPENDENT classes, so drift is invisible to `tsc` and crashes at runtime in
      a timer. Prove it by breaking it.
-  7. **This is how Yaver gets developed: closed loop.** Browser channel → the
+  7. **This is how AwakePC gets developed: closed loop.** Browser channel → the
      Playwright matrix (`e2e/tests/mobile-app-lane-matrix.spec.ts`) drives the
      real app against a real box → PIXELS / NAMED / **SILENT**, where SILENT is
      the only failing verdict. A change that cannot be observed end-to-end from
@@ -480,7 +480,7 @@ changing those.
      that platform, and `flutter_install.go` has done exactly that the whole
      time. So the honest answer there is "yes, installable", not "render
      elsewhere". Getting this backwards in EITHER direction is a defect:
-     offering an install that cannot work teaches the user Yaver lies, and
+     offering an install that cannot work teaches the user AwakePC lies, and
      declaring impossible what the product already supports withholds a working
      capability. Probe per-platform (`flutterStableTarball` → fall back to
      clone), then state the specific truth for THIS machine.
@@ -531,7 +531,7 @@ changing those.
     DataChannel both do exactly this, and both surfaces show a *success alert
     on a no-op*.
   - **Escalate to a coding agent only when there is no deterministic fixer.**
-    "Fix in Yaver" costs an LLM run; `POST /install/flutter` costs one command.
+    "Fix in AwakePC" costs an LLM run; `POST /install/flutter` costs one command.
     Spending the former on a class that has the latter is the most expensive
     possible answer to the cheapest possible question.
   **The worked example, verbatim from the user (2026-07-26):** Flutter was not
@@ -557,7 +557,7 @@ changing those.
 - **Never WebView for third-party RN apps.** Use the Hermes-bundle native load
   path (`/dev/build-native` → ExpoReactNativeFactory). WebView is OK for plain
   web content (landing pages, docs).
-- **Yaver is not single-user — never hardcode a path, username, or home dir.**
+- **AwakePC is not single-user — never hardcode a path, username, or home dir.**
   A remote box can be any OS, any user, any layout. Resolve at runtime
   (`os.UserHomeDir()`, `filepath.Abs`, explicit config). A literal
   `/Users/<name>` or `/home/<name>` outside a deliberately-fixed system path
@@ -581,7 +581,7 @@ changing those.
   secret was ever committed: rotate it AND `git filter-repo --replace-text`
   before pushing.
 - **The relay is MULTI-TENANT — a hostile relay user must NEVER reach another
-  user's box or phone.** The Yaver free relay (and Relay Pro) are shared by many
+  user's box or phone.** The AwakePC free relay (and Relay Pro) are shared by many
   unrelated users, and the code is open source, so an attacker reads everything.
   **Security therefore rests on KEYS, not on secret request shapes — never add a
   "security" that a source reader defeats.** Non-negotiable invariants (see
@@ -602,7 +602,7 @@ changing those.
   four; a change that lets tenant A's traffic reach tenant B's agent, or that
   trusts the relay/tier to authorize, is a security bug even if it "works".
 - **No PRIVATE data in the codebase — ever. PUBLIC key material may live in code;
-  private material may not.** Yaver is public open source: a hacker reads every
+  private material may not.** AwakePC is public open source: a hacker reads every
   tracked file. So the split is cryptographic, not vibes-based:
   - **Private → secret store, never tracked.** Private keys, certificates *with*
     their private key, session/auth tokens, passwords, provider API credentials,
@@ -625,7 +625,7 @@ changing those.
   key material, `hcloud` token, real device IDs never go in tracked files.
   Refer to it in code/docs only as `yaver-test-ephemeral`.
 - **Local deploy first, CI second.** Every deploy that can run on this Mac
-  should run on this Mac. Yaver's wedge is "lower dev opex" — defaulting to
+  should run on this Mac. AwakePC's wedge is "lower dev opex" — defaulting to
   GitHub Actions burns CI minutes you don't need to spend, slows down
   iteration, and re-introduces the SaaS roundtrip you're trying to remove.
   Use CI only when the deploy genuinely cannot work locally (a Linux-only
@@ -651,7 +651,7 @@ changing those.
 
   | Target | Local command (preferred) | CI fallback |
   |---|---|---|
-  | Full Yaver stack | `./deploy/deploy.sh all` | none; run locally unless explicitly told otherwise |
+  | Full AwakePC stack | `./deploy/deploy.sh all` | none; run locally unless explicitly told otherwise |
   | npm (`yaver-cli`) | `./deploy/deploy.sh npm` | `release-cli.yml` after the local command tags/pushes |
   | React Native feedback SDK | `./deploy/deploy.sh feedback-sdk` | `release-feedback-sdk.yml` when local npm owner credentials are absent |
   | TestFlight (iOS) | `./deploy/deploy.sh ios` | local-only by design |
@@ -747,7 +747,7 @@ your token rotates.
 
 ## Privacy contract — what lives where
 
-Yaver's promise: Convex stores identity, peer discovery, and session
+AwakePC's promise: Convex stores identity, peer discovery, and session
 bookkeeping only. Anything sensitive or work-derived stays on the user's
 devices and flows P2P.
 
@@ -774,13 +774,13 @@ test enumerates forbidden keys (`path`, `workDir`, `token`, `stdout`,
 
 ## Monorepo rule
 
-**Yaver is ONE monorepo — this one.** Agent, CLI, mobile, watch, TV, car,
+**AwakePC is ONE monorepo — this one.** Agent, CLI, mobile, watch, TV, car,
 AR/VR, web, relay, backend, SDKs all ship together here. Don't propose
 splitting a surface out: they have to agree on protocol and version, and
 separate repos would only buy skew.
 
 The `yaver-io` org holds this repo plus **validation / use-case apps** —
-anything whose job is to exercise Yaver from the OUTSIDE. Those get their own
+anything whose job is to exercise AwakePC from the OUTSIDE. Those get their own
 repos on purpose: a fixture that lives in here inherits this repo's tooling and
 stops being an honest test of what a user's project actually hits.
 
@@ -805,7 +805,7 @@ you observe is the transport. Local-only — no backend, no accounts, no network
 Three facts worth not rediscovering:
 - **Hermes is RN/Expo-only**, gated at `hotreload.tsx:77`. Flutter is classed
   `DevServerKindWeb` (`devserver_kind.go:37`). Native and Flutter apps can never
-  load into the Yaver container — they take `native-webrtc` or a standalone
+  load into the AwakePC container — they take `native-webrtc` or a standalone
   install via `yaver wire push`.
 - **There is no native Kotlin/Swift feedback SDK.** `sdk/feedback/` ships
   react-native, web, flutter, kotlin, swift, browser-extension. Don't import one.
@@ -829,7 +829,7 @@ Three facts worth not rediscovering:
 ### Feedback SDK Dogfood surfaces
 
 The React Native feedback SDK exposes separate native setup and runtime
-surfaces. `DogfoodSettings` owns Yaver OAuth, installation approval,
+surfaces. `DogfoodSettings` owns AwakePC OAuth, installation approval,
 box/runner/checkout/lane selection and the UI-mode preference;
 `DogfoodNativeMenu` owns the stateful Launch/Reload/Exit + Tasks controls;
 `DogfoodEntryIcon` is the only affordance over a Yaver-hosted app; and the
@@ -840,15 +840,15 @@ is proven — never redirect to Tasks and leave the retained output with no
 consumer. Tasks are a parallel control surface: navigating there keeps the
 root runtime owner alive, stays pinned to the prepared checkout/runner, and
 must not mount a second preview controller for the same Expo server.
-`reload-only` removes SDK chat so the developer can code through Yaver Tasks,
+`reload-only` removes SDK chat so the developer can code through AwakePC Tasks,
 MCP, Claude Code, Codex, or another control plane. `reload-and-chat` retains the
-SDK conversation. Both modes require the same Yaver OAuth and approved
+SDK conversation. Both modes require the same AwakePC OAuth and approved
 installation.
 
 Reload execution is `POST /dogfood/reload` / MCP `dogfood_reload`. It targets
 the selected checkout and lane and renders the checkout's current working tree
 (often a solo developer's `main`) without committing, checking out, rebasing,
-pulling, or pushing Git. Yaver's own active Expo attach continues to use the
+pulling, or pushing Git. AwakePC's own active Expo attach continues to use the
 narrower `dogfood_status` + `dogfood_rerender` pair.
 
 ## Connection strategy
@@ -902,8 +902,8 @@ yaver code                           # local TUI on this machine
 yaver code --attach <device>         # remote machine via QUIC tunnel
 yaver insert <app>                   # tell the paired mobile to load <app> via Hermes push
 
-# Mac mini remote worker (Yaver via Yaver + Codex)
-scripts/setup-mac-mini-dev.sh        # on the mini: Xcode platforms, simulators, Codex gpt-5.5, Yaver MCP
+# Mac mini remote worker (AwakePC via AwakePC + Codex)
+scripts/setup-mac-mini-dev.sh        # on the mini: Xcode platforms, simulators, Codex gpt-5.5, AwakePC MCP
                                       # details: docs/mac-mini-remote-worker.md
 
 # cable
@@ -1032,15 +1032,15 @@ validator and launcher are code-level truth when prose drifts.
 ### Hermes-push (default for RN/Expo)
 
 `yaver-cli push` and the agent's `/dev/build-native` both produce a Hermes
-bytecode bundle and load it into the Yaver mobile container via
+bytecode bundle and load it into the AwakePC mobile container via
 `ExpoReactNativeFactory + RCTAppDependencyProvider` (TurboModules, Fabric,
 JSI). Validation: HBC magic `0x1F1903C1` at offset 4, BC version (96) at
 offset 8.
 
 **Suppress-when-inside-Yaver** (RN SDK 0.5.5+): when a third-party RN app
-loads inside the Yaver container, `YaverFeedback.init()` and
+loads inside the AwakePC container, `YaverFeedback.init()` and
 `ShakeDetector.start()` silently no-op via the `YaverInfo` native module.
-Yaver's bridge-safe native Y owns the same compact Chat / Reload / Settings /
+AwakePC's bridge-safe native Y owns the same compact Chat / Reload / Settings /
 Exit contract as `DogfoodQuickControls`; the Y is the first-run default and
 shake is the opt-in no-persistent-pixels alternative.
 Standalone TestFlight/Play builds are unaffected.
@@ -1057,14 +1057,14 @@ CI is intentionally disabled (`if: false` in `release-mobile.yml`) because GH
 runner keychains don't carry your registered iPhone UDIDs. Always run from
 this Mac.
 
-**Apple portal automation is Chromium-only.** Use Yaver's `browser_*` MCP
+**Apple portal automation is Chromium-only.** Use AwakePC's `browser_*` MCP
 tools with their persistent authenticated Chromium profile for Apple Developer
 and App Store Connect. If Apple requires login, 2FA, or another human-only
 step, open a headed Chromium handoff and continue through the same profile once
 the user finishes. Never use or fall back to Safari. Read the DOM and act on
 named selectors rather than screen coordinates. The Apple team contains other
 products: verify the bundle ID or App Store Connect Apple ID before every
-mutation, and change only Yaver resources (`io.yaver.*`, existing Yaver IO app
+mutation, and change only AwakePC resources (`io.yaver.*`, existing AwakePC IO app
 Apple ID `6760467669`) unless the user explicitly names another target.
 
 ```bash
@@ -1212,7 +1212,7 @@ REPO_ROOT="$(git rev-parse --show-toplevel)"
 The mobile APK is checked with `apksigner verify --verbose --print-certs`.
 The Wear OS and Android TV AABs are checked with
 `jarsigner -verify -verbose -certs` and `keytool -printcert -jarfile`. The
-current Yaver upload certificate SHA-256 is
+current AwakePC upload certificate SHA-256 is
 `FF:E9:9C:94:63:B0:2A:42:0D:11:42:35:CD:A7:3F:76:7A:5A:0D:18:0F:73:CE:CF:BC:2E:E2:DF:C4:AC:D5:4E`.
 
 After verification, list and remove only generated outputs before starting the
@@ -1301,7 +1301,7 @@ The canonical `./deploy/deploy.sh ios` path measures the real filesystem and
 fails before CocoaPods or a build-number bump unless at least 10 GiB is free.
 That floor and its warm/cold-cache logic live in
 `scripts/deploy-testflight.sh`; do not rely on a workstation-only cleanup
-helper being installed. Inspect the exact Yaver generated paths named by the
+helper being installed. Inspect the exact AwakePC generated paths named by the
 failure, reclaim only reviewed disposable artifacts, and rerun the wrapper.
 
 On a space-constrained Mac, an attached APFS/HFS+ volume may hold every
@@ -1316,7 +1316,7 @@ rather than removable media.
 
 For automatic canonical/MCP deploy detection, create an empty
 `.yaver-artifact-volume` marker at the root of exactly one attached volume.
-Yaver then uses its `yaver-ios/` child automatically and reports that choice.
+AwakePC then uses its `yaver-ios/` child automatically and reports that choice.
 This volume is an artifact keeper only: Xcode, Apple SDKs, source, CocoaPods,
 signing keychains, and credentials remain on the Mac. Multiple marked volumes
 are rejected rather than selected by guesswork.
@@ -1349,13 +1349,13 @@ yaver wire push                                          # detect framework + in
 Multiple RN projects fight for port 8081. Either kill the others
 (`pgrep "expo start" | xargs kill`) or build Release.
 
-### Pushing Yaver itself (`yaver wire push` / `yaver wireless push`)
+### Pushing AwakePC itself (`yaver wire push` / `yaver wireless push`)
 
 Both commands auto-detect the mobile project from CWD by walking up to
 the first `app.json` / `package.json` with `expo` or `react-native`,
 or `pubspec.yaml`, or `ios/*.xcodeproj`. **CWD matters.**
 
-**To iterate on Yaver mobile (this repo):**
+**To iterate on AwakePC mobile (this repo):**
 ```bash
 # from repo ROOT — wire/wireless walks into ./mobile automatically
 cd <repo>
@@ -1384,19 +1384,19 @@ subdir fails with `no mobile project detected at <path>`. Always
 **To iterate on a third-party app:**
 ```bash
 cd <example-app>
-yaver wire push       # builds + installs that app, NOT Yaver
+yaver wire push       # builds + installs that app, NOT AwakePC
 ```
-Third-party RN apps load INSIDE the Yaver container via Hermes-push;
-they don't need their own native install once Yaver is on-device.
+Third-party RN apps load INSIDE the AwakePC container via Hermes-push;
+they don't need their own native install once AwakePC is on-device.
 But `yaver wire push` from the third-party repo will native-build +
 install the third-party app (useful for first-time setup or when
 testing a non-Hermes change).
 
 **Rule of thumb**: the binary getting installed = whatever mobile
-project lives in CWD. If you want to ship Yaver, `cd yaver.io` first.
+project lives in CWD. If you want to ship AwakePC, `cd yaver.io` first.
 
 Output ends with `App installed:` + `bundleID: io.yaver.mobile` (when
-pushing Yaver) or `bundleID: <third-party>` (when pushing a guest
+pushing AwakePC) or `bundleID: <third-party>` (when pushing a guest
 app). Check the bundleID line if unsure what just got installed.
 
 ## Mobile dev-server proxy / Hermes flow on remote agent
@@ -1431,7 +1431,7 @@ yaver insert sfmg                  # broadcast "open_app" to paired phones
   `HCLOUD_SSH_PRIVATE_KEY`, `HETZNER_TEST_SERVER_ID`,
   `HETZNER_TEST_SERVER_IP`, `HETZNER_TEST_SNAPSHOT_ID`.
 
-In Yaver device lists / Convex rows / `yaver ssh`, the same box may appear
+In AwakePC device lists / Convex rows / `yaver ssh`, the same box may appear
 as `ubuntu-4gb-hel1-1`. Set per-user alias `test` and use `yaver ssh test`.
 
 ## Conventions

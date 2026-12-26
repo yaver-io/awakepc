@@ -1,10 +1,10 @@
 import Link from "next/link";
 import OldName from "@/components/OldName";
 import BootDemo from "@/components/BootDemo";
+import BoxPicture from "@/components/BoxPicture";
 import ToneStage from "@/components/ToneStage";
 
-// The plans are on the pivot branch until it is merged to main.
-const PLANS = "https://github.com/yaver-io/awakepc/tree/kvm-pivot/hardware/yaver-box";
+const PLANS = "https://github.com/yaver-io/awakepc/tree/main/hardware/yaver-box";
 
 const USES = [
   { title: "It will not start", text: "Open the BIOS or the boot menu, choose a USB drive, and repair it." },
@@ -19,6 +19,18 @@ const ALWAYS = [
   { title: "The internet is gone", text: "The box changes to its own SIM card by itself. The PC can use that connection too, through the second network port of the box." },
   { title: "The power is gone", text: "The box will have its own battery, so you can still reach it, see what happened, and turn the PC on when the power returns. The battery runs the box, not the PC." },
   { title: "You are far away", text: "See what is still running on the PC, open a terminal or any other program, and type." },
+];
+
+// Planned, not measured: change a line here when the prototype proves otherwise.
+const INSIDE = [
+  { title: "Its own screen", text: "Shows the PC, the way to the internet and whether somebody is connected." },
+  { title: "Its own battery", text: "Our goal is about 4 hours for the box. It does not run the PC." },
+  { title: "Its own SIM slot", text: "Your card, your data plan. Used when the cable and the Wi-Fi fail." },
+  { title: "HDMI in", text: "Takes the picture from the PC, so nothing is installed there." },
+  { title: "USB stick", text: "The PC sees a normal keyboard and mouse." },
+  { title: "Two network ports", text: "One for your internet, one to pass a connection on to the PC." },
+  { title: "Wi-Fi and Bluetooth", text: "For the first set-up, and for places without a network cable." },
+  { title: "Lock button", text: "Hold it for two seconds and it keeps everybody out until somebody unlocks it at the box." },
 ];
 
 const STEPS = [
@@ -41,8 +53,9 @@ const FAQ = [
   { q: "Does it work with a Mac?", a: "Yes, any computer with a screen output and a USB port. A Mac opens its start-up options by holding the power button, so that needs a hand at the Mac." },
   { q: "Is there a monthly fee?", a: "No monthly fee is planned. Video goes straight from the box to your phone, free and without a limit. When a network blocks that, it goes through our servers: 10 GB a month for 10 years is planned with every box, with extra packs for those who need more." },
   { q: "What is in the set?", a: "One set is planned: the box with its screen, SIM slot and built-in battery, the USB stick and the cables." },
+  { q: "Does the battery keep my PC on?", a: "No. It only keeps the box on, so you can still reach it when the power is out. If your PC must keep running without power, use a separate UPS." },
   { q: "Do I need a SIM card?", a: "No. It is a backup for when your internet fails. You choose the card and its data plan." },
-  { q: "Does it use AI?", a: "No. You see the screen and you press the keys. What you run on your PC is up to you." },
+  { q: "Does it use AI?", a: "The box itself runs no AI. It shows you the AI tools you already use on your PC and can start them again." },
   { q: "Can I buy one?", a: "Not yet. The box is in development. The plans are public if you want to build one." },
 ];
 
@@ -66,7 +79,7 @@ export default function Home() {
       <section id="top" data-tone="paper" data-label="AwakePC Box">
         <div className="mx-auto flex min-h-[calc(100svh-4rem)] max-w-5xl flex-col justify-center px-6 py-10 text-center sm:py-14">
           <h1 className="mx-auto max-w-3xl text-[2rem] font-semibold leading-[1.08] tracking-tight sm:text-6xl"><span className="block">Your PC stays up.</span> <span className="block">You stay away.</span></h1>
-          <p className="tone-soft mx-auto mt-5 max-w-xl text-lg leading-relaxed">A small box next to your PC. It keeps the PC on, starts your AI tools again, and shows you the real screen on your phone, even before Windows, Linux or macOS has loaded.</p>
+          <p className="tone-soft mx-auto mt-5 max-w-xl text-lg leading-relaxed">A small box next to your PC. It shows you the PC’s real screen on your phone, even before Windows, Linux or macOS has loaded, turns the PC back on, and starts your AI tools again. Its own SIM card and battery keep it within reach.</p>
           <div className="mt-8 flex flex-wrap justify-center gap-3">
             <Link href="/download" className="tone-btn">Get the app</Link>
             <a href={PLANS} className="tone-btn-line">Build your own box</a>
@@ -90,7 +103,20 @@ export default function Home() {
         </div>
       </section>
 
-      <section id="setup" data-tone="paper" data-label="How it works" className="scroll-mt-16">
+      <section id="box" data-tone="paper" data-label="What is inside" className="scroll-mt-16">
+        <div className={BAND}>
+          <h2 className={H2}>One small box, with everything it needs</h2>
+          <div className="mt-12 grid items-center gap-12 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
+            <BoxPicture />
+            <dl className="grid gap-x-10 gap-y-6 sm:grid-cols-2">
+              {INSIDE.map((i) => <div key={i.title} className="tone-rule border-t pt-4"><dt className={H3}>{i.title}</dt><dd className="tone-soft mt-1 text-base leading-relaxed">{i.text}</dd></div>)}
+            </dl>
+          </div>
+          <p className="tone-soft mt-10 text-sm">This is the plan for the first box. Details can change until it is on sale.</p>
+        </div>
+      </section>
+
+      <section id="setup" data-tone="warm" data-label="How it works" className="scroll-mt-16">
         <div className={BAND}>
           <h2 className={H2}>Set up like a smart plug</h2>
           <ol className="mt-12 grid gap-x-12 gap-y-9 md:grid-cols-3">
@@ -106,14 +132,14 @@ export default function Home() {
         </div>
       </section>
 
-      <section id="security" data-tone="warm" data-label="Security" className="scroll-mt-16">
+      <section id="security" data-tone="paper" data-label="Security" className="scroll-mt-16">
         <div className={BAND}>
           <h2 className={H2}>You decide who touches your PC</h2>
           <Points items={SAFE} cols="md:grid-cols-2" />
         </div>
       </section>
 
-      <section id="questions" data-tone="paper" data-label="Questions" className="scroll-mt-16">
+      <section id="questions" data-tone="warm" data-label="Questions" className="scroll-mt-16">
         <div className={`${BAND} !max-w-3xl`}>
           <h2 className={H2}>Questions</h2>
           <div className="tone-faq mt-10">

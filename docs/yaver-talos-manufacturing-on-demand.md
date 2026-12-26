@@ -1,4 +1,4 @@
-# Yaver × Talos — Manufacturing-on-Demand ("Xometry for finished boxes")
+# AwakePC × Talos — Manufacturing-on-Demand ("Xometry for finished boxes")
 
 > Deep analysis. Markdown drifts; the code is truth (see CLAUDE.md). This is a
 > strategy + architecture document, grounded in capabilities that already exist
@@ -21,7 +21,7 @@ itself** — dogfooding the line that the box then expands.
   *your-firmware + cabling + final test + enclosure assembly* as one order. **EMS
   contract manufacturers** = high MOQ, slow, no self-serve. **Nobody self-serves a
   low-volume finished electromechanical "box."**
-- Yaver already turns a phone/agent into a generic machine driver
+- AwakePC already turns a phone/agent into a generic machine driver
   (`machine`/`robot`/`netcapture` + the connector box). That's a **factory-OS cost
   advantage**: run a micro-factory on cheap machines + phones, AI-supervised,
   humans only at gates → far lower opex than a CNC shop. Same "lower dev opex"
@@ -30,9 +30,9 @@ itself** — dogfooding the line that the box then expands.
   hardware the way it orders an API call*. "The manufacturing API for agents" is a
   category no incumbent occupies.
 
-## 2. The two planes — Talos vs Yaver
+## 2. The two planes — Talos vs AwakePC
 
-This mirrors the existing machine-edge split (Yaver = heavy worker, Talos = thin
+This mirrors the existing machine-edge split (AwakePC = heavy worker, Talos = thin
 record/UI; see `ops_machine.go::machineSyncHandler`).
 
 ### Talos — the order + **machine-knowledge** plane (record/UI/brain-of-record)
@@ -41,7 +41,7 @@ record/UI; see `ops_machine.go::machineSyncHandler`).
 - **Machine-knowledge plane (the moat):** a living catalog of *how to make things*:
   - **Machine catalog** — every machine onboarded (via a connector box), its type,
     work envelope, materials, tolerances, speeds, cost/hour.
-  - **Learned schematics** — the `machineManuals` Yaver already syncs
+  - **Learned schematics** — the `machineManuals` AwakePC already syncs
     (register maps, labelled setpoints/live/counters). Extends to process recipes.
   - **Process recipes / programs** — slicer profiles, CAM programs, cabling
     sequences, test scripts, firmware images, keyed by (machine, material, part).
@@ -53,7 +53,7 @@ record/UI; see `ops_machine.go::machineSyncHandler`).
     higher yield, faster onboarding of the *next* machine. This is the defensible
     asset; the machines themselves are commodity.
 
-### Yaver — the execution plane (heavy worker, on each machine)
+### AwakePC — the execution plane (heavy worker, on each machine)
 - Drives each heterogeneous machine through the **connector box** facade
   (`robot` Marlin/G-code, `machine` Modbus, USB-serial, CAN).
 - **`netcapture`** deep-analysis watches the wire for faults; the **camera +
@@ -63,7 +63,7 @@ record/UI; see `ops_machine.go::machineSyncHandler`).
   the `machine_sync` route pattern.
 - The phone is the brain; the connector box is the facade (no PC on the floor).
 
-## 3. The ordering interface — Yaver MCP (the demand side)
+## 3. The ordering interface — AwakePC MCP (the demand side)
 
 Ordering is **programmable**. Two verb families on the existing `ops` grand-tool
 (`registerOpsVerb`, AllowGuest gated):
@@ -77,7 +77,7 @@ Ordering is **programmable**. Two verb families on the existing `ops` grand-tool
 | `mfg_order_status` | live status (per-op progress, QA, ship tracking) |
 | `mfg_order_cancel` | cancel before a gated op |
 
-**Cell-side (claim + execute) — runs on the manufacturing Yaver:**
+**Cell-side (claim + execute) — runs on the manufacturing AwakePC:**
 | Verb | Purpose |
 |---|---|
 | `mfg_job_claim` | a cell claims the next dispatchable op for a machine it has |
@@ -97,9 +97,9 @@ hardware. (Keep these owner/guest-scoped; orders cost real money + atoms.)
 | 1. Vibe/design | customer (AI-assisted) | CAD/STL, PCB gerbers+BOM, wiring, firmware, **test spec** | — |
 | 2. Quote + DFM | Talos + AI | auto-DFM, machine/material availability, price, lead time | human on edge cases |
 | 3. Job/traveler | Talos | routing across machines, BOM, QA plan | — |
-| 4. Dispatch | Yaver cell | per-op: load machine via connector box | **stock load** |
-| 5. Execute+observe | Yaver | robot/machine drive + `netcapture` + camera verdict per step | auto; pause on fault |
-| 6. QA | Yaver + box self-test | dimensional (vision+calipers), electrical (the box tests boxes), functional, firmware smoke | **first-article** |
+| 4. Dispatch | AwakePC cell | per-op: load machine via connector box | **stock load** |
+| 5. Execute+observe | AwakePC | robot/machine drive + `netcapture` + camera verdict per step | auto; pause on fault |
+| 6. QA | AwakePC + box self-test | dimensional (vision+calipers), electrical (the box tests boxes), functional, firmware smoke | **first-article** |
 | 7. Pack+ship | human + Talos | label, logistics, status to customer | **ship approval** |
 | 8. Learn | Talos | yield/defects/cycle-time → improve DFM + recipes | — |
 
@@ -111,8 +111,8 @@ hardware. (Keep these owner/guest-scoped; orders cost real money + atoms.)
 | PCB | **outsource bare+SMT (JLC/PCBWay) for v1**; desktop pick-place+reflow later | cell receives + inspects |
 | CNC / laser | G-code over the same serial path | `robot/` serial |
 | Wire/cabling/crimp | the wire-harness machine (the original CST18D Modbus case) | `machine/` + `netcapture/` |
-| Assembly + test | the **connector box is the test fixture** (PD/RS485/isolation) | `netcapture/` + a Yaver self-test script |
-| Firmware flash | esptool/JTAG over USB via the box | Yaver op |
+| Assembly + test | the **connector box is the test fixture** (PD/RS485/isolation) | `netcapture/` + an AwakePC self-test script |
+| Firmware flash | esptool/JTAG over USB via the box | AwakePC op |
 
 Realistic MVP: **outsource the PCB, do final assembly + test + firmware + enclosure
 in-cell.** Don't build an SMT line on day one.
@@ -132,7 +132,7 @@ in-cell.** Don't build an SMT line on day one.
 
 Explicit **gates**; everything between gates is autonomous (AI + machine + camera).
 Gates: stock load, first-article inspection, self-test review, final QA, ship.
-One human supervises **N cells**. Yaver already has the remote-human primitives:
+One human supervises **N cells**. AwakePC already has the remote-human primitives:
 `support`/`guest` sessions for a remote expert, and the **XREAL/AR-glasses** remote-
 support idea for "see what the operator sees." Labor scales sub-linearly with
 volume — that's the margin story.
@@ -141,7 +141,7 @@ volume — that's the margin story.
 
 The connector box is **both the first product and the tool that expands the line**:
 - Each box you make lets you **onboard one more machine** (the facade that puts a
-  machine under Yaver control). → self-replicating manufacturing capacity.
+  machine under AwakePC control). → self-replicating manufacturing capacity.
 - Making the box exercises **every process** (print + PCB + THT + flash + test +
   assemble + QA + ship) on a real multi-process product **before** taking customer
   orders. It is the perfect end-to-end test of the whole pipeline.
@@ -187,12 +187,12 @@ The connector box is **both the first product and the tool that expands the line
 - **Talos (separate repo):** `orders`/`jobs`/`travelers`/`machineCatalog`/
   `processRecipes`/`dfmRules`/`yield` schema + customer portal + quoting. Extends
   the existing `machineManuals`/`machineEdgeDevices`/`machineTelemetry` tables.
-- **Yaver (`desktop/agent`):** an `ops_mfg.go` with the `mfg_*` verbs above; a
+- **AwakePC (`desktop/agent`):** an `ops_mfg.go` with the `mfg_*` verbs above; a
   **traveler/op runner** that executes an op via the right driver (`robot`/
   `machine`/`netcapture`) with gates + camera QA + telemetry sync (reuse
-  `machineSyncHandler`'s POST pattern). A **`cell` concept** (a Yaver agent that
+  `machineSyncHandler`'s POST pattern). A **`cell` concept** (an AwakePC agent that
   advertises the machines it has and claims ops).
-- **Connector box:** the self-test routine (firmware self-test + a Yaver QA
+- **Connector box:** the self-test routine (firmware self-test + an AwakePC QA
   script) — see `TRAVELER.md`.
 
 Build order: dogfood the box (TRAVELER.md) → write `ops_mfg.go` job runner against

@@ -1,4 +1,4 @@
-# Yaver Physical Computer Runtime — Architecture and TODO
+# AwakePC Physical Computer Runtime — Architecture and TODO
 
 Status: v0.1 implementation is present in the current working tree; hardware
 and full release verification remain open. Code remains the source of truth;
@@ -7,19 +7,19 @@ re-audit current routes and types before extending it.
 ## Goal
 
 Generalize the Raspberry Pi + UVC HDMI capture + M5Stack AtomS3U USB HID pattern into
-a Yaver physical-computer runtime. OpenCode is the first runner, especially for
+an AwakePC physical-computer runtime. OpenCode is the first runner, especially for
 software-development work, but the target is generic computer use: browsers,
 Linux and Windows applications, terminals, IDEs, installers, long-running
 operations, and other user-authorized tasks.
 
-This is a separate Yaver product stack. It owns its Go agent, M5 firmware,
+This is a separate AwakePC product stack. It owns its Go agent, M5 firmware,
 identity, pairing, protocols, UI, release artifacts, credentials, and support
 policy. It must not depend on or expose another product's branding, services,
 MCP, firmware, credentials, endpoints, or release channel.
 
 ## User-owned deployment models
 
-Yaver must not require one fixed SaaS topology. A user can place the runner and
+AwakePC must not require one fixed SaaS topology. A user can place the runner and
 coordination services in infrastructure they control:
 
 | Model | Runner/control | Edge node and target |
@@ -32,17 +32,17 @@ coordination services in infrastructure they control:
 For a physical PC, the Pi and capture card necessarily remain near that PC.
 The runner, relay, task store, and model gateway may run on-prem or in the
 user's VPS. NAT traversal and relay are transport choices, not ownership
-changes. Yaver should call the controlled component an `edge node`, `worker`,
+changes. AwakePC should call the controlled component an `edge node`, `worker`,
 or `target`, not expose legacy master/slave terminology in the product UI.
 
 ```text
-Yaver client
-    -> user-selected Yaver control/relay (on-prem or user VPS)
+AwakePC client
+    -> user-selected AwakePC control/relay (on-prem or user VPS)
     -> OpenCode-backed runner (on-prem or user VPS)
     <-> authenticated bidirectional session
-    <-> Yaver Go agent on local Raspberry Pi
+    <-> AwakePC Go agent on local Raspberry Pi
           | UVC HDMI frames
-          + Wi-Fi -> Yaver M5Stack AtomS3U -> USB HID -> physical PC
+          + Wi-Fi -> AwakePC M5Stack AtomS3U -> USB HID -> physical PC
 ```
 
 ## Hardware kit
@@ -69,7 +69,7 @@ Create a first-class `physical-pc-kvm` target:
 ```text
 video: UVC/V4L2 -> single-owner media fan-out
 input: M5 USB HID -> exclusive short lease
-control: Yaver Go agent
+control: AwakePC Go agent
 runner: OpenCode first, runner-neutral contract
 media: WebRTC preferred; fresh JPEG/MJPEG diagnostic fallback
 ```
@@ -114,7 +114,7 @@ freshness, audit, and fail-closed release semantics.
 
 OBS compatibility is an output of the shared media path, not a competing
 capture system. One supervised component owns `/dev/video*` and fans frames to
-Yaver WebRTC, screenshots/evidence, and optional OBS output. OBS on the Pi must
+AwakePC WebRTC, screenshots/evidence, and optional OBS output. OBS on the Pi must
 consume a shared local source (or be explicitly selected through a typed
 single-owner adapter), because many UVC cards cannot be opened twice.
 
@@ -135,7 +135,7 @@ the runner is local, on a VPS, or connected through a relay.
 
 ## Client and task experience
 
-Existing Yaver surfaces should show live video when supported, one quiet
+Existing AwakePC surfaces should show live video when supported, one quiet
 readiness line, runner ownership, local-arm guidance, semantic progress,
 takeover, pause/stop/release-all, confirmations, bounded evidence, artifacts,
 and a final summary. Small clients remain capability-honest and may be view or
@@ -158,7 +158,7 @@ Continuous video does not belong in durable task records.
 - [ ] Define explicit fully-on-prem, user-VPS, and mixed configuration profiles
   with the same security behavior and no vendor-hosted dependency assumption.
 
-### 1. Yaver M5Stack AtomS3U firmware
+### 1. AwakePC M5Stack AtomS3U firmware
 
 - [x] Build Yaver-owned composite keyboard/relative+absolute mouse firmware and identifiers.
 - [x] Add physical arm/lock, USB/event status, nonce probe, leased session,

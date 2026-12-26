@@ -1,4 +1,4 @@
-# Yaver Connector Box — PCB fabrication spec (Rev B)
+# AwakePC Connector Box — PCB fabrication spec (Rev B)
 
 Implements `schematic.md`. Outline matches `enclosure.scad` (interior 104×84 mm →
 board **100 × 80 mm**). Target fab: **JLCPCB 4-layer, ENIG**, economic assembly.
@@ -64,4 +64,4 @@ board **100 × 80 mm**). Target fab: **JLCPCB 4-layer, ENIG**, economic assembly
 2. Flash ESP32-S3 (BOOT+RESET), confirm USB-CDC enumerates on a host + SoftAP appears.
 3. RS485 loopback (A→A, B→B to a USB-RS485 dongle), verify isolation (megger primary↔iso ≥ 1 kV).
 4. PD source: plug a phone, confirm charging + hub enumeration (charge-while-host).
-5. End-to-end: Yaver app → `netcapture` serial/net on a modbus-emu / real PLC.
+5. End-to-end: AwakePC app → `netcapture` serial/net on a modbus-emu / real PLC.

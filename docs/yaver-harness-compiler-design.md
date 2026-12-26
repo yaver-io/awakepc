@@ -1,4 +1,4 @@
-# Yaver — the Harness Compiler (the moat)
+# AwakePC — the Harness Compiler (the moat)
 
 **Status:** design, 2026-06-06, branch `feat/yaver-robot-cell`. Design-only.
 **Why it's the moat:** yaver-harness-automation-thesis §2,§7.
@@ -182,9 +182,9 @@ Artifacts = {
 | vision gate | `robot/verify.go` `VerifyMotion` on rented GPU (`gpu-rental-orchestration`) |
 | force seat/pull | wrist F/T or `firmware/yaver-companion` (HX711/INA219) |
 | continuity test | companion `MATRIX` (new), `harness_test` verb |
-| store/dispatch recipe + program | Talos (`machineRecipes`/`roboticsCommands`), program-index in Yaver |
+| store/dispatch recipe + program | Talos (`machineRecipes`/`roboticsCommands`), program-index in AwakePC |
 | order → build → test | Talos manufacturing-on-demand |
-| HMI | Yaver mobile app (fleet UI) |
+| HMI | AwakePC mobile app (fleet UI) |
 
 New surface is thin: the `compile()` package + a few `harness_*` ops verbs
 (`harness_compile`, `harness_load_recipe`, `harness_register_board`,
@@ -192,8 +192,8 @@ New surface is thin: the `compile()` package + a few `harness_*` ops verbs
 mesh-routable, `AllowGuest=false` way as `robot_*`.
 
 **Privacy:** `harnessRecipe` + from/to + part numbers are **work-derived → user's
-Talos org only**, never Yaver Convex. Only a capability + program *index* lives
-in Yaver for discovery (same split as teach-and-repeat programs). Any new sync
+Talos org only**, never AwakePC Convex. Only a capability + program *index* lives
+in AwakePC for discovery (same split as teach-and-repeat programs). Any new sync
 path adds its fields to `fieldsWeForbidInAnyConvexPayload`.
 
 ---

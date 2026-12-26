@@ -1,20 +1,20 @@
-<p align="center"><img src="web/public/logo.svg" width="96" alt="Yaver"></p>
+<p align="center"><img src="web/public/logo.svg" width="96" alt="AwakePC"></p>
 
-# Yaver
+# AwakePC
 
 **Your PC stays up.**
 
-Yaver Box is a small box next to your PC. It keeps the PC on, starts your AI tools again, and shows the PC's real screen on your phone, where the phone also works as its keyboard and mouse, even before Windows, Linux or macOS has loaded. Nothing is installed on the PC.
+AwakePC Box is a small box next to your PC. It shows the PC's real screen on your phone, where the phone also works as its keyboard and mouse, even before Windows, Linux or macOS has loaded. It turns the PC back on and starts your AI tools again. Its own SIM card and battery keep it within reach when the internet or the power fails; the battery runs the box, not the PC. Nothing is installed on the PC.
 
-Yaver has no AI of its own. You already use AI tools on your PC; the box keeps that PC alive and within reach.
+AwakePC has no AI of its own. You already use AI tools on your PC; the box keeps that PC alive and within reach.
 
 > The box is in development. It is not on sale, and it has not been tested on finished hardware yet.
 
 ## How it works
 
 ```
-PC ── HDMI ──▶ Yaver Box (Raspberry Pi + capture card) ──▶ phone, web, TV, watch
-PC ◀── USB ── stick (M5Stack, keyboard and mouse) ◀── Yaver Box
+PC ── HDMI ──▶ AwakePC Box (Raspberry Pi + capture card) ──▶ phone, web, TV, watch
+PC ◀── USB ── stick (M5Stack, keyboard and mouse) ◀── AwakePC Box
 ```
 
 - Hold the stick's button for 3 seconds to allow the box. Press it once to switch everything off.
@@ -34,7 +34,7 @@ PC ◀── USB ── stick (M5Stack, keyboard and mouse) ◀── Yaver Box
 | `cloudflare/box-gate` | The gate in front of each box's tunnel |
 | `mobile` | iPhone and Android app |
 | `tvos`, `androidtv`, `watch`, `wear`, `visionos` | TV, watch and headset apps |
-| `web` | yaver.io |
+| `web` | awakepc.com |
 | `backend` | Accounts and devices |
 | `brand/make_icons.py` | Draws the logo into every app icon |
 
@@ -44,7 +44,7 @@ Start with [the stick and box guide](hardware/yaver-physical-kvm/README.md), the
 
 ## History
 
-Yaver used to be a remote AI coding tool. That code is being removed from this repository; see [what is being removed](docs/BOX_UNUSED_STACK_AUDIT.md).
+AwakePC was called Yaver until December 2026 and used to be a remote AI coding tool. Folder names and commands still say `yaver`. That code is being removed from this repository; see [what is being removed](docs/BOX_UNUSED_STACK_AUDIT.md).
 
 ## License
 

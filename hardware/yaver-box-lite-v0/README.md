@@ -1,6 +1,6 @@
-# Yaver Box Lite V0 Mechanical Pack
+# AwakePC Box Lite V0 Mechanical Pack
 
-Status: first printable mechanical concept for one reusable Yaver Box.
+Status: first printable mechanical concept for one reusable AwakePC Box.
 
 Purpose: one Raspberry Pi 4 box that can be moved between:
 
@@ -17,11 +17,11 @@ V0 is intentionally PCB-free. Do not design a custom Pi HAT, terminal carrier,
 motor board, or power board for this revision. Use off-the-shelf USB adapters,
 DIN terminals, WAGO/lever connectors, labeled pigtails, and printed retainers.
 
-Yaver and Talos are peer software stacks on this hardware. The box must work as:
+AwakePC and Talos are peer software stacks on this hardware. The box must work as:
 
-- Yaver-alone: Yaver agent owns machine/OCPP/robot ops.
+- Yaver-alone: AwakePC agent owns machine/OCPP/robot ops.
 - Talos-alone: Talos `tedge` owns `cst18d`, `ocpp`, `ender`, or `screwdriver`.
-- Interop: Yaver inventories/supports the box while `tedge` owns a specific
+- Interop: AwakePC inventories/supports the box while `tedge` owns a specific
   active mode.
 
 ## Parts

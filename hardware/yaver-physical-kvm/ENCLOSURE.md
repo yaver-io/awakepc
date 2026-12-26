@@ -2,7 +2,7 @@
 
 The v0 product is a serviceable printed enclosure around three unmodified,
 replaceable modules: Raspberry Pi 4B 4 GB, one qualified UVC HDMI capture card,
-and M5Stack AtomS3U. Source and CAD are open; Yaver can sell a factory-flashed,
+and M5Stack AtomS3U. Source and CAD are open; AwakePC can sell a factory-flashed,
 assembled, burn-in-tested kit plus optional managed tunnel/support.
 
 `enclosure/yaver_kvm_v0.scad` generates the base and lid. The capture-card bay

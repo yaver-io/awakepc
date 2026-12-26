@@ -1,4 +1,4 @@
-# Yaver Connector Box — Schematic (Rev B, component-level)
+# AwakePC Connector Box — Schematic (Rev B, component-level)
 
 This is the implementable design by functional block, with a netlist table at the
 end. It's written to be transcribed 1:1 into KiCad (the `.kicad_sch` is not

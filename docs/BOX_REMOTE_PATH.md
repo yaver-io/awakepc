@@ -9,11 +9,11 @@ Cloudflare). "Sign-in service" is the backend that knows users, boxes and shares
 
 ## 0. Owner's decision (25.12.2026, after this audit)
 
-- **No Yaver tunnel and no Yaver relay for boxes.** From outside a box is reached through a
+- **No AwakePC tunnel and no AwakePC relay for boxes.** From outside a box is reached through a
   Cloudflare tunnel, one per box (section 5.1, option A with C in front). The relay way and the
   anonymous quick tunnel go; the quick tunnel is already off on a box (`cf_autotunnel.go`,
   reason `box_no_public_tunnel`).
-- **Yaver's own Hetzner server is the coordination service:** sign-in, accounts, boxes, shares,
+- **AwakePC's own Hetzner server is the coordination service:** sign-in, accounts, boxes, shares,
   grants, and the only holder of the Cloudflare provisioning token (sections 5.2, 5.6). It runs
   all the time; this is the one allowed exception to "never leave a Hetzner server running".
 - Direct connection (same network, the box's own Wi-Fi) stays first choice.
@@ -201,7 +201,7 @@ checks a signed grant before it forwards.
   - Deploy token (owner's Mac only, used at deploy): Worker script and route on the box zone.
   - No token on a box, in an app, in the Worker, or in the repo.
   - Tunnel edit is an account permission, not a zone one. To keep other projects out of scope the
-    clean answer is a Cloudflare account used only for Yaver boxes. This needs the owner's decision.
+    clean answer is a Cloudflare account used only for AwakePC boxes. This needs the owner's decision.
 - The anonymous quick tunnel (`cf_autotunnel.go`) is switched off on boxes when this ships.
 
 ### 5.2 The check in front of a box
@@ -321,7 +321,7 @@ Staged move:
    control-plane address (`mobile/src/lib/backendConfig.ts:8-21`).
 2. Add the new parts there only: box identity by device key, grants, tunnel provisioning,
    revocation. They are never built on Convex.
-3. Copy users, password hashes, session hashes, devices and shares once. Nobody uses Yaver yet, so
+3. Copy users, password hashes, session hashes, devices and shares once. Nobody uses AwakePC yet, so
    a single cut-over with a short pause is enough.
 4. Release apps and box image that point at the new address. Web OAuth callbacks move with it.
 5. Remove the Convex routes of the table above. Then the relay, once no box uses it.

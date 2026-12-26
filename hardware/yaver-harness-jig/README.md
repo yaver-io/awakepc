@@ -1,4 +1,4 @@
-# Yaver Harness Jig — P0 self-aware formboard + self-test bed
+# AwakePC Harness Jig — P0 self-aware formboard + self-test bed
 
 The first **buildable** slice of the wire-harness automation thesis
 ([docs/yaver-harness-automation-thesis.md](../../docs/yaver-harness-automation-thesis.md)):

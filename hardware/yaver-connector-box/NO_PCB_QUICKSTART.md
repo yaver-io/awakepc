@@ -1,6 +1,6 @@
-# Yaver Connector Box — no-PCB quick test (breadboard)
+# AwakePC Connector Box — no-PCB quick test (breadboard)
 
-Validate the firmware + the Yaver app flow with **zero custom PCB** — just an
+Validate the firmware + the AwakePC app flow with **zero custom PCB** — just an
 ESP32-S3 DevKit and a few breakout modules on a breadboard. Three tiers; each
 builds on the last. Pin numbers come straight from `firmware/src/config.h`.
 
@@ -60,7 +60,7 @@ real PLC, **or** a USB-RS485 dongle on a PC running `diagslave -m rtu`).
 mbpoll -m tcp -a 1 -r 1 -c 4 192.168.4.1      # reads holding regs 1..4 via the box
 # the box wraps it as RTU, drives DE, talks to your slave, returns the reply
 ```
-Or from the **Yaver mobile app**: join the SoftAP, point `netcapture` / `machine`
+Or from the **AwakePC mobile app**: join the SoftAP, point `netcapture` / `machine`
 at `192.168.4.1:502` and watch the frames.
 
 Polarity gotcha: if you get no reply, send `ABSWAP 1` (or `ABSWAP AUTO`) on the
@@ -87,7 +87,7 @@ Modbus machine over Wi-Fi" path.
   Then `SENSE` returns live `vin=` / `ibus=` (the charging/brown-out analytics).
 
 - **USB-RS485 dongle** (FTDI, e.g. DSD TECH SH-U11F) for the **wired raw-data
-  path** — plug it into the phone; the Yaver app's `netcapture` serial/`machine`
+  path** — plug it into the phone; the AwakePC app's `netcapture` serial/`machine`
   talks straight through it (no firmware). The ESP stays the control/companion
   brain. (Build the firmware with `-DBOX_HAS_FT232` so the ESP releases the bus in
   wired mode.)

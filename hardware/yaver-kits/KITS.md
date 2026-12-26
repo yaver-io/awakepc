@@ -1,12 +1,12 @@
-# Yaver Machine-Enablement Kits — the ladder
+# AwakePC Machine-Enablement Kits — the ladder
 
 Not everyone needs the full Connector Box. Most "I just want to talk to this PLC"
 jobs need a **cable and the right software**. These kits are a ladder from a $25
 phone cable up to the full box — all **generic RS485 / Modbus** (no vendor lock),
-all driven by the same Yaver app/agent. Pick the cheapest one that fits; they all
+all driven by the same AwakePC app/agent. Pick the cheapest one that fits; they all
 speak the same `netcapture` / `machine` / `box_*` software on the phone or a Pi.
 
-> **The brain is always the phone or a Pi running Yaver.** The kit is just the
+> **The brain is always the phone or a Pi running AwakePC.** The kit is just the
 > wire + (optionally) a tiny gateway. Ease-first: plug in → `box_autoconnect` /
 > the app auto-resolves A/B + termination → you're reading registers.
 
@@ -33,7 +33,7 @@ The minimum to put a phone on a Modbus-RTU bus.
 | 3-wire flying lead + ferrules (A/B/GND) → screw terminals | 2 |
 | Inline A/B mini-swap toggle + 120 Ω termination switch (optional) | 3 |
 
-**Brain:** phone (USB-OTG host) running the Yaver app → `netcapture` serial /
+**Brain:** phone (USB-OTG host) running the AwakePC app → `netcapture` serial /
 `machine`. The app's `device_filter.xml` auto-claims the FTDI on plug-in.
 **Wiring:** dongle `A`→PLC `A/D+`, `B`→PLC `B/D−`, `GND`→PLC `GND`. If no reply,
 flip the A/B switch (polarity isn't standardized). Terminate at the two bus ends.
@@ -55,10 +55,10 @@ An always-on edge node bolted near the machine, reachable remotely.
 | 3-wire harness to the PLC terminals | 2 |
 
 **Brain:** the Pi runs `yaver serve --netcapture` headless; you reach it over the
-Yaver relay/mesh from your phone or laptop (no keyboard at the machine). The Pi's
+AwakePC relay/mesh from your phone or laptop (no keyboard at the machine). The Pi's
 serial port (`/dev/ttyS0`/`ttyUSB0`/`ttyAMA0`) feeds `netcapture` serial directly.
 **Use when:** continuous monitoring, scheduled jobs, a machine you revisit. One Pi
-per machine, fleet-managed via Yaver.
+per machine, fleet-managed via AwakePC.
 
 ---
 
@@ -121,7 +121,7 @@ PLC terminal labels vary — **always check the machine datasheet**, then map:
 
 ## Software, identical across kits
 
-Whatever the kit, the phone/Pi runs the same Yaver capabilities:
+Whatever the kit, the phone/Pi runs the same AwakePC capabilities:
 `netcapture` (deep wire analysis), `machine` (Modbus read/sniff/write),
 `box_*` (one-tap connect + self-test for K2/K3), and the camera vision loop.
 The kit only changes *how the bytes reach the bus*; the intelligence is constant.

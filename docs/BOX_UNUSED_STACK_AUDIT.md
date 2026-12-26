@@ -1,4 +1,4 @@
-# What the Yaver Box does not use: audit of the whole repository
+# What the AwakePC Box does not use: audit of the whole repository
 
 Date: 2026-12-26. Read from `main` at `19cdd623`. Nothing was built, run, tested, deleted or
 deployed for this audit; every number comes from reading files and from `git`.
@@ -456,7 +456,7 @@ them. By file name:
 Verdict: old screens REMOVE (82 files, 20,698 lines); the rest KEEP. `AgentClient`,
 `SessionClient`, `Backend`, `Models` and `FailureSignals` in each app are shared with the old
 screens and will shrink. `BoxLifecycle` in every app is the old cloud-machine wake, not the
-Yaver Box.
+AwakePC Box.
 
 ### 9. Demos, tests, scripts, small folders
 
@@ -556,7 +556,7 @@ delete all workflows, or keep a small set as a safety net.
   `docs/planning/` (25), `docs/archive/` (27), `docs/handoff/` and `docs/handoffs/` (58),
   `docs/mobile/` (13), `docs/guides/`, `docs/yaver-anywhere/`, `docs/security/`,
   `docs/incidents/`, and 210 single files at the top of `docs/`. Five files from June named
-  `yaver-box-*` describe an earlier, different "Yaver Box" idea (a coding machine) and will
+  `yaver-box-*` describe an earlier, different "AwakePC Box" idea (a coding machine) and will
   mislead a reader.
 - Verdict for docs: DECIDE. The call is delete, or keep the history in git only. Deleting loses
   nothing: git keeps every version.

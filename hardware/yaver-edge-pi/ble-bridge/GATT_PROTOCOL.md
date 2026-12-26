@@ -1,6 +1,6 @@
-# Yaver BLE Transport — GATT protocol
+# AwakePC BLE Transport — GATT protocol
 
-The no-Wi-Fi fallback. The Pi runs a BLE GATT peripheral that tunnels the Yaver
+The no-Wi-Fi fallback. The Pi runs a BLE GATT peripheral that tunnels the AwakePC
 **agent HTTP/ops API** over Bluetooth LE so the phone can reach the agent on a
 production floor with no Wi-Fi/internet. It is a **transport only** — it forwards
 the phone's request (with the phone's own `Authorization` bearer) to the local
@@ -98,7 +98,7 @@ else scan for the `Yaver-Edge` service and route `callOps`/reads through
 
 - BLE bonding (LE Secure Connections) on first connect; the bond persists so
   reconnects are silent — part of "no config".
-- The phone still presents its Yaver bearer in every framed request; the agent
+- The phone still presents its AwakePC bearer in every framed request; the agent
   authorizes exactly as over IP. A bonded-but-unauthorized phone gets 401s.
 - The bridge binds only to `127.0.0.1` for the HTTP side — it never widens the
   agent's network exposure.

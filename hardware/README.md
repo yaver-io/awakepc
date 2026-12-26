@@ -1,9 +1,9 @@
-# Yaver Machine-Edge Hardware — three widgets, one mesh
+# AwakePC Machine-Edge Hardware — three widgets, one mesh
 
-Yaver turns any phone, Pi, or laptop into a machine-troubleshooting + control node
+AwakePC turns any phone, Pi, or laptop into a machine-troubleshooting + control node
 (`netcapture` deep wire-analysis, `machine` Modbus, `robot` G-code + camera-verify,
 mesh, vault). The hardware here is just how the bytes reach the machine bus. Three
-**edge widgets**, all zero-config, all joined by **Yaver mesh**, all degrading to
+**edge widgets**, all zero-config, all joined by **AwakePC mesh**, all degrading to
 **BLE** when a production floor has no Wi-Fi.
 
 | Widget | Brain | Camera | Bus link | Best for |
@@ -12,7 +12,7 @@ mesh, vault). The hardware here is just how the bytes reach the machine bus. Thr
 | **B — Pi + Phone** (`yaver-edge-pi/`) | Raspberry Pi (bus) + phone (camera/vision) | phone | Pi RS485 → machine | vibing/teaching a machine with vision, attended |
 | **C — Phone + Box** (`yaver-connector-box/`) | phone (USB-host, runs the app) | phone | **passive** isolated USB-RS485 box + cable | grab-and-go, one technician, no extra compute |
 
-> **Why Pi for A/B and not an MCU?** A Pi runs the **full Yaver agent unchanged**
+> **Why Pi for A/B and not an MCU?** A Pi runs the **full AwakePC agent unchanged**
 > (no custom firmware) — `netcapture`, `machine`, `robot`, `mesh`, `vault`, the
 > runner. An ESP32 can only ever be a dumb bridge and its firmware was a
 > maintenance tax. So: **Pi = brain when you want compute at the edge; phone =
@@ -25,7 +25,7 @@ mesh, vault). The hardware here is just how the bytes reach the machine bus. Thr
 Every widget tries, in order — the app/agent picks the best available; the user
 configures nothing:
 
-1. **Internet present → Yaver mesh / relay.** Normal remote operation; reach the
+1. **Internet present → AwakePC mesh / relay.** Normal remote operation; reach the
    widget from anywhere as the same user.
 2. **Local network, no internet → direct LAN / phone hotspot.** The Pi auto-joins
    a known SSID (or the phone's hotspot); the agent API + camera run over local IP.
@@ -36,7 +36,7 @@ configures nothing:
    (low bandwidth: control/data yes, live video no — camera degrades to stills or
    waits for tier 2). Pairing is automatic from the provisioning identity.
 
-Auth is identical across all three tiers — the phone's Yaver bearer is forwarded
+Auth is identical across all three tiers — the phone's AwakePC bearer is forwarded
 whether it rides mesh, LAN, or BLE. Nothing re-implements auth per transport.
 
 ## Zero-config provisioning

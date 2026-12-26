@@ -1,8 +1,8 @@
-# Yaver Physical KVM input bridge
+# AwakePC Physical KVM input bridge
 
 The first supported M5Stack board is **AtomS3U**. It has native USB OTG and
 plugs directly into the computer being controlled as a composite USB keyboard
-and mouse. The Raspberry Pi runs the Yaver Go agent and owns the UVC HDMI
+and mouse. The Raspberry Pi runs the AwakePC Go agent and owns the UVC HDMI
 capture card. M5Stack's official AtomS3U specification identifies the module as
 ESP32-S3FN8 (8 MB flash), which is why this firmware uses an explicit 8 MB
 dual-OTA-slot partition map: <https://docs.m5stack.com/en/core/AtomS3U>.
@@ -31,8 +31,8 @@ after account/OAuth bootstrap.
    `yaver kvm doctor`.
    If more than one video input is present, run `yaver kvm capture list` and
    select the intended stable path with `yaver kvm capture select --device ...`.
-   Yaver refuses to guess between multiple PCs/cameras.
-6. Press the AtomS3U button to arm input for 60 seconds. Yaver renews only a
+   AwakePC refuses to guess between multiple PCs/cameras.
+6. Press the AtomS3U button to arm input for 60 seconds. AwakePC renews only a
    short exclusive lease; disconnect, timeout, USB loss, or local lock sends
    release-all.
 

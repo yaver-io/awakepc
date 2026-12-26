@@ -1,9 +1,9 @@
-# Yaver Connector Box — Production Traveler (Rev A, dogfood unit)
+# AwakePC Connector Box — Production Traveler (Rev A, dogfood unit)
 
 This **finalizes** the connector box as the **first product made on the
-Yaver×Talos manufacturing line** (see `docs/yaver-talos-manufacturing-on-demand.md`).
+AwakePC×Talos manufacturing line** (see `docs/yaver-talos-manufacturing-on-demand.md`).
 It is simultaneously the Rev-A build guide, the QA plan, and the literal
-**traveler** a Yaver cell executes — every op maps to an `mfg_op_*` call and reports
+**traveler** an AwakePC cell executes — every op maps to an `mfg_op_*` call and reports
 to Talos. Making this part exercises the whole pipeline (print → PCB → flash →
 test → assemble → QA → ship) end-to-end before any customer order.
 
@@ -26,7 +26,7 @@ test → assemble → QA → ship) end-to-end before any customer order.
 
 ## Traveler (op routing)
 
-Each op: **machine · who (auto=Yaver / human) · output · QA · ~time · → Talos**.
+Each op: **machine · who (auto=AwakePC / human) · output · QA · ~time · → Talos**.
 Gates are human sign-offs (`mfg_op_gate`).
 
 | Op | Step | Machine / station | Who | QA / verify | ~time |
@@ -39,14 +39,14 @@ Gates are human sign-offs (`mfg_op_gate`).
 | **OP50** | **Self-test** (box tests itself, see below) | self-test fixture | auto | all checks PASS → logged to Talos | 5 m |
 | **GATE** | Self-test review | bench | human | review the PASS report / triage fails | 2 m |
 | **OP60** | Assemble into enclosure (standoffs, lid, light pipes, u.FL antenna), apply QR label (SoftAP creds + serial) | bench | human | lid seats, antenna torqued, label scans | 10 m |
-| **OP70** | Functional QA (the box drives a real machine) | reference printer/PLC | auto+human | Yaver app connects (wired+wireless), drives a test move, `netcapture` shows clean frames; camera photo | 10 m |
+| **OP70** | Functional QA (the box drives a real machine) | reference printer/PLC | auto+human | AwakePC app connects (wired+wireless), drives a test move, `netcapture` shows clean frames; camera photo | 10 m |
 | **GATE** | Final QA sign-off | bench | human | approve/reject | 2 m |
 | **OP80** | Pack + ship + status | pack station | human + Talos | label, tracking → `mfg_order_status` | 10 m |
 
 ## OP50 — Self-test spec (the box tests boxes)
 
 A finished, known-good connector box is the **fixture** for testing the next one.
-The unit-under-test (UUT) is driven by a Yaver self-test script over its own
+The unit-under-test (UUT) is driven by an AwakePC self-test script over its own
 USB/CDC + companion `CONTROL` channel (`firmware/README.md`). All results post to
 Talos via `mfg_telemetry`.
 

@@ -1,4 +1,4 @@
-# Yaver — Arm-Served Wire-Harness Cell (generic engine)
+# AwakePC — Arm-Served Wire-Harness Cell (generic engine)
 
 **Status:** 2026-06-08. The **public, domain-agnostic** engine for an automated
 wire-harness cell. This doc describes only the generic machinery shipped in the
