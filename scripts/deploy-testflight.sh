@@ -267,10 +267,20 @@ ensure_generated_ios_project() {
     | tar --null -T - -cf "$IOS_OVERLAY_SNAPSHOT" -C "$ROOT"
   trap restore_ios_overlay_snapshot EXIT HUP INT TERM
 
+  # Expo names the generated folder, target and scheme after app.json "name".
+  # People see AwakePC (Info.plist overlay), but the project itself stays
+  # ios/Yaver + Yaver.xcodeproj, so prebuild runs with that internal name.
+  IOS_APP_JSON_SNAPSHOT="$(mktemp "$ARTIFACT_ROOT/yaver-app-json.XXXXXX")"
+  cp "$ROOT/mobile/app.json" "$IOS_APP_JSON_SNAPSHOT"
+  trap 'cp "$IOS_APP_JSON_SNAPSHOT" "$ROOT/mobile/app.json"; restore_ios_overlay_snapshot' EXIT HUP INT TERM
+  node -e 'const fs=require("fs"),f=process.argv[1],c=JSON.parse(fs.readFileSync(f,"utf8"));c.expo.name="Yaver";fs.writeFileSync(f,JSON.stringify(c,null,2)+"\n")' "$ROOT/mobile/app.json"
+
   prebuild_rc=0
   # Deploys are non-interactive. We already snapshot and restore every tracked
   # native overlay above, so bypass Expo's dirty-tree confirmation explicitly.
   (cd "$ROOT/mobile" && EXPO_NO_GIT_STATUS=1 npx expo prebuild --platform ios --clean --no-install) || prebuild_rc=$?
+  cp "$IOS_APP_JSON_SNAPSHOT" "$ROOT/mobile/app.json"
+  rm -f "$IOS_APP_JSON_SNAPSHOT"
   restore_ios_overlay_snapshot
   trap - EXIT HUP INT TERM
   if [ "$prebuild_rc" -ne 0 ]; then
