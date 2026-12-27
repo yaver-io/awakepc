@@ -11,6 +11,12 @@ const fs = require("fs");
 const path = require("path");
 
 const config = getDefaultConfig(__dirname);
+
+// Watchman cannot open a checkout on an external disk (macOS privacy) and
+// waits forever. Release builds there set this; Metro then crawls with Node.
+if (process.env.AWAKEPC_METRO_NO_WATCHMAN === "1") {
+  config.resolver.useWatchman = false;
+}
 const mobileNodeModules = path.resolve(__dirname, "node_modules");
 const physicalMobileNodeModules = fs.realpathSync(mobileNodeModules);
 // Isolated worktrees may link individual packages instead of node_modules as
