@@ -1,0 +1,5 @@
+AWAKEPC_P4/*.xml
+AWAKEPC_P4/*.kicad_prl
+AWAKEPC_P4/fanout_lost.json
+AWAKEPC_P4/factory/
+__pycache__/
