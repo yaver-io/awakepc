@@ -1337,10 +1337,35 @@ function startEmbeddedAgent() {
 
 let openingWindow = null;
 
+/** The first load comes from the internet and can take seconds; show that something is happening. */
+function showWaiting() {
+  const waiting = new BrowserWindow({
+    width: 420,
+    height: 300,
+    show: false,
+    frame: false,
+    resizable: false,
+    skipTaskbar: true,
+    backgroundColor: "#b8431a",
+    title: "AwakePC",
+    icon: path.join(__dirname, "..", "assets", "icon.png"),
+    webPreferences: { contextIsolation: true, nodeIntegration: false, sandbox: true },
+  });
+  waiting.webContents.setWindowOpenHandler(() => ({ action: "deny" }));
+  waiting.webContents.on("will-navigate", (event) => event.preventDefault());
+  waiting.once("ready-to-show", () => { if (!waiting.isDestroyed()) waiting.show(); });
+  void waiting.loadFile(path.join(__dirname, "opening.html")).catch(() => {});
+  return waiting;
+}
+
 /** "My PCs": the web page /pcs. Resolves when its window exists. */
 async function showWindow() {
   if (!mainWindow || mainWindow.isDestroyed()) {
-    openingWindow = openingWindow || createWindow().finally(() => { openingWindow = null; });
+    const waiting = openingWindow ? null : showWaiting();
+    openingWindow = openingWindow || createWindow().finally(() => {
+      openingWindow = null;
+      if (waiting && !waiting.isDestroyed()) waiting.destroy();
+    });
     await openingWindow;
   }
   if (!mainWindow || mainWindow.isDestroyed()) return;
@@ -1360,6 +1385,7 @@ async function showDashboardTab(tab) {
 // ---------------------------------------------------------------------------
 
 let launcherWindow = null;
+let openingShown = false; // the opening plays once, not on every return from the tray
 const launcher = new Launcher({
   home: app.getPath("home"),
   sandboxed: storeClientOnly,
@@ -1381,6 +1407,8 @@ function showLauncher() {
     height: 520,
     minWidth: 340,
     minHeight: 420,
+    show: false,
+    backgroundColor: "#b8431a", // the opening's ground, so no white flash
     title: "AwakePC",
     autoHideMenuBar: true,
     icon: path.join(__dirname, "..", "assets", "icon.png"),
@@ -1391,10 +1419,12 @@ function showLauncher() {
       sandbox: true,
     },
   });
+  launcherWindow.once("ready-to-show", () => { launcherWindow?.show(); });
   launcherWindow.webContents.setWindowOpenHandler(() => ({ action: "deny" }));
   launcherWindow.webContents.on("will-navigate", (event) => event.preventDefault());
   launcherWindow.on("closed", () => { launcherWindow = null; });
-  void launcherWindow.loadFile(path.join(__dirname, "launcher.html"));
+  void launcherWindow.loadFile(path.join(__dirname, "launcher.html"), openingShown ? {} : { search: "first" });
+  openingShown = true;
 }
 
 async function openProgram(id) {

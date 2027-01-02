@@ -26,6 +26,7 @@ assert.match(client, /PasswordVault|X-Yaver-Surface/);
 assert.match(client, /Too many sign-in attempts/);
 assert.doesNotMatch(page, /WebView|PasswordBox/);
 assert.match(page, /Start sign-in/);
+assert.match(page, /x:Name="SignInQr"/);
 // Box product (25.12.2026): the PCs, the chosen PC's picture, keys and power.
 const code = read("YaverXbox/MainPage.xaml.cs");
 assert.match(page, /Your PCs/);

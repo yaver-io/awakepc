@@ -220,7 +220,7 @@ struct VisionSignInView: View {
                 opened = true
                 openURL(url)
             } label: {
-                Label(opened ? "Waiting for approval…" : "Passkey or email — open yaver.io",
+                Label(opened ? "Waiting for approval…" : "Passkey or email — open awakepc.com",
                       systemImage: opened ? "hourglass" : "safari")
                     .frame(maxWidth: .infinity)
             }

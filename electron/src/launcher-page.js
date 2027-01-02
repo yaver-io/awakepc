@@ -1,5 +1,7 @@
 "use strict";
 
+if (location.search === "?first") document.body.classList.add("first"); // play the opening once
+
 const programs = document.getElementById("programs");
 const note = document.getElementById("note");
 let shown = "";

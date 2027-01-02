@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The starting window: the mark on rust, the first frame of AwakeOpening. The mark is 56 % of the
+     foreground picture, so 286dp shows it on a 160dp field. -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:drawable="@color/ic_launcher_background" />
+    <item android:width="286dp" android:height="286dp" android:gravity="center" android:drawable="@drawable/ic_launcher_foreground" />
+</layer-list>

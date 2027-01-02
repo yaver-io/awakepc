@@ -242,7 +242,7 @@ fun SignInScreen(store: TvStore) {
                 ) {
                     Text("2 · Scan with the AwakePC app", color = TvColors.TextPrimary, fontSize = 22.sp, fontWeight = FontWeight.Bold)
                     Text("1. Open AwakePC on a phone that is already signed in", color = TvColors.TextSecondary, fontSize = 20.sp)
-                    Text("2. Settings → Scan TV QR, then scan this code", color = TvColors.TextSecondary, fontSize = 20.sp)
+                    Text("2. Me → Sign in a computer or TV, then scan this code", color = TvColors.TextSecondary, fontSize = 20.sp)
                     Text("3. Confirm the code and tap Approve", color = TvColors.TextSecondary, fontSize = 20.sp)
 
                     start?.let { s ->

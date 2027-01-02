@@ -319,7 +319,7 @@ fun TaskDetailScreen(store: TvStore, nav: NavHostController, taskId: String) {
                 } else null
                 (primaryUpdate ?: presentation.lastOrNull { it.kind != "message" })?.let { summary ->
                     Column(verticalArrangement = Arrangement.spacedBy(5.dp), modifier = Modifier.fillMaxWidth().background(TvColors.Card, RoundedCornerShape(14.dp)).padding(16.dp)) {
-                        if (summary.kind == "message") Text("LATEST UPDATE FROM YAVER", color = TvColors.Accent, fontSize = 13.sp, fontWeight = FontWeight.Bold)
+                        if (summary.kind == "message") Text("LATEST UPDATE FROM AWAKEPC", color = TvColors.Accent, fontSize = 13.sp, fontWeight = FontWeight.Bold)
                         Text(summary.text, color = TvColors.TextPrimary, fontSize = 20.sp, fontWeight = FontWeight.Bold, maxLines = if (summary.kind == "message") 4 else 2)
                         Text(listOfNotNull(summary.machine, summary.platform, summary.runner, summary.project).joinToString(" · "), color = TvColors.TextSecondary, fontSize = 14.sp)
                     }

@@ -5,7 +5,7 @@
   <Grid Padding="72,48">
     <Grid.RowDefinitions><RowDefinition Height="Auto" /><RowDefinition Height="*" /><RowDefinition Height="Auto" /></Grid.RowDefinitions>
     <StackPanel>
-      <TextBlock Text="YAVER" FontSize="24" FontWeight="SemiBold" Foreground="{StaticResource AccentBrush}" />
+      <TextBlock Text="AwakePC" FontSize="24" FontWeight="SemiBold" Foreground="{StaticResource AccentBrush}" />
       <TextBlock Text="Your PCs, from the sofa." FontSize="40" FontWeight="SemiBold" Margin="0,8,0,28" />
     </StackPanel>
 
@@ -16,7 +16,8 @@
                    FontSize="23" TextWrapping="Wrap" Opacity="0.78" Margin="0,14,0,18" />
         <TextBlock x:Name="UserCodeText" Text="—" FontFamily="Consolas" FontSize="64" CharacterSpacing="120"
                    Foreground="{StaticResource AccentBrush}" Margin="0,8,0,4" />
-        <TextBlock x:Name="VerifyUrlText" Text="yaver.io/auth/device" FontSize="22" Opacity="0.7" Margin="0,0,0,18" />
+        <Image x:Name="SignInQr" Width="280" Height="280" HorizontalAlignment="Left" Margin="0,0,0,12" Visibility="Collapsed" />
+        <TextBlock x:Name="VerifyUrlText" Text="awakepc.com/auth/device" FontSize="22" Opacity="0.7" Margin="0,0,0,18" />
         <StackPanel Orientation="Horizontal">
           <Button x:Name="StartSignInButton" Content="Start sign-in" Click="StartSignIn_Click" />
           <Button Content="Retry" Click="StartSignIn_Click" />

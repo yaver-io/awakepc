@@ -19,6 +19,7 @@ struct YaverVisionApp: App {
     var body: some Scene {
         WindowGroup {
             RootView()
+                .awakeOpening(mark: 200)
                 .environmentObject(store)
                 .preferredColorScheme(store.appearanceTheme == "light" ? .light : .dark)
         }

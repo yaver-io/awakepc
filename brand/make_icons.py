@@ -151,6 +151,16 @@ def main():
     save(vision + "Back.solidimagestacklayer/Content.imageset/back.png", Image.new("RGBA", (1024, 1024), GROUND), "RGB")
     save(vision + "Middle.solidimagestacklayer/Content.imageset/middle.png", Image.new("RGBA", (1024, 1024), CLEAR))
     save(vision + "Front.solidimagestacklayer/Content.imageset/front.png", draw((1024, 1024), CLEAR, 0.44))
+    # Launch screen of the TV app: the mark alone, as large as AwakeOpening draws it (320 points).
+    launch = "tvos/YaverTV/Assets.xcassets/LaunchMark.imageset/"
+    for k in (1, 2):
+        save(f"{launch}mark@{k}x.png", draw((320 * k, 320 * k), CLEAR, 0.76))
+    # Microsoft Store package: electron-builder reads these names from assets/appx.
+    for name, size, height in (("StoreLogo", (50, 50), 0.62), ("Square44x44Logo", (44, 44), 0.62), ("Square150x150Logo", (150, 150), 0.5),
+                               ("SmallTile", (71, 71), 0.56), ("LargeTile", (310, 310), 0.5)):
+        save(f"electron/assets/appx/{name}.png", draw(size, height=height), "RGB")
+    for n in (16, 24, 32, 48, 256):
+        save(f"electron/assets/appx/Square44x44Logo.targetsize-{n}_altform-unplated.png", draw((n, n), height=0.62 if n < 48 else 0.5, corner=0.2))
     word = lockup(480, MARK)
     word = word.crop(word.getbbox())
     for w, h in ((2320, 720), (4640, 1440)):
@@ -161,6 +171,8 @@ def main():
         banner(f"{app}/app/src/main/res/drawable-xhdpi/tv_banner.png", (320, 180), word)
     banner("xbox/YaverXbox/Assets/SplashScreen.png", (620, 300), word)
     banner("xbox/YaverXbox/Assets/Wide310x150Logo.png", (310, 150), word)
+    banner("electron/assets/appx/Wide310x150Logo.png", (310, 150), word)
+    banner("electron/assets/appx/SplashScreen.png", (620, 300), word)
     # File names keep the old product name: other files and build settings point at them.
     for shade, color in (("light", MARK), ("dark", ON_LIGHT)):
         lock = lockup(480, color)

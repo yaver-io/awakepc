@@ -100,11 +100,11 @@ class ErrorBoundary extends React.Component<
 
 function InnerLayout() {
   const { isDark, colors, hydrated: themeHydrated, setTheme } = useTheme();
-  const { user, token } = useAuth();
+  const { user, token, isLoading } = useAuth();
   const router = useRouter();
-  // Branded cold-start overlay ("Remote AI Runtime"). Shows on top of the
-  // app the moment the native splash hides, then fades itself out via
-  // onDone. One-shot per app launch.
+  // The opening. It starts on the same picture as the native launch screen and
+  // stays until the account check is done, so no loading screen flashes between
+  // the logo and the first real screen. Once per app launch.
   const [showSplash, setShowSplash] = useState(true);
   useEffect(() => {
     if (!token || !themeHydrated) return;
@@ -190,7 +190,7 @@ function InnerLayout() {
   }, []);
   return (
     <>
-      <StatusBar style={isDark ? "light" : "dark"} />
+      <StatusBar style={isDark || showSplash ? "light" : "dark"} animated />
       <Stack
         screenOptions={{
           headerShown: false,
@@ -202,7 +202,7 @@ function InnerLayout() {
       <PairLinkHandler />
       <PendingDeviceApprovalHost />
       <AuthPushHost />
-      {showSplash ? <YaverSplash onDone={() => setShowSplash(false)} /> : null}
+      {showSplash ? <YaverSplash ready={!isLoading} onDone={() => setShowSplash(false)} /> : null}
     </>
   );
 }

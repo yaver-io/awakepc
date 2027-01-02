@@ -12,17 +12,21 @@ test("all mobile pre-auth entry points share the canonical app-icon component", 
   const icon = await readFile(new URL("../components/YaverAppIcon.tsx", import.meta.url), "utf8");
   const web = await readFile(new URL("../../../web/app/auth/page.tsx", import.meta.url), "utf8");
 
-  assert.match(icon, /require\("\.\.\/\.\.\/assets\/icon\.png"\)/);
-  for (const source of [mobile, splash, callback, twoFactor, tv, gate]) {
+  // Drawn, not loaded: a wrong image lookup once showed a blue arrow as the logo.
+  for (const source of [icon, splash]) {
+    assert.match(source, /<AwakeMark/);
+    assert.doesNotMatch(source, /require\(|<Image/);
+  }
+  for (const source of [mobile, callback, twoFactor, tv, gate]) {
     assert.match(source, /YaverAppIcon/);
   }
   assert.match(web, /src="\/icon-512\.png"/);
   assert.doesNotMatch(mobile, /M150 150 L256 288/, "the generic alphabet-Y glyph returned");
 });
 
-test("native splash shows the app icon on the same blue, without a visible edge", async () => {
+test("native splash shows the app icon on the same ground, without a visible edge", async () => {
   const config = await readFile(new URL("../../app.json", import.meta.url), "utf8");
-  assert.doesNotMatch(config, /"backgroundColor": "#(?!2A3FD0)/);
+  assert.doesNotMatch(config, /"backgroundColor": "#(?!B8431A)/);
   assert.match(config, /"image": "\.\/assets\/icon\.png"/);
 });
 

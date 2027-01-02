@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { Suspense, useEffect, useState } from "react";
 import { startAuthentication, startRegistration, browserSupportsWebAuthn } from "@simplewebauthn/browser";
+import PhoneSignIn from "@/components/PhoneSignIn";
 import { CONVEX_URL } from "@/lib/constants";
 import { SIGNED_IN_HOME, signInDestination } from "@/lib/signInNext";
 import { DESKTOP_OLD_PROGRAM, DESKTOP_STATE_PARAM, desktopState, sendDesktopHandoff } from "@/lib/desktopHandoff";
@@ -585,7 +586,7 @@ function AuthContent() {
         <div className={`${isSdkPopup ? "mb-6" : "mb-8"} text-center`}>
           <img
             src="/icon-512.png"
-            alt="AwakePC Y"
+            alt="AwakePC"
             className={`mx-auto rounded-[22%] ${isSdkPopup ? "h-14 w-14" : "h-20 w-20"}`}
           />
           {isDeviceAuth && (
@@ -628,6 +629,18 @@ function AuthContent() {
         <PrivateVpsBeforeAuth />
 
         <div className="space-y-3">
+          {/* Not while this page is itself the phone's stop on the way to approving. */}
+          {mode === "signin" && !isDeviceAuth && !desktopBlocked && (
+            <PhoneSignIn
+              onSignedIn={(token) => {
+                localStorage.setItem("yaver_auth_token", token);
+                document.cookie = `yaver_auth_token=${token}; path=/; max-age=${60 * 60 * 24 * 30}; secure; samesite=lax`;
+                void redirectAfterAuth(token);
+              }}
+              buttonClass={`flex w-full items-center justify-center gap-3 border border-brand/40 bg-brand-soft text-sm font-semibold text-brand-soft-fg transition-colors hover:bg-surface-850 ${controlClass}`}
+            />
+          )}
+
           {/* Passkey sign-in. Hidden when the browser doesn't support
               WebAuthn or the user is in signup mode (passkey enrollment
               happens after the first sign-in, see /dashboard prompt). */}

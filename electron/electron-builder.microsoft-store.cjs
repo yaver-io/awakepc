@@ -37,7 +37,10 @@ module.exports = {
     target: ["appx"],
     artifactName: "Yaver-${version}-${arch}-store.${ext}",
   },
+  // Tiles and the start picture come from assets/appx (brand/make_icons.py). Without them
+  // electron-builder puts its own sample logos into the package.
   appx: {
+    backgroundColor: "#B8431A",
     identityName: identity("YAVER_STORE_IDENTITY_NAME", "Yaver.Validation"),
     publisher: identity("YAVER_STORE_PUBLISHER", "CN=Yaver Validation"),
     publisherDisplayName: identity("YAVER_STORE_PUBLISHER_DISPLAY_NAME", "SIMKAB"),

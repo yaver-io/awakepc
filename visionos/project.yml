@@ -126,6 +126,8 @@ targets:
       # Framework icon + brand colour for the project rows. Shared so the
       # headset labels a Flutter project the same way the TV and the phone do.
       - path: ../tvos/YaverTV/FrameworkStyle.swift
+      # The opening, shared so TV and headset start the same way.
+      - path: ../tvos/YaverTV/AwakeOpening.swift
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: io.yaver.mobile   # universal w/ iPhone + TV (Universal Purchase)

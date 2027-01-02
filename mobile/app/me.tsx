@@ -53,6 +53,7 @@ export default function MeScreen() {
     <Page title={user?.name || "Me"} text={user?.email} back={() => router.back()}>
       {problem ? <Problem>{problem}</Problem> : null}
       <Card>
+        <Line title="Sign in a computer or TV" text="Scan the code on its screen" end="Scan ›" onPress={() => router.push({ pathname: "/approve-device", params: { scan: "1" } })} />
         <Line title="Two-step sign-in" text="A code from an authenticator app at sign-in" end="›" onPress={() => router.push("/two-factor-setup")} />
         {isPasskeySupported() ? (
           <Line title="Passkey" text={passkey === "added" ? "Added. You can sign in with it now." : "Sign in with Face ID or your fingerprint"}

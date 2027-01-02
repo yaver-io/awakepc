@@ -114,7 +114,7 @@ struct SignInView: View {
                     .font(.system(size: 18, weight: .semibold))
                     .foregroundStyle(.secondary)
 
-                stepText("1. Scan the code with your phone, or visit yaver.io/auth/device in any browser")
+                stepText("1. Scan the code with your phone, or visit awakepc.com/auth/device in any browser")
                 stepText("2. Sign in if asked, then tap Approve")
                 stepText("3. This Apple TV signs in automatically")
 

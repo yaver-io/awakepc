@@ -29,7 +29,7 @@
         android:icon="@mipmap/ic_launcher"
         android:label="AwakePC"
         android:supportsRtl="true"
-        android:theme="@android:style/Theme.DeviceDefault">
+        android:theme="@style/Theme.AwakeWear">
 
         <!-- Tells the system this app is self-contained (runs without a phone
              companion APK). The phone-paired transport is still PREFERRED at
@@ -57,7 +57,7 @@
             android:exported="true"
             android:label="AwakePC"
             android:taskAffinity=""
-            android:theme="@android:style/Theme.DeviceDefault">
+            android:theme="@style/Theme.AwakeWear">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />

@@ -69,7 +69,10 @@ namespace YaverXbox
             {
                 var start = await api.StartDeviceCodeAsync();
                 UserCodeText.Text = start.UserCode;
-                VerifyUrlText.Text = "Open yaver.io/auth/device and enter this code";
+                // UWP has no QR maker; our site draws it. Without it the code above still works.
+                SignInQr.Source = new SvgImageSource(new Uri("https://awakepc.com/auth/device/qr?code=" + Uri.EscapeDataString(start.UserCode)));
+                SignInQr.Visibility = Visibility.Visible;
+                VerifyUrlText.Text = "Scan this with your phone, or open awakepc.com/auth/device and enter the code";
                 SetStatus("Waiting for approval on your trusted device…");
                 token = await api.WaitForTokenAsync(start.DeviceCode, polling.Token);
                 SaveToken(token);

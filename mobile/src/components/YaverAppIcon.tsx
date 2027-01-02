@@ -1,29 +1,26 @@
 import React from "react";
-import { Image, type ImageStyle, StyleSheet, View, type ViewStyle } from "react-native";
-
-const APP_ICON = require("../../assets/icon.png");
+import { StyleSheet, View, type ViewStyle } from "react-native";
+import { AwakeMark, MARK_PER_ICON, RUST } from "./AwakeMark";
 
 /**
  * The one canonical AwakePC mark used before authentication and during startup.
- * Keeping the asset reference here prevents individual entry points from
- * drawing their own version. The icon itself comes from brand/make_icons.py.
+ * Keeping it here prevents individual entry points from drawing their own version.
+ * It is drawn, not loaded, so it is there on the first frame (see AwakeMark).
  */
 export function YaverAppIcon({
   size = 92,
   style,
-  imageStyle,
 }: {
   size?: number;
   style?: ViewStyle;
-  imageStyle?: ImageStyle;
 }) {
   return (
     <View
       accessibilityRole="image"
-      accessibilityLabel="AwakePC Y"
+      accessibilityLabel="AwakePC"
       style={[styles.tile, { width: size, height: size, borderRadius: Math.round(size * 0.23) }, style]}
     >
-      <Image source={APP_ICON} resizeMode="cover" style={[styles.image, imageStyle]} />
+      <AwakeMark size={size * MARK_PER_ICON} />
     </View>
   );
 }
@@ -31,10 +28,8 @@ export function YaverAppIcon({
 const styles = StyleSheet.create({
   tile: {
     overflow: "hidden",
-    backgroundColor: "#b8431a",
-  },
-  image: {
-    width: "100%",
-    height: "100%",
+    backgroundColor: RUST,
+    alignItems: "center",
+    justifyContent: "center",
   },
 });

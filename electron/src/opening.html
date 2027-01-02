@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'">
+<title>AwakePC</title>
+<!-- Shown while the first load of "My PCs" comes from the internet. Same mark and motion as the phone's opening. -->
+<style>
+html, body { margin: 0; height: 100%; background: #b8431a; user-select: none; }
+.opening { position: fixed; inset: 0; display: grid; place-content: center; justify-items: center; background: #b8431a; color: #f6f2ea; font: 700 30px/1 system-ui, sans-serif; letter-spacing: -.03em; overflow: hidden; }
+.opening svg { width: 132px; overflow: visible; }
+.opening .pc { fill: #f6f2ea; }
+.opening .sun, .opening .ray { fill: #b8431a; }
+.opening .ray { transform-box: fill-box; transform-origin: center; }
+.opening span { margin-top: 12px; }
+.opening::before { content: ""; position: absolute; left: 50%; top: 50%; width: 170px; height: 170px; margin: -106px 0 0 -85px; border-radius: 50%; background: #f6f2ea; opacity: 0; }
+.opening > * { position: relative; }
+@keyframes wave { from { transform: scale(.4); opacity: .3; } to { transform: scale(5); opacity: 0; } }
+@keyframes sunrise { from { transform: translateY(20px); } }
+@keyframes ray { from { transform: scale(0); } }
+@keyframes name { from { transform: translateY(10px); opacity: 0; } }
+@keyframes wait { 50% { opacity: .45; } }
+@media (prefers-reduced-motion: no-preference) {
+  .opening::before { animation: wave .72s .36s ease-out; }
+  .opening .sun { animation: sunrise .5s .1s cubic-bezier(.34,1.56,.64,1) backwards; }
+  .opening .ray { animation: ray .38s .36s cubic-bezier(.34,1.56,.64,1) backwards; }
+  .opening .ray:nth-of-type(3) { animation-delay: .42s; }
+  .opening .ray:nth-of-type(4) { animation-delay: .48s; }
+  .opening span { animation: name .32s .4s ease-out backwards; }
+  .opening svg { animation: wait 1.8s 1.6s ease-in-out infinite; }
+}
+</style>
+</head>
+<body>
+<div class="opening"><svg viewBox="0 0 100 100" role="img" aria-label="AwakePC">
+  <clipPath id="sky"><rect x="8" y="12" width="84" height="46"/></clipPath>
+  <path class="pc" d="M19 12H81A11 11 0 0 1 92 23V61A11 11 0 0 1 81 72H19A11 11 0 0 1 8 61V23A11 11 0 0 1 19 12ZM35 80H65A4 4 0 0 1 65 88H35A4 4 0 0 1 35 80Z"/>
+  <g clip-path="url(#sky)"><circle class="sun" cx="50" cy="58" r="17"/></g>
+  <path class="ray" d="M27.91 34.09A2.25 2.25 0 0 1 31.09 30.91L36.09 35.91A2.25 2.25 0 0 1 32.91 39.09Z"/><path class="ray" d="M47.75 24A2.25 2.25 0 0 1 52.25 24L52.25 31A2.25 2.25 0 0 1 47.75 31Z"/><path class="ray" d="M68.91 30.91A2.25 2.25 0 0 1 72.09 34.09L67.09 39.09A2.25 2.25 0 0 1 63.91 35.91Z"/>
+</svg><span>AwakePC</span></div>
+</body>
+</html>

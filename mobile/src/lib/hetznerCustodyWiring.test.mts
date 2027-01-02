@@ -93,7 +93,7 @@ test("native login uses the canonical app icon component instead of a recreated 
   const login = await read("../../app/login.tsx");
   const icon = await read("../components/YaverAppIcon.tsx");
   assert.match(login, /YaverAppIcon/);
-  assert.match(icon, /assets\/icon\.png/);
+  assert.match(icon, /<AwakeMark/);
   assert.doesNotMatch(login, /M150 150 L256 288/);
 });
 

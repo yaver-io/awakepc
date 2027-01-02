@@ -18,10 +18,10 @@
   <Applications>
     <Application Id="App" Executable="$targetnametoken$.exe" EntryPoint="YaverXbox.App">
       <uap:VisualElements DisplayName="AwakePC" Description="View your AwakePC machine availability from Xbox"
-                          BackgroundColor="#090B10" Square150x150Logo="Assets\Square150x150Logo.png"
+                          BackgroundColor="#B8431A" Square150x150Logo="Assets\Square150x150Logo.png"
                           Square44x44Logo="Assets\Square44x44Logo.png">
         <uap:DefaultTile Wide310x150Logo="Assets\Wide310x150Logo.png" />
-        <uap:SplashScreen Image="Assets\SplashScreen.png" BackgroundColor="#090B10" />
+        <uap:SplashScreen Image="Assets\SplashScreen.png" BackgroundColor="#B8431A" />
       </uap:VisualElements>
     </Application>
   </Applications>

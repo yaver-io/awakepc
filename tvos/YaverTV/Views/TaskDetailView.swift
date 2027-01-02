@@ -165,7 +165,7 @@ struct TaskDetailView: View {
                         : nil) ?? presentation.last(where: { $0.kind != "message" && !$0.text.isEmpty }) {
                         VStack(alignment: .leading, spacing: 5) {
                             if summary.kind == "message" {
-                                Text("LATEST UPDATE FROM YAVER")
+                                Text("LATEST UPDATE FROM AWAKEPC")
                                     .font(.system(size: 12, weight: .bold))
                                     .foregroundStyle(.secondary)
                             }

@@ -75,6 +75,14 @@ const pinnedCoreModules = {
   "react/jsx-dev-runtime": path.join(mobileNodeModules, "react/jsx-dev-runtime.js"),
   "react-native": path.join(mobileNodeModules, "react-native"),
 };
+// Every picture and model file is a number in one list. Expo serves that list
+// from a built-in module, but the "*" path in tsconfig.json (needed to type
+// check the sibling SDK) leads our own files to the package's copy. Two lists
+// mean wrong numbers: build 1.18.191 opened with React Navigation's blue back
+// arrow in place of the logo. Expo skips tsconfig paths for files inside
+// node_modules, so ask for the list as if from there.
+const ASSET_REGISTRY = "@react-native/assets-registry/registry";
+const packageOrigin = path.join(mobileNodeModules, "react-native", "index.js");
 config.resolver.disableHierarchicalLookup = false;
 config.resolver.extraNodeModules = {
   ...(config.resolver.extraNodeModules || {}),
@@ -114,6 +122,9 @@ config.resolver.resolveRequest = (context, moduleName, platform) => {
   const pinned = resolvedModuleName === "react-native" && platform === "web"
     ? path.join(mobileNodeModules, "react-native-web")
     : pinnedCoreModules[resolvedModuleName];
+  if (resolvedModuleName === ASSET_REGISTRY) {
+    return context.resolveRequest({ ...context, originModulePath: packageOrigin }, ASSET_REGISTRY, platform);
+  }
   return context.resolveRequest(context, portableGitModule || pinned || resolvedModuleName, platform);
 };
 

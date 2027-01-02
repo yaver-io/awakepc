@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Wear OS asks for the app icon on black. No opening film on the wrist: the app is there at once. -->
+    <style name="Theme.AwakeWear" parent="@android:style/Theme.DeviceDefault">
+        <item name="android:windowSplashScreenBackground">@android:color/black</item>
+        <item name="android:windowSplashScreenAnimatedIcon">@mipmap/ic_launcher</item>
+    </style>
+</resources>

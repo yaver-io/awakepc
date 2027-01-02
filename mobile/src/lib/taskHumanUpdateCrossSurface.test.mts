@@ -28,6 +28,6 @@ test("the latest human-readable task update stays outside the scrolling transcri
 });
 
 test("native TV task surfaces prioritize semantic assistant updates while coding", () => {
-  assert.match(tvos, /runnerCoding[\s\S]{0,180}\$0\.kind == "message"[\s\S]{0,420}LATEST UPDATE FROM YAVER/);
-  assert.match(androidTv, /status == "running" \|\| status == "queued"[\s\S]{0,180}it\.kind == "message"[\s\S]{0,420}LATEST UPDATE FROM YAVER/);
+  assert.match(tvos, /runnerCoding[\s\S]{0,180}\$0\.kind == "message"[\s\S]{0,420}LATEST UPDATE FROM AWAKEPC/);
+  assert.match(androidTv, /status == "running" \|\| status == "queued"[\s\S]{0,180}it\.kind == "message"[\s\S]{0,420}LATEST UPDATE FROM AWAKEPC/);
 });

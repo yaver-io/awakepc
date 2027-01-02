@@ -195,7 +195,7 @@ export default function ApproveDeviceScreen() {
   // re-opens itself on the next route change.
   const goHome = useCallback(() => {
     void clearPendingDeviceCode();
-    router.replace("/(tabs)/tasks");
+    router.replace("/pcs");
   }, []);
 
   if (done) {
@@ -260,8 +260,8 @@ export default function ApproveDeviceScreen() {
         <Text style={[styles.title, { color: c.textPrimary }]}>Approve sign-in</Text>
         <Text style={[styles.subtitle, { color: c.textSecondary }]}>
           {codeReady
-            ? `Sign ${machineLabel} into ${user?.email ?? "your account"}? Confirm this code also appears on the TV.`
-            : "Scan the QR your machine printed, or type the code it shows after running yaver auth."}
+            ? `Sign ${machineLabel} into ${user?.email ?? "your account"}? Confirm this code is also on its screen.`
+            : "Scan the code on the computer or TV, or type it here."}
         </Text>
 
         {loadingInfo ? (
@@ -273,8 +273,8 @@ export default function ApproveDeviceScreen() {
           <View style={[styles.card, { backgroundColor: c.bgCard, borderColor: c.warn }]}>
             <Text style={[styles.cardName, { color: c.warn }]}>That code is no longer valid</Text>
             <Text style={[styles.cardMeta, { color: c.textSecondary }]}>
-              Sign-in codes last 15 minutes. Your TV has already replaced it — open AwakePC on the TV
-              and scan the new code (or type it below).
+              Sign-in codes last 15 minutes. Show a new code on the computer or TV and scan it,
+              or type it below.
             </Text>
           </View>
         ) : info ? (
@@ -288,15 +288,15 @@ export default function ApproveDeviceScreen() {
             <Text style={[styles.confirmCode, { color: c.accent }]}>{normalizeUserCode(code)}</Text>
             <Text style={[styles.cardMeta, { color: info.status === "pending" ? c.textSecondary : c.warn }]}>
               {info.status === "pending"
-                ? "Approve only if this code matches the TV."
-                : "This code was already used or expired. Scan the current QR shown by the TV."}
+                ? "Approve only if you see this same code on the screen in front of you."
+                : "This code was already used or expired. Scan the code that is on the screen now."}
             </Text>
           </View>
         ) : null}
 
         {lookupError ? (
           <View style={[styles.card, { backgroundColor: c.bgCard, borderColor: c.warn }]}>
-            <Text style={[styles.cardName, { color: c.warn }]}>Couldn't verify the TV</Text>
+            <Text style={[styles.cardName, { color: c.warn }]}>Couldn't check the code</Text>
             <Text style={[styles.cardMeta, { color: c.textSecondary }]}>{lookupError}</Text>
             <Pressable onPress={() => setLookupNonce((n) => n + 1)} style={styles.retryLookupBtn}>
               <Text style={{ color: c.accent, fontWeight: "700" }}>Try again</Text>
@@ -355,7 +355,7 @@ export default function ApproveDeviceScreen() {
                 : unknownCode
                   ? "Enter the TV's current code"
                   : info && info.status !== "pending"
-                    ? "Scan the TV's current QR"
+                    ? "Scan the current code"
                   : `Approve ${machineLabel}`}
             </Text>
           )}
