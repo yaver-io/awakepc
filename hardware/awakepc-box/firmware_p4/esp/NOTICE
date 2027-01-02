@@ -1,0 +1,12 @@
+AwakePC box firmware for the ESP32-P4
+
+This firmware is built on ESP-KVM (https://github.com/espkvm/espkvm),
+Copyright 2026 Evgenij Spitsyn and ESP-KVM contributors, Apache License 2.0.
+fetch.sh takes it at commit 66281a3 and keeps its LICENSE and NOTICE files in
+the source tree; they belong to every copy of the program that is handed on.
+
+Used from ESP-KVM without change: HDMI capture and the H.264 and JPEG encoders,
+USB keyboard and mouse, live video (WebRTC), Ethernet and Wi-Fi start-up, the
+small screen, settings. Replaced: its main program. Its own web console, its
+own sign-in, VNC, MQTT, VPN and update server are not started.
+esp/main/main.c follows the start-up order of ESP-KVM's main/main.c.
